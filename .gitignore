@@ -1,0 +1,12 @@
+# si pubblica solo il gioco, gli strumenti e i file originali distribuibili
+/*
+!/.gitignore
+!/.gitattributes
+!/README.md
+!/LICENZA-ORIGINALE.txt
+!/gioco/
+!/strumenti/
+!/game_orig/
+__pycache__/
+*.pyc
+*.tmp
