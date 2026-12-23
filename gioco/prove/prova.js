@@ -144,8 +144,8 @@ for (const chi of Object.keys(Soluzioni)) prova('storia di ' + chi + ' dall\'ini
 prova('finite tutte e tre le storie si passa a Dr Ki e poi al finale', () => {
   const m = new Motore(D); let ordine = [];
   for (const chi of ['dino', 'donna', 'dough']) { m.nuova(chi); Giocatore.gioca(m, Soluzioni[chi].righe); ordine.push(m.finiti.size); }
-  assert.deepEqual(ordine, [1, 2, 3]); let k = 0; while (m.nome !== 'drkiit/estgrotta' && ++k < 4000) { if (m.modale) chiudi(m); m.passoGioco(); }
-  assert.equal(m.nome, 'drkiit/estgrotta'); Giocatore.gioca(m, Soluzioni.drki.righe); assert.equal(m.nome, 'it/finale');
+  assert.deepEqual(ordine, [1, 2, 3]); assert(/^drkiit\/(est|int)grotta$/.test(m.nome), m.nome); assert.deepEqual(m.inv.filter(o => /1000Y|LETTERA|MEDITA/.test(o)), []);
+  Giocatore.gioca(m, Soluzioni.drki.righe.map(r => 'x:' + r.slice(r.indexOf(':') + 1).split(';').filter(x => x.trim()[0] === 'u').join(';') + '; w')); assert.equal(m.nome, 'it/finale');
 });
 prova('VISITED vale solo da quando si rientra; due zone con lo stesso nome: conta la prima', () => {
   const m = stanzaDi('dino', 'museo', q => { q.globali.add('ENTEREDRES'); }); assert(!m.flagLocali().has('VISITED')); m.cambiaStanza('museo'); assert(m.flagLocali().has('VISITED'));

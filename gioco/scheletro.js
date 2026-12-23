@@ -136,11 +136,14 @@
       if (vista !== 'fronte' && vista !== 'spalle') vista = 'lato'; if (!C.parti.gamba && !C.parti[vista]) vista = Object.keys(C.parti)[0]; if (C.parti[vista]) { this.intera(C, vista); this.pm = [this.pm ? this.pm[0] : 0, M.anca]; } else {
         braccio(1); gamba(1); gamba(0);
         const gonna = M.gonna || 0, ginocchia = O.gambe.map(g => [Math.sin(g.a), g.x]);
+        const busto = () => {
         pelle(C, 'busto', t => { if (t <= 0) { const c = O.col(-t); return [c[0], c[1] + O.alzata * liscio(-t / M.busto), -c[2]]; } return [O.ax, O.anca - t, 0]; }, (o, t) => {
           if (t < 0) return o * (1 + S.respiro * O.resp * Math.exp(-Math.pow((-t - M.busto * .62) / (M.busto * .3), 2)) * (1 - this.w * .4));
           if (gonna) { const q = clamp(t / gonna, 0, 1), av = Math.max(ginocchia[0][0], ginocchia[1][0]) * t, di = Math.min(ginocchia[0][0], ginocchia[1][0]) * t; return o > 0 ? o + Math.max(0, av) * q * clamp(o / 4, 0, 1) : o + Math.min(0, di) * q * clamp(-o / 4, 0, 1); } return o;
         }, 26, 8);
-        const te = O.testa, cx = O.collo[0], cy = O.collo[1] + O.alzata, cap = this.capelli; pelle(C, 'testa', t => [cx - Math.sin(te) * t, cy - Math.cos(te) * t, -te], M.chioma ? (o, t) => o + (o < 1 ? cap * clamp((t + M.testa * .5) / M.testa, 0, 1.6) * 9 : 0) : null, 18, 8); fine();
+        }, capo = () => {
+        const te = O.testa, cx = O.collo[0], cy = O.collo[1] + O.alzata, cap = this.capelli; pelle(C, 'testa', t => [cx - Math.sin(te) * t, cy - Math.cos(te) * t, -te], M.chioma ? (o, t) => o + (o < 1 ? cap * clamp((t + M.testa * .5) / M.testa, 0, 1.6) * 9 : 0) : null, 18, 8);
+        }; if (S.capodietro) { capo(); busto(); } else { busto(); capo(); } fine();
         if (C.parti.bastone && this.appoggio) { const [X, Y, u, v] = this.appoggio, a = Math.atan2(u - X, Y - v), q = Math.hypot(u - X, Y - v) / (C.parti.bastone[3] / C.u); pelle(C, 'bastone', t => [X + Math.sin(a) * t * q, Y - Math.cos(a) * t * q, a], null, 4, 1); }
         braccio(0); const b = O.braccia[0], l = M.omero, l2 = M.avambraccio * 1.12; this.pm = [b.x + Math.sin(b.a) * l + Math.sin(b.g) * l2, b.y - Math.cos(b.a) * l - Math.cos(b.g) * l2];
       }
@@ -149,6 +152,35 @@
       return { tela, sx: 0, sy: tela.height - H, w: W, h: H, piedi: H - 3 * e, centro: W / 2 };
     }
   }
+  /* il numero di Donna: corpo a pezzi visto di fronte e di spalle, che balla a tempo; di profilo cammina con lo scheletro di sempre.
+     Ogni movimento parte dalle anche; spalle, testa, braccia, polsi e capelli arrivano un attimo dopo. Angoli delle braccia: 0 = in basso, positivi = verso l'esterno */
+  const FIGURE = { giu: [13, 24, 14], fianco: [44, -36, -24], alto: [152, 188, 168], capelli: [128, 216, 222], platea: [78, 98, 82], arco: [112, 160, 132], petto: [30, -88, -100] };
+  const NUMERI = { palco: ['fianco fianco', 'platea fianco', 'arco arco', 'fianco alto', 'alto alto', 'capelli fianco', 'platea platea', 'petto petto', 'alto fianco', 'fianco capelli', 'arco giu', 'platea arco'], finale: ['capelli arco', 'alto alto', 'arco capelli', 'platea platea', 'alto capelli', 'capelli alto'] };
+  class Ballo {
+    constructor() { this.n = 'ballo'; this.a = new Attore('donna'); this.t = 0; this.e = 0; this.br = [0, 1].map(() => FIGURE.fianco.map(q => q * G)); this.cap = 0; this.vc = 0; this.tx = 0; this.vista = 'fronte'; this.parla = 0; }
+    muovi(dt, avanzo, S) {
+      this.t += dt; this.a.muovi(dt, avanzo, S); this.e = verso(this.e, S && S.lato ? .25 : 1, .35, dt); const L = NUMERI[S && S.numero || 'palco'], q = this.t / 1.92 | 0, F = L[(q * 5 + (q / L.length | 0)) % L.length].split(' '); this.figura = F;
+      [0, 1].forEach(i => { const m = FIGURE[F[i]]; [.24, .32, .4].forEach((T, j) => { this.br[i][j] = verso(this.br[i][j], m[j] * G, T, dt); }); });
+      const x = this.testax || 0, v = dt > 0 ? (x - this.tx) / dt : 0; this.tx = x; this.vc += (-this.cap * 70 - this.vc * 6 - (v - (this.vp || 0)) * 2.4) * Math.min(dt, .04); this.vp = v; this.cap = clamp(this.cap + this.vc * Math.min(dt, .04), -3, 3);
+    }
+    disegna(s, luce, scala, vista) {
+      if (vista !== 'fronte' && vista !== 'spalle') return this.a.disegna(s, luce, scala, vista);
+      const C = corpo('ballo'); if (!C) return this.a.disegna(s, luce, scala, vista); const V = vista === 'fronte' ? 'F' : 'S', z = scala || 1, W = Math.ceil(88 * s * z), H = Math.ceil(90 * s * z); if (tela.width < W || tela.height < H) { tela.width = Math.max(W, tela.width); tela.height = Math.max(H, tela.height); }
+      const b = this.t * 2 * PI / 1.92, e = this.e, on = o => Math.sin(b - o + .22 * Math.sin(2 * (b - o))), hx = 2.5 * e * on(0), hy = 32.6 - (.35 + .35 * Math.cos(2 * b)) * e, pa = -.115 * e * on(.05), ca = .075 * e * on(.55), cx = .9 * e * on(.9), resp = Math.sin(this.t * 2.1) * .12;
+      vertici.length = 0; const spina = h => { const u = clamp(h / 16.6, 0, 1.15), f = liscio(u); return [misto(hx, cx, f) - Math.sin(PI * Math.min(1, u)) * hx * .22, hy + h + resp * f, misto(pa, ca, f)]; };
+      // gambe: il peso passa da un piede all'altro, il ginocchio libero si piega verso l'interno e il tallone si alza
+      [0, 1].forEach(i => { const lato = i ? 1 : -1, peso = clamp(on(.1) * lato, -1, 1), libero = Math.max(0, -peso) * e, fx = lato * (2.5 + .35 * e), fy = 5.6 + libero * .9, ax = hx + lato * 3.3 * Math.cos(pa), ay = hy - 2.5 + lato * 3.3 * Math.sin(pa), n = V === 'F' ? 24.55 : 24.6, k = -lato * libero * 1.7 + lato * .15;
+        pelle(C, 'gamba' + (i + 1) + V, t => { const q = t / n; if (q > 1) return [fx, fy - (t - n), 0]; const m = Math.max(0, q), B = Math.sin(PI * m); return [misto(ax, fx, q) + k * B, misto(ay, fy, q), clamp((fx - ax + k * PI * Math.cos(PI * m)) / n, -.5, .5)]; }, null, 30, 6); });
+      pelle(C, 'busto' + V, t => { if (t <= 0) { const c = spina(-t); return [c[0], c[1], c[2]]; } const q = clamp(t / 11, 0, 1); return [hx * (1 - t / 30) , hy - t, pa * (1 - q * .75)]; }, (o, t) => t < 0 ? o * (1 + resp * .06 * Math.exp(-Math.pow((-t - 11) / 4, 2))) : o, 34, 10);
+      const [tx, ty, ta] = spina(16.6), te = -ta * .6 + .10 * e * on(1.15) + Math.sin(this.t * .9) * .03, cap = this.cap; this.testax = tx + te * 8;
+      const capo = () => pelle(C, 'testa' + V, t => [tx + Math.sin(-te) * -t, ty - Math.cos(te) * t, -te], (o, t) => o + cap * liscio((t + 9) / 13) * (V === 'S' ? 1 : liscio((Math.abs(o) - 2.4) / 2.2)), 24, 12);
+      const braccio = i => { const lato = i ? 1 : -1, c = spina(15.2), sx = c[0] + lato * 4 * Math.cos(c[2]), sy = c[1] + lato * 4 * Math.sin(c[2]) + e * .35 * on(.7) * lato, on2 = [on(.8 + i), on(1.2 + i), on(1.6 + i)], A = this.br[i].map((a, j) => lato * (a + on2[j] * [4, 7, 12][j] * G * e)), om = V === 'F' ? 7.65 : 7.35; pelle(C, 'braccio' + (i + 1) + V, arto(sx, sy, A, [om, om], [2.1, 1.3]), null, 34, 5); };
+      const dietro = i => this.br[i][1] > 200 * G; [0, 1].forEach(i => { if (dietro(i)) braccio(i); }); if (V === 'S') { [0, 1].forEach(i => { if (!dietro(i)) braccio(i); }); capo(); } else { capo(); [0, 1].forEach(i => { if (!dietro(i)) braccio(i); }); }
+      const l0 = luce; gl.viewport(0, 0, W, H); gl.disable(gl.SCISSOR_TEST); gl.clearColor(0, 0, 0, 0); gl.clear(gl.COLOR_BUFFER_BIT); gl.useProgram(prog); gl.bindTexture(gl.TEXTURE_2D, C.tex); gl.bindBuffer(gl.ARRAY_BUFFER, buf); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array(vertici), gl.DYNAMIC_DRAW);
+      const E = s * z; gl.uniform4f(dove.v, 2 * E / W, 2 * E / H, 0, -1 + 2 * 3 * E / H); gl.uniform3fv(dove.a, l0.a); gl.uniform3fv(dove.b, l0.b); gl.uniform4f(dove.l, 62, l0.piedi, l0.forza, 0); gl.drawArrays(gl.TRIANGLES, 0, vertici.length / 4);
+      return { tela, sx: 0, sy: tela.height - H, w: W, h: H, piedi: H - 3 * E, centro: W / 2 };
+    }
+  }
   setTimeout(() => { for (const n in window.OSSA || {}) corpo(n); }, 50);      // le figure si preparano mentre c'e' il menu
-  window.Scheletro = { Attore, corpo, STILI, pronto: n => !!corpo(n) };
+  window.Scheletro = { Attore, Ballo, corpo, STILI, pronto: n => !!corpo(n) };
 })();

@@ -116,4 +116,102 @@ bo=[box(f) for f in orig('sprite','forno4')]; p4=[tetto(32,32,(1.6,.8,.6),12),te
 su('disk1/forno4',p4,[tuple(q) for q in bo[:3]]+[(4,4,28,28),(0,0,32,32),(-6,-6,38,38),(-7,-6,39,38),(-2,3,34,30)])
 su('disk3/ouch1',Fo[5],(0,0,79,48))
 
+# ---------- titoli: sfondi. Le maschere originali seguono gia' il disegno, qui diventano contorni lisci
+from PIL import ImageFont
+def contorni(nome,l,W,H):
+    f=f'gioco/orig/maschera_{nome}_{l}.png'
+    if not os.path.exists(f): return []
+    a=np.asarray(Image.open(f).convert('RGBA'))[...,3]; a=cv2.GaussianBlur(cv2.resize(a,(W,H),interpolation=cv2.INTER_LINEAR),(0,0),W/320*.6); c,_=cv2.findContours((a>127).astype(np.uint8),cv2.RETR_EXTERNAL,cv2.CHAIN_APPROX_SIMPLE)
+    return [('p',[(int(x),int(y)) for x,y in q[:,0]]) for q in c if len(q)>2]
+for n in ('title1','title2','title3'): B=rgb(n); stanza('disk1/'+n,n,B,[contorni(n,l,B.shape[1],B.shape[0]) for l in range(3)])
+for n in ('titledesk','intro'): stanza('disk1/'+n,n,rgb(n),[[],[],[]])
+nero=np.zeros((1000,1600,3),np.uint8); stanza('disk1/title4','title4',nero,[[],[],[]]); stanza('disk4/final','final',nero,[[],[],[]])
+
+# ---------- titoli: scritte
+F_='C:/Windows/Fonts/'; carattere=lambda f,n:ImageFont.truetype(F_+f,n)
+def parola(s,f='ariblk.ttf',c=(255,255,255),orlo=0):
+    q=carattere(f,200); b=q.getbbox(s,stroke_width=orlo); im=Image.new('RGBA',(b[2]-b[0],b[3]-b[1])); ImageDraw.Draw(im).text((-b[0],-b[1]),s,font=q,fill=c+(255,),stroke_width=orlo,stroke_fill=(70,72,80,255)); return np.asarray(im)
+def due(a,b,w=640,h=640):
+    im=Image.new('RGBA',(w,h)); g=int(h*.485)
+    for i,s in enumerate((a,b)): incolla(im,rid(parola(s,orlo=5),w,g),0,i*(h-g))
+    return np.asarray(im)
+su('disk1/smart',due('SM','ART'),(2,3,76,76)); su('disk1/sexy',due('SE','XY'),(2,3,76,76)); su('disk1/sucker',due('SUC','KER'),(4,3,77,76))
+Lo=np.asarray(Image.open('prova-hd/logo/logo2.png').convert('RGB')).astype(np.float32)          # le stesse lettere del menu
+def logo(x0,x1,r=(77,310)):
+    z=Lo[r[0]:r[1],x0:x1]; al=np.clip((z[...,0]-75)/90,0,1); return taglia(np.dstack([np.clip(z*(1+.25*(1-al[...,None])),0,255),al*255]).astype(np.uint8))
+su('disk1/nippon',logo(70,738),(1,1,152,56)); su('disk1/safes',logo(778,1475),(7,1,160,56))
+Le=fig('lettere',4,2)
+for n,i,r in (('e',0,(0,0,21,29)),('k',1,(0,0,22,29)),('esc',2,(0,0,16,27)),('and',3,(1,1,32,31)),('inc',4,(3,1,15,28)),('boink',5,(2,3,59,55))): su('disk1/'+n,Le[i],intero(Le[i],r))
+su('disk1/cuoricino',[Le[6]]*3+[Le[7]]*3,[(5,5,11,10.5),(3,4,13,12.7),(2,2,15,13),(5,5,11,11),(3,3,13,13),(0,0,15,15)])
+
+# ---------- titoli: il blocco di pietra in tre pezzi, quello di mezzo cade nel vuoto
+Bl=taglia(chiave(S+'blocco.png')); hb,wb=Bl.shape[:2]; yb=.27*hb
+def parte_blocco(t0,b0,t1,b1):       # tagli obliqui sulla faccia di sopra, diritti e scheggiati davanti
+    m=Image.new('L',(wb,hb)); r=np.random.RandomState(5); bordo=lambda t,b:[(t*wb,0),(b*wb,yb)]+[(b*wb+r.randint(-4,5),y) for y in np.linspace(yb+20,hb,14)]
+    ImageDraw.Draw(m).polygon(bordo(t0,b0)+bordo(t1,b1)[::-1],fill=255); o=Bl.copy(); o[...,3]=np.minimum(o[...,3],np.asarray(m)); return o
+a,b,c=parte_blocco(-.05,-.05,.462,.335),parte_blocco(.462,.335,.665,.605),parte_blocco(.665,.605,1.05,1.05); lati=np.asarray(Image.alpha_composite(Image.fromarray(a),Image.fromarray(c)))
+su('disk1/gamedesign1',lati,(1,3,167,55)); su('disk1/gamedesign2',b,(1-61,3,167-61,55))
+
+# ---------- titoli: scrivania
+Ma=fig('mani',2,1); D,Sx=Ma; e=.78*500/1774; tip=np.where(D[...,3]>120); ty=tip[0][tip[1]<tip[1].min()+6].mean(); su('disk1/righthand',D,(1,19-ty*e,1+D.shape[1]*e,19+(D.shape[0]-ty)*e))
+e=126/Sx.shape[1]; su('disk1/lefthand',Sx,(0,2,126,2+Sx.shape[0]*e))
+Fo=rgb('disegno').astype(np.float32); carta=np.percentile(Fo.reshape(-1,3),80,0); lum=(Fo/carta).mean(2); al=np.clip((1-lum)*1.25-.03,0,1); mat=np.dstack([np.full(Fo.shape,1.)*[52,48,50],al*255]).astype(np.uint8)
+im=Image.new('RGBA',(176*8,94*8)); d=ImageDraw.Draw(im); sx,sy=Fo.shape[1]/528,Fo.shape[0]/282
+for x in (7,58,109,160): d.line([(x*8,0),(x*8+3,94*8)],fill=(60,56,58,150),width=4)
+for y in (4,85): d.line([(4*8,y*8),(169*8,y*8+2)],fill=(60,56,58,150),width=4)
+for x0,y0,x1,y1,r in ((55,8,136,275,(21,16,44,80)),(195,6,332,275,(68,16,102,80)),(395,10,475,275,(121,16,151,80))):
+    q=mat[round(y0*sy):round(y1*sy),round(x0*sx):round(x1*sx)]; r=intero(q,(r[0]-6,r[1],r[2]+6,r[3])); incolla(im,rid(q,(r[2]-r[0])*8,(r[3]-r[1])*8),r[0]*8,r[1]*8)
+su('disk1/drawing',np.asarray(im),(0,0,176,94))
+
+# ---------- titoli: figure
+Ti=fig('titfig',6,2); Te=fig('telo',3,1)
+for n,i,r in (('telo1',0,(1,0,133,98)),('telo2',1,(0,0,130,66)),('telo3',2,(2,0,133,29))): su('disk1/'+n,Te[i],r)
+su('disk1/ride',Ti[:4],[intero(f,(0,1,47,63)) for f in Ti[:4]]); su('disk1/salta',Ti[4:7],[intero(f,q) for f,q in zip(Ti[4:7],[(12,0,50,63),(10,8,48,63),(6,18,44,63)])]); su('disk1/boh',Ti[8],intero(Ti[8],(0,0,48,63)))
+su('disk1/caduta',Ti[11],intero(Ti[11],(1,3,59,61)))
+def col_grido(f):          # nell'originale accanto alla testa c'e' scritto cosi'
+    h,w=f.shape[:2]; im=Image.new('RGBA',(w,h)); incolla(im,f,0,0); g=parola('OUCH!',orlo=14); k_=h*.13/g.shape[0]; o=Image.new('RGBA',(int(w*1.45),h)); o.alpha_composite(im); incolla(o,rid(g,g.shape[1]*k_,h*.13),w*.80,h*.01); return np.asarray(o)
+r0=intero(Ti[9],(0,1,48,48)); r1=intero(Ti[10],(0,1,48,48)); g1=col_grido(Ti[10]); su('disk1/seduto',[Ti[9],g1],[r0,(r1[0],r1[1],r1[0]+(r1[2]-r1[0])*1.45,r1[3])])
+def come(nome,di,ff):      # stessi disegni della camminata, senza copiarli
+    q=dahd(di,0)
+    if q is None: print('manca',di); return
+    HD[nome]={'f':_altri[di]['f'],'c':[_altri[di]['c'][i] for i in ff]}
+come('disk1/dinor','dino',[0,1,2,3,4,5,6,14,17]); come('disk1/donnar','donna',[1,2,3,4,5,6,7,8,18]); come('disk1/doughr','dough',[0,1,2,3,4,5,6,14])
+def quadretto(f,tinta_):
+    im=Image.new('RGBA',(680,680),(150,28,26,255)); d=ImageDraw.Draw(im); d.rectangle((0,0,679,679),outline=(120,160,205,255),width=7); d.rectangle((26,26,653,653),fill=tinta_+(255,),outline=(28,10,10,255),width=5)
+    for x in (26,654): l=Image.new('RGBA',(680,680)); ImageDraw.Draw(l).ellipse((x-110,-85,x+110,135),fill=(220,226,236,170)); im.paste(l.filter(ImageFilter.GaussianBlur(14)),(0,0),l.filter(ImageFilter.GaussianBlur(14))) if False else im.alpha_composite(l.filter(ImageFilter.GaussianBlur(14)))
+    f=taglia(f); s=620/max(f.shape[:2]); f=rid(f,f.shape[1]*s,f.shape[0]*s); dentro_=Image.new('RGBA',(680,680)); incolla(dentro_,f,(680-f.shape[1])/2,652-f.shape[0]); m=Image.new('L',(680,680)); ImageDraw.Draw(m).rectangle((31,31,648,648),fill=255); im.paste(Image.alpha_composite(im,dentro_),(0,0),m); return np.asarray(im)
+su('disk1/facce',[quadretto(dahd(n),c) for n,c in (('donna.talk',(52,54,62)),('dough.talk',(40,48,78)),('dino.talk',(74,60,60)))],(0,0,85,85))
+def smorfia(f,P):          # la stessa faccia con bocca e sopracciglia spostate di poco
+    h,w=f.shape[:2]; Y,X=np.mgrid[0:h,0:w].astype(np.float32); dx=np.zeros((h,w),np.float32); dy=dx.copy()
+    for cx,cy,rx,ry,ax,ay in P: g=np.exp(-((X-cx)/rx)**2-((Y-cy)/ry)**2); dx+=ax*g; dy+=ay*g
+    return cv2.remap(f.astype(np.float32),X-dx,Y-dy,cv2.INTER_CUBIC,borderMode=cv2.BORDER_REPLICATE).clip(0,255).astype(np.uint8)
+f=smorfia(Ti[9],[(145,43,3.5,4,-1.8,-3.6),(161,41,3.5,4,1.8,-3.4),(153,42,4,3,0,1.6),(158,11,9,4,0,-2.4),(139,13,7,3.5,.8,1.6)]); e=(r0[2]-r0[0])/f.shape[1]      # sta sopra Dino seduto, 16 unita' a destra
+su('disk1/faccetta',f[:62,122:175],(r0[0]+122*e-16,r0[1],r0[0]+175*e-16,r0[1]+62*e))
+
+# ---------- ultimo foglio: un monaco, il volto sul monitor (inventato), tre icone
+if os.path.exists(S+'ultimi.png'):
+    U=fig('ultimi',3,2); icone(dict(CRAVATTA=U[3],TOPO=taglia(chiave(S+'topo.png')),CIONDOLO=U[5]))
+    v=U[1]; v=v[:int(v.shape[0]*.86)]; s=640/v.shape[1]; v=rid(v,640,v.shape[0]*s); im=Image.new('RGBA',(640,480),(150,156,190,255)); im.alpha_composite(Image.fromarray(v).crop((0,0,640,480))); z=np.asarray(im.convert('L')).astype(np.float32)/255; z=np.dstack([z*175+70,z*180+72,z*170+100]); z[::5]*=.8; z[1::5]*=.9
+    su('disk1/kos',prosp(pieno(np.clip(z,0,255).astype(np.uint8)),[(0,0),(639,20),(639,479),(0,425)],640,480),(1,1,79,59))
+
+    # ---------- titoli di coda: medaglie con i ritratti veri del gioco
+    CAST=[('Il Dottor Buoz','disk4/rice1'),('La Cassiera','disk4/cassiera'),('Passante','disk3/pazza1'),('Il Priore','disk2/monaco1'),('Fratello Shinpui','disk2/monaco2'),('Fratello Baka',0),('Passante','disk3/pazza2'),('Passante','disk3/pazza3'),("L'Imperatore",'disk2/imperatore'),('Passante','disk3/passa1'),('La Geisha','passa2'),
+     ('Lo Studente','disk3/passa3'),('La Segretaria','disk4/segretaria'),('Il Segretario','disk3/segretario'),('Il Suicida','disk2/suicida'),('Apollo il Gorilla',R[2]),('Josko il Barman','disk3/barman'),('Il Losco Max','disk3/maxkos'),('Il Signor Bemutsu','disk3/bemutsu'),('Il Dottor Ki',R[0]),('Il Losco figuro','disk3/losco'),("Kos 'O Professore",('disk3/maxkos',1)),
+     ('Il Poliziotto','disk3/police'),('Il Taxista','disk3/taxista'),("L' Uccello",'disk2/uccello'),('Il Direttore','disk2/direttore'),('Il Portiere','disk4/portiere'),("Figaro L' Estetista",'disk4/figaro'),('Mister Y','disk2/sento'),("L' Annunciatore",'disk3/tele'),('Il Cuoco','disk4/cuoco'),("Chan L'Onesto",'disk3/chan'),('Il Giocatore di Pacinko','disk2/giocatore'),
+     ('Secondo il Secondino','disk3/secondo'),('Il Giornalaio','giornalaio'),("L' Inserviente",'disk3/guanti'),('Passante','disk4/cameriera'),('Il Guru','disk2/guru'),('Il Guardiano del Museo','guardiano'),('Il Punk','disk3/punk'),('La Punkina','disk4/punks'),('Il Punk',('disk4/punks',1)),('','disk3/tele'),('','disk2/sento')]
+    def medaglia(f):
+        n=368; y,x=np.mgrid[0:n,0:n]-n/2+.5; q=np.hypot(x,y)/(n/2); luce=np.clip(.62-.38*(x+y)/n*1.4,0,1); an=np.sin(np.clip((q-.88)/.12,0,1)*np.pi); t=np.clip(95+130*an*luce+25*luce,0,255); fondo=np.clip(105-50*(y/n+.5),30,110)
+        f=taglia(f); h=int(min(f.shape[0],f.shape[1]*1.12)); f=f[:h]; s=n*.90/max(f.shape[0],f.shape[1]*.82); f=rid(f,f.shape[1]*s,f.shape[0]*s); im=Image.new('RGBA',(n,n)); incolla(im,f,(n-f.shape[1])/2,n*.965-f.shape[0]) if f.shape[1]<=n else incolla(im,f[:,(f.shape[1]-n)//2:(f.shape[1]-n)//2+n],0,n*.965-f.shape[0])
+        z=np.asarray(im).astype(np.float32); g=z[...,:3]@[.35,.5,.15]; a_=z[...,3]/255; g=np.clip((g-20)*1.12,0,255)*a_+fondo*(1-a_); g=np.where(q>.88,t,g*np.clip((.90-q)*14,.35,1)); return np.dstack([g,g,g*1.02,np.clip((1-q)*n/2,0,1)*255]).clip(0,255).astype(np.uint8)
+    def nome_(s):          # maiuscoletto, come nell'originale
+        A_,b_=carattere('bahnschrift.ttf',92),carattere('bahnschrift.ttf',70)
+        for q in (A_,b_): q.set_variation_by_axes([700,87])
+        x=6; im=Image.new('RGBA',(1300,112)); d=ImageDraw.Draw(im); precede=' '
+        for ch in s:
+            q=A_ if ch.isupper() else b_; d.text((x,96),ch.upper(),font=q,fill=(255,255,255,255),anchor='ls'); x+=q.getlength(ch.upper())+3
+        a_=np.asarray(im); b0=box(a_) if s else (0,20,8,36); return (a_ if s else np.full(a_.shape,(0,0,0,255),np.uint8))[b0[1]:b0[3],b0[0]:b0[2]],(1+b0[0]/8,b0[1]/8,1+b0[2]/8,b0[3]/8)
+    for g in range(4):
+        z=CAST[g*11:g*11+11]; m=[]
+        for _,q in z: q=U[0] if isinstance(q,int) else q if isinstance(q,np.ndarray) else dahd(q[0]+'.talk',q[1]) if isinstance(q,tuple) else dahd(q+'.talk'); m.append(medaglia(q))
+        su(f'disk4/faccette{g+1}',m,(0,0,46,46)); w=[nome_(s) for s,_ in z]; su(f'disk4/scritte{g+1}',[q for q,_ in w],[r for _,r in w])
 fine()

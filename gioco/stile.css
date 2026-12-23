@@ -4,10 +4,11 @@ button{font:inherit;color:inherit;cursor:pointer}
 #gioco{position:fixed;inset:0;display:flex;align-items:center;justify-content:center}
 #gioco.sotto{flex-direction:column}
 #palco{position:relative;flex:none;overflow:hidden;background:#000;font-size:calc(var(--k)*6.6px)}
-#tela,#fondo{position:absolute;inset:0;width:100%;height:100%}
+#tela,#fondo,#vivo{position:absolute;inset:0;width:100%;height:100%}
 /* cambio di stanza: la scena vecchia resta finche' la nuova e' completa */
 /* un velo unico sopra la scena: sfumando le due tele una per una le figure diventavano trasparenti */
 #palco::before{content:'';position:absolute;inset:0;z-index:1;background:#17121c;opacity:0;pointer-events:none;transition:opacity .25s}#palco.carica::before{opacity:.65;transition-delay:.3s}#palco.entra::before{animation:entra .28s}@keyframes entra{from{opacity:.8}}
+#vivo{pointer-events:none}
 #palco.mano #tela{cursor:pointer}#palco.preso #tela{cursor:none}
 /* borsa */
 #borsa{flex:none;display:flex;flex-direction:column;background:var(--notte);border-left:3px solid #000;padding:10px 8px;gap:8px;overflow:hidden}
@@ -34,6 +35,8 @@ button{font:inherit;color:inherit;cursor:pointer}
 .velo{position:absolute;inset:0;z-index:10;cursor:pointer}.velo.scuro{background:#120d17b8}
 .volto{position:absolute;width:23%;aspect-ratio:1;border-radius:50%;border:calc(var(--k)*2px) solid #b9652f;box-shadow:inset 0 0 0 calc(var(--k)*.6px) var(--ink),0 0 0 calc(var(--k)*.7px) var(--ink);background:radial-gradient(circle at 35% 25%,#f2cf8e,#a9713c);overflow:hidden}
 .volto canvas{width:100%;height:100%;display:block}
+/* i volti respirano: il petto si alza e la testa ondeggia appena */
+@media (prefers-reduced-motion:no-preference){.volto canvas{transform-origin:50% 100%;animation:respira 4.4s ease-in-out infinite alternate}.volto.lei canvas{animation-duration:3.7s;animation-delay:-1.3s}@keyframes respira{0%{transform:scale(1.02) rotate(-.5deg)}45%{transform:scale(1.032,1.04) rotate(.25deg)}100%{transform:scale(1.024,1.03) rotate(.6deg)}}}
 .volto.lui{right:3%;top:4%}.volto.lei{left:3%;bottom:4%}
 .nuvola{position:absolute;background:var(--carta);color:var(--ink);border:calc(var(--k)*.75px) solid var(--ink);border-radius:calc(var(--k)*7px);padding:.6em .9em .68em;line-height:1.28;font-weight:600;text-wrap:pretty}
 .nuvola.lui{right:29%;top:8%;max-width:62%}.nuvola.lei{left:29%;bottom:5%;width:66%;padding:.35em}

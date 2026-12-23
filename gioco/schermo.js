@@ -94,7 +94,7 @@
     const u = Math.max(0, Math.min(14.999, x / 20 - .5)), v = Math.max(0, Math.min(8.999, y / 20 - .5)), i = u | 0, j = v | 0, a = u - i, b = v - j, g = (i, j, c) => L[(j * 16 + i) * 3 + c]; return [0, 1, 2].map(c => ((g(i, j, c) * (1 - a) + g(i + 1, j, c) * a) * (1 - b) + (g(i, j + 1, c) * (1 - a) + g(i + 1, j + 1, c) * a) * b) / 255);
   }
   function tinta(c, forza) { const l = Math.max(.05, c[0] * .3 + c[1] * .59 + c[2] * .11), e = Math.max(.66, Math.min(1.06, .62 + l * 1.05)); return c.map(q => (1 + (Math.max(.55, Math.min(1.5, q / l)) - 1) * forza) * e); }
-  function luceFigura(x, su, giu) { const a = luceIn(x, su), b = luceIn(x, giu); return a ? { a: tinta(a, .3), b: tinta(b, .28) } : null; }
+  function luceFigura(x, su, giu) { if (/^title/.test(m.stanza.bg)) return null; const a = luceIn(x, su), b = luceIn(x, giu); return a ? { a: tinta(a, .3), b: tinta(b, .28) } : null; }
   function scheletro(c, H) {                              // disegna il personaggio animato in x,y della vita
     const p = m.pg, [, z] = CORPO[p.img], q = HD[p.img].c[HD.cammina[p.img].fermi[0]], X = vita.x + p.w / 2, Y = vita.y + q[5] + q[7], A = vita.a;
     vita.luce = accosta(vita.luce, X, Y, z); mostra(c, A, X, Y, z, vita.v, vita.prima, vita.cambio, vita.luce);
@@ -119,6 +119,31 @@
     if (nuova || ++W.pari % 2 === 0 || W.cambio < .1) { if (nuova) { W.c.width = w; W.c.height = h; } const e = W.c.getContext('2d'); e.setTransform(1, 0, 0, 1, 0, 0); e.clearRect(0, 0, w, h); mostra(e, W.a, w / 2 / k, (h - 5 * z * k) / k, z, W.v, W.prima, W.cambio, W.luce); }
     c.imageSmoothingEnabled = true; c.drawImage(W.c, X * k - w / 2, Y * k - (h - 5 * z * k)); return true;
   }
+  /* il numero di Donna sul palco: il motore dice dove sta e da che parte guarda, i passi di danza sono di Scheletro.Ballo */
+  const BALLO = { donna: 1, 'disk3/balla': 2 };
+  function ballo(c, o, nome, x, y) {
+    const tipo = m.stanza.bg === 'night' && BALLO[nome]; if (!tipo || typeof Scheletro === 'undefined' || !Scheletro.pronto('ballo') || !Scheletro.pronto('donna')) return false;
+    const v = tipo === 2 || o.fr > 20 ? 'spalle' : o.fr < 9 ? 'dx' : o.fr < 18 ? 'sx' : 'fronte', z = tipo === 2 ? .95 : 1, X = tipo === 2 ? x + 24.8 : x + 16, avanti = Math.max(0, Math.min(1, (y - 28) / 20)), Y = (tipo === 2 ? y + 63 : y + HD.donna.c[18][5] + HD.donna.c[18][7]) - (tipo === 2 ? 10 : 8 * avanti); let W = ballo.W;      // il palco dipinto finisce un po' prima di quello del 1992
+    if (!W || W.stanza !== m.nome || orologio - W.t > 700) W = ballo.W = { a: new Scheletro.Ballo(), stanza: m.nome, x: X, y: Y, v, prima: null, cambio: 9, t: orologio, luce: null };
+    const s = (orologio - W.t) / 1000, d = Math.abs(X - W.x); W.t = orologio; const q = 1 - Math.exp(-s / .09); W.x += (X - W.x) * q; W.y += (Y - W.y) * q; if (v !== W.v && W.cambio > .1) { W.prima = W.v; W.v = v; W.cambio = 0; } W.cambio += s; const lato = /x/.test(W.v);
+    W.a.muovi(s, d * q / z, { lato, numero: tipo === 2 ? 'finale' : 'palco', sguardo: .3 }); W.luce = { a: [1.06, 1.02, .98], b: [1, .96, .94] };
+    macchia(c, W.x, W.y - .3, 17 * z, 3.4 * z, .55); for (const l of [-1, 1]) macchia(c, W.x + l * 2.8 * z, W.y - .5, 5.4 * z, 1.7 * z, .6); mostra(c, W.a, W.x, W.y, z, W.v, W.prima, W.cambio, W.luce); return true;
+  }
+  /* il barista asciuga il bicchiere con piccoli giri del polso; ogni tanto lo alza, lo guarda in controluce e ricomincia. Misure in pixel del disegno di riferimento (21 = 1 unita') */
+  function due(x, y, tx, ty, a, b, verso) { const dx = tx - x, dy = ty - y, d = Math.max(Math.abs(a - b) + 1, Math.min(a + b - 1, Math.hypot(dx, dy))), g = Math.atan2(dy, dx), A = Math.acos((a * a + d * d - b * b) / (2 * a * d)); return [x + Math.cos(g + verso * A) * a, y + Math.sin(g + verso * A) * a]; }
+  function barista(e, s0, ox, oy) {                      // e = tela d'appoggio, s0 = pixel per unita', ox,oy = angolo della figura in unita'
+    const B = HD.barista, i = B && img('hd/' + B.f); if (!B || !pronta(i)) return false; const f = s0 / 21, t = orologio / 1000, X = x => ox * s0 + (x - 30) * f, Y = y => oy * s0 + (y - 45) * f, C = 12.5, u = t % C, sale = mezzo((u - 7.2) / 1.1) * (1 - mezzo((u - 11) / 1.1)), resp = Math.sin(t * 1.7), asc = 1 - sale;
+    const metti = (n, x, y, a, sx, sy) => { const [px, py, w, h, cx, cy] = B.p[n], z = s0 / B.u; e.save(); e.translate(X(x), Y(y)); e.rotate(a || 0); e.scale(z * (sx || 1), z * (sy || 1)); e.drawImage(i, px, py, w, h, -cx, -cy, w, h); e.restore(); };
+    // le due mani: quella lontana tiene il bicchiere, quella vicina ci gira intorno col panno
+    const giro = t * 7.4 + Math.sin(t * .9) * .8, ritmo = asc * (.55 + .45 * mezzo(Math.sin(t * .8) * 2 + .8)), gx = 118 + 6 * Math.sin(t * .7) - 12 * sale + ritmo * 4 * Math.sin(giro + 2), gy = 432 + resp * 2 - 178 * sale + ritmo * 3 * Math.cos(giro + 2), nx = 118 + 34 * sale + ritmo * 15 * Math.cos(giro), ny = 462 + resp * 2 + 118 * sale + ritmo * 11 * Math.sin(giro);
+    const sp = 410 - resp * 3 - sale * 8, L1 = 236, L2 = 180, F1 = 236, F2 = 215, [ix, iy] = due(330, sp - 4, 118, 432, F1, F2, -1), W0 = Math.atan2(-62, -248), incl = (Math.atan2(432 - iy, 118 - ix) - W0) * (1 - sale) + sale * (.05 + .10 * Math.sin(t * 1.7)) + ritmo * .03 * Math.sin(giro), ex = gx - Math.cos(W0 + incl) * F2, ey = gy - Math.sin(W0 + incl) * F2, corto = Math.max(.35, Math.min(1.05, Math.hypot(ex - 330, ey - sp + 4) / F1)), [bx, by] = due(285, sp, nx, ny, L1, L2, -1), alza = Math.sin(t * .6) * .02;
+    metti('braccio2', 330, sp - 4, Math.atan2(ey - sp + 4, ex - 330) - Math.PI / 2 + .02, 1, corto); metti('bicchiere', ex, ey, incl);
+    const capo = -.015 + alza + sale * .15 + ritmo * .012 * Math.sin(giro * .5); metti('testa', 395, 262 - resp * 2.4 - sale * 3, capo);
+    const T = B.p.busto, zz = s0 / B.u, vita = T[3] * .575, bx0 = X(188 + resp * -.8), by0 = Y(244 - resp * 2.6), bw = T[2] * zz * (1 + resp * .004); e.drawImage(i, T[0], T[1] + vita - 1, T[2], T[3] - vita + 1, bx0, by0 + (vita - 1) * zz, bw, (T[3] - vita + 1) * zz * 1.5); e.drawImage(i, T[0], T[1], T[2], vita, bx0, by0, bw, vita * zz);      // il grembiule arriva fino in fondo allo schermo
+    metti('braccio', 285, sp, Math.atan2(by - sp, bx - 285) - Math.atan2(262, -25)); metti('mano', bx, by, Math.atan2(ny - by, nx - bx) - Math.atan2(-47, -204));
+    barista.brace = [(230 - 30) / 21 + Math.sin(capo) * 2, (295 - 45) / 21 - capo * 8]; return true;
+  }
+  function fumo(c, x, y) { const t = orologio / 1000; c.save(); for (let i = 0; i < 9; i++) { const u = (t * .16 + i / 9) % 1, r = (.5 + u * 2.6) * k, X = (x + Math.sin(t * .8 + u * 7) * (.3 + 1.9 * u) - u * 1.5) * k, Y = (y - u * 21) * k, g = c.createRadialGradient(X, Y, 0, X, Y, r); g.addColorStop(0, 'rgba(214,214,226,' + (.17 * Math.sin(Math.PI * Math.min(1, u * 1.1 + .06))).toFixed(3) + ')'); g.addColorStop(1, 'rgba(214,214,226,0)'); c.fillStyle = g; c.fillRect(X - r, Y - r, 2 * r, 2 * r); } c.restore(); }
   function ombraVita(c) {                                  // un'ombra larga e morbida sotto il corpo e una piu' scura dove ogni scarpa tocca terra
     const p = m.pg, [, z] = CORPO[p.img], q = HD[p.img].c[HD.cammina[p.img].fermi[0]], X = vita.x + p.w / 2, Y = vita.y + q[5] + q[7] - .6 * z, d = vita.v === 'sx' ? -1 : 1, O = vita.a.ossa(), lato = /x/.test(vita.v); macchia(c, X + 1.5 * z, Y + .4 * z, 18 * z, 3.8 * z, .5);
     O.gambe.forEach((g, i) => { const su = lato ? Math.max(0, g.py - 3.6) : 0; macchia(c, X + (lato ? d * (g.px + 2) : (i ? 1 : -1) * 3.4) * z, Y - (i && lato ? .5 : 0), (7.5 + su * .4) * z, 1.9 * z, .75 * Math.max(.12, 1 - su / 5)); });
@@ -136,27 +161,41 @@
     nome = nomeHD(o, chiave, nome); const Q = H || (imp.hd && !!HD[nome]);
     const io = o.yourself && vita.chi === o.img && Q; const [x, y] = io ? [vita.x, vita.y] : Q ? posto(o, t) : [o.x, o.y], w = o.w, h = o.h; if (x > 330 || x + w < -10) return;
     const liv = o.f.NOMASKED ? 3 : livello(o.y + h), M = maschera(), copre = liv < 3 && M && M.livelli[liv], c = copre ? ga : g, fr = Q ? fotogrammaHD(o, nome) : o.fr;
-    if (copre) { ga.globalCompositeOperation = 'source-over'; ga.clearRect((x - 16) * k, (y - 16) * k, (w + 32) * k, (h + 32) * k); }
+    if (copre) { ga.globalCompositeOperation = 'source-over'; ga.clearRect((x - 16) * k, (y - 16) * k, (w + 32) * k, (h + 52) * k); }
     const sua = !io && H && window.OSSA && Object.values(OSSA).some(q => q.chi && q.chi[nome] && q.chi[nome][o.fr]);
-    if (io) ombraVita(c); else if (sua) ; else if (Q && o.f.CHARACTER && HD[nome]) ombra(x + w / 2, y + h - 1, 11, c); else if (H) sotto(nome, fr, x, y, c);      // sullo stesso strato della figura: cio' che copre lei copre anche l'ombra
-    const gente = !io && H && HD[nome] && (o.f.CHARACTER || HD.passo[nome] || HD.ombre.includes(nome));
-    if (io) scheletro(c, H); else if (gente && comparsa(c, o, nome, x, y)) ; else if (gente) persona(c, o, nome, fr, x, y); else if (!(Q && hdCella(c, nome, fr, x, y, k))) pixel(c, chiave, o.fr, Math.round(x * k), Math.round(y * k), Math.round(w * k), Math.round(h * k));
+    if (io) ombraVita(c); else if (sua || H && BALLO[nome] && m.stanza.bg === 'night') ; else if (Q && o.f.CHARACTER && HD[nome]) ombra(x + w / 2, y + h - 1, 11, c); else if (H) sotto(nome, fr, x, y, c);      // sullo stesso strato della figura: cio' che copre lei copre anche l'ombra
+    const gente = !io && H && HD[nome] && (o.f.CHARACTER || HD.passo[nome] || GENTE.test(nome));
+    if (io) scheletro(c, H); else if (H && ballo(c, o, nome, x, y)) ; else if (gente && comparsa(c, o, nome, x, y)) ; else if (gente) persona(c, o, nome, fr, x, y); else if (!(Q && hdCella(c, nome, fr, x, y, k))) pixel(c, chiave, o.fr, Math.round(x * k), Math.round(y * k), Math.round(w * k), Math.round(h * k));
     if (copre) {
       const i = img(H ? 'hd/' + nomeMaschera(H, m.stanza, m.nome) + liv + '.webp' : 'orig/' + M.img + '_' + liv + '.png');
-      const X = Math.max(0, x - 16), Y = Math.max(0, y - 16), W = Math.min(320, x + w + 16) - X, A = Math.min(200, y + h + 16) - Y; if (W <= 0 || A <= 0) return;
+      const X = Math.max(0, x - 16), Y = Math.max(0, y - 16), W = Math.min(320, x + w + 16) - X, A = Math.min(200, y + h + 36) - Y; if (W <= 0 || A <= 0) return;
       if (pronta(i)) { ga.globalCompositeOperation = 'destination-out'; ga.drawImage(velata(i, H), X * k, Y * k, W * k, A * k, X * k, Y * k, W * k, A * k); }
       g.drawImage(appoggio, X * k, Y * k, W * k, A * k, X * k, Y * k, W * k, A * k);
     }
   }
-  /* gli altri personaggi: respirano appena, tengono i piedi fermi e prendono la luce della stanza */
-  let intinta = null;
+  /* gli altri personaggi, seduti o fermi: il disegno e' un corpo elastico. Il petto si gonfia, il peso si sposta, la testa si muove per conto suo e chi parla annuisce;
+     quando cambia posa la vecchia scivola nella nuova con un piccolo slancio, e la luce e' quella della stanza */
+  const GENTE = /(^|\/)(ominosumo|segretaria|segretario|volantino|max|kos|barman|guanti|chan|mette|police|punka|punko|punkosu|cuoco|sento|suicida|direttore|giornalaio|pazza[123]|portiere|telefona|secondo|figaro|imperatore|cameriera|giocatore|guru|seduta|seduto|drkised|dinoseduto|dinoing|pufpuf|pacca|impalati|robot|losco|rice[12]|sgocciola|asciuga|bacio|diva|manol|manor|vecchio)$/;
+  const SEDUTI = /(segretaria|max|kos|barman|chan|mette|punk|cuoco|sento|direttore|giornalaio|portiere|imperatore|seduta|seduto|drkised|figaro|giocatore|diva)$/, RIGIDI = /robot$/;
+  let intinta = null, seconda = null; const mezzo = t => { t = Math.max(0, Math.min(1, t)); return t * t * (3 - 2 * t); };
+  function tela2(c, W, A) { if (c.width < W) c.width = W; if (c.height < A) c.height = A; const e = c.getContext('2d'); e.setTransform(1, 0, 0, 1, 0, 0); e.globalAlpha = 1; e.globalCompositeOperation = 'source-over'; e.clearRect(0, 0, W, A); return e; }
   function persona(c, o, nome, fr, x, y) {
-    const q = HD[nome].c[fr]; if (!q) return; const X = x + q[4] + q[6] / 2, Y = y + q[5] + q[7], n = o._seme || (o._seme = 1 + Math.random() * 9), t = performance.now() / 1000 + n * 7, f = (o._mov || 0) > .3 || HD[nome].fermo ? 0 : 1, di = m.modale && m.modale.tipo === 'dialogo' && m.modale.zona && (m.modale.zona === o || m.modale.zona.n === o.n) && m.modale.fase === 'domanda' ? 1 : 0;
-    const L = luceFigura(X, Y - 40, Y - 2), P = 6, W = Math.ceil((q[6] + 2 * P) * k), A = Math.ceil((q[7] + 2 * P) * k), i = intinta || (intinta = document.createElement('canvas')); if (i.width < W) i.width = W; if (i.height < A) i.height = A;
-    const e = i.getContext('2d'); e.setTransform(1, 0, 0, 1, 0, 0); e.globalCompositeOperation = 'source-over'; e.clearRect(0, 0, i.width, i.height);
-    if (!hdCella(e, nome, fr, P - q[4], P - q[5], k)) return hdCella(c, nome, fr, x, y, k);
-    if (L) { const s = e.createLinearGradient(0, P * k, 0, A - P * k), v = l => 'rgb(' + l.map(z => Math.min(255, z * 255) | 0) + ')'; s.addColorStop(0, v(L.a)); s.addColorStop(.6, v(L.a)); s.addColorStop(.93, v(L.b)); s.addColorStop(1, v(L.b.map(z => z * .8))); e.globalCompositeOperation = 'multiply'; e.fillStyle = s; e.fillRect(0, 0, W, A); e.globalCompositeOperation = 'destination-in'; hdCella(e, nome, fr, P - q[4], P - q[5], k); e.globalCompositeOperation = 'source-over'; }
-    c.save(); c.imageSmoothingEnabled = true; c.translate(X * k, Y * k); c.transform(1, 0, f * (Math.sin(t * .7) * .006 + Math.sin(t * .31) * .005) + di * Math.sin(t * 3.1) * .012, 1 + f * Math.sin(t * 1.8) * .0045 + di * Math.sin(t * 6.3) * .006, 0, 0); c.drawImage(i, 0, 0, W, A, -(q[6] / 2 + P) * k, -(q[7] + P) * k, W, A); c.restore();
+    const C = HD[nome].c, q = C[fr]; if (!q) return; let V = o._corpo; if (!V || V.nome !== nome || V.stanza !== m.nome || orologio - V.t > 500) V = o._corpo = { nome, stanza: m.nome, fr, prima: null, da: 9, n: 1 + Math.random() * 9, t: orologio, parla: 0, colpo: 0, vel: 0, luce: null };
+    const s = Math.min(.06, (orologio - V.t) / 1000); V.t = orologio; const mov = (o._mov || 0) > .3, f = m.modale, di = f && f.tipo === 'dialogo' && f.zona && (f.zona === o || f.zona.n === o.n) && f.fase === 'domanda' ? 1 : 0;
+    if (nome === 'disk3/barman' && HD.barista) fr = V.fr = 0; if (fr !== V.fr) { V.prima = V.da > .05 || !C[V.prima] ? V.fr : V.prima; V.fr = fr; V.da = 0; V.vel += mov ? 0 : 5; } V.da += s; V.parla += (di - V.parla) * (1 - Math.exp(-s / .2)); V.vel += (-V.colpo * 190 - V.vel * 13) * s; V.colpo += V.vel * s;
+    const u = mov ? 1 : Math.min(1, V.da / .15), P0 = u < 1 && C[V.prima] ? C[V.prima] : null, P = 6, L0 = luceFigura(x + q[4] + q[6] / 2, y + q[5] + q[7] - 40, y + q[5] + q[7] - 2);
+    const x0 = Math.min(q[4], P0 ? P0[4] : 1e3) - P - (nome === 'disk3/barman' ? 3 : 0), y0 = Math.min(q[5], P0 ? P0[5] : 1e3) - P, x1 = Math.max(q[4] + q[6], P0 ? P0[4] + P0[6] : -1e3) + P, y1 = Math.max(q[5] + q[7], P0 ? P0[5] + P0[7] : -1e3) + (nome === 'disk3/barman' && HD.barista ? 20 : P), W = Math.ceil((x1 - x0) * k), A = Math.ceil((y1 - y0) * k);
+    intinta = intinta || document.createElement('canvas'); seconda = seconda || document.createElement('canvas'); const e = tela2(intinta, W, A);
+    if (P0) { e.globalAlpha = 1 - mezzo(u); hdCella(e, nome, V.prima, -x0, -y0, k); e.globalCompositeOperation = 'lighter'; e.globalAlpha = mezzo(u); }      // le due pose si sommano al pixel: niente figura trasparente a meta' passaggio
+    const bar = nome === 'disk3/barman' && !P0 && barista(e, k, C[0][4] - x0, C[0][5] - y0); if (!bar && !hdCella(e, nome, fr, -x0, -y0, k)) return hdCella(c, nome, fr, x, y, k); e.globalAlpha = 1; const X = x + q[4] + q[6] / 2, Y = y + q[5] + q[7];
+    if (L0) { const z = tela2(seconda, W, A); z.drawImage(intinta, 0, 0, W, A, 0, 0, W, A); const G = e.createLinearGradient(0, P * k, 0, A - P * k), v = l => 'rgb(' + l.map(z => Math.min(255, z * 255) | 0) + ')'; G.addColorStop(0, v(L0.a)); G.addColorStop(.6, v(L0.a)); G.addColorStop(.93, v(L0.b)); G.addColorStop(1, v(L0.b.map(z => z * .8))); e.globalCompositeOperation = 'multiply'; e.fillStyle = G; e.fillRect(0, 0, W, A); e.globalCompositeOperation = 'destination-in'; e.drawImage(seconda, 0, 0, W, A, 0, 0, W, A); }
+    // strisce orizzontali sottili, ognuna spostata e allargata del suo: insieme fanno una figura che si piega
+    const alt = q[7], t = orologio / 1000 + V.n * 7, vivo = mov || HD[nome].fermo ? .25 : RIGIDI.test(nome) ? .45 : 1, sed = SEDUTI.test(nome), testa = Math.min(12.5 * (alt < 36 && !sed ? .5 : 1), alt * .42), collo = 1 - testa / alt, taglia = Math.min(1, alt / 46) * .5 + .5;
+    const resp = Math.sin(t * 1.85 + Math.sin(t * .31) * .6), peso = (Math.sin(t * .47) * .6 + Math.sin(t * .83 + 1.3) * .4) * (sed ? .45 : 1), par = V.parla, cenno = Math.sin(t * 4.3) * (.5 + .5 * Math.sin(t * 1.1)) + Math.sin(t * 7.1) * .25, gira = (Math.sin(t * .61 + 2) * .7 + Math.sin(t * 1.27) * .3) * vivo * .035 + par * (Math.sin(t * 2.7) * .045 + cenno * .02);
+    const su = h => (resp * .30 * vivo * mezzo((h - .3) / .35) + V.colpo * 1.5 * mezzo(h / .7) + par * cenno * .32 * mezzo((h - collo + .06) / .1)) * taglia, lato = h => (peso * .55 * vivo * mezzo(h / .75) * h + par * Math.sin(t * 1.9) * .5 * h * h) * taglia + gira * Math.max(0, h - collo) * alt, largo = h => 1 + (resp * .011 * vivo + V.colpo * -.02) * Math.exp(-Math.pow((h - (sed ? collo - .22 : .68)) / .13, 2));
+    const passo = Math.max(1, Math.round(k * .5)), N = Math.ceil(A / passo), cx = (q[4] + q[6] / 2 - x0) * k, base = (q[5] + q[7] - y0) * k; c.save(); c.imageSmoothingEnabled = true; const dove = r => { const h = Math.max(0, Math.min(1.1, (base - r) / k / alt)); return r - su(h) * k; };
+    let y2 = dove(0); for (let i = 0; i < N; i++) { const r = i * passo, r2 = Math.min(A, r + passo), h = Math.max(0, Math.min(1.1, (base - (r + r2) / 2) / k / alt)), a = y2, b = y2 = dove(r2), g = largo(h), px = X * k + lato(h) * k - cx * g, extra = Math.min(1, A - r2); c.drawImage(intinta, 0, r, W, r2 - r + extra, px, Y * k - base + a, W * g, (b - a) + extra); }
+    c.restore(); if (bar) fumo(c, x + C[0][4] + barista.brace[0] - 6, y + C[0][5] + barista.brace[1]);
   }
   let fondoFatto = null;
   let scaldate = '';                                     // prepara i passi in anticipo, pochi per volta, cosi' il primo passo non scatta
@@ -172,12 +211,13 @@
     const H = imp.hd && HD.stanze[S.disk + '/' + S.bg], l = new Set(), metti = (c, n, zona) => { const q = S.disk + '/' + S.bg + '/' + zona, h = imp.hd && (HD[q] || HD[c] || HD[n]); if (h && h.f) l.add('hd/' + h.f); else if (c && D.immagini[c]) l.add('orig/' + D.immagini[c][0]); };
     const trova = n => D.immagini[S.disk + '/' + n] ? S.disk + '/' + n : m.trova(n);
     if (scena) {
+      if (S.bg === 'night' && imp.hd && HD.barista) l.add('hd/' + HD.barista.f);
       const M = D.maschere[S.disk + '/' + (S.mask || S.bg)] || D.maschere[S.disk + '/' + S.bg], b = trova(S.bg + '.bkgnd');
       if (H) l.add('hd/' + H.bg); else if (b) l.add('orig/' + D.immagini[b][0]);
       for (let i = 0; i < 3; i++) if (M && M.livelli[i]) l.add(H ? 'hd/' + nomeMaschera(H, S, S === m.stanza ? m.nome : '') + i + '.webp' : 'orig/' + M.img + '_' + i + '.png');
     }
     const C = HD.cicli && HD.cicli[S.disk + '/' + S.bg]; if (scena && !H && C) l.add('hd/' + C.f);
-    if (!scena) for (const z of S.z) for (const d of [z.loc, ...(z.c || []).map(q => q.c === 'LOCATION' && q.a[0])]) if (d && /\.slide\./i.test(d)) metti(trova(d.toLowerCase().split('.')[0]), '', '');
+    if (!scena) for (const z of S.z) for (const d of [z.loc, ...(z.c || []).map(q => q.c === 'LOCATION' && q.a[0])]) if (d && /\.slide\./i.test(d)) { const n = d.toLowerCase().split('.')[0], v = imp.hd && HD.vignette && HD.vignette[n]; if (v) l.add('hd/' + v); else metti(trova(n), '', ''); }
     for (const z of S.z) { const vicino = z.k !== 'A' && (z.t === 'EXAMINE' || z.t === 'SPEAK'); if (!z.img && scena) metti(null, '', z.n); if (z.img && z.img !== 'yourself' && vicino !== !!scena) metti(trova(z.img), z.img, z.n); if (!scena) for (const n of [z.tf, z.t === 'SPEAK' && z.img + '.talk']) if (n && trova(n)) metti(trova(n), n, ''); }
     return l;
   }
@@ -205,6 +245,7 @@
       if (!H) coloriVivi(); if (m.foglio !== null) foglio(H);
       for (const p of T) { if (p.maschera && /titledesk$/.test(m.nome)) continue; const q = D.immagini[p.img]; if (H && nuovo(p) && hdCella(gf, nuovo(p), p.fr, p.x, p.y, k)) continue; pixel(gf, p.img, p.fr, p.x * k, p.y * k, q[1] * k, q[2] * k); }
     }
+    if (window.Vivo) Vivo.sfondo(H && S.disk + '/' + S.bg, W, A, oraVivo / 1000);
     if (m.segni.length) matita(H, T.find(p => p.maschera), nuovo);
     g.clearRect(0, 0, W, A);
     // prima porte e contenitori, poi gli oggetti da prendere, che cosi' non restano nascosti (accendino nel cubo)
@@ -214,9 +255,22 @@
       if (H) sotto(nomeHD(z, z.chiave, z.img), fr, z.r[0], z.r[1]);
       if (!(H && hdCella(g, nomeHD(z, z.chiave, z.img), fr, z.r[0], z.r[1], k))) pixel(g, z.chiave, fr, z.r[0] * k, z.r[1] * k, z.w * k, z.h * k);
     }
-    const L = m.animazioni().filter(a => m.visibile(a) && a.chiave && !(H && H.nascondi && H.nascondi[a.n] && m.animazioni().some(b => b.n === H.nascondi[a.n] && m.visibile(b)))); if (m.visibile(m.pg)) L.push(m.pg);
+    const L = m.animazioni().filter(a => m.visibile(a) && a.chiave && !sostituita(a) && !(H && H.nascondi && H.nascondi[a.n] && m.animazioni().some(b => b.n === H.nascondi[a.n] && m.visibile(b)))); if (m.visibile(m.pg)) L.push(m.pg);
     for (const a of L.sort((p, q) => p.z - q.z)) figura(a, a.yourself ? a.chiave || 'disk0/' + a.img : a.chiave, a.img, t, H);
-    effetti(W, A);
+    grandi(L); effetti(W, A);
+  }
+  // ---------- effetti nuovi: scoppi, spruzzi e scossoni (vivo.js) al posto dei pochi disegni dell'originale
+  const SCOPPI = { boom: [32, 34, 62, 1], boomino: [16, 18, 34, .55], explosion: [32, 32, 50, .8] };      // centro, distanza del pavimento, grandezza
+  const calmo = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches; let prossimoDt = 16, oraVivo = 0, mosso = false;
+  const sostituita = a => !!(hdStanza() && window.Vivo && SCOPPI[a.img] && !(a.img === 'explosion' && a.fr === 5));
+  function grandi(L) {
+    if (!window.Vivo) return; const S = m.stanza, H = hdStanza();
+    for (const a of m.animazioni()) {
+      const q = SCOPPI[a.img] || a.img === 'tuffo'; if (!q) continue; const su = m.visibile(a) && a.stanza === m.nome;
+      if (su && !a._scoppiato && H) { a._scoppiato = true; if (a.img === 'tuffo') Vivo.spruzzo(a.x + a.w / 2, a.y + a.h * .7, 1); else if (!(a.img === 'explosion' && (a.fr === 5 || Vivo.attivi))) Vivo.scoppio(a.x + q[0], a.y + q[1], a.y + q[2] + 14, q[3]); } else if (!su) a._scoppiato = false;
+    }
+    if (grandi.dove !== m.nome) { grandi.dove = m.nome; Vivo.ferma(); }
+    const x = Vivo.effetti(g, k, prossimoDt); if (x > .05 && !calmo) { const t = performance.now() / 1000, d = 'translate(' + (Math.sin(t * 71) * x * k * tela.clientWidth / tela.width).toFixed(1) + 'px,' + (Math.cos(t * 59) * x * .7 * k * tela.clientWidth / tela.width).toFixed(1) + 'px) scale(1.035)'; for (const c of [tela, fondo, $('vivo')]) c.style.transform = d; mosso = true; } else if (mosso) { for (const c of [tela, fondo, $('vivo')]) c.style.transform = ''; mosso = false; }
   }
   // ---------- effetti di scena dell'originale (i dati li tiene il motore: buio, faro, foglio, segni, esito, pausa)
   /* colori che girano negli sfondi del 1992 (acqua, insegne): ogni gruppo ha le sue immagini gia' colorate, una per fase */
@@ -250,7 +304,7 @@
     if (m.buio) {                                         // mezzo buio dell'Amiga: colori dimezzati, tranne nel cerchio del riflettore
       if (!ombraBuio || ombraBuio.width !== W || ombraBuio.height !== A) { ombraBuio = document.createElement('canvas'); ombraBuio.width = W; ombraBuio.height = A; }
       const e = ombraBuio.getContext('2d'); e.globalCompositeOperation = 'copy'; e.fillStyle = 'rgba(0,0,0,.5)'; e.fillRect(0, 0, W, A);
-      if (m.faro) { const z = m.cerca('police'), w = z && z.w || 48, h = z && z.h || 64, [x, y] = m.faro, H = hdStanza(); e.globalCompositeOperation = 'destination-out'; if (H || !z || !z.chiave) { e.save(); e.translate((x + w / 2) * k, (y + h / 2) * k); e.scale(w / 2 * k, h / 2 * k); const q = e.createRadialGradient(0, 0, 0, 0, 0, 1.12); q.addColorStop(0, '#000'); q.addColorStop(.82, '#000'); q.addColorStop(1, 'rgba(0,0,0,0)'); e.fillStyle = q; e.beginPath(); e.arc(0, 0, 1.12, 0, 7); e.fill(); e.restore(); } else pixel(e, z.chiave, 0, x * k, y * k, w * k, h * k); }
+      if (m.faro) { const z = m.cerca('police'), w = z && z.w || 48, h = z && z.h || 64, H = hdStanza(), B = ballo.W, segue = H && B && B.stanza === m.nome && orologio - B.t < 60 && !(m.pausa && m.pausa.tipo === 'faro'), [x, y] = segue ? [B.x - w / 2, B.y - 34 - h / 2] : m.faro; e.globalCompositeOperation = 'destination-out'; if (H || !z || !z.chiave) { e.save(); e.translate((x + w / 2) * k, (y + h / 2) * k); e.scale(w / 2 * k * (segue ? 1.2 : 1), h / 2 * k * (segue ? 1.14 : 1)); const q = e.createRadialGradient(0, 0, 0, 0, 0, 1.12); q.addColorStop(0, '#000'); q.addColorStop(.82, '#000'); q.addColorStop(1, 'rgba(0,0,0,0)'); e.fillStyle = q; e.beginPath(); e.arc(0, 0, 1.12, 0, 7); e.fill(); e.restore(); } else pixel(e, z.chiave, 0, x * k, y * k, w * k, h * k); }
       g.drawImage(ombraBuio, 0, 0);
     }
     if (m.esito) { g.textAlign = 'center'; g.lineJoin = 'round'; g.font = '700 ' + 11 * k + 'px "Trebuchet MS",sans-serif'; g.lineWidth = 2.4 * k; g.strokeStyle = '#17121c'; g.fillStyle = '#fff4d9'; m.esito.slice(0, 2).forEach((s, i) => { s = s.trim(); g.strokeText(s, 160 * k, (38 + 20 * i) * k, 312 * k); g.fillText(s, 160 * k, (38 + 20 * i) * k, 312 * k); }); }
@@ -271,12 +325,27 @@
 
   // ---------- suoni
   const canali = {}; let ambiente = null, musica = null;
-  function audio(f, vol, loop, ritmo) { const a = new Audio('audio/' + f); a.loop = !!loop; a._v = vol; a.volume = vol * imp.volume; if (ritmo) { a.preservesPitch = false; a.playbackRate = Math.min(8, Math.max(.1, ritmo)); } a.play().catch(() => {}); return a; }
+  const N = window.AUDIO_NUOVO || { musiche: {}, effetti: {}, stanze: {}, giro: 32 }, vive = new Set(); let sfumatura = 0;
+  /* una traccia: suono singolo, oppure giro senza stacchi (o.giro = secondi: il file ha una coda che si sovrappone all'inizio del giro dopo), con entrata e uscita sfumate */
+  function audio(f, vol, o) {
+    o = o || {}; const T = { f, _v: vol, livello: o.entra ? 0 : 1, meta: 1, passo: o.entra ? 1 / o.entra : 0, el: [], fermo: false };
+    const crea = () => { const a = new Audio('audio/' + f); a.loop = !!o.loop && !o.giro; a.volume = regola(T); if (o.ritmo) { a.preservesPitch = false; a.playbackRate = Math.min(8, Math.max(.1, o.ritmo)); } a.addEventListener('ended', () => { T.el = T.el.filter(x => x !== a); if (!T.el.length) vive.delete(T); }); return a; };
+    const parti = a => { if (T.fermo) return; T.el.push(a); a.volume = regola(T); a.play().catch(() => {}); if (!o.giro) return; const dopo = crea(); let fatto = false; const via = () => { if (!fatto) { fatto = true; parti(dopo); } };
+      const guarda = () => { if (fatto || T.fermo) return; if (a.ended) return via(); if (a.error) return; const manca = (o.giro - a.currentTime) / a.playbackRate; if (manca < .012) return via(); setTimeout(guarda, a.paused ? 400 : manca > 1 ? Math.min(1500, manca * 500) : Math.max(4, manca * 600)); }; guarda(); };
+    vive.add(T); parti(crea()); if (o.entra) anima(); return T;
+  }
+  const regola = T => Math.max(0, Math.min(1, T._v * T.livello * (T.piano || 1) * imp.volume));
+  function anima() { if (sfumatura) return; let prima = performance.now(); sfumatura = setInterval(() => { const ora = performance.now(), dt = Math.min(200, ora - prima); prima = ora; let resta = false; const voglio = musica && !musica.fermo ? .42 : 1;
+    for (const T of vive) { if (T.livello !== T.meta) { T.livello = T.meta > T.livello ? Math.min(T.meta, T.livello + dt * T.passo) : Math.max(T.meta, T.livello - dt * T.passo); resta = true; } const p = T === ambiente ? voglio : T.piano || 1; if ((T.piano || 1) !== p) { const q = T.piano || 1; T.piano = Math.abs(p - q) < .02 ? p : q + (p - q) * Math.min(1, dt / 500); resta = true; } for (const a of T.el) a.volume = regola(T); if (T.meta === 0 && T.livello === 0) spegni(T); }
+    if (!resta) { clearInterval(sfumatura); sfumatura = 0; } }, 40); }
+  function spegni(T) { T.fermo = true; vive.delete(T); for (const a of T.el) { a.pause(); a.src = ''; } T.el = []; }
   function breve(n, v) { if (imp.volume > 0) audio('nuovo_' + n + '.wav', v === undefined ? .6 : v); }
-  function zitto(a) { if (a) { a.pause(); a.src = ''; } }
-  function fermaSuoni(tutto) { for (const c in canali) { zitto(canali[c]); delete canali[c]; } if (tutto) { zitto(ambiente); ambiente = null; } }
-  function volumi() { for (const a of [ambiente, musica, ...Object.values(canali)]) if (a) a.volume = a._v * imp.volume; }
-  const NUOVI = { 'disk3/via1': 'nuovo_strada.ogg' };
+  function zitto(T, ms) { if (!T || T.fermo) return; if (!ms) return spegni(T); T.meta = 0; T.passo = 1 / ms; anima(); }
+  function fermaSuoni(tutto) { for (const c in canali) { zitto(canali[c], 120); delete canali[c]; } if (tutto) { zitto(ambiente, 900); ambiente = null; } }
+  function volumi() { for (const T of vive) for (const a of T.el) a.volume = regola(T); }
+  /* l'ambiente della stanza: se e' lo stesso di prima continua, altrimenti i due si danno il cambio */
+  function ambientazione(f, vol, o) { let T = [...vive].find(q => q.f === f && !q.fermo && q.amb); if (T) { T.meta = 1; T.passo = 1 / 900; } else { T = audio(f, vol, Object.assign({ entra: 900 }, o)); T.amb = true; } if (ambiente && ambiente !== T) zitto(ambiente, 900); ambiente = T; anima(); }
+  const sonoro = () => { const S = m && m.stanza; return S && imp.hd && N.stanze[S.disk + '/' + S.bg]; };
   let passoFatto = 0;
   function passi() {
     const p = m.pg; if (!m.cammino || !p._mov) { passoFatto = 0; return; }
@@ -286,10 +355,10 @@
 
   // ---------- collegamento con la logica
   const ui = {
-    suono(n, c, loop, freq) { const s = D.suoni[n]; if (!s) return; zitto(canali[c]); canali[c] = audio(s[0], .55, loop, freq ? freq / s[1] : 0); },
-    fermaSuoni, ambiente(n) { const s = D.suoni[n.replace('.snd', '')]; if (s) { zitto(ambiente); ambiente = audio(s[0], .35, true); } },
-    musica(n) { zitto(musica); musica = D.musiche[n] ? audio(D.musiche[n], .5, true) : null; }, fermaMusica() { zitto(musica); musica = null; },
-    cambioStanza() { const S = m && m.stanza, n = S && imp.hd && NUOVI[S.disk + '/' + S.bg]; if (n) { zitto(ambiente); ambiente = audio(n, .5, true); } chiudiScelte(); lascia(); svelto = false; salvaDopo = 3; },
+    suono(n, c, loop, freq) { const s = D.suoni[n]; if (!s) return; const q = imp.hd && n in N.effetti; zitto(canali[c], 60); canali[c] = audio(q ? 'fx_' + n + '.ogg' : s[0], q ? .7 : .55, { loop, giro: loop && q ? N.effetti[n] : 0, ritmo: freq && Math.abs(freq / s[1] - 1) > .01 ? freq / s[1] : 0 }); },
+    fermaSuoni, ambiente(n) { const s = D.suoni[n.replace('.snd', '')]; if (s && !sonoro()) ambientazione(s[0], .35, { loop: true }); },
+    musica(n) { zitto(musica, 700); const q = imp.hd && N.musiche[n]; musica = D.musiche[n] ? audio(q ? q[0] : D.musiche[n], q ? .62 : .5, q ? { giro: q[1] } : { loop: true }) : null; anima(); }, fermaMusica() { zitto(musica, 700); musica = null; anima(); },
+    cambioStanza() { const n = sonoro(); if (n) ambientazione('amb_' + n + '.ogg', .5, { giro: N.giro }); chiudiScelte(); lascia(); svelto = false; salvaDopo = 3; },
     oggetto(o, preso) { if (preso) { nuovo = o; breve(/\dY$/.test(o) ? 'moneta' : /SPORT|DIVA|KINZA|SUBU|TOZAIKU|AUTOGRAFO|PRISON|TIOKO/.test(o) ? 'carta' : 'preso'); } else if (/\dY$/.test(o)) breve('moneta', .4); if (mano === o && m && !m.ha(o)) lascia(); borsaDaRifare = true; },
     speciale(n) { console.info('effetto originale non ancora rifatto:', n); },
     finita(c) { const l = new Set(leggi('ns_finiti') || []); l.add(c); scrivi('ns_finiti', [...l]); },
@@ -443,7 +512,7 @@
       const s = el('div', '', v); s.style.cssText = 'position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;gap:.5em;text-align:center;font:700 calc(var(--k)*13px)/1.25 Impact,"Trebuchet MS",sans-serif;letter-spacing:.03em;color:#fff4d9;text-shadow:0 .08em 0 #17121c,0 0 .4em #17121c,0 0 .15em #17121c'; if (!f.tempo) v.classList.add('scuro');
       let n = -1; const altra = () => { if (m.modale !== f || !s.isConnected) return; if (++n >= f.pagine.length) return; s.textContent = ''; for (const r of f.pagine[n]) if (r) el('div', '', s).textContent = r; if (f.tempo) setTimeout(altra, f.tempo); }; altra(); v.onclick = avanza;
     } else if (f.tipo === 'slide') {
-      const s = el('div', 'slide', v), c = el('canvas', '', s); c.width = 1280; c.height = 800; const q = c.getContext('2d'), dis = () => pixel(q, f.img, 0, 0, 0, 1280, 800); dis(); if (f.img) img('orig/' + D.immagini[f.img][0]).addEventListener('load', dis, { once: true });
+      const s = el('div', 'slide', v), c = el('canvas', '', s); c.width = 1280; c.height = 800; const q = c.getContext('2d'), nv = imp.hd && f.img && HD.vignette && HD.vignette[base(f.img)], iv = nv && img('hd/' + nv), dis = () => { if (iv && pronta(iv)) { q.imageSmoothingQuality = 'high'; q.drawImage(iv, 0, 0, 1280, 800); } else if (!iv || iv._rotta) pixel(q, f.img, 0, 0, 0, 1280, 800); }; dis(); if (iv) { iv.addEventListener('load', dis, { once: true }); iv.addEventListener('error', () => { iv._rotta = true; dis(); }, { once: true }); } if (f.img) img('orig/' + D.immagini[f.img][0]).addEventListener('load', dis, { once: true });
       if (f.testo) el('p', '', s).textContent = [].concat(f.testo).join(' ').replace(/\\n/g, ' '); v.onclick = avanza;
     } else {
       if (f.tipo === 'commento') v.classList.add('scuro'); const s = el('div', 'scheda', v), d = f.img && D.immagini[f.img];
@@ -508,7 +577,7 @@
         const x = leggi('ns_auto_' + p), da = () => { scrivi('ns_aiuti', {}); avvia(q => q.nuova(p)); }; if (!x || !x.s) { da(); return; }
         apriFinestra('Hai già una partita con ' + CHI_NOME[p], x.dove + ', ' + quando(x.quando) + '. Se ricominci, il salvataggio automatico si perde; i quattro posti restano.', [['Continua', () => riparti(x), 1], ['Ricomincia da capo', da], ['Annulla']]); };
     }
-    el('footer', '', P).textContent = 'VERSIONE MODIFICATA, non ufficiale. Gioco originale e contenuti © 1992 Dynabyte Software, distribuito gratuitamente; la licenza è nel file LICENZA-ORIGINALE.txt.';
+    { const F = el('footer', '', P); F.append('VERSIONE MODIFICATA, non ufficiale. Gioco originale e contenuti © 1992 Dynabyte Software, distribuito gratuitamente: '); const L = el('a', '', F); L.href = 'LICENZA-ORIGINALE.txt'; L.target = '_blank'; L.rel = 'noopener'; L.style.color = 'inherit'; L.textContent = 'licenza originale'; F.append('.'); }
   }
   function comeSiGioca() {
     const L = apriFinestra('Come si gioca', '', [['Ho capito', null, 1]]); L.className = 'comandi';
@@ -544,11 +613,11 @@
       if (m.stanza) avanzaColori();
       if (salvaDopo && m.pronto() && !--salvaDopo) salvaDaSolo();
     }
-    if (borsaDaRifare) rifaiBorsa(); vistaModale(); { const t = m.modale || vita.attesa > 0 ? 1 : Math.min(1, resto / BATTITO); animaVita(dt, t); disegna(t); } aggiornaEtichetta(); scalda();
+    if (borsaDaRifare) rifaiBorsa(); vistaModale(); { const t = m.modale || vita.attesa > 0 ? 1 : Math.min(1, resto / BATTITO); prossimoDt = dt; oraVivo = ora; animaVita(dt, t); disegna(t); } aggiornaEtichetta(); scalda();
   }
   requestAnimationFrame(giro); apriMenu();
   if (/[?&]misura/.test(location.search)) {              // prova di fluidita': il risultato finisce nel registro del server
     provaStrada(); let n = 0, a = 0, peggio = 0, t0 = 0; setTimeout(() => { t0 = a = performance.now(); m.vai(60, 180); requestAnimationFrame(function f(t) { n++; peggio = Math.max(peggio, t - a); a = t; if (t - t0 < 6000) requestAnimationFrame(f); else fetch('risultato?fps=' + (n / (t - t0) * 1000).toFixed(1) + '&peggiore_ms=' + peggio.toFixed(0) + '&tela=' + tela.width + 'x' + tela.height); }); }, 2500);
   }
-  window.GIOCO = { get m() { return m; }, vita, bello, imp, provaStrada, disegna, giro, tela };
+  window.GIOCO = { get suoni() { return [...vive].map(T => [T.f, T.el.length, +T.livello.toFixed(2), +(T.piano || 1).toFixed(2), T.el[0] && +T.el[0].currentTime.toFixed(1)]); }, get m() { return m; }, vita, bello, imp, provaStrada, disegna, giro, tela };
 })();

@@ -4,11 +4,11 @@
 <meta charset="utf-8">
 <title>Nippon Safes Inc. – versione Windows modificata</title>
 <meta name="viewport" content="width=device-width">
-<script>/* file sempre freschi: ogni apertura chiede la versione nuova */var FRESCO='?'+Date.now();document.write('<link rel="stylesheet" href="stile.css'+FRESCO+'">')</script>
+<script>/* file sempre freschi: ogni apertura chiede la versione nuova */var FRESCO=/^https?:$/.test(location.protocol)&&!/(^|\.)localhost$|^127\./.test(location.hostname)?'':'?'+Date.now();document.write('<link rel="stylesheet" href="stile.css'+FRESCO+'">')</script>
 </head>
 <body>
 <div id="gioco">
-  <div id="palco"><canvas id="fondo"></canvas><canvas id="tela"></canvas>
+  <div id="palco"><canvas id="fondo"></canvas><canvas id="vivo" style="display:none"></canvas><canvas id="tela"></canvas>
     <div id="etichetta"></div><div id="fumetti"></div><div id="avviso"></div>
   </div>
   <aside id="borsa" aria-label="Inventario">
@@ -24,5 +24,5 @@
 </div>
 <div id="menu" class="aperto"></div>
 <div id="mano"></div><div id="usacon"></div>
-<script>['dati','hd/hd','hd/hd_1','hd/hd_2','hd/hd_3','hd/hd_4','hd/hd_5','hd/hd_6','hd/ossa','hd/luci','scheletro','motore','nomi','aiuti','schermo'].forEach(function(n){document.write('<script src="'+n+'.js'+FRESCO+'"><\/script>')})</script>
+<script>['dati','audio/nuovi','hd/hd','hd/hd_1','hd/hd_2','hd/hd_3','hd/hd_4','hd/hd_5','hd/hd_6','hd/hd_7','hd/ossa','hd/luci','hd/vivo','scheletro','motore','nomi','aiuti','vivo','schermo'].forEach(function(n){document.write('<script src="'+n+'.js'+FRESCO+'"><\/script>')})</script>
 </body></html>

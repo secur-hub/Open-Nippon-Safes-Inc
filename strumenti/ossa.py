@@ -37,6 +37,9 @@ T2 = {
  'drki': dict(scala=dict(testa=.485, busto=.75, braccio=.56, gamba=.65), testa=(85, 275), busto=(140, 498), braccio=(65, 70), gamba=(80, 90), collo=(178, 48), spalla=(122, 132), gomito=290, polso=530, ginocchio=350, caviglia=610, suola=690, punta=152, tacco=75, orlo=745, stile=dict(passo=27, braccia=10, busto=3, curvo=9, alza=.03, spinta=15, tallone=8, ritmo=2.6, bastone=1)),
  'polizia': dict(scala=dict(testa=.52, busto=.62, braccio=.60, gamba=.76), testa=(125, 311), busto=(130, 495), braccio=(65, 65), gamba=(75, 80), collo=(112, 45), spalla=(78, 128), gomito=270, polso=460, ginocchio=330, caviglia=575, suola=645, punta=145, tacco=67, intera=('disk3/polizia', 6, 9), chi={'disk3/polizia': dict(dx=[0, 1, 2], sx=[3, 4, 5], fronte=[6, 7, 8], spalle=[9, 10, 11], fermo=0, fermosx=3)}, stile=dict(passo=44, busto=2, braccia=21)),
  'taxista': dict(scala=dict(testa=.49, busto=.73, braccio=.68, gamba=.80), testa=(110, 290), busto=(165, 455), braccio=(85, 85), gamba=(95, 110), collo=(128, 40), spalla=(78, 135), gomito=255, polso=440, ginocchio=330, caviglia=560, suola=630, punta=120, tacco=83, sfuma=(470, 585), chi={'disk3/taxista': dict(dx=[0, 1, 2], sx=[3, 4, 5], fermo=0, fermosx=3)}, stile=dict(passo=42, braccia=18, gomito=20, rolla=3, busto=4)),
+ 'losco': dict(scala=dict(testa=.50, busto=.80, braccio=.58, gamba=.71), testa=(130, 270), busto=(135, 449), braccio=(70, 70), gamba=(75, 60), collo=(155, 75), spalla=(130, 145), gomito=245, polso=470, ginocchio=240, caviglia=575, suola=650, punta=135, tacco=72, orlo=730, intera=('disk3/losco', 14, 17), chi={'disk3/losco': dict(dx=[0, 1, 2, 3, 4, 5, 6], sx=[7, 8, 9, 10, 11, 12, 13], fronte=[14, 15, 16], spalle=[17, 18, 19], fermo=0, fermosx=7)}, stile=dict(passo=46, braccia=17, busto=4, rolla=2.4, curvo=2, capodietro=1)),
+ 'rice1': dict(scala=dict(testa=.44, busto=.785, braccio=.56, gamba=.77), testa=(130, 330), busto=(130, 415), braccio=(55, 65), gamba=(65, 70), collo=(125, 42), spalla=(78, 130), gomito=270, polso=450, ginocchio=310, caviglia=540, suola=615, punta=130, tacco=58, orlo=665, chi={'disk4/rice1': dict(dx=[0, 1, 2], sx=[3, 4, 5], fermo=0, fermosx=3)}, stile=dict(passo=42, braccia=15, busto=2, rolla=1.5)),
+ 'rice2': dict(scala=dict(testa=.38, busto=.647, braccio=.475, gamba=.69), testa=(130, 365), busto=(150, 448), braccio=(70, 75), gamba=(85, 80), collo=(150, 52), spalla=(85, 150), gomito=320, polso=555, ginocchio=350, caviglia=610, suola=690, punta=137, tacco=72, orlo=765, alto=58, chi={'disk4/rice2': dict(dx=[0, 1, 2], sx=[3, 4, 5], fermo=0, fermosx=3)}, stile=dict(passo=36, braccia=11, busto=4, curvo=3, rolla=1.5, ritmo=2.8)),
  'segretario': dict(scala=dict(testa=.48, busto=.78, braccio=.58, gamba=.70), testa=(110, 282), busto=(125, 454), braccio=(60, 60), gamba=(85, 85), collo=(112, 30), spalla=(80, 106), gomito=280, polso=480, ginocchio=350, caviglia=590, suola=660, punta=130, tacco=75, sfuma=(450, 560), coda=1, chi={'disk3/segretario': dict(dx=[0, 1, 2], sx=[3, 4, 5], fermo=0, fermosx=3)}, stile=dict(passo=40, braccia=8, gomito=6, busto=1, rolla=1)),
 }
 # figure intere, senza parti: basta la posa in piedi. nome: ([disegni], { parte: posa }, { posa del gioco: vista })
@@ -60,8 +63,9 @@ def riduci(p, s):
     f = p.astype(np.float32); f[..., :3] *= f[..., 3:] / 255; g = cv2.resize(f, None, fx=s, fy=s, interpolation=cv2.INTER_AREA); g[..., :3] /= np.maximum(g[..., 3:] / 255, 1e-3); return g.clip(0, 255).astype(np.uint8)
 
 if __name__ == '__main__':
-    OSSA = {}; HD = json.loads(subprocess.run(['node', '-e', "globalThis.HD={};const fs=require('fs');for(const f of fs.readdirSync('gioco/hd'))if(/^hd(_\\d)?\\.js$/.test(f))eval(fs.readFileSync('gioco/hd/'+f,'utf8'));console.log(JSON.stringify(globalThis.HD))"], capture_output=True, check=True).stdout)
+    SOLO = sys.argv[2:]; OSSA = json.loads(open('gioco/hd/ossa.js', encoding='utf8').read().strip()[5:-1]) if SOLO else {}; HD = json.loads(subprocess.run(['node', '-e', "globalThis.HD={};const fs=require('fs');for(const f of fs.readdirSync('gioco/hd'))if(/^hd(_\\d)?\\.js$/.test(f))eval(fs.readFileSync('gioco/hd/'+f,'utf8'));console.log(JSON.stringify(globalThis.HD))"], capture_output=True, check=True).stdout)
     for n, t in [*T.items(), *T2.items()]:
+        if SOLO and n not in SOLO: continue
         R = 986 / 62.5 if n in T else 870 / 62; dir = sys.argv[1] if n in T else sys.argv[1] + '2'
         P = dict(zip(NOMI, parti(cv2.imread(f'{dir}/{n}.png'))))
         if n == 'donna': b = parti(cv2.imread(f'{sys.argv[1]}/donna_busto.png'))[0]; P['busto'] = cv2.resize(b, None, fx=1000 / b.shape[0], fy=1000 / b.shape[0], interpolation=cv2.INTER_AREA)
@@ -93,11 +97,12 @@ if __name__ == '__main__':
         g, b, a, c = (t['scala'][k] / R for k in ('gamba', 'busto', 'braccio', 'testa')); r = lambda v: round(v, 2)
         M = dict(anca=r((t['suola'] - t['gamba'][1]) * g), coscia=r((t['ginocchio'] - t['gamba'][1]) * g), stinco=r((t['caviglia'] - t['ginocchio']) * g), caviglia=r((t['suola'] - t['caviglia']) * g), punta=r(t['punta'] * g), tacco=r(t['tacco'] * g),
                  busto=r((t['busto'][1] - t['collo'][1]) * b), collox=r((t['collo'][0] - t['busto'][0]) * b), spalla=r((t['busto'][1] - t['spalla'][1]) * b), spallax=r((t['spalla'][0] - t['busto'][0]) * b), omero=r((t['gomito'] - t['braccio'][1]) * a), avambraccio=r((t['polso'] - t['gomito']) * a), testa=r(t['testa'][1] * c), ingombro=[44, 78])
-        if 'orlo' in t: M['gonna'] = r((t['orlo'] - t['busto'][1]) * b); M['chioma'] = 1
+        if 'orlo' in t: M['gonna'] = r((t['orlo'] - t['busto'][1]) * b); M['chioma'] = 0 if n[:4] in ('rice', 'losc') else 1
         dati = 'data:image/webp;base64,' + base64.b64encode(open(f'gioco/hd/ossa_{n}.webp', 'rb').read()).decode(); os.remove(f'gioco/hd/ossa_{n}.webp')          # dentro il file .js: aprendo il gioco senza server la scheda grafica rifiuta le immagini esterne
         M['tot'] = r(M['anca'] + M['busto'] + M['testa']); chi = {h: {**{i: 'dx' for i in c['dx']}, **{i: 'sx' for i in c['sx']}, **{i: v for v in ('fronte', 'spalle') for i in c.get(v, [])}, 'fermo': dict(dx=c['fermo'], sx=c['fermosx'], **{v: c[v][0] for v in ('fronte', 'spalle') if v in c})} for h, c in t.get('chi', {}).items()}
-        OSSA[n] = dict(d=dati, **({'chi': chi} if chi else {}), **({'stile': t['stile']} if 'stile' in t else {}), alto=62, w=W, h=H, u=U, parti=pos, misure=M); print(n, (W, H), len(dati) // 1024, 'KB', M)
+        OSSA[n] = dict(d=dati, **({'chi': chi} if chi else {}), **({'stile': t['stile']} if 'stile' in t else {}), alto=t.get('alto', 62), w=W, h=H, u=U, parti=pos, misure=M); print(n, (W, H), len(dati) // 1024, 'KB', M)
     for n, (chi, pose, viste) in INTERE.items():
+        if SOLO and n not in SOLO: continue
         D = HD[chi[0]]; a = cv2.cvtColor(np.array(Image.open('gioco/hd/' + D['f']).convert('RGBA')), cv2.COLOR_RGBA2BGRA); pos, sc, x = {}, {}, 6
         for k, i in pose.items():
             q = D['c'][i]; c = a[q[1]:q[1] + q[3], q[0]:q[0] + q[2]]; f = min(1, 480 / q[3]); c = riduci(c, f) if f < 1 else c; h, w = c.shape[:2]; pos[k] = [x, 6, w, h, round(w / 2, 1), h, round(h / q[7], 3)]; sc[k] = c; x += w + 14; alto = q[7]

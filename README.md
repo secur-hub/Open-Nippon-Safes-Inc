@@ -7,7 +7,7 @@
 
 Rifacimento amatoriale e gratuito per Windows di *Nippon Safes Inc.*, l'avventura grafica di Dynabyte Software (1992): stessa storia e stessi enigmi, con immagini ridisegnate in alta risoluzione e comandi più moderni.
 
-**Stato: lavori in corso.** Alcune scene usano ancora la grafica originale, la colonna sonora è ancora quella del 1992 e non tutte le storie sono state provate dall'inizio alla fine.
+**Stato: lavori in corso.** Le tre storie si possono finire; qualche dettaglio usa ancora la grafica originale e la colonna sonora rifatta è in prova.
 
 ## Schermate
 
@@ -42,6 +42,8 @@ Rifacimento amatoriale e gratuito per Windows di *Nippon Safes Inc.*, l'avventur
 - Motore riscritto in JavaScript, senza dipendenze.
 - Fondali, personaggi e oggetti ridisegnati con l'aiuto di un'intelligenza artificiale, a partire dalla grafica originale.
 - Personaggi animati con uno scheletro: camminata continua, respiro, gesti, luce della stanza sul corpo. Percorsi, tempi della storia ed enigmi restano quelli originali.
+- Acqua, fiamme, insegne ed esplosioni animate dal vivo; Donna balla davvero sul palco dell'Hot Sushi e il barista asciuga i bicchieri.
+- Musiche risuonate dalle note originali con strumenti nuovi, effetti sonori rifatti e un ambiente per ogni luogo. Con la grafica originale (**F1**) tornano anche i suoni del 1992.
 - Inventario più semplice, indizi, salvataggi; tolta la schermata della password.
 
 ## Cartelle

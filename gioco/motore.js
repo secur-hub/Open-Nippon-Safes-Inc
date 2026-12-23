@@ -536,7 +536,7 @@
           switch (o[0]) {
             case 'ON': if (z) { z.f.ACTIVE = 1; z.f.REMOVE = 0; } break;
             case 'OFF': if (z) z.f.REMOVE = 1; break;
-            case 'START': if (z) { z.f.ACTING = 1; z.f.ACTIVE = 1; } break;
+            case 'START': if (z) { z.f.ACTING = 1; z.f.ACTIVE = 1; z.f.REMOVE = 0; } break;      // l'originale spegne REMOVE due fotogrammi dopo la scomparsa: chi viene avviato si vede
             case 'SOUND': if (z) this.attesa = z; break;
             case 'LOOP': a.giri = this.leggi(o[1], a); a.giro = a.ip; break;
             case 'ENDLOOP': if (--a.giri !== 0) a.ip = a.giro; break;

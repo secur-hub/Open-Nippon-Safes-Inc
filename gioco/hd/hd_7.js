@@ -1,0 +1,4 @@
+/* vignette a tutto schermo e biglietti */
+HD.vignette={"enddino": "slide_enddino.webp", "enddough": "slide_enddough.webp", "enddonna": "slide_enddonna.webp", "prologoa": "slide_prologoa.webp", "prologob": "slide_prologob.webp", "prologoc": "slide_prologoc.webp", "endlesstgz": "slide_endlesstgz.webp", "beauty": "slide_beauty.webp", "censored": "slide_censored.webp"};
+Object.assign(HD,{"disk2/susy": {"f": "carta_susy.webp", "c": [[0, 0, 1024, 640, 0, 0, 128, 80]]}, "disk3/susy": {"f": "carta_susy.webp", "c": [[0, 0, 1024, 640, 0, 0, 128, 80]]}, "disk4/susy": {"f": "carta_susy.webp", "c": [[0, 0, 1024, 640, 0, 0, 128, 80]]}});
+HD.barista={"f":"barista.webp","u":14.0,"p":{"testa":[6,6,166,226,126.0,146.7],"busto":[182,6,276,563,0.0,0.0],"braccio":[468,6,126,239,66.0,45.0],"mano":[6,579,228,204,203.5,69.9],"bicchiere":[244,579,204,157,170.9,110.1],"braccio2":[458,579,122,236,63.0,45.0]}};
