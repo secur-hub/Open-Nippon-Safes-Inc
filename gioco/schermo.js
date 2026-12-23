@@ -23,7 +23,7 @@
     c.drawImage(i, (fr % q[4]) * q[1], Math.floor(fr / q[4]) * q[2], q[1], q[2], x, y, w, h);
   }
   // disegno nuovo di un oggetto: prima quello fatto apposta per la stanza, poi quello del disco, poi quello col solo nome
-  function nomeHD(o, chiave, nome) { const S = m.stanza, q = S.disk + '/' + S.bg + '/' + o.n; return HD[q] ? q : HD[chiave] ? chiave : nome; }
+  function nomeHD(o, chiave, nome) { const S = m.stanza, r = m.nome + '/' + o.n, q = S.disk + '/' + S.bg + '/' + o.n; return HD[r] ? r : HD[q] ? q : HD[chiave] ? chiave : nome; }
   function hdCella(c, nome, fr, x, y, s) {                // fotogramma nuovo, x,y in unita' originali
     const a = HD[nome], q = a && a.c[fr]; if (q === 0) return true; if (!q) return false;   // 0 = casella vuota di proposito
     const i = img('hd/' + a.f); if (!pronta(i)) return false;
@@ -129,7 +129,8 @@
     if (m.segni.length) matita(H, T.find(p => p.maschera), nuovo);
     g.clearRect(0, 0, W, A);
     // prima porte e contenitori, poi gli oggetti da prendere, che cosi' non restano nascosti (accendino nel cubo)
-    for (const tipo of ['DOOR', 'GET']) for (const z of m.zone) if (z.t === tipo && z.k === 'Z' && z.stanza === m.nome && (z.chiave || H && HD[nomeHD(z)]) && z.r && !z.f.REMOVE && (z.t === 'DOOR' || z.t === 'GET')) {
+    const chiuse = m.zone.filter(z => z.t === 'DOOR' && z.f.CLOSED && !z.f.REMOVE && z.k === 'Z' && z.stanza === m.nome && z.r && z.chiave), coperto = z => z.t === 'GET' && chiuse.some(p => { const a = Math.min(z.r[2], p.r[2]) - Math.max(z.r[0], p.r[0]), b = Math.min(z.r[3], p.r[3]) - Math.max(z.r[1], p.r[1]); return a > 0 && b > 0 && a * b > .7 * (z.r[2] - z.r[0]) * (z.r[3] - z.r[1]) && m.zone.indexOf(p) > m.zone.indexOf(z); });      // dietro una tenda o porta chiusa: nell'originale la porta era disegnata dopo
+    for (const tipo of ['DOOR', 'GET']) for (const z of m.zone) if (z.t === tipo && z.k === 'Z' && z.stanza === m.nome && (z.chiave || H && HD[nomeHD(z)]) && z.r && !z.f.REMOVE && (z.t === 'DOOR' || z.t === 'GET') && !coperto(z)) {
       const fr = z.t === 'DOOR' ? (z.f.CLOSED ? 0 : 1) : 0; if (z.chiave && fr >= z.quanti) continue;
       if (H) sotto(nomeHD(z, z.chiave, z.img), fr, z.r[0], z.r[1]);
       if (!(H && hdCella(g, nomeHD(z, z.chiave, z.img), fr, z.r[0], z.r[1], k))) pixel(g, z.chiave, fr, z.r[0] * k, z.r[1] * k, z.w * k, z.h * k);
@@ -410,21 +411,28 @@
   // ---------- menu
   const CHI = { donna: ['Donna Fatale', 'Intrigante, vanitosa, senza scrupoli: un tipo sexy.'], dough: ['Dough Nuts', 'Geniale, intraprendente, opportunista: un tipo smart.'], dino: ['Dino Fagioli', 'Altruista, ingenuo, pasticcione: un tipo sucker.'] };
   function apriMenu(titolo) {
-    gioca = false; chiudiAiuto(); lascia(); const M = $('menu'); M.className = 'aperto'; M.textContent = ''; const d = el('div', 'dentro', M);
-    const h = el('h1', '', d); h.append('Nippon Safes'); el('span', '', h).textContent = 'Inc.'; if (titolo) el('p', '', d).textContent = titolo;
-    const r = el('div', 'riga', d), ultime = automatici(), s = ultime[0], B = (t, c, f, p) => { const b = el('button', c, p || r); b.textContent = t; b.onclick = f; return b; };
+    gioca = false; chiudiAiuto(); lascia(); const M = $('menu'); M.className = 'aperto'; M.textContent = ''; const d = el('div', 'dentro', M), T = el('div', 'tre', el('div', 'logo', d)), P = el('div', 'pannello', d);
+    el('h1', '', T).textContent = 'Nippon Safes Inc.'; const F = leggi('ns_finiti') || [], frase = titolo || 'Scegli un personaggio per cominciare la sua storia.';
+    const r = el('div', 'riga', P), ultime = automatici(), s = ultime[0], B = (t, c, f) => { const b = el('button', c, r); b.textContent = t; b.onclick = f; return b; };
     const aperta = m && m.stanza && !m.finita && !m.strada; if (aperta) B('Riprendi', 'grosso', riprendi); else if (s) B('Continua: ' + CHI_NOME[s.s.car] + ', ' + s.dove, 'grosso', () => riparti(s));
-    B('Carica una partita', 'piano', () => apriCarica());
-    B('Prologo e introduzione', 'piano', () => avvia(q => q.nuova('prologo'))); const F = leggi('ns_finiti') || []; if (['dino', 'donna', 'dough'].every(p => F.includes(p))) B('Il gran finale', 'grosso', () => avvia(q => q.nuova('drki')));
-    const bg = B('', 'piano', () => { cambiaGrafica(); bg.textContent = 'Grafica: ' + (imp.hd ? 'nuova' : '1992'); }); bg.textContent = 'Grafica: ' + (imp.hd ? 'nuova' : '1992');
+    if (['dino', 'donna', 'dough'].every(p => F.includes(p))) B('Il gran finale', 'grosso', () => avvia(q => q.nuova('drki')));
+    B('Carica una partita', 'piano', () => apriCarica()); B('Prologo', 'piano', () => avvia(q => q.nuova('prologo'))).title = 'Prologo e introduzione'; B('Come si gioca', 'piano', () => comeSiGioca());
+    const bg = B('', 'piano', () => { cambiaGrafica(); tg(); }), tg = () => { bg.textContent = 'Grafica: ' + (imp.hd ? 'nuova' : '1992'); }; tg();
     const bv = B('', 'piano', () => { imp.volume = imp.volume > .6 ? .35 : imp.volume > 0 ? 0 : .7; scrivi('ns_impostazioni', imp); volumi(); tv(); }), tv = () => { bv.textContent = 'Volume: ' + (imp.volume > .6 ? 'alto' : imp.volume > 0 ? 'basso' : 'muto'); }; tv();
     B('Schermo intero', 'piano', () => { document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen().catch(() => {}); });
-    el('h2', '', d).textContent = 'Storia completa, con la grafica del 1992 dove manca quella nuova'; const c = el('div', 'riga', d);
-    for (const p of ['donna', 'dough', 'dino']) { const b = el('button', 'chi', c), t = el('canvas', '', b), o = p + '.talk'; t.width = 384; t.height = 372; const q = t.getContext('2d'), n = 'disk0/' + o, H = HD[o], dis = () => { q.clearRect(0, 0, 384, 372); if (!(H && hdCella(q, o, 0, 0, 0, 3.875))) pixel(q, n, 0, 0, 0, 384, 372); }; dis(); img(H ? 'hd/' + H.f : 'orig/' + D.immagini[n][0]).addEventListener('load', dis, { once: true }); el('b', '', b).textContent = CHI[p][0] + (F.includes(p) ? ' ✓' : ''); el('small', '', b).textContent = CHI[p][1]; b.onclick = () => {
-      const x = leggi('ns_auto_' + p), da = () => { scrivi('ns_aiuti', {}); avvia(q => q.nuova(p)); }; if (!x || !x.s) { da(); return; }
-      apriFinestra('Hai già una partita con ' + CHI_NOME[p], x.dove + ', ' + quando(x.quando) + '. Se ricominci, il salvataggio automatico si perde; i quattro posti restano.', [['Continua', () => riparti(x), 1], ['Ricomincia da capo', da], ['Annulla']]); }; }
-    const p = el('p', '', d); p.innerHTML = 'Clic: cammina o agisci. Clic destro: esamina. Trascina un oggetto dalla borsa sulla scena o su un altro oggetto. Il gioco salva da solo; <b>Salva</b> tiene quattro partite scelte da te. <kbd>H</kbd> dà un aiuto, doppio clic per fare in fretta, <kbd>F1</kbd> cambia grafica.';
-    el('footer', '', d).textContent = 'VERSIONE MODIFICATA, non ufficiale. Gioco originale e contenuti © 1992 Dynabyte Software, distribuito gratuitamente; la licenza è nel file LICENZA-ORIGINALE.txt.';
+    const dice = el('p', 'dice', P); dice.textContent = frase;
+    for (const p of ['dough', 'donna', 'dino']) {                 // i tre ritratti del logo sono i pulsanti dei personaggi
+      const b = el('button', 'chi ' + p, T); b.setAttribute('aria-label', CHI[p][0] + '. ' + CHI[p][1]); if (F.includes(p)) el('span', 'fatto', b).textContent = '✓ Finita';
+      b.onpointerenter = b.onfocus = () => { dice.textContent = CHI[p][0] + ': ' + CHI[p][1][0].toLowerCase() + CHI[p][1].slice(1); }; b.onpointerleave = b.onblur = () => { dice.textContent = frase; };
+      b.onclick = () => {
+        const x = leggi('ns_auto_' + p), da = () => { scrivi('ns_aiuti', {}); avvia(q => q.nuova(p)); }; if (!x || !x.s) { da(); return; }
+        apriFinestra('Hai già una partita con ' + CHI_NOME[p], x.dove + ', ' + quando(x.quando) + '. Se ricominci, il salvataggio automatico si perde; i quattro posti restano.', [['Continua', () => riparti(x), 1], ['Ricomincia da capo', da], ['Annulla']]); };
+    }
+    el('footer', '', P).textContent = 'VERSIONE MODIFICATA, non ufficiale. Gioco originale e contenuti © 1992 Dynabyte Software, distribuito gratuitamente; la licenza è nel file LICENZA-ORIGINALE.txt.';
+  }
+  function comeSiGioca() {
+    const L = apriFinestra('Come si gioca', '', [['Ho capito', null, 1]]); L.className = 'comandi';
+    for (const [a, b] of [['Clic', 'cammina o agisci; doppio clic per fare in fretta'], ['Clic destro', 'esamina'], ['Trascina', 'un oggetto dalla borsa sulla scena o su un altro oggetto, per usarlo'], ['H', 'un indizio'], ['F1', 'grafica nuova o del 1992'], ['Salva', 'quattro posti a tua scelta; il gioco salva anche da solo']]) { el('b', '', L).textContent = a; el('span', '', L).textContent = b; }
   }
   function riprendi() { $('menu').className = ''; gioca = true; ultimo = 0; if (ambiente && ambiente.paused) ambiente.play().catch(() => {}); }
   function ferma() { fermaSuoni(true); ui.fermaMusica(); }

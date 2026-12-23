@@ -1,11 +1,30 @@
 # Open Nippon Safes Inc
 
+![Nippon Safes Inc.: Dough Nuts, Donna Fatale e Dino Fagioli](immagini/logo.webp)
+
 > **ATTENZIONE: questa è una VERSIONE MODIFICATA** di *Nippon Safes Inc.* (Amiga, versione italiana 1.0).
 > **NOTICE: this is a MODIFIED VERSION** of the original game. It is not an official release and is not endorsed by Dynabyte.
 
 Rifacimento amatoriale e gratuito per Windows di *Nippon Safes Inc.*, l'avventura grafica di Dynabyte Software (1992): stessa storia e stessi enigmi, con immagini ridisegnate in alta risoluzione e comandi più moderni.
 
 **Stato: lavori in corso.** Alcune scene usano ancora la grafica originale, la colonna sonora è ancora quella del 1992 e non tutte le storie sono state provate dall'inizio alla fine.
+
+## Schermate
+
+| | |
+|---|---|
+| ![La piazza dell'Hot Sushi](immagini/piazza.webp)<br>La piazza dell'Hot Sushi | ![Il museo](immagini/museo.webp)<br>Il museo |
+| ![La piazza di Kinza](immagini/kinza.webp)<br>La piazza di Kinza | ![Il caveau](immagini/caveau.webp)<br>Il caveau |
+| ![In taxi](immagini/taxi.webp)<br>In taxi | ![Fuori dal carcere](immagini/carcere.webp)<br>Fuori dal carcere |
+| ![La residenza imperiale](immagini/residenza.webp)<br>La residenza imperiale | ![Il salone della residenza](immagini/salone.webp)<br>Il salone della residenza |
+| ![La sala Pacinko](immagini/pacinko.webp)<br>La sala Pacinko | ![A casa di Dough](immagini/casa.webp)<br>A casa di Dough |
+| ![Il parco](immagini/parco.webp)<br>Il parco | ![Il menu](immagini/menu.webp)<br>Il menu |
+
+### Prima e dopo
+
+| Amiga, 1992 | Questa versione |
+|---|---|
+| ![Il museo nell'originale](immagini/museo_1992.webp) | ![Il museo ridisegnato](immagini/museo.webp) |
 
 ## Come si gioca
 

@@ -157,6 +157,6 @@ stanza('disk3/hotelest','hotelest',A.raddrizza(rgb('hotelest')),[[('p',A.u((92,1
 # --- icone della borsa
 I=fig('icone',5,4); N1='GESSO LETTERA LATTINA LINGUETTA PACCOLETTERA PACCO 1000Y KCASA PALLINE MAGNETE MANDATO CHIAVEING VASO VASOPALLE SIGARI BACCHETTE SOPRA1 GONFIA KRES CDROM'.split(); d=dict(zip(N1,I))
 if c_e('yen'): d['1000Y']=fig('yen',1,1)[0]
-d.update(VASINO=K[3],VASETTO=K[3],RADIO=K1[0],TVTELE=K1[1],PALLINA=K1[10],KATANA=K1[11]); icone(d)
+d.update(VASINO=K[3],VASETTO=K[3],RADIO=K1[0],TVTELE=K1[1],PALLINA=K1[10],KATANA=taglia(inclina(K1[11],42))); icone(d)
 
 fine()

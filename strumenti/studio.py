@@ -18,7 +18,7 @@ for s in D['stanze']:
     for q in S['z']:
         if q.get('p') and len(q['p'])>1 and q.get('img'):
             I=next((D['immagini'][x] for x in [f'{disk}/{q["img"]}','disk0/'+q['img']] if x in D['immagini']),None); w,h=(I[1],I[2]) if I else (20,20); r=[q['p'][0],q['p'][1],q['p'][0]+w,q['p'][1]+h]; c='cyan'
-        elif q.get('r') and q['r'][0]>=0: r=q['r']; c='yellow'
+        elif q.get('r') and len(q['r'])>3 and q['r'][0]>=0: r=q['r']; c='yellow'
         else: continue
         if not all(isinstance(x,(int,float)) for x in r) or r[2]<r[0] or r[3]<r[1]: continue
         d.rectangle([x*k for x in r],outline=c); d.text((r[0]*k+2,r[1]*k+1),q['n'],fill=c); print(s,q['n'],q.get('t'),q.get('l',''),r,'z',(q.get('p')or[0,0,0])[2:],q.get('img',''),q.get('s',''))

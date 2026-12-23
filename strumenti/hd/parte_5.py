@@ -53,7 +53,7 @@ for n in range(3):
     a,b=G[2*n],G[2*n+1]; posa(f'disk4/pazza{n+1}',[a,b,mi(b),mi(a)],30.,[13.5,16.5,15.5,18.5] if n<2 else [14,16,16,18],32); HD['passo'][f'disk4/pazza{n+1}']={'n':2,'g':[[1,0,1,0],[2,3,2,3]],'c':30}
 a,b,c,d,e,f=G[6:]; posa('disk4/minimonaco2',[a,b,c,mi(a),mi(b),mi(c),d,d,mi(d),e,f,mi(f)],30.,8,31); HD['passo']['disk4/minimonaco2']={'n':3,'g':[[1,0,2,0],[4,3,5,3],[7,6,8,6],[10,9,11,9]],'c':32}
 C=fig('parco_cose',2,2,blu=True); posa('disk4/hotdog',[fig('parco_cose',2,2)[0]],45.,23.5,46,'centro'); ritratti('disk4/hotdog.talk',[C[3]])
-posa('disk4/sega',[inclina(C[2],-8)],11.5,4,13,'centro'); posa('disk4/ramo',[C[1]],9.,19,20,'centro')
+posa('disk4/sega',[inclina(C[2],-8)],11.5,4,13,'centro'); posa('disk4/ramo',[fig('parco_cose',2,2)[1]],9.,19,20,'centro')
 for s in ('it/parco16','it/parco18','dinoit/parco19','donnait/parco19','doughit/parco19'): HD[s+'/center']={'f':'disk4_siepe.webp','c':[0]}      # niente panchina davanti alla galleria d'alberi
 # ===== piazza con l'arena =====
 A,B_=dip('plaza4'),dip('plaza_b')
@@ -109,7 +109,7 @@ for c in HD['disk4/seduta']['c']: c[4:]=[.6,round(56.5-c[3]*s,2),round(c[2]*s,2)
 atlante('disk4/testina',teste,[(0,0,1,1)]*4,1.); x0=[box(f)[0] for f in teste]
 for c,f in zip(HD['disk4/testina']['c'],(F[4],F[3],F[2],F[2])): c[4:]=[.6-8,round(56.5-f.shape[0]*s,2),round(c[2]*s,2),round(c[3]*s,2)]
 # ===== ritratti =====
-R=fig('ritr',4,3,blu=True); ritratti('disk4/punks.talk',R[:2]); ritratti('disk4/figaro.talk',R[2:4]); ritratti('disk4/portiere.talk',R[4:6]); ritratti('disk2/imperatore.talk',R[6:11])
+R=fig('ritr',4,3,blu=True); g_=fig('ritr',4,3)[0].copy(); g_[...,2]=np.minimum(g_[...,2],g_[...,:2].max(2)); ritratti('disk4/punks.talk',[g_,R[1]]); ritratti('disk4/figaro.talk',R[2:4]); ritratti('disk4/portiere.talk',R[4:6]); ritratti('disk2/imperatore.talk',R[6:11])
 # ===== salone dell'imperatore =====
 OG=fig('oggetti',4,4,blu=True); SA,A1,A2=dip('salone'),dip('salone_a'),dip('salone_b')
 stanza('disk2/salone','salone',SA,[[('p',[(1290,500),(1345,520),(1368,500),(1508,500),(1508,895),(1540,905),(1591,920),(1591,40),(1260,258)])]]+vuote)

@@ -10,8 +10,11 @@ while True:
     except OSError:
         if time.time()>fine: sys.exit('troppa attesa per il turno: riprovare piu\' tardi')
         time.sleep(.5)
+# la pagina e' sempre index.html di adesso piu' il blocco di prova di gioco/prove/vedi.html
+i=open('gioco/index.html',encoding='utf8').read(); v=open('gioco/prove/vedi.html',encoding='utf8').read(); b=v[v.rindex('<script>'):v.rindex('</script>')+9]
+i=i.replace('<meta charset="utf-8">',f'<meta charset="utf-8"><base href="file:///{q}/gioco/">',1).replace('</body>',b+'</body>'); assert 'base href' in i and b in i; pagina=os.path.join(t,'vedi.html'); open(pagina,'w',encoding='utf8').write(i)
 try:
-    r=subprocess.run([e,'--headless=new','--disable-gpu','--mute-audio','--no-first-run','--user-data-dir='+t,f'--window-size={W},{H}','--virtual-time-budget=7000','--enable-logging=stderr','--screenshot='+out,f'file:///{q}/gioco/prove/vedi.html#'+urllib.parse.quote(sys.argv[2])],capture_output=True,timeout=150)
+    r=subprocess.run([e,'--headless=new','--disable-gpu','--mute-audio','--no-first-run','--user-data-dir='+os.path.join(t,'profilo'),f'--window-size={W},{H}','--virtual-time-budget=7000','--enable-logging=stderr','--screenshot='+out,'file:///'+pagina.replace(os.sep,'/')+'#'+urllib.parse.quote(sys.argv[2])],capture_output=True,timeout=150)
     for l in r.stderr.decode('utf8','replace').split('\n'):
         x=re.search(r'CONSOLE[^\]]*\] ?(.*)',l)
         if x: print(x.group(1)[:1500])

@@ -53,13 +53,13 @@
       if (!this.nome || !this.pronto() || this.finto) return null;
       const l = {}; for (const k in this.locali) l[k] = [...this.locali[k]];
       return { v: 1, car: this.car, mini: this.mini, travestita: this.travestita, stanza: this.nome.split('/')[1], x: this.pg.x, y: this.pg.y, fr: this.pg.fr,
-        punti: this.punti, globali: [...this.globali], locali: l, inv: this.inv.slice(), foglie: this.foglie, scena: this.fotoScena(),
+        punti: this.punti, globali: [...this.globali], locali: l, inv: this.inv.slice(), foglie: this.foglie, musica: this.musicaScelta, scena: this.fotoScena(),
         ...(this.sarc && { sarc: { libero: this.sarc.libero, posti: [1, 2, 3, 4, 5].map(n => this.cerca('sarc' + n).r.slice()) } }) };
     }
 
     carica(s) {
       this.azzera();
-      this.punti = s.punti; this.globali = new Set(s.globali); this.inv = s.inv.slice(); this.foglie = s.foglie || 0; this.travestita = !!s.travestita;
+      this.punti = s.punti; this.globali = new Set(s.globali); this.inv = s.inv.slice(); this.foglie = s.foglie || 0; this.travestita = !!s.travestita; this.musicaScelta = s.musica || null;
       for (const k in s.locali) this.locali[k] = new Set(s.locali[k]);
       this.inizio = [s.x, s.y, s.fr];
       this.cambiaStanza(s.stanza + '.' + (s.mini ? 'mini' : '') + s.car);
@@ -71,13 +71,14 @@
     fotoScena() {
       const S = this.stanza.z, di = z => { const o = {}; for (const k of ['f', 'r', 'x', 'y', 'z', 'fr', 'var', 'ip', 'giri', 'giro']) if (z[k] !== undefined) o[k] = z[k]; return o; }, qui = this.zone.filter(z => z.stanza === this.nome), resto = [];
       for (const z of this.zone) if (z.stanza !== this.nome) { const D = this.d.stanze[z.stanza], i = D ? D.z.findIndex(q => q.n === z.n && q.t === z.t && q.o === z.o) : -1; if (i >= 0) resto.push([z.stanza, i, di(z)]); }
-      return qui.length === S.length ? JSON.parse(JSON.stringify({ n: S.length, zone: qui.map(di), resto, comuni: this.comuni.map(di), timbri: this.timbri || [], buio: !!this.buio, faro: this.faro || null, tagliata: !!this.mascheraTagliata })) : null;
+      return qui.length === S.length ? JSON.parse(JSON.stringify({ n: S.length, zone: qui.map(di), resto, comuni: this.comuni.map(di), timbri: this.timbri || [], buio: !!this.buio, faro: this.faro || null, tagliata: !!this.mascheraTagliata, porta: this.zone.indexOf(this.portaFatta) < 0 ? null : [this.portaFatta.stanza, this.portaFatta.n], trappola: this.zone.indexOf(this.trappola) < 0 ? null : [this.trappola.stanza, this.trappola.n] })) : null;
     }
     rimettiScena(c, s) {
       const qui = this.zone.filter(z => z.stanza === this.nome); if (!c || c.n !== this.stanza.z.length || qui.length !== c.n || this.comuni.length !== c.comuni.length) return false;
       const metti = (z, o) => { for (const k in o) z[k] = JSON.parse(JSON.stringify(o[k])); };
       const resto = c.resto.map(([k, i, o]) => { const z = this.viva(this.d.stanze[k].z[i], k); this.misura(z); metti(z, o); return z; }); this.zone = resto.concat(qui); qui.forEach((z, i) => metti(z, c.zone[i])); this.comuni.forEach((z, i) => metti(z, c.comuni[i]));
-      this.timbri = c.timbri; this.buio = c.buio; this.faro = c.faro; this.mascheraTagliata = c.tagliata; this.modale = null; this.evento = null; this.attesa = null; this.cambio = null; this.cammino = null; this.bloccato = false; this.pausa = null; this.trappola = null;
+      this.timbri = c.timbri; this.buio = c.buio; this.faro = c.faro; this.mascheraTagliata = c.tagliata; this.modale = null; this.evento = null; this.attesa = null; this.cambio = null; this.cammino = null; this.bloccato = false; this.pausa = null;
+      const chi = q => q && this.zone.find(z => z.stanza === q[0] && z.n === q[1]) || null; this.portaFatta = chi(c.porta); this.trappola = chi(c.trappola);      // soglia o pedana su cui si trova gia': non deve scattare di nuovo
       // i comandi d'ingresso della stanza sono appena girati una seconda volta: segni e borsa tornano quelli salvati
       this.globali = new Set(s.globali); this.inv = s.inv.slice(); this.punti = s.punti; for (const k in s.locali) this.locali[k] = new Set(s.locali[k]); return true;
     }
@@ -372,8 +373,14 @@
     vai(x, y) { if (this.pronto()) this.camminaVerso(x, y); }
 
     /* il punto della porta piu' vicino al clic, prima fra quelli raggiungibili a piedi (alcuni pavimenti hanno strisce staccate) */
+    /* il pavimento sotto i piedi, o il pixel di pavimento piu' vicino (certe stanze fanno comparire il personaggio un pixel fuori): [x, y, pezzo] */
+    suolo(fx, fy) {
+      const I = this.isole(); if (!I) return null;
+      for (let g = 0; g < 24; g++) for (let j = -g; j <= g; j++) for (let i = -g; i <= g; i += Math.abs(j) === g ? 1 : 2 * g || 1) { const u = fx + i, v = fy + j; if (u >= 0 && u < 320 && v >= 0 && v < 200 && I[v * 320 + u]) return [u, v, I[v * 320 + u]]; }
+      return null;
+    }
     puntoDentro(z, x, y) {
-      const r = z.r, I = this.isole(), p = this.pg, fx = p.x + (p.w >> 1), fy = p.y + p.h, qui = (() => { for (let g = 0; g < 24; g++) for (let j = -g; j <= g; j++) for (let i = -g; i <= g; i += Math.abs(j) === g ? 1 : 2 * g || 1) { const u = fx + i, v = fy + j; if (u >= 0 && u < 320 && v >= 0 && v < 200 && I[v * 320 + u]) return I[v * 320 + u]; } return 0; })(); let m = null, d = 1e9;      // qui = il pavimento sotto i piedi, o quello piu' vicino
+      const r = z.r, I = this.isole(), p = this.pg, fx = p.x + (p.w >> 1), fy = p.y + p.h, qui = (this.suolo(fx, fy) || [0, 0, 0])[2]; let m = null, d = 1e9;      // qui = il pavimento sotto i piedi, o quello piu' vicino
       for (let b = Math.max(0, r[1] + 1); b < Math.min(200, r[3]); b++) for (let a = Math.max(0, r[0] + 1); a < Math.min(320, r[2]); a++)
         if (this.libero(a, b)) { const q = (a - x) * (a - x) + (b - y) * (b - y) + (qui && I[b * 320 + a] !== qui ? 1e6 : 0); if (q < d) { d = q; m = [a, b]; } }
       return m;
@@ -466,8 +473,14 @@
         if (q !== 0 && resto > q[0]) strada = [[q[1] - mw, q[2] - p.h]];
         else { strada = s.concat([T]); if (s.length) strada = salita(s[0])[0].concat(strada); }
       }
-      const fx = p.x + mw, fy = p.y + p.h, a = q !== 1 && fx >= 0 && fx < 320 && fy >= 0 && fy < 200 && tx >= 0 && tx < 320 && ty >= 0 && ty < 200 && this.isole();
-      if (a && a[fy * 320 + fx] && a[fy * 320 + fx] === a[ty * 320 + tx]) { const g = this.giro(fx, fy, tx, ty); if (g && g.length) strada = g.map(n => [n[0] - mw, n[1] - p.h]); }
+      const fx = p.x + mw, fy = p.y + p.h, a = q !== 1 && tx >= 0 && tx < 320 && ty >= 0 && ty < 200 && this.isole(); this.rientro = false;
+      if (a) {
+        const s = this.suolo(fx, fy);
+        if (s && s[2] === a[ty * 320 + tx]) {
+          const g = this.giro(s[0], s[1], tx, ty), via = (g || []).map(n => [n[0] - mw, n[1] - p.h]); this.rientro = s[0] !== fx || s[1] !== fy;
+          if (this.rientro) strada = [[s[0] - mw, s[1] - p.h]].concat(via.length ? via : [T]); else if (via.length) strada = via;
+        }
+      }
       this.cammino = strada; this.passo = 0;
     }
     direzione(dx, dy) { const v = this.pg.quanti === 24 ? [0, 9, 18, 21] : [0, 7, 14, 17]; return Math.abs(dx) > Math.abs(dy) ? (dx >= 0 ? v[0] : v[1]) : (dy > 0 ? v[2] : v[3]); }
@@ -480,10 +493,11 @@
       if (px === tx && py === ty) { p.fr = this.base === undefined ? p.fr : this.base; return this.arrivo(); }
       const dx = tx - px, dy = ty - py, mw = p.w >> 1; this.base = this.direzione(dx, dy); this.passo++;
       const lato = Math.abs(dx) > Math.abs(dy), n = p.quanti === 24 ? (lato ? (this.passo % 16) >> 1 : (this.passo % 8) >> 2) : (lato ? (this.passo % 12) >> 1 : (this.passo % 8) >> 2);
-      if (p.x < tx && p.x < 320 && this.libero(Math.min(tx, p.x + 2) + mw, p.y + p.h)) p.x = Math.min(tx, p.x + 2);
-      else if (p.x > tx && p.x > -20 && this.libero(Math.max(tx, p.x - 2) + mw, p.y + p.h)) p.x = Math.max(tx, p.x - 2);
-      if (p.y < ty && p.y < 200 - p.h && this.libero(p.x + mw, Math.min(ty, p.y + 2) + p.h)) p.y = Math.min(ty, p.y + 2);
-      else if (p.y > ty && p.y > -20 && this.libero(p.x + mw, Math.max(ty, p.y - 2) + p.h)) p.y = Math.max(ty, p.y - 2);
+      const fuori = this.rientro && !this.libero(px + mw, py + p.h), va = (a, b) => fuori || this.libero(a, b);      // finche' e' fuori dal pavimento puo' rientrarci
+      if (p.x < tx && p.x < 320 && va(Math.min(tx, p.x + 2) + mw, p.y + p.h)) p.x = Math.min(tx, p.x + 2);
+      else if (p.x > tx && p.x > -20 && va(Math.max(tx, p.x - 2) + mw, p.y + p.h)) p.x = Math.max(tx, p.x - 2);
+      if (p.y < ty && p.y < 200 - p.h && va(p.x + mw, Math.min(ty, p.y + 2) + p.h)) p.y = Math.min(ty, p.y + 2);
+      else if (p.y > ty && p.y > -20 && va(p.x + mw, Math.max(ty, p.y - 2) + p.h)) p.y = Math.max(ty, p.y - 2);
       if (p.x === px && p.y === py) { p.fr = this.base; return this.arrivo(); }
       p.fr = this.base + n + 1; p.z = p.y + p.h;
     }
@@ -559,8 +573,9 @@
         if (n >= p.durata) this.pausa = null; return;
       }
       if (this.evento && !this.cammino && !this.bloccato) { const z = this.evento; this.evento = null; if (!this.cambio) this.avviaZona(z); if (this.modale) return; }
-      if (this.attesa) { const z = this.attesa; this.attesa = null; this.avviaZona(z); if (this.modale) return; }
-      if (this.cambio) { this.cambiaStanza(this.cambio); return; }
+      if (this.attesa && !this.giroDovuto) { const z = this.attesa; this.attesa = null; this.avviaZona(z); if (this.modale) { this.giroDovuto = true; return; } }
+      if (this.cambio && !this.attesa) { this.cambiaStanza(this.cambio); return; }
+      this.giroDovuto = false;                              // fra due dialoghi in fila le animazioni fanno un giro: cosi' finiscono e possono ripartire
       this.programmi(); this.muovi();
       for (const z of this.zone) if (z.k === 'A' && z.f.REMOVE) z.f.ACTIVE = 0;
     }

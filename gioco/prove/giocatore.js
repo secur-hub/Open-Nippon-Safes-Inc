@@ -1,7 +1,7 @@
 /* Un giocatore automatico: fa solo cio' che si puo' fare con il mouse (clic sinistro, clic destro, oggetti dalla borsa, unioni, risposte ai dialoghi, attesa).
    Serve alle prove (prova.js) e a strumenti/risolvi_storie.js, che cerca le soluzioni. Non tocca mai flag, oggetti o stanze.
    Una mossa si scrive in una riga:  "f portone"  clic su una zona | "e portone" clic destro (esamina) | "u CHIAVE portone" oggetto su una zona | "s LETTERA" oggetto su di se' |
-   "m UNO DUE" unione | "t passaggio" cammina dentro una zona che scatta al passaggio | "w" aspetta ; dopo "|" i numeri delle risposte date nei dialoghi, in ordine */
+   "m UNO DUE" unione | "t passaggio" cammina dentro una zona che scatta al passaggio | "w" aspetta | "w auto" aspetta finche' l'auto si puo' cliccare ; dopo "|" i numeri delle risposte date nei dialoghi, in ordine */
 (function (r, f) { if (typeof module === 'object' && module.exports) module.exports = f(); else r.Giocatore = f(); })(typeof self !== 'undefined' ? self : this, function () {
   'use strict';
   const rett = z => z.k === 'A' ? [z.x, z.y, z.x + z.w, z.y + z.h] : z.r;
@@ -25,6 +25,8 @@
       for (const [x, y] of punti(z)) { if (m.colpisci(z.t === 'COMMAND' ? null : z.t, x, y) !== z) continue; const { prima, altre } = m.naturale(x, y); if (prima && prima.z === z && prima.t !== 'EXAMINE' && prima.t !== 'SCALE' || altre.some(a => a.z === z)) { metti('f ' + nome(m, z), () => m.fai(z, x, y)); break; } }
     }
     if (!solo) for (const z of m.elenco()) if (z.t === 'MERGE' && !z.f.REMOVE && m.ha(z.o1) && m.ha(z.o2)) metti('m ' + z.o1 + ' ' + z.o2, () => m.unisci(z.o1, z.o2));
+    if (tutte && !solo) for (const n of new Set(m.zone.filter(z => z.k === 'A' && !z.f.REMOVE && (z.l || z.o)).map(z => z.n)))      // aspetta finche' una cosa che si muove si puo' cliccare
+      metti('w ' + n, () => { for (let i = 0; i < 3000 && !m.modale && !m.cambio; i++) { m.passoGioco(); const a = m.zone.find(z => z.n === n), c = a.x + a.w / 2; if (i % 3 === 0 && c > 40 && c < 280 && m.pronto() && mosse(m, true, z => z.n === n).length > 1) return true; } return false; });
     metti('w', () => { for (let i = 0; i < 400 && !m.modale && !m.cambio; i++) m.passoGioco(); return true; });
     return M;
   }
@@ -35,7 +37,7 @@
       if (m.modale) { if (m.modale.fase === 'risposte') { const k = m.modale.risposte.length, i = k > 1 ? scegli(m.modale) : 0; if (k > 1) R.push(i); m.scegli(i); } else m.avanti(); continue; }
       // pronto = fermo davvero, nemmeno spostato da un'animazione
       const px = m.pg.x, py = m.pg.y, st = m.nome; m.passoGioco(); if (m.modale) continue;
-      if (m.pronto() && !(m.bloccato) && m.nome === st && m.pg.x === px && m.pg.y === py) { if (++fermo > (m.visibile(m.pg) ? 2 : 250)) break; } else fermo = 0;
+      if (m.pronto() && !(m.bloccato) && m.nome === st && m.pg.x === px && m.pg.y === py) { if (++fermo > (m.visibile(m.pg) && m.pg.x < 320 ? 2 : 250)) break; } else fermo = 0;
     }
     return R;
   }
