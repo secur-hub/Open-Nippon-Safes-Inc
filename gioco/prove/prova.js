@@ -136,4 +136,23 @@ prova('partenze dei tre personaggi e 60 scimmie da 400 clic', () => {
     } max = Math.max(max, m.punti);
   } console.log('     stanze visitate', viste.size, 'punti massimi', max);
 });
+// ---------- le storie intere, giocate con le sole mosse del giocatore: nessun flag, oggetto o stanza messi a mano
+const Giocatore = require('./giocatore.js'), Soluzioni = require('./soluzioni.js');
+for (const chi of Object.keys(Soluzioni)) prova('storia di ' + chi + ' dall\'inizio alla fine', () => {
+  const m = new Motore(D); m.nuova(chi); const n = Giocatore.gioca(m, Soluzioni[chi].righe); assert(m.finita || m.finiti.size, 'non e\' finita: ' + m.nome); assert(!m.errore, m.errore); console.log('     mosse', n, 'punti', m.punti, 'in', m.nome);
+});
+prova('finite tutte e tre le storie si passa a Dr Ki e poi al finale', () => {
+  const m = new Motore(D); let ordine = [];
+  for (const chi of ['dino', 'donna', 'dough']) { m.nuova(chi); Giocatore.gioca(m, Soluzioni[chi].righe); ordine.push(m.finiti.size); }
+  assert.deepEqual(ordine, [1, 2, 3]); let k = 0; while (m.nome !== 'drkiit/estgrotta' && ++k < 4000) { if (m.modale) chiudi(m); m.passoGioco(); }
+  assert.equal(m.nome, 'drkiit/estgrotta'); Giocatore.gioca(m, Soluzioni.drki.righe); assert.equal(m.nome, 'it/finale');
+});
+prova('VISITED vale solo da quando si rientra; due zone con lo stesso nome: conta la prima', () => {
+  const m = stanzaDi('dino', 'museo', q => { q.globali.add('ENTEREDRES'); }); assert(!m.flagLocali().has('VISITED')); m.cambiaStanza('museo'); assert(m.flagLocali().has('VISITED'));
+  const d = stanzaDi('donna', 'market'); assert.equal(d.cerca('cd').t, 'GET');
+});
+prova('laboratorio: dopo le risposte sbagliate il test ricomincia, con quelle giuste si va avanti', () => {
+  const m = new Motore(D); m.nuova('dino'); const mosse = Soluzioni.dino.righe.flatMap(r => r.slice(r.indexOf(':') + 1).split(';').map(x => x.trim())), i = mosse.findIndex(x => x.startsWith('f corpo/D'));
+  Giocatore.gioca(m, mosse.slice(0, i).map(x => 'x: ' + x)); Giocatore.gioca(m, ['x: f corpo/D|0,1,1,2,2,0,0,0,0,3,1,2,1']); assert.equal(m.nome, 'dinoit/salatest');
+});
 console.log(ok, 'prove riuscite');

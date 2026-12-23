@@ -105,7 +105,7 @@ if C1('porte'):
 if C1('rit2'):
     r=fig('rit2',3,3); ritratti('disk3/maxkos.talk',r[:2])
     if C1('rit3'):
-        z=fig('rit3',3,2,True); [ritratti(f'disk3/{n}.talk',[f]) for n,f in zip(('mitsu','autoradio','citofono','perdelook','donna0'),z)]
+        z=fig('rit3',3,2,True); z[3:5]=fig('rit3',3,2)[3:5]; [ritratti(f'disk3/{n}.talk',[f]) for n,f in zip(('mitsu','autoradio','citofono','perdelook','donna0'),z)]
     for n,f in zip(('passa3','passa1','pazza1','pazza2','pazza3','drki','segretario'),r[2:]): ritratti(f'disk3/{n}.talk',[f])
 # ===== via dei grandi magazzini (via2) =====
 def lungo(px,py): f=lambda q:(lambda v:float(np.interp(v,[a for a,b in q],[b for a,b in q]))); X,Y=f(px),f(py); return lambda *z:('p',[(X(a),Y(b)) for a,b in z])
@@ -143,8 +143,8 @@ if C1('donna'):
     l=[taglia(mani)]+a; unita('disk3/sgocciola',l,[(su(f),y-f.shape[0]*q,su(f)+f.shape[1]*q,y) for f in l])
     come('disk3/asciuga',b,h=62.); HD['ombre'].append('disk3/asciuga')
     n=[inclina(b[3],115),inclina(b[3],140)]; unita('disk3/nuota',n,[(5-f.shape[1]*.0095,3-f.shape[0]*.0095,5+f.shape[1]*.0095,3+f.shape[0]*.0095) for f in n])
-    if C1('porte'): o=fig('porte',3,2,True); k=.055; l=[(o[3],.03),(o[4],.034),(o[4],.042),(o[3],.04)]; unita('disk3/tuffo',[f for f,k in l],[(19-f.shape[1]*k/2,6-f.shape[0]*k,19+f.shape[1]*k/2,6) for f,k in l])
-if C1('gadget'): c=fig('gadget',4,2,True); unita('disk3/giornale',[c[5]],[(0,0,14,19)]); unita('disk3/resign',[c[6]],[(.5,0,14.5,18.5)])
+    if C1('porte'): o=fig('porte',3,2,True); k=.055; [f.__setitem__((...,2),np.minimum(f[...,2],np.minimum(f[...,:2].max(2).astype(int)+55,255).astype(np.uint8))) for f in o[3:5]]; l=[(o[3],.03),(o[4],.034),(o[4],.042),(o[3],.04)]; unita('disk3/tuffo',[f for f,k in l],[(19-f.shape[1]*k/2,6-f.shape[0]*k,19+f.shape[1]*k/2,6) for f,k in l])
+if C1('gadget'): c=fig('gadget',4,2,True); c[6]=fig('gadget',4,2)[6]; unita('disk3/giornale',[c[5]],[(0,0,14,19)]); unita('disk3/resign',[c[6]],[(.5,0,14.5,18.5)])
 # ===== incrocio (plaza2) =====
 if C1('plaza2'):
     px=[(0,0),(190,195),(248,270),(375,394),(494,513),(676,688),(805,816),(976,1000),(1088,1092),(1190,1190),(1586,1586)]; py=[(0,0),(992,992)]; pl=piega(piena('plaza2'),px,py); q=lungo(px,py); sem=[q((481,428),(507,428),(507,490),(499,490),(501,624),(486,624),(488,490),(481,490)),q((962,430),(990,430),(990,494),(981,494),(986,626),(968,626),(972,494),(962,494)),q((12,506),(47,506),(47,582),(34,582),(41,762),(14,762),(20,582),(12,582))]

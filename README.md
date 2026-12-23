@@ -41,6 +41,7 @@ Rifacimento amatoriale e gratuito per Windows di *Nippon Safes Inc.*, l'avventur
 
 - Motore riscritto in JavaScript, senza dipendenze.
 - Fondali, personaggi e oggetti ridisegnati con l'aiuto di un'intelligenza artificiale, a partire dalla grafica originale.
+- Personaggi animati con uno scheletro: camminata continua, respiro, gesti, luce della stanza sul corpo. Percorsi, tempi della storia ed enigmi restano quelli originali.
 - Inventario più semplice, indizi, salvataggi; tolta la schermata della password.
 
 ## Cartelle

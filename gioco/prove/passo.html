@@ -1,0 +1,10 @@
+<!doctype html><meta charset="utf-8"><title>Prova dello scheletro</title><style>body{margin:0;background:#8a8f86;font:14px sans-serif}canvas{display:block}</style><canvas id="c" width="1500" height="900"></canvas>
+<script>HD={v:Date.now()}</script><script>const s=document.createElement('base');s.href='../';document.head.append(s)</script><script src="hd/ossa.js"></script><script src="scheletro.js"></script>
+<script>
+const c=document.getElementById('c'),g=c.getContext('2d');
+/* foglio di pose: riga per personaggio, colonna per momento */
+function pose(lista,s){s=s||5.4;g.fillStyle='#8a8f86';g.fillRect(0,0,1500,900);const L=lista;let r=0;for(const n of (window.CHI||['dino','dough','donna'])){if(!Scheletro.pronto(n))return 'aspetta';const P=L(n);P.forEach((A,i)=>{const d=A.disegna(s,null,1,A.vista);g.drawImage(d.tela,d.sx,d.sy,d.w,d.h,(i+.5)*1500/P.length-d.centro,(r+1)*295-d.piedi,d.w,d.h);g.fillStyle='#333';g.fillRect(i*1500/P.length,(r+1)*295,1500/P.length,1)});r++}return 'ok'}
+const passo=(k)=>n=>Array.from({length:k},(_,i)=>{const A=new Scheletro.Attore(n);A.t=1;for(let j=0;j<40;j++)A.muovi(.016,.96);A.fase=i/k;return A});
+const fronte=(v,k)=>n=>passo(k)(n).map(A=>{A.vista=v;return A});
+const gesti=()=>n=>[['fermo'],['parla'],['prendi',[18,2]],['prendi',[20,30]],['usa',[20,48]],['ozio']].map(([t,p])=>{const A=new Scheletro.Attore(n);A.t=1;for(let j=0;j<60;j++)A.muovi(.016,0,{parla:t==='parla'});if(t!=='fermo'&&t!=='parla'){A.fai(t,p);A.gesto.t=A.gesto.dura*.45}return A});
+</script>

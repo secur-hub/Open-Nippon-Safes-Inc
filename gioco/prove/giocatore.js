@@ -30,6 +30,8 @@
     metti('w', () => { for (let i = 0; i < 400 && !m.modale && !m.cambio; i++) m.passoGioco(); return true; });
     return M;
   }
+  /* una scenetta in corso che alla fine parla, cambia stanza o sposta il personaggio: una persona la guarda fino in fondo */
+  const scena = m => m.zone.some(z => z.k === 'A' && z.f.ACTING && !z.f.LOOPING && z.prog && ((z.c || []).some(c => (c.c === 'SPEAK' || c.c === 'LOCATION') && m.vale(c.i)) || z.prog.some(o => o[0] === 'MOVE')));
   /* va avanti finche' il giocatore puo' di nuovo agire; scegli(risposte) = numero della risposta. Restituisce le risposte date */
   function avanti(m, scegli, max) {
     const R = []; let n = 0, fermo = 0;
@@ -37,7 +39,7 @@
       if (m.modale) { if (m.modale.fase === 'risposte') { const k = m.modale.risposte.length, i = k > 1 ? scegli(m.modale) : 0; if (k > 1) R.push(i); m.scegli(i); } else m.avanti(); continue; }
       // pronto = fermo davvero, nemmeno spostato da un'animazione
       const px = m.pg.x, py = m.pg.y, st = m.nome; m.passoGioco(); if (m.modale) continue;
-      if (m.pronto() && !(m.bloccato) && m.nome === st && m.pg.x === px && m.pg.y === py) { if (++fermo > (m.visibile(m.pg) && m.pg.x < 320 ? 2 : 250)) break; } else fermo = 0;
+      if (m.pronto() && !(m.bloccato) && m.nome === st && m.pg.x === px && m.pg.y === py) { if (++fermo > (m.visibile(m.pg) && !scena(m) ? 2 : 700)) break; } else fermo = 0;
     }
     return R;
   }

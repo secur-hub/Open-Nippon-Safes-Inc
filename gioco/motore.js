@@ -80,7 +80,7 @@
       this.timbri = c.timbri; this.buio = c.buio; this.faro = c.faro; this.mascheraTagliata = c.tagliata; this.modale = null; this.evento = null; this.attesa = null; this.cambio = null; this.cammino = null; this.bloccato = false; this.pausa = null;
       const chi = q => q && this.zone.find(z => z.stanza === q[0] && z.n === q[1]) || null; this.portaFatta = chi(c.porta); this.trappola = chi(c.trappola);      // soglia o pedana su cui si trova gia': non deve scattare di nuovo
       // i comandi d'ingresso della stanza sono appena girati una seconda volta: segni e borsa tornano quelli salvati
-      this.globali = new Set(s.globali); this.inv = s.inv.slice(); this.punti = s.punti; for (const k in s.locali) this.locali[k] = new Set(s.locali[k]); return true;
+      this.globali = new Set(s.globali); this.inv = s.inv.slice(); this.punti = s.punti; this.foglie = s.foglie || 0; for (const k in s.locali) this.locali[k] = new Set(s.locali[k]); return true;
     }
 
     // ---------- immagini (misure)
@@ -150,7 +150,7 @@
       for (const z of this.zone) this.misura(z);
       for (const z of this.comuni) this.misura(z);
       this.testoSlide = null; for (const z of S.z) if (z.st) this.testoSlide = z.st;
-      if (!this.locali[k]) this.locali[k] = new Set(S.f0 || []);
+      const gia = !!this.locali[k]; if (!gia) this.locali[k] = new Set(S.f0 || []); else this.locali[k].add('VISITED');      // come nell'originale: VISITED vale solo da quando si rientra, per tutta la prima visita e' spento
       this.camminabile = this.percorso(S);
       const i = this.inizio || S.start; this.inizio = null;
       if (i) { this.pg.x = i[0]; this.pg.y = i[1]; this.pg.fr = i[2] || 0; }
@@ -159,9 +159,9 @@
       this.ui.fermaSuoni(true);
       this.ui.cambioStanza(k);
       this.esegui(S.c, null);
-      const dopo = () => { this.locali[k].add('VISITED'); this.esegui(S.ac, null); };
+      const dopo = () => this.esegui(S.ac, null);
       if (S.suono) this.ui.ambiente(S.suono.toLowerCase());
-      if (S.com && !this.locali[k].has('VISITED')) this.modale = { tipo: 'commento', testo: S.com, fatto: dopo };
+      if (S.com && !gia) this.modale = { tipo: 'commento', testo: S.com, fatto: dopo };
       else dopo();
     }
 
@@ -180,6 +180,8 @@
 
     cerca(nome) {
       if (nome === 'yourself') return this.pg;
+      // come nell'originale: prima le zone, poi le animazioni; con due zone dello stesso nome vale la prima (il "cd" del market: l'oggetto, non lo scaffale)
+      const qui = q => q.n === nome && q.stanza === this.nome; let z = this.zone.find(q => q.k === 'Z' && qui(q)); if (z) return z;
       for (let n = this.zone.length - 1; n >= 0; n--) if (this.zone[n].n === nome) return this.zone[n];
       for (let n = this.comuni.length - 1; n >= 0; n--) if (this.comuni[n].n === nome) return this.comuni[n];
       return null;
@@ -343,7 +345,8 @@
     }
     naturale(x, y) {
       const A = this.azioni(x, y), F = A.filter(a => a.t !== 'EXAMINE'), sopra = this.colpisci(null, x, y), prima = F.find(a => a.z === sopra) || F[0] || this.scale(x, y) || A[0] || null;
-      const coperta = z => { const s = prima.z; if (z === s) return false; if (z.k === 'A' || s.k === 'A') return false; return z.r[0] >= s.r[0] && z.r[1] >= s.r[1] && z.r[2] <= s.r[2] && z.r[3] <= s.r[3]; };
+      const coperta = z => { const s = prima.z; if (z === s) return false; if (s.k === 'A' || !s.r) return false; const r = z.k === 'A' ? [z.x, z.y, z.x + z.w, z.y + z.h] : z.r;      // anche una figura: il pacco nella cassetta della posta di Doug
+        return r[0] >= s.r[0] && r[1] >= s.r[1] && r[2] <= s.r[2] && r[3] <= s.r[3]; };
       return { prima, altre: prima ? F.filter(a => a !== prima && coperta(a.z)) : [] };
     }
     etichetta(cosa, x, y) { const z = this.colpisci(cosa, x, y); return z && !z.f.NONAME && z.l ? z.l : null; }
