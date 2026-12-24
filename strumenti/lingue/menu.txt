@@ -17,6 +17,7 @@ Accendi|Turn on|Allume|Schalte ein:
 Spegni|Turn off|Éteins|Schalte aus:
 la radio|the radio|la radio|das Radio
 Senza quel pezzo non si accende più.|Without that part it won't turn on any more.|Sans cette pièce, elle ne s'allume plus.|Ohne dieses Teil geht es nicht mehr an.
+È rosso per i pedoni: aspetta che si fermino le auto.|Red light for pedestrians: wait until the cars stop.|C’est rouge pour les piétons : attends que les voitures s’arrêtent.|Rot für Fußgänger: Warte, bis die Autos halten.
 Il tornello è chiuso: ci vuole il biglietto.|The turnstile is locked: it needs a ticket.|Le tourniquet est fermé : il faut un ticket.|Das Drehkreuz ist zu: Du brauchst eine Fahrkarte.
 Qui è chiuso.|It's closed.|C'est fermé.|Hier ist geschlossen.
 Non si riesce a prendere.|You can't take it.|Impossible de le prendre.|Das lässt sich nicht mitnehmen.

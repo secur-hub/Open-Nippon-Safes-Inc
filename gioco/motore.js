@@ -35,7 +35,10 @@
   const PASSO = { 'disk3/punkpassa': .56, 'disk3/punkpassa3': .54, 'disk3/monacopassa3': .47, 'disk3/polipassa': .5, 'disk3/geipassa': .46, 'disk3/passa': .72, 'disk3/passa2': .46, 'disk3/passa4': .7, 'disk3/ripassa': .52, 'disk3/ripassa3': .52, 'disk3/riripassa3': .52, 'disk3/passapl3': .52, 'disk3/losco': .8, 'disk3/losco2': .8,
     'disk3/dinop': .45, 'disk3/dinopa': .45, 'disk3/donnap': .45, 'disk3/donnapa': .45, 'disk3/donnap2': .45, 'disk3/donnap2a': .45, 'disk3/doughp2': .45, 'disk3/doughp2a': .45, 'disk3/vdonnapa': .45, 'disk3/vdoughp': .45, 'disk3/vdoughpa': .45, 'disk2/uscita': .5, 'disk2/entrata': .5, 'disk2/improg': .5, 'disk2/improga': .5 };
   const pronti = {};
+  /* la pallina del pacinko vista da vicino: nel 1992 scendeva in due secondi lungo una riga fissa. Qui la muove palline.js con i rimbalzi veri; allo script resta solo il tempo, chi vince e chi perde non cambia */
+  const PARTITA = { 'disk2/pallina': 30, 'disk2/vince': 150, 'disk2/perde': 132 };
   function andatura(chiave, P) {
+    if (PARTITA[chiave] && P) return pronti[chiave] || (pronti[chiave] = [...(chiave === 'disk2/pallina' ? [['=', 'x', '158'], ['=', 'y', '10']] : []), ['LOOP', String(PARTITA[chiave])], ['SHOW'], ['ENDLOOP'], ['ENDSCRIPT']]);
     const r = PASSO[chiave]; if (!r || !P) return P; if (pronti[chiave]) return pronti[chiave]; const O = P.map(o => o.slice());
     for (let i = 0; i < O.length; i++) {
       if (O[i][0] !== 'LOOP' || !(+O[i][1] > 0)) continue; let j = i; while (O[j][0] !== 'ENDLOOP') j++; const c = O.slice(i + 1, j), sposta = o => /^(INC|DEC)$/.test(o[0]) && /^[xy](\.|$)/.test(o[1]) && /^\d+$/.test(o[2]), mosse = c.filter(sposta); if (!mosse.length) { i = j; continue; }
@@ -549,7 +552,9 @@
       while (c.length > 1 && c[0][0] === px && c[0][1] === py) c.shift();
       const [tx, ty] = c[0];
       if (px === tx && py === ty) { p.fr = this.base === undefined ? p.fr : this.base; return this.arrivo(); }
-      const dx = tx - px, dy = ty - py, mw = p.w >> 1; this.base = this.direzione(dx, dy); this.passo++;
+      const dx = tx - px, dy = ty - py, mw = p.w >> 1; this.base = this.direzione(dx, dy);
+      if (this.ui.strada && this.ui.strada([px + mw, py + p.h], [px + mw + Math.sign(dx) * Math.min(3, Math.abs(dx)), py + p.h + Math.sign(dy) * Math.min(3, Math.abs(dy))])) { p.fr = this.base; return; }      // sul marciapiede di Subo: con il rosso si aspetta, poi si riparte da soli
+      this.passo++;
       const lato = Math.abs(dx) > Math.abs(dy), n = p.quanti === 24 ? (lato ? (this.passo % 16) >> 1 : (this.passo % 8) >> 2) : (lato ? (this.passo % 12) >> 1 : (this.passo % 8) >> 2);
       const fuori = this.rientro && !this.libero(px + mw, py + p.h), va = (a, b) => fuori || this.libero(a, b);      // finche' e' fuori dal pavimento puo' rientrarci
       if (p.x < tx && p.x < 320 && va(Math.min(tx, p.x + 2) + mw, p.y + p.h)) p.x = Math.min(tx, p.x + 2);

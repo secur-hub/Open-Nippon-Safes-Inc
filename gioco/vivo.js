@@ -8,7 +8,11 @@ float h1(vec2 p){ p=fract(p*vec2(127.1,311.7)); p+=dot(p,p+34.23); return fract(
 float no(vec2 p){ vec2 i=floor(p),f=fract(p); f=f*f*(3.-2.*f); return mix(mix(h1(i),h1(i+vec2(1,0)),f.x),mix(h1(i+vec2(0,1)),h1(i+vec2(1,1)),f.x),f.y); }
 float fb(vec2 p){ float a=.5,s=0.; for(int i=0;i<4;i++){ s+=a*no(p); p=p*2.03+vec2(17.3,9.1); a*=.5; } return s; }`;
   const FS = `precision highp float;
-uniform sampler2D fondo,mappa,luce; uniform vec4 box,vapore,getti[4],luci[6]; uniform vec3 anelli[4],tinte[6],chiaro; uniform vec2 dim,ha,sfera; uniform float t,k,lava,pali,insegna,pista,tubi,bulbi; uniform sampler2D volta,nubi; uniform vec3 aria[4]; uniform vec2 alto; uniform vec4 semaf[4],vento[8],lampade[20],vetri[2];
+uniform sampler2D fondo,mappa,luce; uniform vec4 box,vapore,getti[4],luci[6]; uniform vec3 anelli[4],tinte[6],chiaro; uniform vec2 dim,ha,sfera; uniform float t,k,lava,pali,insegna,pista,tubi,bulbi; uniform sampler2D volta,nubi; uniform vec3 aria[4]; uniform vec2 alto; 
+#if BAR
+uniform vec4 fari[6]; uniform vec3 faric[6],lamp[6],lampi[3]; uniform vec2 pozze[6];
+#endif
+uniform vec4 semaf[4],vento[8],lampade[20],vetri[2];
 ${RUMORE}
 vec2 uvb(vec2 p){ return clamp((p-box.xy)/box.zw,.001,.999); }
 vec3 quadro(vec2 p){ return texture2D(fondo,uvb(p)).rgb; }
@@ -73,14 +77,47 @@ void main(){
     { float z=144./dx,h=(99.+22./z-p.y)*z,m=px*z,l=z*z*px/144.; float pf=abs(fract((z-v)/.14)-.5)*.14,pal=smoothstep(.013+l,.013-l*.2,pf)*min(1.,.03/(l+.012)+.12)*smoothstep(-m,m,h)*smoothstep(12.+m,12.-m,h),fas=smoothstep(8.2-m,8.2+m,h)*smoothstep(12.4+m,12.4-m,h),fil=smoothstep(4.-m,4.+m,h)*smoothstep(5.4+m,5.4-m,h); vec3 b=vec3(.90,.92,.94); b*=1.-.28*smoothstep(10.6,9.2,h)*step(8.2,h); b*=1.-.35*smoothstep(1.5*m,0.,min(abs(h-8.2),abs(h-12.4)))*fas; vec3 e=pal>max(fas,fil)?vec3(.74,.77,.81):b; c=mix(c,mix(e,foschia,clamp(z*.05,0.,.75)),max(max(pal,fas),fil)*(1.-smoothstep(12.,20.,z))*step(z,20.)); }
     o=sopra(o,vec4(c*a,a)); } }
 #endif
+#if BAR
+  /* il locale: una sala vera in tre dimensioni (occhio a (160,20), parete di fondo a y 119, pavimento fino a y 200). La palla gira e ogni specchietto manda la sua macchia di luce dove deve cadere */
+  if(dentro){ vec3 Q=quadro(p); const vec3 B=vec3(.634,-.0755,2.35); float giro=t*.13;
+    float isole=0.; for(int i=0;i<LUCI;i++){ vec2 d=(p-luci[i].xy)/luci[i].z; isole+=exp(-dot(d,d)*1.6); } float buio=.30*(1.-min(1.,isole))*smoothstep(-.1,1.,.55+.45*length((p-vec2(160.,120.))/vec2(170.,110.))); if(p.y>30.||abs(p.x-160.)>62.) o=sopra(o,vec4(vec3(.02,.0,.05)*buio,buio)); 
+    /* fari viola: si alzano e si abbassano ognuno per conto suo, oscillano appena, e nel fascio si vede il pulviscolo */
+    float nebbia=fb(p*vec2(.055,.075)+vec2(t*.10,-t*.05)); vec3 agg=vec3(0.);
+    for(int i=0;i<6;i++){ vec4 F=fari[i]; vec2 d=p-vec2(F.x,8.6); float a=dot(d,F.yz),b=abs(dot(d,vec2(F.z,-F.y)));
+      if(a>0.) agg+=faric[i]*smoothstep(1.,.1,b/(2.4+a*.24))*exp(-a/52.)*smoothstep(0.,4.,a)*(.10+.24*nebbia+Q*.55);
+      if(p.y>116.){ vec2 e=(p-pozze[i])/vec2(31.,12.); agg+=faric[i]*exp(-dot(e,e)*1.5)*smoothstep(116.,124.,p.y)*(Q*1.05+.03); } }
+    /* riflessi della palla */
+    float z=p.y>119.?280./(p.y-20.):2.83; vec3 P=vec3((p.x-160.)*z/280.,-(p.y-20.)*z/280.,z),D=P-B; float l=length(D); D/=l; float la=asin(clamp(D.y,-1.,1.)),lo=atan(D.x,D.z)-giro;
+    { float r=floor(la/.2417+.5),n=max(4.,floor(26.*cos(r*.2417)+.5)),x=lo/6.28318*n,c=floor(x+.5); float id=mod(c,n); vec2 f=vec2((x-c)*cos(r*.2417)*26./n,la/.2417-r); f+=(vec2(h1(vec2(id,r+20.)),h1(vec2(id+9.,r+31.)))-.5)*.34; float hh=h1(vec2(id+2.,r+11.)); float s=smoothstep(.235,.08,max(abs(f.x),abs(f.y))*.6+length(f)*.4)*step(.30,hh)*(.55+.45*sin(t*.9+hh*40.));
+      vec3 col=mix(vec3(1.,.96,1.),hh>.80?vec3(1.,.62,.80):hh>.60?vec3(.62,.72,1.):vec3(.84,.70,1.),.75); agg+=col*s*(Q*1.7+.075)*min(1.25,1.05/(.55+l*.75)); }
+    /* pista: si accendono le mattonelle dipinte, ognuna del suo colore, con passaggi morbidi. Il tavolo davanti resta fuori */
+    { vec2 e=(p-vec2(157.6,153.4))/vec2(44.6,20.6),m=(p-vec2(168.,182.4))/vec2(24.2,12.); if(dot(e,e)<1.&&dot(m,m)>1.){ float w=10.4+(p.y-136.)*.03,c=floor((p.x-158.)/w+.5),r=p.y<139.5?0.:p.y<147.4?1.:p.y<156.5?2.:p.y<166.1?3.:4.; float h=h1(vec2(c+20.,r+3.)),b=smoothstep(.45,.95,.5+.5*sin(t*(.75+.5*h)+h*40.)); float ma=max(Q.r,max(Q.g,Q.b)),mi=min(Q.r,min(Q.g,Q.b)); vec3 tinta=.5+.5*cos(6.283*(h*3.+t*.05+vec3(0.,.33,.67))),v=mix(Q,Q*tinta*1.5,1.-smoothstep(.1,.35,(ma-mi)/(ma+.01))); agg+=v*b*.62*smoothstep(1.,.93,dot(e,e)); o=sopra(o,vec4(vec3(0.),(1.-b)*.16)); } }
+    o.rgb+=agg;
+    /* la palla */
+    vec2 q=(p-vec2(235.6,29.))/12.35; float rr=dot(q,q); if(rr<1.){ float nz=sqrt(1.-rr); la=asin(clamp(-q.y,-1.,1.)); float r=floor(la/.2417+.5),n=max(4.,floor(26.*cos(r*.2417)+.5)); lo=atan(q.x,-nz)-giro; float x=lo/6.28318*n,c=floor(x+.5),id=mod(c,n); vec2 f=vec2(x-c,la/.2417-r);
+      float tl=r*.2417+(h1(vec2(id,r+3.))-.5)*.10,to=c/n*6.28318+giro+(h1(vec2(id+4.,r))-.5)*.10; vec3 N=vec3(sin(to)*cos(tl),sin(tl),cos(to)*cos(tl)),R=reflect(vec3(0.,0.,1.),N);
+      vec3 e=mix(vec3(.17,.12,.27),vec3(.50,.42,.72),smoothstep(-.5,.9,R.y+.35*(h1(vec2(id+1.,r+7.))-.5))); e=mix(e,vec3(.62,.34,.20),smoothstep(.35,.95,-R.x)*.45); e=mix(e,vec3(.62,.20,.24),smoothstep(.45,1.,R.x)*.35); e*=.72+.56*h1(vec2(id+6.,r+5.));
+      float sp=0.; for(int i=0;i<6;i++) sp+=pow(max(0.,dot(R,lamp[i])),46.);
+      e+=vec3(1.,.95,1.)*min(1.4,sp*1.7);
+      float bordo=min(1.,.045*13./(.25+nz)),fu=max(smoothstep(.5-.09-.05*(1.-nz),.5-.02,abs(f.x)),smoothstep(.5-.10,.5-.03,abs(f.y))); e=mix(e,vec3(.07,.05,.11),fu*.85); e*=.52+.74*smoothstep(0.,.75,nz); float A=smoothstep(1.,.955,sqrt(rr)); o=sopra(o,vec4(e*A,A)); }
+    /* lampi: uno specchietto che per un attimo guarda dritto verso di noi */
+for(int i=0;i<3;i++){ vec2 d=abs(p-lampi[i].xy); if(max(d.x,d.y)<9.) o.rgb+=vec3(1.,.97,1.)*lampi[i].z*(exp(-dot(d,d)*1.6)+.8*exp(-d.y*5.5-d.x*.75)+.8*exp(-d.x*5.5-d.y*.75)); }
+  }
+#endif
 #if LUCE
   if(dentro){ vec3 L=texture2D(luce,uvb(p)).rgb;
+#if BRUCIA
+    /* fuoco dipinto su un'insegna: le lingue salgono e tremolano solo dentro la loro sagoma. Ne' lo spostamento ne' la luce escono dalle fiamme */
+    if(L.r>.01){ float a=smoothstep(0.,.5,L.r); vec2 g=vec2(p.x*.42,p.y*.26+t*2.1),h=vec2(p.x*1.1,p.y*.62+t*3.7); vec2 w=vec2(no(g)-.5+.45*(no(h)-.5),no(g+vec2(19.,3.))-.42+.4*(no(h+vec2(5.,11.))-.5))*vec2(2.6,3.4);
+      w*=min(texture2D(luce,uvb(p+w)).r,texture2D(luce,uvb(p+w*.5)).r); vec3 q=quadro(p+w); float s=no(vec2(p.x*.34+3.,p.y*.17+t*1.7))*.65+no(vec2(p.x*.85,p.y*.45+t*3.1))*.35; q*=.70+.62*s; q+=q*vec3(.30,.16,.02)*smoothstep(.52,.8,s); o=sopra(o,vec4(q*a,a)); }
+#else
     if(L.r>.02){ float c=h1(vec2(floor(p.x/3.2),floor(p.y/22.))),fl=.6+.4*no(vec2(t*7.+c*50.,c*9.)); vec2 w=vec2((no(vec2(t*5.+c*40.,p.y*.35))-.5)*1.5,(no(vec2(t*6.+c*70.,3.))-.35)*1.5); w*=min(L.r,min(texture2D(luce,uvb(p+w)).r,texture2D(luce,uvb(p+w*.5)).r)); vec3 q=quadro(p+w); float a=smoothstep(.05,.45,L.r); q*=.82+.42*fl; o=sopra(o,vec4(q*a,a)); o.rgb+=vec3(1.,.5,.14)*L.r*.22*fl; }
-    if(L.g>.02){ if(pista>.5){ vec2 c=floor(vec2((p.x-168.)/(1.+(p.y-150.)*.012)/9.,p.y/5.)); float s=h1(c)+floor(t*1.6+h1(c+7.)*2.)*.37; vec3 q=.5+.5*cos(6.283*(s+vec3(0.,.33,.67))); float b=.55+.45*sin(t*5.+h1(c)*6.); o+=vec4(q*L.g*.42*b,0.); }
+#endif
+    if(L.g>.02){ if(pista>.5&&p.y>100.){ vec2 c=floor(vec2((p.x-168.)/(1.+(p.y-150.)*.012)/9.,p.y/5.)); float fa=t*.55+h1(c+7.)*2.,s=h1(c)+(floor(fa)+smoothstep(0.,.45,fract(fa)))*.37; vec3 q=.5+.5*cos(6.283*(s+vec3(0.,.33,.67))); float b=.62+.38*sin(t*1.7+h1(c)*6.); o+=vec4(q*L.g*.36*b,0.); }
       else if(bulbi>.5){ float f=L.b,disco=smoothstep(.47,.60,L.g),alone=L.g*L.g*(1.-disco)*1.6,T=mod(t+bulbi*5.3,17.),u,on;
         /* tre numeri che si alternano, come le insegne vere: la luce che corre, le meta' che si scambiano, tutto acceso con un battito. Il filamento si scalda in fretta e si raffredda piano */
         if(T<8.5){ u=fract(f-t*(.62+.05*bulbi)); on=1.-smoothstep(.70,.86,u)*(1.-smoothstep(.955,1.,u)); } else if(T<12.5){ u=fract(t*.8+floor(f*4.)*.5); on=smoothstep(0.,.07,u)*(1.-smoothstep(.5,.68,u)); on=max(on,.10); } else { u=T-12.5; on=u<1.8?1.-smoothstep(.0,.16,fract(u/.9))*(1.-smoothstep(.34,.42,fract(u/.9))):1.; }
-        vec2 cella=floor(p/3.); float vecchia=step(.972,h1(cella)); on*=.93+.07*no(vec2(t*7.,f*9.+h1(cella)*5.)); on*=1.-vecchia*step(.55,no(vec2(t*9.,h1(cella)*40.)))*.6;
+        on*=.95+.05*no(vec2(t*7.,floor(f*4.)*9.));      // uguale su tutto il vetro: niente spicchi
         { float A=disco*(1.-on); vec3 v=quadro(p); v=vec3(dot(v,vec3(.3,.5,.2)))*vec3(.50,.30,.15)+v*vec3(.10,.07,.05); o=sopra(o,vec4(v,1.)*A); o.rgb+=vec3(1.,.72,.34)*(disco*on*.16+alone*on*.40); } }
       else if(tubi>.5){ float s=step(.965,no(vec2(t*13.,1.)))*step(.6,no(vec2(t*.6,5.))); o=sopra(o,vec4(0.,0.,0.,L.g*s*.5)); o.rgb+=vec3(.75,1.,1.)*L.g*(.07+.03*sin(t*90.)*0.+.03*no(vec2(t*4.,2.))); }
       else { float f=fract(L.b+(insegna>.5?floor(p.x/5.2)*.25:0.)-t*(insegna>.5?.95:.23)),on=smoothstep(.0,.08,f)*smoothstep(.55,.44,f); o=sopra(o,vec4(vec3(.05,.02,.0),1.)*L.g*(1.-on)*.42); o.rgb+=vec3(1.,.78,.36)*L.g*on*.5; } } }
@@ -94,8 +131,20 @@ void main(){
       alone+=vec3(1.,.60,.20)*on*exp(-max(0.,l-1.)*2.1)*(1.-disco)*.26; }
     o.rgb+=alone; }
 #endif
+#if CHAN
+  /* le tre lampade di Honest Chan: campane sospese a 6 unita' dal muro che puntano in basso. La luce sul muro viene dalla distanza e dall'angolo (da qui gli archi), poi il banco, l'interno e l'aria attorno */
+  if(p.x<84.&&p.y>31.&&p.y<145.){ vec3 q=quadro(p),caldo=vec3(1.30,.90,.46); float I=0.,aria2=0.,bocca=0.,cuore=0.;
+    for(int i=0;i<3;i++){ vec2 c=i==0?vec2(6.8,43.5):i==1?vec2(31.1,43.4):vec2(55.2,43.6); float s=float(i)*7.3,ac=.94+.06*no(vec2(t*1.7+s,s)); if(i==2) ac*=1.-.30*step(.80,no(vec2(t*11.,3.)))*step(.62,no(vec2(t*.35,9.)));
+      vec2 d=p-c+vec2(0.,1.2); float r=sqrt(dot(d,d)+36.); I+=ac*smoothstep(.30,.74,d.y/r)*(6./r)*(15./r); vec2 e=(p-c)/vec2(5.2,1.35); bocca+=ac*smoothstep(1.15,.55,length(e)); cuore+=ac*exp(-dot(p-c+vec2(0.,.35),p-c+vec2(0.,.35))*.55);
+      float l=length((p-c)*vec2(1.,1.15)),sotto=.22+.78*smoothstep(-5.,1.5,p.y-c.y); aria2+=ac*sotto*(.24*exp(-l*.30)+.10*exp(-l*.085)); if(d.y>0.) aria2+=ac*.085*smoothstep(1.,.25,abs(d.x)/(5.2+d.y*.80))*exp(-d.y*.045); }
+    float muro=smoothstep(59.6,58.6,p.x),cartello=step(60.2,p.x)*step(p.x,71.4)*step(62.8,p.y)*step(p.y,116.4),m=max(muro,cartello*.8); m*=smoothstep(145.,128.,p.y);
+    float dentroB=step(13.4,p.x)*step(p.x,43.2)*smoothstep(91.,93.,p.y)*step(p.y,112.),banco=step(13.,p.x)*step(p.x,55.6)*smoothstep(110.,113.,p.y)*smoothstep(124.5,121.5,p.y);
+    I+=banco*(.62*exp(-pow((p.x-30.)/15.,2.))+.40*exp(-pow((p.x-53.)/9.,2.)));
+    vec3 c=q*(mix(1.,.80,smoothstep(43.,52.,p.y))+caldo*I*1.15)+vec3(.085,.040,.008)*I; c+=dentroB*vec3(1.,.55,.22)*.20*exp(-dot((p-vec2(29.,90.))/vec2(17.,13.),(p-vec2(29.,90.))/vec2(17.,13.)));
+    o=sopra(o,vec4(c*m,m)); o.rgb+=vec3(1.,.66,.28)*aria2*(p.x<59.5?1.:.55)+vec3(1.,.74,.36)*bocca*.30+vec3(1.,.93,.74)*cuore*.55; }
+#endif
 #if SEMAFORI
-  for(int i=0;i<SEMAFORI;i++){ vec4 q=semaf[i]; vec2 d=(p-q.xy)/q.z; if(abs(d.x)>2.2||d.y<-2.2||d.y>4.2) continue; float f=fract(t/19.+q.w); int acc=f<.44?2:f<.52?1:0;      // verde, giallo, rosso; le due strade si danno il turno
+  for(int i=0;i<SEMAFORI;i++){ vec4 q=semaf[i]; vec2 d=(p-q.xy)/q.z; if(abs(d.x)>2.2||d.y<-2.2||d.y>4.2) continue; int acc=int(q.w+.5);      // 2 verde, 1 giallo, 0 rosso: lo decide il traffico (traffico.js)
     for(int j=0;j<3;j++){ vec2 e=d-vec2(0.,float(j)); float l=length(e),disco=smoothstep(.44,.36,l); vec3 c=j==0?vec3(1.,.13,.06):j==1?vec3(1.,.66,.1):vec3(.1,1.,.62);
       if(j==acc){ o.rgb+=c*(disco*.42+exp(-l*l*2.2)*.34); o.rgb+=vec3(.55)*smoothstep(.22,0.,l); } else o=sopra(o,vec4(vec3(.05,.05,.06),1.)*disco*.72); } }
 #endif
@@ -110,12 +159,25 @@ void main(){
 #endif
   gl_FragColor=vec4(o.rgb,o.a);
 }`;
-  const NOMI = ['fondo', 'mappa', 'luce', 'box', 'vapore', 'getti', 'luci', 'anelli', 'tinte', 'chiaro', 'dim', 'ha', 'sfera', 't', 'k', 'lava', 'pali', 'insegna', 'pista', 'tubi', 'bulbi', 'semaf', 'vento', 'lampade', 'vetri', 'volta', 'nubi', 'aria', 'alto'];
-  function programma(gl, fs, nomi) {
-    const s = (t, q) => { const z = gl.createShader(t); gl.shaderSource(z, q); gl.compileShader(z); if (!gl.getShaderParameter(z, gl.COMPILE_STATUS)) throw new Error('vivo: ' + gl.getShaderInfoLog(z)); return z; };
-    const P = gl.createProgram(); gl.attachShader(P, s(gl.VERTEX_SHADER, 'attribute vec2 v;void main(){gl_Position=vec4(v,0.,1.);}')); gl.attachShader(P, s(gl.FRAGMENT_SHADER, fs)); gl.linkProgram(P); if (!gl.getProgramParameter(P, gl.LINK_STATUS)) throw new Error('vivo: ' + gl.getProgramInfoLog(P));
+  const NOMI = ['fondo', 'mappa', 'luce', 'box', 'vapore', 'getti', 'luci', 'anelli', 'tinte', 'chiaro', 'dim', 'ha', 'sfera', 't', 'k', 'lava', 'pali', 'insegna', 'pista', 'tubi', 'bulbi', 'semaf', 'vento', 'lampade', 'vetri', 'volta', 'nubi', 'aria', 'alto', 'fari', 'faric', 'lamp', 'lampi', 'pozze'];
+  function programma(gl, fs, nomi, piano) {
+    const s = (t, q) => { const z = gl.createShader(t); gl.shaderSource(z, q); gl.compileShader(z); return z; };
+    const P = gl.createProgram(); gl.attachShader(P, s(gl.VERTEX_SHADER, 'attribute vec2 v;void main(){gl_Position=vec4(v,0.,1.);}')); gl.attachShader(P, s(gl.FRAGMENT_SHADER, fs)); gl.linkProgram(P); const fine = () => {
+    if (!gl.getProgramParameter(P, gl.LINK_STATUS)) throw new Error('vivo: ' + gl.getProgramInfoLog(P) + gl.getAttachedShaders(P).map(z => gl.getShaderInfoLog(z) || '').join(' '));
     gl.useProgram(P); gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer()); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW); const a = gl.getAttribLocation(P, 'v'); gl.enableVertexAttribArray(a); gl.vertexAttribPointer(a, 2, gl.FLOAT, false, 0, 0);
-    const U = {}; for (const n of nomi) U[n] = gl.getUniformLocation(P, n); return { gl, U, P };
+    const U = {}; for (const n of nomi) U[n] = gl.getUniformLocation(P, n); return { gl, U, P }; };
+    if (!piano) return fine(); const E = gl.getExtension('KHR_parallel_shader_compile'); let fatto = null; return () => fatto || (E && !gl.getProgramParameter(P, E.COMPLETION_STATUS_KHR) ? null : fatto = fine());      // il gioco intanto va avanti: lo sfondo si anima appena e' pronto
+  }
+  /* il locale: dove puntano i fari in questo istante, quanto sono forti e di che viola; e i lampi sulla palla */
+  const trito = n => { const v = Math.sin(n * 127.1 + 11.7) * 43758.5453; return v - Math.floor(v); }, liscio = (x, s) => { const i = Math.floor(x), f = x - i, u = f * f * (3 - 2 * f); return trito(i + s * 57) * (1 - u) + trito(i + 1 + s * 57) * u; }, sm = (a, b, x) => { x = Math.min(1, Math.max(0, (x - a) / (b - a))); return x * x * (3 - 2 * x); };
+  function locale(gl, U, t) {
+    const F = [], C = [], P = [], L = [], B = [];
+    for (let j = 0; j < 6; j++) {
+      const l = j < 3 ? 1 : -1, x = j < 3 ? 9 + j * 18.4 : 274.4 + (j - 3) * 19, an = .80 + .10 * Math.sin(t * .21 + j * 1.9) + .05 * Math.sin(t * .37 + j * 4.1), forza = .30 + .70 * sm(.25, .75, liscio(t * .17, j + 1)), q = sm(.45, .8, liscio(t * .06, j + 9)) * .7, alt = j % 2 ? [1, .36, .72] : [.32, .5, 1];
+      F.push(x, l * Math.sin(an), Math.cos(an), forza); C.push(...[.58, .36, 1].map((v, i) => (v * (1 - q) + alt[i] * q) * forza)); P.push(x + l * (82 + j * 3) + 24 * Math.sin(t * .21 + j * 1.9), 146 + 9 * Math.sin(t * .16 + j * 2.3));
+      const s = [j < 3 ? -1.95 + j * .24 : 1 + (j - 3) * .2, .55, -.55 + .5 * Math.sin(j * 2.4)], n = Math.hypot(...s); L.push(...s.map(v => v / n)); }
+    for (let j = 0; j < 3; j++) { const T = t * .43 + j * .37, m = Math.floor(T), u = (T - m) * 2.2, s = u < 1 ? Math.pow(Math.sin(u * Math.PI), 2) : 0; B.push(235.6 + (trito(m * 3 + j) - .5) * 15, 29 + (trito(m * 5 + j + 40) - .5) * 13, s); }
+    gl.uniform4fv(U.fari, F); gl.uniform3fv(U.faric, C); gl.uniform2fv(U.pozze, P); gl.uniform3fv(U.lamp, L); gl.uniform3fv(U.lampi, B);
   }
   let W = null, X = null, rotto = false, qui = null, area = null, ultima = 0, ultimaT = -9, tex = [], pronti = false, vuota = true;
   function prepara() {
@@ -132,15 +194,15 @@ void main(){
     const S = chi && D[chi]; if (!S) { if (!vuota) { W && (W.gl.clearColor(0, 0, 0, 0), W.gl.clear(W.gl.COLOR_BUFFER_BIT)); tela.style.display = 'none'; vuota = true; qui = null; } return; }
     if (!prepara()) return; const { gl } = W; const s0 = Math.min(1, 1280 / w), a0 = Math.round(w * s0); if (qui === chi && tela.width === a0 && !vuota && t >= ultimaT && t - ultimaT < .024) return; ultimaT = t;
     if (qui !== chi) {                                    // un programma su misura: ogni scena calcola solo quello che ha, e solo dove serve
-      const n = { CIELO: S.cielo && window.NUBI ? 1 : 0, ACQUA: S.m && !S.pali ? 1 : 0, GETTI: (S.getti || []).length, PALI: S.pali ? 1 : 0, LUCE: S.l ? 1 : 0, LUCI: Math.min(6, (S.luci || []).length), VAPORE: S.vapore ? 1 : 0, SFERA: S.sfera ? 1 : 0, SEMAFORI: (S.semafori || []).length, VENTO: Math.min(8, (S.vento || []).length), FOGLIE: S.foglie ? 1 : 0, LAMPADE: Math.min(20, (S.lampade || []).length), ANELLI: Math.min(4, (S.anelli || []).length + (S.getti || []).length) }, d = Object.keys(n).map(q => '#define ' + q + ' ' + n[q] + '\n').join('');
-      try { X = W.P[d] || (W.P[d] = programma(gl, d + FS, NOMI)); } catch (e) { rotto = true; console.warn(e.message); W = null; return; }
-      const R = []; if (n.CIELO) R.push([0, 0, 320, S.cielo.y]); if (n.ACQUA || n.PALI || n.LUCE || n.VENTO || n.LAMPADE) R.push([S.b[0], S.b[1], S.b[0] + S.b[2], S.b[1] + S.b[3]]); for (const q of S.getti || []) R.push([q[0] - 12, q[1] - 4, q[0] + 12, q[2] + 8]); for (const q of S.luci || []) R.push([q[0] - q[2], q[1] - q[2], q[0] + q[2], q[1] + q[2]]); if (S.vapore) { const v = S.vapore; R.push([v[0] - v[2] * 1.2, v[1] - v[3], v[0] + v[2] * 1.2, v[1] + v[3] * .2]); } if (S.sfera) R.push([0, 0, 320, 200]); for (const q of S.semafori || []) R.push([q[0] - 2.3 * q[2], q[1] - 2.3 * q[2], q[0] + 2.3 * q[2], q[1] + 4.3 * q[2]]);
+      const n = { CIELO: S.cielo && window.NUBI ? 1 : 0, ACQUA: S.m && !S.pali ? 1 : 0, GETTI: (S.getti || []).length, PALI: S.pali ? 1 : 0, LUCE: S.l ? 1 : 0, LUCI: Math.min(6, (S.luci || []).length), VAPORE: S.vapore ? 1 : 0, SFERA: S.sfera ? 1 : 0, SEMAFORI: (S.semafori || []).length, VENTO: Math.min(8, (S.vento || []).length), FOGLIE: S.foglie ? 1 : 0, BRUCIA: S.brucia ? 1 : 0, BAR: S.bar ? 1 : 0, CHAN: S.chan ? 1 : 0, LAMPADE: Math.min(20, (S.lampade || []).length), ANELLI: Math.min(4, (S.anelli || []).length + (S.getti || []).length) }, d = Object.keys(n).map(q => '#define ' + q + ' ' + n[q] + '\n').join('');
+      try { X = (W.P[d] || (W.P[d] = programma(gl, d + FS, NOMI, true)))(); if (!X) { if (!vuota) { tela.style.display = 'none'; vuota = true; } qui = null; return; } } catch (e) { rotto = true; console.warn(e.message); W = null; return; }
+      const R = []; if (n.CIELO) R.push([0, 0, 320, S.cielo.y]); if (n.ACQUA || n.PALI || n.LUCE || n.VENTO || n.LAMPADE) R.push([S.b[0], S.b[1], S.b[0] + S.b[2], S.b[1] + S.b[3]]); for (const q of S.getti || []) R.push([q[0] - 12, q[1] - 4, q[0] + 12, q[2] + 8]); for (const q of S.luci || []) R.push([q[0] - q[2], q[1] - q[2], q[0] + q[2], q[1] + q[2]]); if (S.vapore) { const v = S.vapore; R.push([v[0] - v[2] * 1.2, v[1] - v[3], v[0] + v[2] * 1.2, v[1] + v[3] * .2]); } if (S.sfera) R.push([0, 0, 320, 200]); if (S.chan) R.push([0, 31, 84, 145]); for (const q of S.semafori || []) R.push([q[0] - 2.3 * q[2], q[1] - 2.3 * q[2], q[0] + 2.3 * q[2], q[1] + 4.3 * q[2]]);
       area = [Math.max(0, Math.min(...R.map(q => q[0]))), Math.max(0, Math.min(...R.map(q => q[1]))), Math.min(320, Math.max(...R.map(q => q[2]))), Math.min(200, Math.max(...R.map(q => q[3])))]; gl.disable(gl.SCISSOR_TEST); gl.clearColor(0, 0, 0, 0); gl.clear(gl.COLOR_BUFFER_BIT);
       qui = chi; for (const T of tex) { T.via = true; gl.deleteTexture(T); } tex = [stoffa(gl, S.q), stoffa(gl, S.m), stoffa(gl, S.st || S.l, !!S.st)]; if (n.CIELO) tex.push(stoffa(gl, S.cielo.m), stoffa(gl, window.NUBI, true)); }
     const U = X.U; gl.useProgram(X.P); if (!tex.every(T => T.ok)) { ultimaT = -9; return; } const s = Math.min(1, 1280 / w), a = Math.round(w * s), b = Math.round(h * s); if (tela.width !== a || tela.height !== b) { tela.width = a; tela.height = b; }
     gl.viewport(0, 0, a, b); tex.forEach((T, i) => { gl.activeTexture(gl.TEXTURE0 + i); gl.bindTexture(gl.TEXTURE_2D, T); }); gl.uniform1i(U.fondo, 0); gl.uniform1i(U.mappa, 1); gl.uniform1i(U.luce, 2); if (S.cielo) { gl.uniform1i(U.volta, 3); gl.uniform1i(U.nubi, 4); gl.uniform3fv(U.aria, riga(S.cielo.c, 4, 3)); const c = S.cielo.c[3]; gl.uniform2f(U.alto, S.cielo.y, c[0] > c[2] ? 1 : 0); }
     gl.uniform4fv(U.box, S.b || [0, 0, 320, 200]); gl.uniform4fv(U.vapore, S.vapore || [0, 0, 0, 0]); gl.uniform4fv(U.getti, riga(S.getti, 4, 4)); gl.uniform3fv(U.anelli, riga([...(S.anelli || []).map(q => [q[0], q[1], .7]), ...(S.getti || []).map(q => [q[0], q[2], q[3] < 0 ? .8 : 1.6])], 4, 3)); gl.uniform4fv(U.luci, riga((S.luci || []).map(q => [q[0], q[1], q[2], q[4]]), 6, 4)); gl.uniform3fv(U.tinte, riga((S.luci || []).map(q => q[3].map(c => c * q[5])), 6, 3));
-    gl.uniform3fv(U.chiaro, S.c || [1, 1, 1]); gl.uniform2f(U.dim, a, b); gl.uniform2f(U.ha, S.m ? 1 : 0, S.l ? 1 : 0); gl.uniform2fv(U.sfera, S.sfera || [0, 0]); gl.uniform1f(U.t, t % 3600); gl.uniform1f(U.k, a / 320); for (const n of ['lava', 'pali', 'insegna', 'pista', 'tubi', 'bulbi']) gl.uniform1f(U[n], S[n] || 0); gl.uniform4fv(U.semaf, riga(S.semafori, 4, 4)); gl.uniform4fv(U.vento, riga(S.vento, 8, 4)); if (S.lampade) { gl.uniform4fv(U.lampade, riga(S.lampade, 20, 4)); gl.uniform4fv(U.vetri, riga(S.vetri.map(i => S.lampade[i]), 2, 4)); }
+    gl.uniform3fv(U.chiaro, S.c || [1, 1, 1]); gl.uniform2f(U.dim, a, b); gl.uniform2f(U.ha, S.m ? 1 : 0, S.l ? 1 : 0); gl.uniform2fv(U.sfera, S.sfera || [0, 0]); gl.uniform1f(U.t, t % 3600); gl.uniform1f(U.k, a / 320); for (const n of ['lava', 'pali', 'insegna', 'pista', 'tubi', 'bulbi']) gl.uniform1f(U[n], S[n] || 0); { const l = S.semafori && window.Traffico && Traffico.luci(); gl.uniform4fv(U.semaf, riga((S.semafori || []).map((q, i) => { const f = (t / 19 + q[3]) % 1; return [q[0], q[1], q[2], l ? l[i] : f < .44 ? 2 : f < .52 ? 1 : 0]; }), 4, 4)); } gl.uniform4fv(U.vento, riga(S.vento, 8, 4)); if (S.bar) locale(gl, U, t % 3600); if (S.lampade) { gl.uniform4fv(U.lampade, riga(S.lampade, 20, 4)); gl.uniform4fv(U.vetri, riga(S.vetri.map(i => S.lampade[i]), 2, 4)); }
     { const z = a / 320, y1 = Math.ceil(area[3] * z), x0 = Math.floor(area[0] * z); gl.enable(gl.SCISSOR_TEST); gl.scissor(x0, b - y1, Math.ceil(area[2] * z) - x0, y1 - Math.floor(area[1] * z)); } gl.drawArrays(gl.TRIANGLES, 0, 3); if (vuota) { tela.style.display = ''; vuota = false; }
   }
 

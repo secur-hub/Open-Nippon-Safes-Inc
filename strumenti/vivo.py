@@ -31,8 +31,8 @@ SCENE = {
  'disk4/labo1': dict(lampade=[(188, 90, 206, 145)], luci=[(192, 72, 26, (.2, 1, .45), 3, .08)]),
  'disk3/metro': dict(tubi=1),
  # lampadine vere, una per una: dove cercarle (rett), dove no (via), solo dentro una fascia (fascia), come si contano (giro = lungo il bordo, x = da sinistra a destra)
- 'disk3/hotsushi': dict(bulbi=1, fiamme=[(209, 38, 302, 51.6)], fuoco=(150, 90), lampadine=[dict(rett=(198, 0, 320, 58), raggio=2.05, soglia=26, rosso=222, verde=170, vicine=(4.6, 4.6), via=[[(204, 19.5), (316, 19.5), (316, 50.8), (204, 50.8)], [(219, 5.5), (274, 5.5), (274, 51), (219, 51)]], ordine='giro', centro=(259, 30))],
-   luci=[(258, 27, 74, (1, .62, .28), 4, .10), (262, 62, 60, (1, .45, .15), 1, .07), (155, 36, 30, (1, .36, .12), 3, .07), (142, 22, 18, (.4, 1, .4), 3, .05)]),
+ 'disk3/hotsushi': dict(bulbi=1, chan=1, brucia=[[(212.8, 50.3), (213.5, 47.8), (219.4, 42.8), (228.5, 38.8), (231.8, 42.4), (233.8, 43.4), (236.6, 43.2), (243.5, 39.2), (253.6, 37.1), (257.4, 35.1), (264.5, 34.3), (265.9, 37.8), (268.5, 39.0), (272.7, 43.2), (280.8, 46.0), (289.7, 46.6), (292.3, 42.8), (294.6, 40.8), (297.2, 46.0), (301.2, 49.3), (303.4, 51.9), (257.6, 51.1)]], lampadine=[dict(rett=(198, 0, 320, 58), raggio=2.05, soglia=26, rosso=222, verde=170, vicine=(4.6, 4.6), via=[[(204, 19.5), (316, 19.5), (316, 50.8), (204, 50.8)], [(219, 5.5), (274, 5.5), (274, 51), (219, 51)]], ordine='giro', centro=(259, 30))],
+   luci=[(155, 36, 30, (1, .36, .12), 3, .07), (142, 22, 18, (.4, 1, .4), 3, .05)]),
  'disk3/via1': dict(bulbi=2, lampadine=[dict(rett=(0, 43, 136, 70), raggio=.95, soglia=19, vicine=(2.2, 2.5), fascia=[[(0, 46.4), (134, 46.7), (134, 67.4), (68, 67.4), (51.5, 66.8), (51, 56.2), (0, 56)]], ordine='x'),
    dict(rett=(148, 80, 218, 89), raggio=.62, soglia=16, vicine=(1.5, 1.25), fascia=[[(151, 83), (212.6, 82.4), (212.6, 86.6), (151, 86.8)]], ordine='x'), dict(rett=(210, 6, 269, 81), raggio=1.15, soglia=20, vicine=(2.6, 2.6), fascia=[[(211.5, 15.2), (267.8, 7.8), (267.8, 77), (211.5, 79.5)]], via=[[(215.8, 18.8), (263.8, 13), (263.8, 73.2), (215.8, 75.6)]], ordine='giro', centro=(240, 45))],
    luci=[(147.6, 65, 15, (1, .8, .42), 4, .10), (166.4, 65, 15, (1, .8, .42), 4, .10)]),
@@ -44,7 +44,8 @@ SCENE = {
  'disk4/parco1': dict(foglie=1, vento=[(20, 82, 30, 22), (62, 86, 26, 20), (92, 90, 26, 20), (118, 92, 24, 22), (212, 94, 26, 20), (246, 88, 28, 22), (290, 78, 34, 24)]),
  'disk4/parco2': dict(vento=ALBERI, foglie=1), 'disk4/parco3': dict(vento=ALBERI, foglie=1), 'disk4/parco4': dict(vento=ALBERI, foglie=1), 'disk4/punks': dict(foglie=1, vento=[(20+40*i, 36, 32, 38) for i in range(8)]),
  'disk4/fontana': dict(FONTANA, base='disk4/parco3'), 'disk4/fontana2': dict(FONTANA, base='disk4/parco2'),
- 'disk3/night': dict(pista=1, sfera=(236, 36), luci=[(51, 150, 26, (1, .75, .35), 1, .14), (168, 172, 26, (1, .75, .35), 1, .14)]),
+ 'disk3/night': dict(bar=1, bulbi=1, luci=[(52, 158, 36, (1, .72, .36), 3, .26), (168, 179, 36, (1, .72, .36), 3, .26), (273, 45, 34, (1, .36, .20), 3, .20), (12.4, 32, 15, (1, .86, .62), 2, .12), (28.4, 30, 15, (1, .86, .62), 2, .12)],
+   lampadine=[dict(rett=(99, 0, 224, 30), raggio=1.15, soglia=14, rosso=215, verde=165, vicine=(2.7, 2.7), via=[[(124, 0), (195, 0), (195, 25.4), (124, 25.4)]], ordine='giro', centro=(159, 14))]),
  'disk3/taxint': dict(pali=1),
 }
 # cieli: contorno (il colore toglie rami, pali e tetti) e le due altezze fra cui il cielo nuovo si perde in quello dipinto. Le nuvole passano dietro a tutto il resto
@@ -149,6 +150,10 @@ for k, S in SCENE.items():
         m = pulita(poligono(p, w, h) & regola(a, c)); d = distanza(m, 14); su = m & (d >= M[..., 0]); M[..., 0] = np.maximum(M[..., 0], d); M[su, 1] = .5+v[0]/80; M[su, 2] = .5+v[1]/80; px = a[m]
         if len(px): z = px[px.sum(1) >= np.percentile(px.sum(1), 90)].mean(0)/255; col = z if col is None else col
     for x0, y0, x1, y1 in S.get('fiamme', []): z = np.zeros((h, w), bool); z[int(y0*R):int(y1*R), int(x0*R):int(x1*R)] = 1; r0, v0 = S.get('fuoco', (225, 135)); f = z & (a[..., 0] > r0) & (a[..., 1] > v0) & (a[..., 0] > a[..., 2]*1.3); L[..., 0] = np.maximum(L[..., 0], np.array(Image.fromarray((f*255).astype('uint8')).filter(ImageFilter.MaxFilter(7)).filter(ImageFilter.GaussianBlur(3)))/255)
+    for p in S.get('brucia', []):                       # fuoco dipinto: solo il colore delle fiamme dentro il contorno, sfumato verso l'interno. Fuori resta zero esatto
+        import cv2
+        r, g, b = [a[..., i].astype(float) for i in range(3)]; f = (poligono(p, w, h) & (r > 105) & (r > b*1.45) & (r > g*1.02)).astype(np.uint8); f = cv2.morphologyEx(f, cv2.MORPH_CLOSE, np.ones((3, 3), np.uint8)); n, E, st, _ = cv2.connectedComponentsWithStats(f); f = ((st[:, 4] > 12)[E] & (E > 0)).astype(np.uint8)
+        d = cv2.distanceTransform(f, cv2.DIST_L2, 5); L[..., 0] = np.maximum(L[..., 0], np.clip(d/3, 0, 1))
     x = np.arange(w)[None]/R; y = np.arange(h)[:, None]/R
     def ciclo():
         C = H['c'][k]; i = Image.open('gioco/hd/'+C['f']).convert('RGBA'); T = []
@@ -170,12 +175,14 @@ for k, S in SCENE.items():
     if 'foglie' in S:                                   # blu = quanto si puo' muovere: 1 sulle foglie, 0 su tronchi, rami e su tutto cio' che non e' verde
         z = np.array(q).astype(float); u = q.width/320; ramo = fermi(z, u); L[..., 2] = np.array(Image.fromarray((ramo*255).astype('uint8')).resize((w, h), Image.BOX))/255
     if 'pali' in S: M[..., 0], q, O2 = strada(q, w, h)
-    tutto = (M[..., 0] > .01) | (L[..., 0] > .01) | (L[..., 1] > .01); O = O2 if 'pali' in S else {}; O.update({n: S[n] for n in ('anelli', 'getti', 'vapore', 'luci', 'lava', 'pista', 'sfera', 'pali', 'tubi', 'insegna', 'bulbi', 'semafori', 'vento', 'foglie') if n in S})
+    tutto = (M[..., 0] > .01) | (L[..., 0] > .01) | (L[..., 1] > .01); O = O2 if 'pali' in S else {}; O.update({n: S[n] for n in ('anelli', 'getti', 'vapore', 'luci', 'lava', 'pista', 'sfera', 'pali', 'tubi', 'insegna', 'bulbi', 'brucia', 'bar', 'chan', 'semafori', 'vento', 'foglie') if n in S})
     if 'lampade_vere' in S: V = S['lampade_vere']; O['lampade'] = [[round(v, 2) for v in b] for b in V['l']]; O['vetri'] = [V['accesa'], V['spenta']]; tutto |= (x > min(b[0] for b in V['l'])-6) & (x < max(b[0] for b in V['l'])+6) & (y > min(b[1] for b in V['l'])-6) & (y < max(b[1] for b in V['l'])+6)
     for vx, vy, rx, ry in S.get('vento', []): tutto |= np.hypot((x-vx)/rx, (y-vy)/ry) < 1
+    if 'bar' in S: tutto[:] = True
+    if 'chan' in S: tutto |= (x < 84) & (y > 30) & (y < 146)      # la facciata del negozio, illuminata dalle sue tre lampade
     if tutto.any():
         yy, xx = np.where(tutto); X0, Y0, X1, Y1 = max(0, xx.min()//R-3), max(0, yy.min()//R-3), min(320, xx.max()//R+4), min(200, yy.max()//R+4); s = q.width/320; O['b'] = [int(v) for v in (X0, Y0, X1-X0, Y1-Y0)]; t = (X0*R, Y0*R, X1*R, Y1*R)
-        if (M[..., 0] > .01).any() or (L[..., 0] > .01).any() or 'vento' in S or lam: O['q'] = uri(q.crop([round(v*s) for v in (X0, Y0, X1, Y1)]), 'WEBP', quality=76 if 'vento' in S and 'bulbi' not in S else 86, method=6)
+        if (M[..., 0] > .01).any() or (L[..., 0] > .01).any() or 'vento' in S or 'bar' in S or lam: O['q'] = uri(q.crop([round(v*s) for v in (X0, Y0, X1, Y1)]), 'WEBP', quality=80 if 'bar' in S else 76 if 'vento' in S and 'bulbi' not in S else 86, method=6)
         z2 = 4 if 'pali' in S or lam else 2; f = lambda z: Image.fromarray((z.clip(0, 1)*255).round().astype('uint8')).crop(t).resize(((X1-X0)*z2, (Y1-Y0)*z2), Image.BOX)
         if (M[..., 0] > .01).any(): O['m'] = uri(f(M), 'PNG', optimize=True)
         if (L > .01).any() or 'foglie' in S: O['l'] = uri(f(L), 'PNG', optimize=True)

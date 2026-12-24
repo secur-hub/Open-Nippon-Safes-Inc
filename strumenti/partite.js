@@ -1,0 +1,6 @@
+/* Partite di pacinko gia' giocate dalla fisica di gioco/palline.js: node strumenti/partite.js [quante] [secondi]  ->  gioco/hd/partite.js
+   Cosi' nel gioco il lancio parte subito e finisce come deve (vinto o perso) senza cercarlo al momento. 120 posizioni al secondo, in decimi di unita' */
+const fs = require('fs'), vm = require('vm'); globalThis.window = globalThis; vm.runInThisContext(fs.readFileSync('gioco/palline.js', 'utf8'));
+const N = +process.argv[2] || 7, D = +process.argv[3] || 4.6, fuori = { vince: [], perde: [] }, t0 = Date.now();
+for (const [k, v] of [['vince', true], ['perde', false]]) for (let i = 0; i < N && Date.now() - t0 < 50000; i++) { const p = Palline.partita(v, D + (i % 3 - 1) * .35); if (!p || Math.abs(p.T - D) > 1.1) { i--; continue; } const P = []; for (let j = 0; j < p.P.length / 2; j += 2) P.push(Math.round(p.P[2 * j] * 10), Math.round(p.P[2 * j + 1] * 10)); fuori[k].push({ T: +p.T.toFixed(3), P, C: p.C.map(([t, c, x, q]) => [+t.toFixed(3), Math.round(c), Math.round(x), q ? q.slice(0, 3) : 0]) }); }
+fs.writeFileSync('gioco/hd/partite.js', '/* generato da strumenti/partite.js */\nwindow.PARTITE=' + JSON.stringify(fuori) + ';\n'); console.log(fuori.vince.length, 'vinte', fuori.perde.length, 'perse', (Date.now() - t0) + ' ms', fs.statSync('gioco/hd/partite.js').size);
