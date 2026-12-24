@@ -85,12 +85,13 @@ button{font:inherit;color:inherit;cursor:pointer}
 .sotto #tasti{grid-auto-flow:column}
 
 /* finestre: salva, carica, conferme */
-#finestra{position:fixed;inset:0;z-index:60;background:#120d17c8;display:grid;place-items:center;padding:16px;font-size:clamp(16px,1.35vw,20px)}
+#finestra{position:fixed;inset:0;z-index:60;background:#120d17c8;display:grid;place-items:center;padding:max(16px,env(safe-area-inset-top)) max(16px,env(safe-area-inset-right)) max(16px,env(safe-area-inset-bottom)) max(16px,env(safe-area-inset-left));font-size:clamp(16px,1.35vw,20px)}
 #finestra .foglio{scrollbar-width:thin;width:min(100%,34em);max-height:100%;overflow:auto;background:var(--carta);color:var(--ink);border:3px solid var(--ink);border-radius:16px;padding:1em 1.2em 1.1em;line-height:1.38;font-weight:600}
 #finestra h3{margin:0 0 .3em;font:italic 1.6em/1.05 Impact,"Arial Narrow",sans-serif;color:var(--rosso);letter-spacing:.02em}#finestra p{margin:.3em 0 .8em;text-wrap:pretty}
 #finestra .elenco{display:grid;grid-template-columns:repeat(auto-fit,minmax(14em,1fr));gap:.5em}#finestra .foglio:has(.racconto){width:min(100%,46em)}#finestra .elenco.racconto{display:block}.racconto .veduta{display:block;width:100%;border-radius:.6em;border:2px solid var(--ink);margin:.2em 0 .7em}.racconto .tipo{display:grid;grid-template-columns:5.6em 1fr;gap:.9em;align-items:center;margin:0 0 .75em}.racconto .tipo canvas{width:100%;border:2px solid var(--ink);border-radius:.5em;background:#cfa66a}.racconto .tipo b{display:block;color:var(--rosso);font-size:1.1em}.racconto h4{margin:.9em 0 .2em;font:italic 1.25em/1.1 Impact,"Arial Narrow",sans-serif;color:var(--rosso)}
 #finestra .elenco:not(:empty){margin-bottom:.9em}
 #finestra .bottoni{display:flex;flex-wrap:wrap;gap:.5em}#finestra button{border:2px solid var(--ink);border-radius:.55em;padding:.4em .9em;font-weight:700;background:none}#finestra button.si{background:var(--verde);color:var(--carta)}
+#finestra .chiudi{position:sticky;top:0;float:right;z-index:2;width:44px;height:44px;min-height:0;margin:-.35em -.5em .2em .6em;padding:0;border-radius:50%;background:var(--carta);font:700 28px/1 Arial,sans-serif;display:grid;place-items:center}
 #finestra .posto{display:grid;text-align:left;font-weight:600;padding:.5em .8em}#finestra .posto b{color:var(--rosso);font-size:.85em}#finestra .posto small{font-size:.82em;min-height:1.2em}
 #finestra button:hover,#finestra button:focus-visible{background:var(--oro);color:var(--ink);outline:none}
 @media (min-aspect-ratio:18/10){#menu .logo{mask-image:linear-gradient(90deg,#0000,#000 7%,#000 97%,#0000)}}

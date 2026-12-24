@@ -309,6 +309,7 @@ def audio(codici, regia, stato):
 # ---------- indici ----------
 def indici(codici, regia, stato, fatte):
     J = lambda d: json.dumps(d, ensure_ascii=False, separators=(',', ':')); testa = '// generato da strumenti/voci.py: non modificare a mano\n'; p = leggi_json(VOCI+'/posti.json')
+    p['posti'] = {k.replace('donnait/casadough|dough|-#2|', 'donnait/casadough|dough|donna13|'): c for k, c in p['posti'].items()}      # il nodo senza nome del 1992 ora si chiama donna13 (prepara_dati.py)
     K = [c for c in codici if c in fatte and stato.get(c, {}).get('ogg') == stato[c]['mp3'] and os.path.exists(f'{USCITA}/it/{c}.ogg')]
     scrivi(USCITA+'/posti.js', testa+'(window.VOCI=window.VOCI||{}).posti='+J(p['posti']).replace('","', '",\n"')+';\nVOCI.varianti='+J(p['varianti'])+';\n')
     scrivi(USCITA+'/it.js', testa+'(window.VOCI=window.VOCI||{}).it={\n'+',\n'.join(f'{J(c)}:[{stato[c]["a"]-stato[c]["da"]:.2f},"{fatte[c]["bocca"]}"]' for c in K)+'};\n')

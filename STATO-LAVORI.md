@@ -87,6 +87,7 @@ JavaScript senza dipendenze e senza passaggi di costruzione: si apre `gioco/inde
 - **Voci e labbra:** vedi sotto.
 - **Telefono:** vedi sotto.
 - **Sito di prova** collegato a questo deposito.
+- **Suono su iPhone:** vedi sotto. **Finestre:** tutte hanno una X in alto a destra che resta visibile scorrendo; "Come si gioca" si apre dall'inizio (prima il fuoco andava su "Ho capito", in fondo).
 
 ## Voci
 
@@ -103,7 +104,7 @@ JavaScript senza dipendenze e senza passaggi di costruzione: si apre `gioco/inde
 ### Dubbi da riascoltare
 - "Doug" suona "Dag" quasi sempre: per ora lasciato così.
 - Una battuta di Kos ("NO! MIA!") contiene tre grida.
-- Nei dati originali di `donnait/casadough` l'ultima risposta di Donna porta a un nodo inesistente (`donna13`): una frase di Doug non compare mai. Non corretto.
+- Corretto: in `donnait/casadough` l'ultima risposta di Donna portava a `donna13`, ma nei dati del 1992 quel nodo era senza nome e la risposta di Doug («un evasione? umhh...») non si sentiva. Ora il nodo ha il suo nome in `dati.js` e `posti.js`; `prepara_dati.py` e `voci.py` lo rimettono a ogni rigenerazione. Testo e voce sono quelli di prima.
 
 ## Labbra
 
@@ -141,6 +142,17 @@ Tutto in fondo a `schermo.js` ("misure della finestra e telecamera") e nelle ult
 - Gesti: tocco = agisci, due tocchi = svelto, tieni premuto = esamina, scorri = sposta la vista (o leggi i nomi, se la scena è intera).
 - Computer e tavolette in orizzontale: come prima, borsa a destra.
 
+## Suono su iPhone
+
+In `schermo.js`, sezione "suoni" (vale quando il gioco arriva dal sito; aprendo dal disco restano i lettori normali).
+
+- Safari lascia partire da solo un lettore solo se è già stato avviato con un tocco. Perciò `lettori` ne tiene 12, avviati in silenzio al primo tocco (`sblocca`) e poi riusati cambiando file (`prendiLettore`, `rendiLettore`). Non creare `new Audio()` sparsi.
+- `riprova` fa ripartire a ogni tocco e a ogni ritorno ciò che dovrebbe suonare ed è fermo. Un file non arrivato si richiede di nuovo.
+- Uscendo dal gioco (altra scheda, notifica, chiamata) sul telefono va tutto in pausa (`esci`); al ritorno riparte (`rientra`). Se il mescolatore si dice attivo ma il suo orologio è fermo, `rifaiAudio` lo ricostruisce.
+- `navigator.audioSession` = `playback`: il gioco si sente anche con la levetta del silenzioso, e ferma la musica di altre app.
+- I file sono Ogg: Safari li legge da iOS 18.4 in poi.
+- Provato solo simulando le regole di iPhone in Chromium: **da confermare su un iPhone vero.**
+
 ## Prove
 
 Serve Node.js. Dalla cartella principale:
@@ -168,7 +180,7 @@ Da guardare a mano dopo ogni modifica allo schermo: 390 × 664 e 844 × 340 con 
 
 1. Riascoltare i dubbi sulle voci.
 2. Voci in inglese, francese e tedesco (facoltativo: circa 1.100 battute per lingua).
-3. Prova su telefoni veri, soprattutto iPhone: sincronia, fluidità, cassetto della borsa.
+3. Prova su telefoni veri, soprattutto iPhone: musica ed effetti, ritorno da un'altra app, sincronia, fluidità, cassetto della borsa.
 4. Dominio definitivo.
 5. Idee non decise: controller, versione a schermo intero installabile.
 

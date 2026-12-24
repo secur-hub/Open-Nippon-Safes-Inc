@@ -102,6 +102,8 @@ for r in loc:
     for a,b in(('comment','com'),('endcomment','fine')):
         if r.get(a): s[b]=r[a]
     stanze[p]=s
+# nell'originale l'ultima risposta di Doug a Donna e' senza nome, e chi la cerca (donna13) non la trova: qui lo riceve
+q=next(z for z in stanze['donnait/casadough']['z'] if z['n']=='dough')['dg'][-1]; assert q['n']=='' and q['t'].startswith('un evasione?'); q['n']='donna13'
 progr={x['file'].lower()[:-7]:{'v':{k.lower():[int(q) for q in v] for k,v in x['vars'].items()},'o':[[str(t).lower() if n else t.upper() for n,t in enumerate(o)] for o in x['ops']]} for x in prog}
 suoni={}
 for e in aud['effetti']:

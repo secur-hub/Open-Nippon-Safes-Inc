@@ -187,4 +187,9 @@ prova('"Dai" solo con le persone, "Usa" con le cose', () => {
   const A = require('../aiuti.js'); const m = stanzaDi('dough', 'via1'), z = m.zone.find(q => q.n === 'giornalaio'); m.ui.muto = () => {};
   assert(A.persona(m, 'x', z.x + z.w / 2, z.y + z.h / 2)); assert(!A.persona(m, 'x', 319, 1)); const k = stanzaDi('dough', 'metro'); assert(!A.persona(k, 'KINZA', 137, 121));
 });
+prova('Donna a casa di Doug: alla preghiera finale lui risponde, poi il dialogo si chiude', () => {
+  const m = stanzaDi('donna', 'casadough'), z = m.cerca('dough'); let visti = []; m.dialogo(z, () => {}); const q = m.modale;
+  for (let n = 0; m.modale === q && n < 60; n++) { if (!visti.includes(q.domanda.n)) visti.push(q.domanda.n); if (q.fase === 'risposte') m.scegli(0); else m.avanti(); }
+  assert.deepEqual(visti.slice(-2), ['donna12', 'donna13']); assert(it(z.dg[z.dg.length - 1].t).startsWith('un evasione?')); assert(m.modale !== q);
+});
 console.log(ok, 'prove riuscite');

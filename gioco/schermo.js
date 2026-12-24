@@ -506,8 +506,37 @@
   /* dal sito (http) i suoni passano dal mescolatore del browser: volumi che valgono anche su iPhone, posizione da sinistra a destra, eco del luogo e colpi precisi.
      Aprendo il gioco dal disco quella strada resta muta, quindi si usano i lettori normali */
   const CX = dalSito && (window.AudioContext || window.webkitAudioContext); let cx = null, uscita = null, stanzaEco = null, ecoDi = '';
-  function sveglia() { if (!CX) return; if (!cx) { try { cx = new CX({ latencyHint: 'interactive' }); } catch (e) { return; } uscita = cx.createDynamicsCompressor(); uscita.threshold.value = -10; uscita.ratio.value = 4; uscita.connect(cx.destination); stanzaEco = cx.createConvolver(); stanzaEco.connect(uscita); } if (cx.state !== 'running') cx.resume().catch(() => {}); }
-  for (const q of ['pointerdown', 'pointerup', 'keydown', 'touchend']) document.addEventListener(q, sveglia, true);
+  function sveglia() { if (!CX) return; if (!cx) { try { cx = new CX({ latencyHint: 'interactive' }); } catch (e) { return; } uscita = cx.createDynamicsCompressor(); uscita.threshold.value = -10; uscita.ratio.value = 4; uscita.connect(cx.destination); stanzaEco = cx.createConvolver(); stanzaEco.connect(uscita); const mio = cx; cx.onstatechange = () => { if (cx === mio && cx.state === 'running') { guasti.clear(); riprova(); } }; for (const n of ['tocco', 'niente', 'preso', 'moneta', 'carta']) prepara('nuovo_' + n + '.wav'); } if (cx.state !== 'running') cx.resume().catch(() => {}); }
+  for (const q of ['pointerdown', 'pointerup', 'keydown', 'touchend', 'click']) document.addEventListener(q, () => { sveglia(); if (q !== 'pointerdown') { sblocca(); riprova(); if (tornato) controlla(); } }, true);
+  /* iPhone: con la levetta del silenzioso il mescolatore tacerebbe e i lettori normali no; cosi' il gioco si sente sempre, come un video */
+  try { if (navigator.audioSession) navigator.audioSession.type = 'playback'; } catch (e) { /* non si puo' scegliere */ }
+  /* iPhone fa partire da solo soltanto un lettore gia' avviato con un tocco. Percio' musiche, ambienti ed effetti usano sempre gli stessi lettori: il primo tocco li avvia in silenzio, poi si cambia solo il file.
+     Ognuno resta collegato al mescolatore una volta per tutte */
+  const LETTORI = 12, lettori = [], SILENZIO = 'data:audio/wav;base64,UklGRkQAAABXQVZFZm10IBAAAAABAAEAQB8AAIA+AAACABAAZGF0YSAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA';
+  function lettoreNuovo() { const a = new Audio(); a.src = SILENZIO; collega(a); if (a._g) lettori.push(a); return a; }
+  function sblocca() { if (!cx) return; while (lettori.length < LETTORI) if (!lettoreNuovo()._g) return; for (const a of lettori) if (!a._pronto && !a._T && !a._prova) { a._prova = true; const p = a.play(); if (p) p.then(() => { a._pronto = true; }, () => {}).then(() => { a._prova = false; }); } }
+  const prendiLettore = () => cx && (lettori.find(a => !a._T && a._pronto) || lettori.find(a => !a._T)) || lettoreNuovo();
+  function rendiLettore(a) { a._T = null; a.onended = a.onerror = null; a.pause(); if (a._g) { a._g.gain.value = 0; a.loop = false; a.src = SILENZIO; } else a.src = ''; }
+  /* cio' che dovrebbe suonare ed e' fermo (tocco mancante, telefonata, altra app) riparte; un effetto breve ormai passato si lascia perdere */
+  function riprova() {
+    if (document.hidden) return; if (onAir && onAir.a.paused) onAir.a.play().catch(() => {});
+    for (const T of [...vive]) for (const a of T.el.slice()) if (a.paused && !a.ended && !a.error && !T.fermo) { if (T.lungo || performance.now() - T.nato < 800) a.play().then(() => { a._pronto = true; }, () => {}); else spegni(T); }
+  }
+  /* telefono: uscendo (altra scheda, notifica, chiamata) si mette tutto in pausa; al ritorno riparte, da solo se il telefono lo permette, altrimenti al primo tocco.
+     Safari a volte dice che il mescolatore e' attivo ma il suo orologio e' fermo: allora si rifa' da capo */
+  let tornato = false, controllo = 0;
+  function esci() { if (!cx || !(navigator.maxTouchPoints > 0)) return; tornato = true; clearTimeout(controllo); controllo = 0; for (const T of vive) for (const a of T.el) a.pause(); if (onAir) onAir.a.pause(); cx.suspend().catch(() => {}); }
+  function rientra() { if (document.hidden || !cx) return; sveglia(); riprova(); if (tornato) controlla(); }
+  function controlla() {
+    if (controllo) return; const c = cx; let da = 0; controllo = setTimeout(() => { da = c.currentTime; controllo = setTimeout(() => { controllo = 0; if (document.hidden || c !== cx) return;
+      if (c.state === 'running' && c.currentTime > da) { tornato = false; riprova(); } else if (c.state === 'running' || navigator.userActivation && navigator.userActivation.isActive) rifaiAudio(); }, 350); }, 350);      // ne' fermo ne' attivo: si aspetta un tocco
+  }
+  function rifaiAudio() {
+    const vecchio = cx, sec = ecoDi, lunghi = [...vive].filter(T => T.lungo && !T.fermo); Voce.zitta(); modaleVista = undefined; spegniRadio();
+    for (const T of [...vive]) if (lunghi.includes(T)) { T.vita++; for (const a of T.el.concat(T.pronti)) if (a._T === T) rendiLettore(a); T.el = []; T.pronti = []; } else spegni(T);
+    lettori.length = 0; cx = null; ecoDi = ''; vecchio.close().catch(() => {}); sveglia(); if (!cx) return; if (sec) eco(sec); sblocca(); for (const T of lunghi) T.riparti();
+  }
+  document.addEventListener('visibilitychange', () => { if (document.hidden) esci(); else rientra(); }); window.addEventListener('pagehide', esci); window.addEventListener('pageshow', rientra); window.addEventListener('focus', rientra);
   function metti(a, v) { if (a._g) a._g.gain.value = v; else a.volume = Math.min(1, v); }
   function collega(a) { if (!cx) return; try { a._g = cx.createGain(); a._g.gain.value = 0; cx.createMediaElementSource(a).connect(a._g).connect(uscita); a.volume = 1; } catch (e) { a._g = null; } }
   function eco(sec) { if (!cx || ecoDi === sec) return; ecoDi = sec; const n = Math.max(1, Math.round(cx.sampleRate * sec)), b = cx.createBuffer(2, n, cx.sampleRate); for (let c = 0; c < 2; c++) { const d = b.getChannelData(c); let y = 0; for (let i = 0; i < n; i++) { const u = i / n; y += ((Math.random() * 2 - 1) - y) * (.62 - .45 * u); d[i] = i < n * .004 ? 0 : y * Math.pow(1 - u, 2.6); } } stanzaEco.buffer = b; }
@@ -515,7 +544,7 @@
   const colpi = {}, inCoda = []; let codaViva = false;
   /* aprendo il gioco dal disco i colpi si caricano in fila, e mentre una voce sta per partire la fila aspetta */
   function unoAllaVolta() { codaViva = true; if (Voce.attende) { setTimeout(unoAllaVolta, 120); return; } const a = inCoda.shift(); if (!a) { codaViva = false; return; } if (a.readyState > 2 || !a.paused) { unoAllaVolta(); return; } let fatto = false; const poi = () => { if (fatto) return; fatto = true; setTimeout(unoAllaVolta, 15); }; a.addEventListener('canplaythrough', poi, { once: true }); a.addEventListener('error', poi, { once: true }); setTimeout(poi, 1500); a.preload = 'auto'; a.load(); }
-  function prepara(f) { if (colpi[f]) return colpi[f]; const c = colpi[f] = { b: null, l: [] }; if (cx) fetch('audio/' + f).then(r => r.ok ? r.arrayBuffer() : Promise.reject()).then(b => new Promise((si, no) => cx.decodeAudioData(b, si, no))).then(b => { c.b = b; }).catch(() => {}); else if (!CX) for (let i = 0; i < 2; i++) { const a = new Audio(); a.preload = 'none'; a.src = 'audio/' + f; c.l.push(a); inCoda.push(a); if (!codaViva) unoAllaVolta(); } else delete colpi[f]; return c; }
+  function prepara(f) { if (colpi[f]) return colpi[f]; const c = colpi[f] = { b: null, l: [] }; if (cx) fetch('audio/' + f).then(r => r.ok ? r.arrayBuffer() : Promise.reject()).then(b => new Promise((si, no) => cx.decodeAudioData(b, si, no))).then(b => { c.b = b; }).catch(() => { delete colpi[f]; }); else if (!CX) for (let i = 0; i < 2; i++) { const a = new Audio(); a.preload = 'none'; a.src = 'audio/' + f; c.l.push(a); inCoda.push(a); if (!codaViva) unoAllaVolta(); } else delete colpi[f]; return c; }
   function colpo(f, vol, o) {                              // o: ritmo, lato (-1 sinistra, 1 destra), verso (lato d'arrivo), eco (quanta)
     o = o || {}; if (!(imp.volume > 0)) return null; const c = prepara(f), v = vol * imp.volume * bassa; if (c.b && cx && cx.state === 'running') {
       const s = cx.createBufferSource(), g = cx.createGain(); s.buffer = c.b; s.playbackRate.value = o.ritmo || 1; g.gain.value = v; let u = g; s.connect(g); if (cx.createStereoPanner && o.lato !== undefined) { const p = cx.createStereoPanner(); p.pan.value = o.lato; if (o.verso !== undefined) { const t = cx.currentTime, d = c.b.duration / (o.ritmo || 1); p.pan.setValueAtTime(o.lato, t); if (o.centro) { const q = o.centro / (o.ritmo || 1); p.pan.linearRampToValueAtTime(0, t + q); p.pan.linearRampToValueAtTime(o.verso, t + 2 * q); } else p.pan.linearRampToValueAtTime(o.verso, t + d); } g.connect(p); u = p; } u.connect(uscita); if (o.eco && stanzaEco.buffer) { const e = cx.createGain(); e.gain.value = o.eco; u.connect(e).connect(stanzaEco); }
@@ -528,21 +557,25 @@
   const tra = (a, b) => a + Math.random() * (b - a);
   /* una traccia: suono singolo, oppure giro senza stacchi (o.giro = secondi: il file ha una coda che si sovrappone all'inizio del giro dopo), con entrata e uscita sfumate */
   function audio(f, vol, o) {
-    o = o || {}; const T = { f, _v: vol, livello: o.entra ? 0 : 1, meta: 1, passo: o.entra ? 1 / o.entra : 0, el: [], fermo: false };
-    const crea = () => { const a = new Audio('audio/' + f); a.loop = !!o.loop && !o.giro; collega(a); metti(a, regola(T)); if (o.ritmo) { a.preservesPitch = false; a.playbackRate = Math.min(8, Math.max(.1, o.ritmo)); } a.addEventListener('ended', () => { T.el = T.el.filter(x => x !== a); if (!T.el.length) vive.delete(T); }); return a; };
-    const parti = a => { if (T.fermo) return; T.el.push(a); metti(a, regola(T)); a.play().catch(() => {}); if (!o.giro) return; const dopo = crea(); let fatto = false; const via = () => { if (!fatto) { fatto = true; parti(dopo); } };
-      const guarda = () => { if (fatto || T.fermo) return; if (a.ended) return via(); if (a.error) return; const manca = (o.giro - a.currentTime) / a.playbackRate; if (manca < .012) return via(); setTimeout(guarda, a.paused ? 400 : manca > 1 ? Math.min(1500, manca * 500) : Math.max(4, manca * 600)); }; guarda(); };
-    vive.add(T); parti(crea()); if (o.entra) anima(); return T;
+    o = o || {}; const T = { f, _v: vol, livello: o.entra ? 0 : 1, meta: 1, passo: o.entra ? 1 / o.entra : 0, el: [], fermo: false, lungo: !!(o.loop || o.giro), nato: performance.now(), pronti: [], vita: 0 };
+    const via = a => { T.el = T.el.filter(x => x !== a); if (!T.el.length) vive.delete(T); if (a._T === T) rendiLettore(a); };
+    const crea = () => { const a = prendiLettore(); let guai = 0; a._T = T; T.pronti.push(a);
+      const carica = () => { a.src = 'audio/' + f; a.loop = !!o.loop && !o.giro; a.preservesPitch = !o.ritmo; if (o.ritmo) a.playbackRate = Math.min(8, Math.max(.1, o.ritmo)); metti(a, regola(T)); };
+      a.onended = () => via(a); a.onerror = () => { if (a._T !== T) return; if (++guai > 3 || !T.lungo && guai > 1) { a._rotto = true; via(a); return; } setTimeout(() => { if (a._T !== T || T.fermo) return; carica(); if (T.el.includes(a)) a.play().catch(() => {}); }, 500 * guai); };      // la rete puo' mancare un momento
+      a._rotto = false; carica(); return a; };
+    const parti = a => { if (T.fermo) return; const vita = T.vita; vive.add(T); T.pronti = T.pronti.filter(x => x !== a); T.el.push(a); metti(a, regola(T)); a.play().catch(() => {}); if (!o.giro) return; const dopo = crea(); let fatto = false; const cambio = () => { if (!fatto) { fatto = true; parti(dopo); } };
+      const guarda = () => { if (fatto || T.fermo || T.vita !== vita) return; if (a._T !== T || a.ended) return cambio(); if (a.error) { setTimeout(guarda, 300); return; } const manca = (o.giro - a.currentTime) / a.playbackRate; if (manca < .012) return cambio(); setTimeout(guarda, a.paused ? 400 : manca > 1 ? Math.min(1500, manca * 500) : Math.max(4, manca * 600)); }; guarda(); };
+    T.riparti = () => parti(crea()); T.riparti(); if (o.entra) anima(); return T;
   }
   const regola = T => Math.max(0, Math.min(1, T._v * T.livello * (T.piano || 1) * (T.onda || 1) * imp.volume * bassa));
   function anima() { if (sfumatura) return; let prima = performance.now(); sfumatura = setInterval(() => { const ora = performance.now(), dt = Math.min(200, ora - prima); prima = ora; let resta = false; { const p = Voce.chi ? .5 : 1; if (bassa !== p) { bassa = Math.abs(p - bassa) < .01 ? p : bassa + (p - bassa) * Math.min(1, dt / (p < bassa ? 160 : 500)); resta = true; } } const voglio = musica && !musica.fermo ? .42 : 1;
     for (const T of vive) { if (T.livello !== T.meta) { T.livello = T.meta > T.livello ? Math.min(T.meta, T.livello + dt * T.passo) : Math.max(T.meta, T.livello - dt * T.passo); resta = true; } const p = T.amb ? voglio : T.piano || 1; if ((T.piano || 1) !== p) { const q = T.piano || 1; T.piano = Math.abs(p - q) < .02 ? p : q + (p - q) * Math.min(1, dt / 500); resta = true; } for (const a of T.el) metti(a, regola(T)); if (T.meta === 0 && T.livello === 0) spegni(T); }
     if (!resta) { clearInterval(sfumatura); sfumatura = 0; } }, 40); }
-  function spegni(T) { T.fermo = true; vive.delete(T); for (const a of T.el) { a.pause(); a.src = ''; } T.el = []; }
+  function spegni(T) { T.fermo = true; vive.delete(T); for (const a of T.el.concat(T.pronti)) if (a._T === T) rendiLettore(a); T.el = []; T.pronti = []; }
   /* motore che passa (da un lato all'altro come il mezzo) e clacson di chi trova qualcuno in mezzo alla strada */
   function suonaTraffico(che, q, c) { const f = variante(che === 'passa' ? 'ev_autolontana' : 'ev_clacson'), da = (c.s ? -1 : 1) * c.d; if (f) colpo(f, che === 'passa' ? .15 : .13, { ritmo: (q.n === 'camioncino' ? .80 : q.n === 'furgoncino' ? .92 : 1.04) * tra(.95, 1.05), lato: che === 'passa' ? -.7 * da : 0, verso: che === 'passa' ? .7 * da : undefined }); }
   const suonaPalline = (n, v, o) => colpo(n + '.ogg', v, o);
-  function breve(n, v) { if (imp.volume > 0) audio('nuovo_' + n + '.wav', v === undefined ? .6 : v); }
+  function breve(n, v) { if (!(imp.volume > 0)) return; const f = 'nuovo_' + n + '.wav'; v = v === undefined ? .6 : v; if (!cx || !colpo(f, v)) audio(f, v); }
   function zitto(T, ms) { if (!T || T.fermo) return; if (!ms) return spegni(T); T.meta = 0; T.passo = 1 / ms; anima(); }
   /* la radio di casa di Doug: prima il fruscio della sintonia, poi la canzone, sentita da un altoparlante piccolo. Con la tenda tirata arriva ovattata */
   let onAir = null; const RADIO = N.radio || { f: 'rifatta_jazzsushi.ogg', vol: .9 };
@@ -863,8 +896,8 @@
   const finestra = () => document.getElementById('finestra'); function chiudiFinestra() { const e = finestra(); if (e) e.remove(); }
   /* una finestra con titolo, testo e pulsanti [scritta, funzione, principale] */
   function apriFinestra(titolo, testo, bottoni) {
-    chiudiFinestra(); chiudiAiuto(); lascia(); chiudiScelte(); const v = el('div', '', document.body); v.id = 'finestra'; const f = el('div', 'foglio', v); f.setAttribute('role', 'dialog'); f.setAttribute('aria-label', titolo); el('h3', '', f).textContent = titolo; if (testo) el('p', '', f).textContent = testo; const L = el('div', 'elenco', f), r = el('div', 'bottoni', f); let primo = null;
-    for (const [t, fa, si] of bottoni) { const b = el('button', si ? 'si' : '', r); b.textContent = t; b.onclick = () => { chiudiFinestra(); if (fa) fa(); }; if (si && !primo) primo = b; } (primo || r.lastChild).focus({ focusVisible: false }); breve('tocco', .4); return L;
+    chiudiFinestra(); chiudiAiuto(); lascia(); chiudiScelte(); const v = el('div', '', document.body); v.id = 'finestra'; const f = el('div', 'foglio', v); f.setAttribute('role', 'dialog'); f.setAttribute('aria-label', titolo); const x = el('button', 'chiudi', f); x.textContent = '×'; x.title = tr('Chiudi'); x.setAttribute('aria-label', tr('Chiudi')); x.onclick = chiudiFinestra; el('h3', '', f).textContent = titolo; if (testo) el('p', '', f).textContent = testo; const L = el('div', 'elenco', f), r = el('div', 'bottoni', f); let primo = null;
+    for (const [t, fa, si] of bottoni) { const b = el('button', si ? 'si' : '', r); b.textContent = t; b.onclick = () => { chiudiFinestra(); if (fa) fa(); }; if (si && !primo) primo = b; } (primo || r.lastChild).focus({ focusVisible: false, preventScroll: true }); breve('tocco', .4); return L;
   }
   function conSalvataggio(f) {                             // mentre si cammina aspetta che il personaggio si fermi
     if (!m || !gioca) return; if (!inCorso()) { avviso(tr('Questa è solo una prova: non si salva.')); return; } let n = 0;
@@ -942,7 +975,8 @@
     piede(P);
   }
   function comeSiGioca() {
-    const E = apriFinestra(tr('Come si gioca'), '', [[tr('Ho capito'), null, 1]]); E.className = 'racconto';
+    const E = apriFinestra(tr('Come si gioca'), '', [[tr('Ho capito'), null, 1]]), foglio = E.parentNode; E.className = 'racconto'; foglio.querySelector('.chiudi').focus({ focusVisible: false, preventScroll: true });      // il fuoco sta in cima: con "Ho capito" iPhone scorreva fino in fondo
+   
     const figura = (c, w, h, dis) => { const t = el('canvas', c, E.ultimo || E); t.width = w; t.height = h; const q = t.getContext('2d'); q.imageSmoothingQuality = 'high'; return dis(q); }, foto = (q, f, sx, sy, sw, sh) => { const i = img('hd/' + f), fa = () => q.drawImage(i, sx * i.naturalWidth, sy * i.naturalHeight, sw * i.naturalWidth, sh * i.naturalHeight, 0, 0, q.canvas.width, q.canvas.height); pronta(i) ? fa() : i.addEventListener('load', fa, { once: true }); };
     figura('veduta', 1280, 430, q => foto(q, 'resest.webp', 0, .1, .93, .5));
     el('p', '', E).textContent = tr('Siamo a Tioko, metropoli giapponese piena di luci, sushi bar, monasteri e guai. Tre ladruncoli sfortunati si ritrovano fuori dal carcere quasi nello stesso momento, con pochi spiccioli in tasca e un solo indirizzo che conta: l\'Hot Sushi, il locale dove si trovano gli affari sbagliati.');
@@ -954,6 +988,7 @@
     el('p', '', E).textContent = tr('Lo scopo: guida ognuno dei tre fino in fondo alla sua storia. Si svolgono nella stessa città e negli stessi giorni, perciò si incrociano di continuo. Puoi giocarle nell\'ordine che vuoi; quando le hai finite tutte e tre, si apre il gran finale. Parla con tutti, raccogli quello che puoi e prova a combinarlo.');
     el('h4', '', E).textContent = tr('I comandi'); const L = el('div', 'comandi', E);
     for (const [a, b] of conDito ? [[tr('Tocca'), tr('cammina o agisci; due tocchi per fare in fretta')], [tr('Tieni premuto'), tr('esamina una cosa o un oggetto della borsa')], [tr('Scorri il dito'), tr('sulla scena: sposti la vista, oppure leggi i nomi delle cose se la vedi intera')], [tr('Trascina'), tr('un oggetto dalla borsa sulla scena o su un altro oggetto, per usarlo')], [tr('Aiuto'), tr('un indizio')], [tr('Salva'), tr('quattro posti a tua scelta; il gioco salva anche da solo')]] : [[tr('Clic'), tr('cammina o agisci; doppio clic per fare in fretta')], [tr('Clic destro'), tr('esamina')], [tr('Trascina'), tr('un oggetto dalla borsa sulla scena o su un altro oggetto, per usarlo')], ['H', tr('un indizio')], ['F1', tr('grafica nuova o del 1992')], [tr('Salva'), tr('quattro posti a tua scelta; il gioco salva anche da solo')]]) { el('b', '', L).textContent = a; el('span', '', L).textContent = b; }
+    foglio.scrollTop = 0; requestAnimationFrame(() => { foglio.scrollTop = 0; });
   }
   function riprendi() { $('menu').className = ''; gioca = true; ultimo = 0; }
   function ferma() { taci(); fermaSuoni(true); ui.fermaMusica(); }
