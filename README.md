@@ -76,6 +76,10 @@ Pezzi brevi, tagliati e ripuliti con `strumenti/suoni_veri.py`, da registrazioni
 - Radio di Doug: [Kōjō no Tsuki (Moon on Ruined Castles)](https://archive.org/details/78_koj-no-tsuki-moon-on-ruined-castles_yoshie-fujiwara_gbia0187330b), canta Yoshie Fujiwara, disco Victrola del 1925, da archive.org. La pagina non indica una licenza; per l'età il disco è considerato di pubblico dominio negli Stati Uniti, altrove le regole possono cambiare.
 - Passi: [Red Library: Footsteps 1](https://archive.org/details/Red_Library_Footsteps_1) (CC0), archive.org.
 
+## Sostenere il progetto
+
+Il gioco è gratis e resta gratis. Chi vuole può aiutare con una donazione libera dal pulsante "Sostieni il progetto" nel menu: serve a continuare la riscrittura, a tradurre i dialoghi (anche parlati) nelle altre lingue e a migliorare il gioco. Non compra il gioco e non sblocca niente.
+
 ## Licenza
 
 Tutti i contenuti del gioco sono **(C) Dynabyte Software 1992**. Il gioco originale e questa versione modificata si distribuiscono **gratuitamente** secondo i termini in [LICENZA-ORIGINALE.txt](LICENZA-ORIGINALE.txt): non è permesso far pagare il gioco. Fornito "così com'è", senza garanzie.

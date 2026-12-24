@@ -1004,7 +1004,17 @@
     if (aperta || x) B(tr('Ricomincia da capo'), 'piano', da); if (posti().length) B(tr('Carica una partita'), 'piano', () => apriCarica());
     B(tr('Come si gioca'), 'piano', () => comeSiGioca()); tastiComuni(B); lingue(P); el('p', 'dice', P).textContent = tr('Si parte dal prologo. Poi scegli con chi giocare: Dough, Donna o Dino.'); piede(P);
   }
+  /* donazioni libere: il gioco resta gratis (la licenza vieta di farlo pagare). La pagina PayPal si apre nella lingua del gioco */
+  const DONA = { conto: 'faraone.fabrizio@yahoo.it', paese: { it: 'it_IT', en: 'en_GB', fr: 'fr_FR', de: 'de_DE' }, codice: 'https://github.com/secur-hub/Open-Nippon-Safes-Inc' };
+  function sostieni() {
+    const E = apriFinestra(tr('Sostieni il progetto'), tr('Il gioco è gratis e resta gratis: si gioca qui e si scarica liberamente da GitHub.'), [[tr('Ho capito')]]), r = E.nextSibling; E.className = 'dona';
+    el('p', '', E).textContent = tr('Se ti piace, chiunque può aiutarci con una donazione libera. Serve a:'); const L = el('ul', '', E); for (const t of [tr('portare avanti la riscrittura del gioco'), tr('tradurre i dialoghi nelle altre lingue, anche con le voci'), tr('migliorare grafica, suoni e comandi')]) el('li', '', L).textContent = t;
+    el('p', 'nota', E).textContent = tr('La donazione è volontaria: non compra il gioco e non sblocca niente. Il progetto non è ufficiale; il gioco originale e i suoi contenuti restano © 1992 Dynabyte Software.');
+    const via = (t, u, c) => { const a = document.createElement('a'); a.className = c; a.textContent = t; a.href = u; a.target = '_blank'; a.rel = 'noopener noreferrer'; r.insertBefore(a, r.lastChild); };
+    via(tr('Dona con PayPal'), 'https://www.paypal.com/donate/?' + new URLSearchParams({ business: DONA.conto, item_name: tr('Donazione per il progetto Nippon Safes'), currency_code: 'EUR', 'locale.x': DONA.paese[LINGUA.cod] }), 'si'); via(tr('Scarica da GitHub'), DONA.codice, '');
+  }
   function tastiComuni(B) {
+    B('♥ ' + tr('Sostieni il progetto'), 'piano cuore', sostieni);
     const bv = B('', 'piano', () => { imp.volume = imp.volume > .6 ? .35 : imp.volume > 0 ? 0 : .7; scrivi('ns_impostazioni', imp); volumi(); tv(); }), tv = () => { bv.textContent = imp.volume > .6 ? tr('Volume: alto') : imp.volume > 0 ? tr('Volume: basso') : tr('Volume: muto'); }; tv();
     tastiVoce(B);
     if (document.fullscreenEnabled) B(tr('Schermo intero'), 'piano', () => { document.fullscreenElement ? document.exitFullscreen() : aSchermoIntero(); });

@@ -178,3 +178,13 @@ sulla scena: sposti la vista, oppure leggi i nomi delle cose se la vedi intera|a
 Borsa e comandi|Bag and controls|Sac et commandes|Tasche und Befehle
 Scena intera o ingrandita|Whole or enlarged scene|Scène entière ou agrandie|Ganze oder vergrößerte Szene
 Tocca ancora per saltare la scena.|Tap again to skip the scene.|Touche encore pour passer la scène.|Tippe noch einmal, um die Szene zu überspringen.
+Sostieni il progetto|Support the project|Soutenir le projet|Projekt unterstützen
+Il gioco è gratis e resta gratis: si gioca qui e si scarica liberamente da GitHub.|The game is free and stays free: play it here or download it freely from GitHub.|Le jeu est gratuit et le restera : tu peux y jouer ici ou le télécharger librement sur GitHub.|Das Spiel ist kostenlos und bleibt es: Du kannst es hier spielen oder frei von GitHub herunterladen.
+Se ti piace, chiunque può aiutarci con una donazione libera. Serve a:|If you like it, anyone can help with a voluntary donation. It goes towards:|Si le jeu te plaît, chacun peut nous aider par un don libre. Il sert à :|Wenn es Dir gefällt, kann jeder mit einer freiwilligen Spende helfen. Sie ist bestimmt für:
+portare avanti la riscrittura del gioco|carrying on the rewrite of the game|poursuivre la réécriture du jeu|die weitere Neufassung des Spiels
+tradurre i dialoghi nelle altre lingue, anche con le voci|translating the dialogues into the other languages, spoken voices included|traduire les dialogues dans les autres langues, voix comprises|die Übersetzung der Dialoge in die anderen Sprachen, auch gesprochen
+migliorare grafica, suoni e comandi|improving graphics, sound and controls|améliorer les graphismes, les sons et les commandes|bessere Grafik, Klänge und Steuerung
+La donazione è volontaria: non compra il gioco e non sblocca niente. Il progetto non è ufficiale; il gioco originale e i suoi contenuti restano © 1992 Dynabyte Software.|Donations are voluntary: they do not buy the game or unlock anything. This project is unofficial; the original game and its contents remain © 1992 Dynabyte Software.|Le don est volontaire : il n'achète pas le jeu et ne débloque rien. Ce projet n'est pas officiel ; le jeu original et son contenu restent © 1992 Dynabyte Software.|Die Spende ist freiwillig: Sie kauft das Spiel nicht und schaltet nichts frei. Das Projekt ist inoffiziell; das Originalspiel und seine Inhalte bleiben © 1992 Dynabyte Software.
+Dona con PayPal|Donate with PayPal|Faire un don avec PayPal|Mit PayPal spenden
+Scarica da GitHub|Download from GitHub|Télécharger sur GitHub|Von GitHub herunterladen
+Donazione per il progetto Nippon Safes|Donation to the Nippon Safes project|Don pour le projet Nippon Safes|Spende für das Projekt Nippon Safes
