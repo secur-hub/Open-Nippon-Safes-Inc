@@ -12,7 +12,8 @@
 
   // ---------- immagini
   const cache = {};
-  function img(p) { let i = cache[p]; if (!i) { i = cache[p] = new Image(); i.onerror = () => console.warn('immagine mancante', p); i.src = p + (HD.v ? '?' + HD.v : ''); } return i; }
+  const dalSito = /^https?:$/.test(location.protocol);
+  function img(p) { let i = cache[p]; if (!i) { i = cache[p] = new Image(); let prove = 0; const u = p + (HD.v ? '?' + HD.v : ''); i.onerror = () => { if (prove++ < 4 && dalSito) { setTimeout(() => { i.src = u + (HD.v ? '&' : '?') + 'r=' + prove; }, 400 * prove * prove); return; } i._rotta = true; console.warn('immagine mancante', p); }; i.src = u; } return i; }
   const pronta = i => i.complete && i.naturalWidth > 0;
   const base = c => c.split('/')[1];
   const hdStanza = () => imp.hd && m && m.stanza && HD.stanze[m.stanza.disk + '/' + m.stanza.bg];
@@ -28,7 +29,7 @@
     const a = HD[nome], q = a && a.c[fr]; if (q === 0) return true; if (!q) return false;   // 0 = casella vuota di proposito
     const i = img('hd/' + a.f); if (!pronta(i)) return false;
     const n = nome + fr + '|' + s, w = Math.max(1, Math.round(q[6] * s)), h = Math.max(1, Math.round(q[7] * s)); let r = ridotte.get(n);
-    if (!r) { if (ridotte.size > 260) ridotte.clear(); r = document.createElement('canvas'); r.width = w; r.height = h; const e = r.getContext('2d'); e.imageSmoothingQuality = 'high'; e.drawImage(i, q[0], q[1], q[2], q[3], 0, 0, w, h); ridotte.set(n, r); }
+    if (!r) { if (ridotte.size > (conDito ? 130 : 260)) ridotte.clear(); r = document.createElement('canvas'); r.width = w; r.height = h; const e = r.getContext('2d'); e.imageSmoothingQuality = 'high'; e.drawImage(i, q[0], q[1], q[2], q[3], 0, 0, w, h); ridotte.set(n, r); }
     c.imageSmoothingEnabled = true; c.drawImage(r, (x + q[4]) * s, (y + q[5]) * s); return true;
   }
   const ridotte = new Map();                             // figure gia' ridimensionate alla finestra: si ridisegnano senza ricalcoli
@@ -156,6 +157,26 @@
   function maschera() { const S = m.stanza; return D.maschere[S.disk + '/' + (S.mask || S.bg)] || D.maschere[S.disk + '/' + S.bg]; }
   function ombra(cx, cy, w, g) { g.save(); g.translate(cx * k, cy * k); g.scale(1, .22); const r = g.createRadialGradient(0, 0, 0, 0, 0, w * k); r.addColorStop(0, 'rgba(12,8,20,.55)'); r.addColorStop(1, 'rgba(12,8,20,0)'); g.fillStyle = r; g.beginPath(); g.arc(0, 0, w * k, 0, 7); g.fill(); g.restore(); }
 
+  /* auto, taxi e furgone: un solo disegno dalla forma costante (nell'originale tre viste di misure diverse); le ruote girano per lo spazio percorso e le sospensioni lavorano.
+     q = ritaglio nel foglio, u = unita' per pixel, cx = centro nella cella, b = terra nella cella, r = mozzi [x, y] nel ritaglio, m = raggio del mozzo, g = raggio della gomma */
+  const FIAT = (q, u, cx, b, r, m, g) => ({ q, u, cx, b, r, m, g });
+  const MEZZI = { 'disk3/auto1': [FIAT([414, 2, 401, 189], .192, 39, 40, [[65, 161.5], [328, 161.5]], 17, 26)], 'disk3/auto2': [FIAT([431, 2, 425, 185], .188, 57, 40, [[81, 158], [353, 158]], 17, 26)],
+    'disk3/auto3': [FIAT([343, 2, 337, 189], .19, 32, 39, [[63, 161.5], [270, 161.5]], 17, 26)], 'disk3/auto4': [FIAT([343, 2, 337, 189], .19, 32, 39, [[66, 161.5], [273, 161.5]], 17, 26)],
+    'disk3/auto': [0, 0, 0, 1, 1, 1].map(d => d ? FIAT([1710, 2, 423, 211], .194, 57, 40, [[81, 183.5], [350, 183.5]], 17, 26) : FIAT([429, 2, 423, 211], .194, 39, 40, [[71, 183.5], [341, 183.5]], 17, 26)),
+    'disk3/furgone': [FIAT([2, 2, 556, 323], .2266, 64, 64, [[184, 277.5], [484, 277.5]], 25, 44)] };
+  function veicolo(c, o, nome, x, y) {
+    const T = MEZZI[nome], M = T && (T[o.fr] || T[0]), i = M && img('hd/' + HD[nome].f); if (!M) return false; if (!pronta(i)) return true;
+    const V = o._mez || (o._mez = { x, v: 0, t: orologio }), dt = Math.max(1, orologio - V.t); if (orologio > V.t) { const v = Math.abs(x - V.x) > 40 ? V.v : (x - V.x) / dt * 1000; V.a = ((V.a || 0) * .85 + (v - V.v) * .15); V.v += (v - V.v) * Math.min(1, dt / 90); V.x = x; V.t = orologio; }
+    const [qx, qy, qw, qh] = M.q, u = M.u, vel = Math.min(1, Math.abs(V.v) / 90), X = x + M.cx - qw * u / 2, B = y + M.b, su = (Math.sin(x * .16) * .16 + Math.sin(x * .43 + 1) * .09) * vel, bec = Math.max(-.006, Math.min(.006, -V.a * .00025)), Y = B - qh * u;
+    c.save(); c.imageSmoothingQuality = 'high';
+    for (const [w, h, a] of [[.56, 3.6, .5], [.47, 1.9, .55]]) macchia(c, x + M.cx, B - .9, qw * u * w, h, a);
+    c.save(); c.translate((x + M.cx) * k, (B - M.g * u) * k); c.rotate(bec); c.translate(-(x + M.cx) * k, -(B - M.g * u) * k); c.drawImage(i, qx, qy, qw, qh, X * k, (Y + su) * k, qw * u * k, qh * u * k); c.restore();
+    for (const [rx, ry] of M.r) { const R = M.g * u * k, m2 = M.m * u * k, px = (X + rx * u) * k, py = (Y + ry * u) * k, giro = x / (M.g * u), n = vel > .25 ? 5 : 1;      // gomma ferma a terra, mozzo che ruota (veloce = sfocato)
+      c.save(); c.beginPath(); c.arc(px, py, R * .97, 0, 7); c.clip(); c.drawImage(i, qx + rx - M.g, qy + ry - M.g, M.g * 2, M.g * 2, px - R, py - R, 2 * R, 2 * R); c.restore();
+      c.save(); c.translate(px, py); c.beginPath(); c.arc(0, 0, m2, 0, 7); c.clip(); for (let j = 0; j < n; j++) { c.save(); c.globalAlpha = 1 / (j + 1); c.rotate(giro + j * .26 * vel); c.drawImage(i, qx + rx - M.m, qy + ry - M.m, M.m * 2, M.m * 2, -m2, -m2, 2 * m2, 2 * m2); c.globalAlpha *= .5; c.fillStyle = '#1b1720'; for (let q = 0; q < 5; q++) { c.beginPath(); c.arc(Math.cos(q * 1.2566) * m2 * .62, Math.sin(q * 1.2566) * m2 * .62, m2 * .13, 0, 7); c.fill(); } c.restore(); }
+      c.restore(); }
+    c.restore(); return true;
+  }
   function sotto(nome, fr, x, y, c) { const q = HD.ombre.includes(nome) && HD[nome].c[fr]; if (q) ombra(x + q[4] + q[6] / 2, y + q[5] + q[7] - 1, q[6] * .62, c || g); }
   function figura(o, chiave, nome, t, H) {              // H = stanza ridisegnata; Q = figura ridisegnata, anche in una stanza del 1992
     nome = nomeHD(o, chiave, nome); const Q = H || (imp.hd && !!HD[nome]);
@@ -163,9 +184,9 @@
     const liv = o.f.NOMASKED ? 3 : livello(o.y + h), M = maschera(), copre = liv < 3 && M && M.livelli[liv], c = copre ? ga : g, fr = Q ? fotogrammaHD(o, nome) : o.fr;
     if (copre) { ga.globalCompositeOperation = 'source-over'; ga.clearRect((x - 16) * k, (y - 16) * k, (w + 32) * k, (h + 52) * k); }
     const sua = !io && H && window.OSSA && Object.values(OSSA).some(q => q.chi && q.chi[nome] && q.chi[nome][o.fr]);
-    if (io) ombraVita(c); else if (sua || H && BALLO[nome] && m.stanza.bg === 'night') ; else if (Q && o.f.CHARACTER && HD[nome]) ombra(x + w / 2, y + h - 1, 11, c); else if (H) sotto(nome, fr, x, y, c);      // sullo stesso strato della figura: cio' che copre lei copre anche l'ombra
+    if (io) ombraVita(c); else if (sua || H && BALLO[nome] && m.stanza.bg === 'night') ; else if (H && MEZZI[nome]) ; else if (Q && o.f.CHARACTER && HD[nome]) ombra(x + w / 2, y + h - 1, 11, c); else if (H) sotto(nome, fr, x, y, c);      // sullo stesso strato della figura: cio' che copre lei copre anche l'ombra
     const gente = !io && H && HD[nome] && (o.f.CHARACTER || HD.passo[nome] || GENTE.test(nome));
-    if (io) scheletro(c, H); else if (H && ballo(c, o, nome, x, y)) ; else if (gente && comparsa(c, o, nome, x, y)) ; else if (gente) persona(c, o, nome, fr, x, y); else if (!(Q && hdCella(c, nome, fr, x, y, k))) pixel(c, chiave, o.fr, Math.round(x * k), Math.round(y * k), Math.round(w * k), Math.round(h * k));
+    if (io) scheletro(c, H); else if (H && ballo(c, o, nome, x, y) || H && veicolo(c, o, nome, x, y)) ; else if (gente && comparsa(c, o, nome, x, y)) ; else if (gente) persona(c, o, nome, fr, x, y); else if (!(Q && hdCella(c, nome, fr, x, y, k))) pixel(c, chiave, o.fr, Math.round(x * k), Math.round(y * k), Math.round(w * k), Math.round(h * k));
     if (copre) {
       const i = img(H ? 'hd/' + nomeMaschera(H, m.stanza, m.nome) + liv + '.webp' : 'orig/' + M.img + '_' + liv + '.png');
       const X = Math.max(0, x - 16), Y = Math.max(0, y - 16), W = Math.min(320, x + w + 16) - X, A = Math.min(200, y + h + 36) - Y; if (W <= 0 || A <= 0) return;
@@ -255,9 +276,21 @@
       if (H) sotto(nomeHD(z, z.chiave, z.img), fr, z.r[0], z.r[1]);
       if (!(H && hdCella(g, nomeHD(z, z.chiave, z.img), fr, z.r[0], z.r[1], k))) pixel(g, z.chiave, fr, z.r[0] * k, z.r[1] * k, z.w * k, z.h * k);
     }
+    plastico(H, t);
     const L = m.animazioni().filter(a => m.visibile(a) && a.chiave && !sostituita(a) && !(H && H.nascondi && H.nascondi[a.n] && m.animazioni().some(b => b.n === H.nascondi[a.n] && m.visibile(b)))); if (m.visibile(m.pg)) L.push(m.pg);
     for (const a of L.sort((p, q) => p.z - q.z)) figura(a, a.yourself ? a.chiave || 'disk0/' + a.img : a.chiave, a.img, t, H);
     grandi(L); effetti(W, A);
+  }
+  /* l'esplosivo messo nel buco resta in vista, con la spia accesa, finche' non scoppia (nel 1992 spariva dalla borsa e basta) */
+  function plastico(H, t) {
+    const F = m.flagLocali(), c = n => m.zone.find(z => z.n === n && z.stanza === m.nome); let X0, Y0;
+    if (/doughit\/fogne$/.test(m.nome)) { const b = c('buco'); if (!F.has('PUTPLASTIC') || !b || !b.f.REMOVE) return; X0 = 212.2; Y0 = 79.9; }
+    else if (/doughit\/fognecelle$/.test(m.nome)) { const e = m.animazioni().find(q => q.n === 'explo'); if (!F.has('PUTEXPLO') || F.has('ESPLOSO') || e && m.visibile(e)) return; X0 = 201; Y0 = 150; } else return;
+    if (!H) { pixel(g, 'disk1/plastic', 0, (X0 - 6) * k, (Y0 - 3) * k, 16 * k, 8 * k); return; }
+    const i = img('hd/' + HD['disk1/plastic'].f), x = X0 * k, y = Y0 * k, u = k; if (!pronta(i)) return; g.save(); g.translate(x, y);
+    g.fillStyle = 'rgba(0,0,0,.5)'; g.beginPath(); g.ellipse(.7 * u, 1.1 * u, 5.6 * u, 4.5 * u, 0, 0, 7); g.fill(); g.rotate(-.07); g.imageSmoothingQuality = 'high'; g.drawImage(i, -5.6 * u, -4.3 * u, 11.2 * u, 8.6 * u);
+    if (t % 900 < 450) { const X = -3.3 * u, Y = -2.35 * u, q = g.createRadialGradient(X, Y, 0, X, Y, 3.2 * u); q.addColorStop(0, 'rgba(255,120,90,.95)'); q.addColorStop(.25, 'rgba(255,40,20,.55)'); q.addColorStop(1, 'rgba(255,30,10,0)'); g.globalCompositeOperation = 'lighter'; g.fillStyle = q; g.fillRect(X - 3.2 * u, Y - 3.2 * u, 6.4 * u, 6.4 * u); }
+    g.restore();
   }
   // ---------- effetti nuovi: scoppi, spruzzi e scossoni (vivo.js) al posto dei pochi disegni dell'originale
   const SCOPPI = { boom: [32, 34, 62, 1], boomino: [16, 18, 34, .55], explosion: [32, 32, 50, .8] };      // centro, distanza del pavimento, grandezza
@@ -324,45 +357,90 @@
   const nomeOgg = o => { const n = window.NOMI[o] || etichetteOgg[o] || o.toLowerCase(); return n[0].toUpperCase() + n.slice(1); };
 
   // ---------- suoni
-  const canali = {}; let ambiente = null, musica = null;
+  const canali = {}; let musica = null;
   const N = window.AUDIO_NUOVO || { musiche: {}, effetti: {}, stanze: {}, giro: 32 }, vive = new Set(); let sfumatura = 0;
+  /* dal sito (http) i suoni passano dal mescolatore del browser: volumi che valgono anche su iPhone, posizione da sinistra a destra, eco del luogo e colpi precisi.
+     Aprendo il gioco dal disco quella strada resta muta, quindi si usano i lettori normali */
+  const CX = dalSito && (window.AudioContext || window.webkitAudioContext); let cx = null, uscita = null, stanzaEco = null, ecoDi = '';
+  function sveglia() { if (!CX) return; if (!cx) { try { cx = new CX({ latencyHint: 'interactive' }); } catch (e) { return; } uscita = cx.createDynamicsCompressor(); uscita.threshold.value = -10; uscita.ratio.value = 4; uscita.connect(cx.destination); stanzaEco = cx.createConvolver(); stanzaEco.connect(uscita); } if (cx.state !== 'running') cx.resume().catch(() => {}); }
+  for (const q of ['pointerdown', 'pointerup', 'keydown', 'touchend']) document.addEventListener(q, sveglia, true);
+  function metti(a, v) { if (a._g) a._g.gain.value = v; else a.volume = Math.min(1, v); }
+  function collega(a) { if (!cx) return; try { a._g = cx.createGain(); a._g.gain.value = 0; cx.createMediaElementSource(a).connect(a._g).connect(uscita); a.volume = 1; } catch (e) { a._g = null; } }
+  function eco(sec) { if (!cx || ecoDi === sec) return; ecoDi = sec; const n = Math.max(1, Math.round(cx.sampleRate * sec)), b = cx.createBuffer(2, n, cx.sampleRate); for (let c = 0; c < 2; c++) { const d = b.getChannelData(c); let y = 0; for (let i = 0; i < n; i++) { const u = i / n; y += ((Math.random() * 2 - 1) - y) * (.62 - .45 * u); d[i] = i < n * .004 ? 0 : y * Math.pow(1 - u, 2.6); } } stanzaEco.buffer = b; }
+  /* colpi brevi (passi, gocce, uccelli, auto): gia' caricati prima di servire, cosi' partono nell'istante giusto */
+  const colpi = {};
+  function prepara(f) { if (colpi[f]) return colpi[f]; const c = colpi[f] = { b: null, l: [] }; if (cx) fetch('audio/' + f).then(r => r.ok ? r.arrayBuffer() : Promise.reject()).then(b => new Promise((si, no) => cx.decodeAudioData(b, si, no))).then(b => { c.b = b; }).catch(() => {}); else if (!CX) for (let i = 0; i < 2; i++) { const a = new Audio('audio/' + f); a.preload = 'auto'; c.l.push(a); } else delete colpi[f]; return c; }
+  function colpo(f, vol, o) {                              // o: ritmo, lato (-1 sinistra, 1 destra), verso (lato d'arrivo), eco (quanta)
+    o = o || {}; if (!(imp.volume > 0)) return null; const c = prepara(f), v = vol * imp.volume; if (c.b && cx && cx.state === 'running') {
+      const s = cx.createBufferSource(), g = cx.createGain(); s.buffer = c.b; s.playbackRate.value = o.ritmo || 1; g.gain.value = v; let u = g; s.connect(g); if (cx.createStereoPanner && o.lato !== undefined) { const p = cx.createStereoPanner(); p.pan.value = o.lato; if (o.verso !== undefined) { const t = cx.currentTime, d = c.b.duration / (o.ritmo || 1); p.pan.setValueAtTime(o.lato, t); if (o.centro) { const q = o.centro / (o.ritmo || 1); p.pan.linearRampToValueAtTime(0, t + q); p.pan.linearRampToValueAtTime(o.verso, t + 2 * q); } else p.pan.linearRampToValueAtTime(o.verso, t + d); } g.connect(p); u = p; } u.connect(uscita); if (o.eco && stanzaEco.buffer) { const e = cx.createGain(); e.gain.value = o.eco; u.connect(e).connect(stanzaEco); }
+      s.start(); return { ferma() { g.gain.setTargetAtTime(0, cx.currentTime, .15); s.stop(cx.currentTime + 1); } };
+    }
+    const a = c.l.find(q => q.paused || q.ended); if (!a) return null; a.currentTime = 0; a.preservesPitch = false; a.playbackRate = o.ritmo || 1; a.volume = Math.min(1, v); a.play().catch(() => {}); return { ferma() { let n = 8; const t = setInterval(() => { a.volume *= .6; if (!--n) { clearInterval(t); a.pause(); } }, 50); } };
+  }
+  /* una variante a caso, mai la stessa due volte di seguito */
+  const ultima = {}; function variante(g) { const n = N.colpi && N.colpi[g] || 0; if (!n) return null; let i = Math.random() * n | 0; if (n > 1 && i === ultima[g]) i = (i + 1 + (Math.random() * (n - 1) | 0)) % n; ultima[g] = i; return g + '_' + i + '.ogg'; }
+  const tra = (a, b) => a + Math.random() * (b - a);
   /* una traccia: suono singolo, oppure giro senza stacchi (o.giro = secondi: il file ha una coda che si sovrappone all'inizio del giro dopo), con entrata e uscita sfumate */
   function audio(f, vol, o) {
     o = o || {}; const T = { f, _v: vol, livello: o.entra ? 0 : 1, meta: 1, passo: o.entra ? 1 / o.entra : 0, el: [], fermo: false };
-    const crea = () => { const a = new Audio('audio/' + f); a.loop = !!o.loop && !o.giro; a.volume = regola(T); if (o.ritmo) { a.preservesPitch = false; a.playbackRate = Math.min(8, Math.max(.1, o.ritmo)); } a.addEventListener('ended', () => { T.el = T.el.filter(x => x !== a); if (!T.el.length) vive.delete(T); }); return a; };
-    const parti = a => { if (T.fermo) return; T.el.push(a); a.volume = regola(T); a.play().catch(() => {}); if (!o.giro) return; const dopo = crea(); let fatto = false; const via = () => { if (!fatto) { fatto = true; parti(dopo); } };
+    const crea = () => { const a = new Audio('audio/' + f); a.loop = !!o.loop && !o.giro; collega(a); metti(a, regola(T)); if (o.ritmo) { a.preservesPitch = false; a.playbackRate = Math.min(8, Math.max(.1, o.ritmo)); } a.addEventListener('ended', () => { T.el = T.el.filter(x => x !== a); if (!T.el.length) vive.delete(T); }); return a; };
+    const parti = a => { if (T.fermo) return; T.el.push(a); metti(a, regola(T)); a.play().catch(() => {}); if (!o.giro) return; const dopo = crea(); let fatto = false; const via = () => { if (!fatto) { fatto = true; parti(dopo); } };
       const guarda = () => { if (fatto || T.fermo) return; if (a.ended) return via(); if (a.error) return; const manca = (o.giro - a.currentTime) / a.playbackRate; if (manca < .012) return via(); setTimeout(guarda, a.paused ? 400 : manca > 1 ? Math.min(1500, manca * 500) : Math.max(4, manca * 600)); }; guarda(); };
     vive.add(T); parti(crea()); if (o.entra) anima(); return T;
   }
-  const regola = T => Math.max(0, Math.min(1, T._v * T.livello * (T.piano || 1) * imp.volume));
+  const regola = T => Math.max(0, Math.min(1, T._v * T.livello * (T.piano || 1) * (T.onda || 1) * imp.volume));
   function anima() { if (sfumatura) return; let prima = performance.now(); sfumatura = setInterval(() => { const ora = performance.now(), dt = Math.min(200, ora - prima); prima = ora; let resta = false; const voglio = musica && !musica.fermo ? .42 : 1;
-    for (const T of vive) { if (T.livello !== T.meta) { T.livello = T.meta > T.livello ? Math.min(T.meta, T.livello + dt * T.passo) : Math.max(T.meta, T.livello - dt * T.passo); resta = true; } const p = T === ambiente ? voglio : T.piano || 1; if ((T.piano || 1) !== p) { const q = T.piano || 1; T.piano = Math.abs(p - q) < .02 ? p : q + (p - q) * Math.min(1, dt / 500); resta = true; } for (const a of T.el) a.volume = regola(T); if (T.meta === 0 && T.livello === 0) spegni(T); }
+    for (const T of vive) { if (T.livello !== T.meta) { T.livello = T.meta > T.livello ? Math.min(T.meta, T.livello + dt * T.passo) : Math.max(T.meta, T.livello - dt * T.passo); resta = true; } const p = T.amb ? voglio : T.piano || 1; if ((T.piano || 1) !== p) { const q = T.piano || 1; T.piano = Math.abs(p - q) < .02 ? p : q + (p - q) * Math.min(1, dt / 500); resta = true; } for (const a of T.el) metti(a, regola(T)); if (T.meta === 0 && T.livello === 0) spegni(T); }
     if (!resta) { clearInterval(sfumatura); sfumatura = 0; } }, 40); }
   function spegni(T) { T.fermo = true; vive.delete(T); for (const a of T.el) { a.pause(); a.src = ''; } T.el = []; }
   function breve(n, v) { if (imp.volume > 0) audio('nuovo_' + n + '.wav', v === undefined ? .6 : v); }
   function zitto(T, ms) { if (!T || T.fermo) return; if (!ms) return spegni(T); T.meta = 0; T.passo = 1 / ms; anima(); }
-  function fermaSuoni(tutto) { for (const c in canali) { zitto(canali[c], 120); delete canali[c]; } if (tutto) { zitto(ambiente, 900); ambiente = null; } }
-  function volumi() { for (const T of vive) for (const a of T.el) a.volume = regola(T); }
-  /* l'ambiente della stanza: se e' lo stesso di prima continua, altrimenti i due si danno il cambio */
-  function ambientazione(f, vol, o) { let T = [...vive].find(q => q.f === f && !q.fermo && q.amb); if (T) { T.meta = 1; T.passo = 1 / 900; } else { T = audio(f, vol, Object.assign({ entra: 900 }, o)); T.amb = true; } if (ambiente && ambiente !== T) zitto(ambiente, 900); ambiente = T; anima(); }
+  function fermaSuoni(tutto) { for (const c in canali) { zitto(canali[c], 120); delete canali[c]; } if (tutto) chiudiAmbiente(); }
+  function volumi() { for (const T of vive) for (const a of T.el) metti(a, regola(T)); }
+  /* l'ambiente del luogo: uno o piu' letti lunghi, di durate diverse e con un respiro lento, piu' colpi singoli sparsi a caso. Non si ripete mai uguale.
+     Se il luogo e' lo stesso di prima continua, altrimenti i due si danno il cambio */
   const sonoro = () => { const S = m && m.stanza; return S && imp.hd && N.stanze[S.disk + '/' + S.bg]; };
-  let passoFatto = 0;
+  let luogoSonoro = null;
+  function ambientazione(n) {
+    const L = N.luoghi && N.luoghi[n] || { letti: [['amb_' + n + '.ogg', N.giro, .5]] }; if (luogoSonoro && luogoSonoro.n === n && !luogoSonoro.chiuso) return; chiudiAmbiente();
+    const A = luogoSonoro = { n, L, letti: [], timer: [], chiuso: false }; if (L.eco) eco(L.eco[0]);
+    for (const [f, giro, v] of L.letti) { const T = audio(f, v, { entra: 900, giro }); T.amb = true; T.onda = 1; A.letti.push(T); }
+    for (const e of L.eventi || []) { for (let i = 0; i < (N.colpi[e.g] || 0); i++) setTimeout(() => { if (!A.chiuso) prepara(e.g + '_' + i + '.ogg'); }, 600 + i * 90); const dopo = primo => { A.timer.push(setTimeout(() => { if (A.chiuso) return; if (gioca && !document.hidden) evento(e, A); if (A.timer.length > 40) A.timer.splice(0, 20); dopo(); }, 1000 * (primo ? tra(.2, .8) * e.ogni[0] : tra(e.ogni[0], e.ogni[1])))); }; dopo(true); }
+    A.respiro = setInterval(() => { if (document.hidden) return; for (const T of A.letti) { if (T.verso === undefined || Math.abs(T.verso - T.onda) < .02) T.verso = tra(L.letti.length > 1 ? .55 : .75, 1.1); T.onda += (T.verso - T.onda) * .035; if (!sfumatura) for (const a of T.el) metti(a, regola(T)); } }, 160); anima();
+  }
+  function evento(e, A) { const f = variante(e.g); if (!f) return; const giu = musica && !musica.fermo ? .5 : 1, l = tra(-.85, .85), v = tra(e.vol[0], e.vol[1]) * giu, o = { ritmo: tra(e.ritmo ? e.ritmo[0] : .92, e.ritmo ? e.ritmo[1] : 1.08), lato: l, eco: A.L.eco ? A.L.eco[1] * 1.4 : 0 }; if (e.passa) { o.lato = Math.random() < .5 ? -.8 : .8; o.verso = -o.lato; } colpo(f, v, o); if (e.gruppo && Math.random() < e.gruppo) A.timer.push(setTimeout(() => { if (!A.chiuso) evento(Object.assign({}, e, { gruppo: e.gruppo * .6 }), A); }, tra(120, 700))); }
+  function chiudiAmbiente() { const A = luogoSonoro; if (!A) return; luogoSonoro = null; A.chiuso = true; clearInterval(A.respiro); A.timer.forEach(clearTimeout); for (const T of A.letti) zitto(T, 900); }
+  /* passi: il suono parte quando il tallone tocca terra (fase intera o mezza della camminata), con un anticipo pari al tempo che il computer impiega a farlo sentire */
+  let passoFatto = null, camminava = false; const SUOLO = { interno: 'legno', museo: 'tappeto', candele: 'legno', parco: 'ghiaia', montagna: 'pietra' };
+  function suolo() { const S = m.stanza, k = S.disk + '/' + S.bg; return N.suolo && N.suolo[k] || SUOLO[sonoro()] || 'pietra'; }
+  function unPasso(p, forza) {
+    let g = suolo(); const chi = (CORPO[p.img] || [''])[0], donna = /donna/.test(chi); if (donna) g = g === 'pietra' ? 'tacchi' : g === 'legno' ? 'tacchilegno' : g; const f = variante('passo_' + g), L = luogoSonoro && luogoSonoro.L; if (!f) return;
+    const x = ((vita.chi === p.img ? vita.x : p.x) + p.w / 2 - 160) / 160, lontano = CORPO[p.img] ? CORPO[p.img][1] : 1, v = (g === 'ghiaia' ? .5 : g === 'tappeto' ? .75 : .62) * forza * (.55 + .45 * lontano) * (chi === 'dino' ? 1.15 : 1) * tra(.82, 1.05);
+    colpo(f, v, { ritmo: (chi === 'dino' ? .87 : chi === 'drki' ? .95 : 1) * tra(.95, 1.05), lato: Math.max(-.7, Math.min(.7, x * .7)), eco: L && L.eco ? L.eco[1] : .04 });
+  }
+  function preparaPassi() { const g = suolo(); for (const q of [g, 'tacchi', 'tacchilegno']) if (q === g || /^(pietra|legno)$/.test(g) && /donna/.test(m.pg.img || '')) for (let i = 0; i < (N.colpi && N.colpi['passo_' + q] || 0); i++) prepara('passo_' + q + '_' + i + '.ogg'); }
   function passi() {
-    const p = m.pg; if (!m.cammino || !p._mov) { passoFatto = 0; return; }
-    if (vita.chi === p.img) { const n = Math.floor(vita.a.fase * 2 + .02); if (n !== passoFatto) { passoFatto = n; breve('passo' + (Math.random() * 4 | 0), .22); } return; }
-    const C = imp.hd && HD.cammina && HD.cammina[p.img], q = (C ? C.lungo : 52.8) / 2, n = Math.floor((p._d + q / 2) / q); if (n !== passoFatto) { passoFatto = n; breve('passo' + (Math.random() * 4 | 0), .22); }
+    const p = m.pg; if (!p || !N.colpi) return; const anda = !!m.cammino; let ritmo, fase;
+    if (vita.chi === p.img && vita.a) { fase = vita.a.fase * 2; ritmo = 2 * vita.a.v / vita.a.lungo; if (!vita.a.w) { passoFatto = null; camminava = false; return; } }
+    else { if (!anda || !p._mov) { passoFatto = null; return; } const C = imp.hd && HD.cammina && HD.cammina[p.img], q = (C ? C.lungo : 52.8) / 2; fase = p._d / q + .5; ritmo = 0; }
+    const anticipo = cx && cx.state === 'running' ? Math.min(.09, (cx.outputLatency || 0) + (cx.baseLatency || .01)) : .045, n = Math.floor(fase + ritmo * anticipo + .02);
+    if (passoFatto === null) passoFatto = n; else if (n > passoFatto) { passoFatto = n; if (anda) unPasso(p, svelto ? 1.05 : 1); } else if (n < passoFatto) passoFatto = n;
+    if (camminava && !anda && vita.chi === p.img) { const v = m.nome; setTimeout(() => { if (m && m.nome === v && !m.cammino && m.visibile(p)) unPasso(p, .55); }, 110); } camminava = anda;      // chi si ferma accosta l'altro piede
   }
 
   // ---------- collegamento con la logica
   const ui = {
-    suono(n, c, loop, freq) { const s = D.suoni[n]; if (!s) return; const q = imp.hd && n in N.effetti; zitto(canali[c], 60); canali[c] = audio(q ? 'fx_' + n + '.ogg' : s[0], q ? .7 : .55, { loop, giro: loop && q ? N.effetti[n] : 0, ritmo: freq && Math.abs(freq / s[1] - 1) > .01 ? freq / s[1] : 0 }); },
+    suono(n, c, loop, freq) {
+      const s = D.suoni[n]; if (!s) return; if (imp.hd && N.taciuti && N.taciuti.includes(n) && luogoSonoro) return;      // gocciolii di due secondi ripetuti senza fine: ora ci pensa l'ambiente
+      if (imp.hd && N.colpi && N.vari && N.vari[n]) { const q = N.vari[n], f = variante(q[0]); if (f) { const io = m.animazioni().filter(z => /^auto|^taxi|^furg/.test(z.n || '') && m.visibile(z)).sort((p, q) => Math.abs(q.x + q.w / 2 - 160) - Math.abs(p.x + p.w / 2 - 160))[0], d = q[3] && io ? io.x + io.w / 2 > 160 ? .85 : -.85 : undefined; const p = colpo(f, q[1], { ritmo: tra(1 - q[2], 1 + q[2]), lato: d, verso: d === undefined ? undefined : -d, centro: .95, eco: luogoSonoro && luogoSonoro.L.eco ? luogoSonoro.L.eco[1] : 0 }); if (p) return; } }
+      const q = imp.hd && n in N.effetti; zitto(canali[c], 60); canali[c] = audio(q ? 'fx_' + n + '.ogg' : s[0], q ? .7 : .55, { loop, giro: loop && q ? N.effetti[n] : 0, ritmo: freq && Math.abs(freq / s[1] - 1) > .01 ? freq / s[1] : 0 }); },
     fermaSuoni, ambiente(n) { const s = D.suoni[n.replace('.snd', '')]; if (s && !sonoro()) ambientazione(s[0], .35, { loop: true }); },
     musica(n) { zitto(musica, 700); const q = imp.hd && N.musiche[n]; musica = D.musiche[n] ? audio(q ? q[0] : D.musiche[n], q ? .62 : .5, q ? { giro: q[1] } : { loop: true }) : null; anima(); }, fermaMusica() { zitto(musica, 700); musica = null; anima(); },
-    cambioStanza() { const n = sonoro(); if (n) ambientazione('amb_' + n + '.ogg', .5, { giro: N.giro }); chiudiScelte(); lascia(); svelto = false; salvaDopo = 3; },
+    cambioStanza() { const n = sonoro(); if (n) ambientazione(n); else chiudiAmbiente(); preparaPassi(); chiudiScelte(); lascia(); svelto = false; salvaDopo = 3; },
     oggetto(o, preso) { if (preso) { nuovo = o; breve(/\dY$/.test(o) ? 'moneta' : /SPORT|DIVA|KINZA|SUBU|TOZAIKU|AUTOGRAFO|PRISON|TIOKO/.test(o) ? 'carta' : 'preso'); } else if (/\dY$/.test(o)) breve('moneta', .4); if (mano === o && m && !m.ha(o)) lascia(); borsaDaRifare = true; },
     speciale(n) { console.info('effetto originale non ancora rifatto:', n); },
     finita(c) { const l = new Set(leggi('ns_finiti') || []); l.add(c); scrivi('ns_finiti', [...l]); },
-    fine(c) { ferma(); apriMenu(c === 'intro' ? 'Ora scegli con chi giocare.' : c ? 'Hai concluso la storia di ' + CHI[c][0] + '!' : 'Fine. Grazie per aver giocato!'); }
+    fine(c) { ferma(); if (c === 'intro') scrivi('ns_prologo', 1); apriMenu(c === 'intro' ? 'Ora scegli con chi giocare.' : c ? 'Hai concluso la storia di ' + CHI[c][0] + '!' : 'Fine. Grazie per aver giocato!'); }
   };
   let nuovo = null, borsaDaRifare = true, salvaDopo = 0;
 
@@ -378,10 +456,10 @@
     borsaDaRifare = false; const e = $('oggetti'); e.textContent = '';
     for (const o of m.inv) {
       const b = document.createElement('button'); b.className = 'ogg' + (o === mano ? ' scelto' : '') + (o === nuovo ? ' nuovo' : ''); b.dataset.o = o; b.setAttribute('aria-label', nomeOgg(o)); const c = document.createElement('canvas'); b.append(c); icona(c, o, 112);
-      b.onpointerdown = v => { if (v.button === 2) return; v.preventDefault(); if (mano && mano !== o) { unisci(mano, o); return; } trascino = { o, x: v.clientX, y: v.clientY, mosso: false, gia: mano === o }; b.setPointerCapture && b.releasePointerCapture && 0; };
-      b.oncontextmenu = v => { v.preventDefault(); lascia(); if (!m.esaminaOggetto(o)) avviso(nomeOgg(o)); };
+      b.onpointerdown = v => { if (v.button === 2) return; v.preventDefault(); if (mano && mano !== o) { unisci(mano, o); return; } trascino = { o, x: v.clientX, y: v.clientY, mosso: false, gia: mano === o }; if (v.pointerType !== 'mouse') { const t = trascino; t.timer = setTimeout(() => { if (trascino !== t || t.mosso) return; t.lungo = 1; if (navigator.vibrate) navigator.vibrate(12); lascia(); if (!m.esaminaOggetto(o)) avviso(nomeOgg(o)); }, 430); } };
+      b.oncontextmenu = v => { v.preventDefault(); if (conDito) return; lascia(); if (!m.esaminaOggetto(o)) avviso(nomeOgg(o)); };
       b.onclick = v => { if (v.detail === 0) mano === o ? lascia() : mano ? unisci(mano, o) : prendiInMano(o); };
-      b.onmouseenter = b.onfocus = () => { $('nomeogg').textContent = mano ? '' : nomeOgg(o); }; b.onmouseleave = b.onblur = () => { $('nomeogg').textContent = ''; };
+      b.onmouseenter = b.onfocus = () => { $('nomeogg').textContent = mano ? (conDito ? nomeOgg(mano) : '') : nomeOgg(o); }; b.onmouseleave = b.onblur = () => { $('nomeogg').textContent = mano && conDito ? nomeOgg(mano) : ''; };
       e.append(b);
     } nuovo = null;
   }
@@ -402,7 +480,7 @@
   function agisci(a, x, y) { chiudiScelte(); if (a.t === 'SCALE') { m.vai(a.meta[0], a.meta[1]); return; } if (m.fai(a.z, x, y)) breve('tocco', .25); }
   function clic(x, y, destro, doppio) {
     if (document.querySelector('.scelte')) { chiudiScelte(); return; }
-    if (m.saltabile()) { m.salta(); return; }
+    if (m.saltabile()) { if (prologoVisto()) m.salta(); return; }
     if (m.cammino) { if (doppio) svelto = true; return; }
     if (!m.pronto() || palco.classList.contains('carica')) return; svelto = doppio;
     if (mano) { if (destro) lascia(); else usaQui(mano, x, y); return; }
@@ -454,17 +532,35 @@
     const w = e.offsetWidth / 2 + 4, W = palco.clientWidth; e.style.left = Math.max(w, Math.min(W - w, punta.x / 320 * W)) + 'px'; e.style.top = Math.max(e.offsetHeight * 1.7, punta.y / 200 * palco.clientHeight) + 'px';
   }
 
-  tela.addEventListener('pointerdown', v => { const [x, y] = inScena(v); if (v.button === 0 || v.button === 2) clic(x, y, v.button === 2, v.detail > 1); });
+  /* con il dito: tocco = clic, tieni premuto = esamina, scorri = leggi i nomi senza agire (con un oggetto in mano, lasciando il dito lo usi li') */
+  let conDito = matchMedia('(pointer:coarse)').matches, dito = null, ultimoTocco = 0, viaPunta = 0; const tocco = () => conDito;
+  const alDito = v => trascino && trascino.mosso && v.pointerType !== 'mouse' ? { clientX: v.clientX, clientY: v.clientY - 48, target: v.target } : v;       // l'oggetto trascinato sta sopra il dito, e si usa dove lo si vede
+  function vicino(x, y) {                                  // le cose piccole si prendono anche toccando appena fuori
+    const c = (X, Y) => dentro(X, Y) && (mano ? AIUTI.bersaglio(m, mano, X, Y) : (m.indica(X, Y) || {}).a); if (!m.pronto() || c(x, y)) return [x, y]; const u = 320 / Math.max(1, palco.clientWidth);
+    for (const d of [7, 14, 20]) for (let i = 0; i < 8; i++) { const X = x + Math.cos(i * Math.PI / 4) * d * u, Y = y + Math.sin(i * Math.PI / 4) * d * u; if (c(X, Y)) return [X, Y]; } return [x, y];
+  }
+  const senzaPunta = ms => { clearTimeout(viaPunta); viaPunta = setTimeout(() => { if (conDito && !dito && !trascino) punta = null; }, ms); };
+  tela.addEventListener('pointerdown', v => {
+    const [x, y] = inScena(v); if (v.pointerType === 'mouse') { if (v.button === 0 || v.button === 2) clic(x, y, v.button === 2, v.detail > 1); return; }
+    if (dito) return; clearTimeout(viaPunta); const d = dito = { id: v.pointerId, x, y, cx: v.clientX, cy: v.clientY, mosso: false, lungo: 0 }; if (mano) { punta = { x, y, cx: v.clientX, cy: v.clientY, sopra: true }; sposta(v.clientX, v.clientY); $('mano').style.display = 'block'; }
+    d.timer = setTimeout(() => { if (dito !== d || d.mosso || mano) return; d.lungo = 1; if (navigator.vibrate) navigator.vibrate(12); clic(...vicino(x, y), true); }, 430);
+  });
+  document.addEventListener('pointerup', v => {
+    const d = dito; if (!d || v.pointerId !== d.id) return; dito = null; clearTimeout(d.timer); senzaPunta(d.mosso ? 1100 : 0); if (d.lungo || !gioca) return; const [x, y] = inScena(v);
+    if (d.mosso) { if (mano) usaQui(mano, ...vicino(x, y)); return; } const ora = performance.now(), doppio = ora - ultimoTocco < 330; ultimoTocco = ora; clic(...vicino(x, y), false, doppio);
+  });
+  document.addEventListener('pointercancel', v => { if (dito && dito.id === v.pointerId) { clearTimeout(dito.timer); dito = null; } if (trascino) { clearTimeout(trascino.timer); const mosso = trascino.mosso; trascino = null; if (mosso) lascia(); } senzaPunta(0); });
   let primo = 0; tela.addEventListener('dblclick', () => { svelto = true; });
   document.addEventListener('contextmenu', v => { if (gioca) v.preventDefault(); });
   document.addEventListener('pointermove', v => {
-    const [x, y] = inScena(v); punta = { x, y, cx: v.clientX, cy: v.clientY, sopra: v.target === tela || !!trascino };
-    if (trascino && !trascino.mosso && Math.hypot(v.clientX - trascino.x, v.clientY - trascino.y) > 7) { trascino.mosso = true; prendiInMano(trascino.o); }
-    if (mano) sposta(v.clientX, v.clientY);
+    if (v.pointerType) conDito = v.pointerType !== 'mouse'; if (dito && v.pointerId === dito.id && !dito.mosso) { if (Math.hypot(v.clientX - dito.cx, v.clientY - dito.cy) < 11) return; dito.mosso = true; clearTimeout(dito.timer); }
+    if (trascino && !trascino.mosso && !trascino.lungo && Math.hypot(v.clientX - trascino.x, v.clientY - trascino.y) > 7) { trascino.mosso = true; clearTimeout(trascino.timer); prendiInMano(trascino.o); }
+    const w = alDito(v), [x, y] = inScena(w); punta = { x, y, cx: w.clientX, cy: w.clientY, sopra: v.target === tela || !!trascino }; if (mano) sposta(w.clientX, w.clientY);
   });
   document.addEventListener('pointerup', v => {
-    const t = trascino; trascino = null; if (!t || !gioca) return;
-    if (!t.mosso) { t.gia ? lascia() : prendiInMano(t.o); sposta(v.clientX, v.clientY); return; }
+    const t = trascino, w = alDito(v); trascino = null; if (!t) return; clearTimeout(t.timer); if (!gioca || t.lungo) return;
+    if (!t.mosso) { t.gia ? lascia() : prendiInMano(t.o); if (conDito) { $('mano').style.display = 'none'; punta = null; if (mano) { $('nomeogg').textContent = nomeOgg(t.o); avviso('Tocca dove vuoi usarlo.'); } } else sposta(v.clientX, v.clientY); return; }
+    v = w; senzaPunta(0);
     const s = document.elementFromPoint(v.clientX, v.clientY), b = s && s.closest && s.closest('.ogg');
     if (b && b.dataset.o !== t.o) unisci(t.o, b.dataset.o); else if (s === tela) { const [x, y] = inScena(v); usaQui(t.o, x, y); } else lascia();
   });
@@ -474,7 +570,7 @@
     if (aiutoAperto()) { if (v.key === 'Escape' || /^h$/i.test(v.key)) { v.preventDefault(); chiudiAiuto(); } return; }
     if (/^h$/i.test(v.key)) { v.preventDefault(); apriAiuto(); return; }
     if (v.key === 'Escape') { if (mano) lascia(); else if (document.querySelector('.scelte')) chiudiScelte(); else chiediMenu(); }
-    else if ((v.key === ' ' || v.key === 'Enter') && m.saltabile()) { v.preventDefault(); m.salta(); }
+    else if ((v.key === ' ' || v.key === 'Enter') && m.saltabile()) { v.preventDefault(); if (prologoVisto()) m.salta(); }
     else if (v.key === ' ' && !(m.modale && m.modale.fase === 'risposte')) { v.preventDefault(); if (m.modale) avanza(); }
     else if (v.key === 'Enter' && m.modale && m.modale.fase !== 'risposte') { v.preventDefault(); avanza(); }
     else if (/^[1-5]$/.test(v.key) && m.modale && m.modale.fase === 'risposte') { m.scegli(+v.key - 1); breve('tocco', .4); }
@@ -559,7 +655,21 @@
 
   // ---------- menu
   const CHI = { donna: ['Donna Fatale', 'Intrigante, vanitosa, senza scrupoli: un tipo sexy.'], dough: ['Dough Nuts', 'Geniale, intraprendente, opportunista: un tipo smart.'], dino: ['Dino Fagioli', 'Altruista, ingenuo, pasticcione: un tipo sucker.'] };
+  /* la prima volta si comincia dal prologo, come nell'originale: niente scelta del personaggio e niente salti finche' non e' finito */
+  const prologoVisto = () => !!leggi('ns_prologo') || (leggi('ns_finiti') || []).length > 0 || automatici().length > 0 || POSTI_S.some(n => { const x = leggi('ns_posto_' + n); return x && x.s; });
+  function primaVolta() {
+    gioca = false; chiudiAiuto(); lascia(); const M = $('menu'); M.className = 'aperto prima'; M.textContent = ''; const d = el('div', 'dentro', M), T = el('div', 'tre', el('div', 'logo', d)), P = el('div', 'pannello', d); el('h1', '', T).textContent = 'Nippon Safes Inc.';
+    const r = el('div', 'riga', P), B = (t, c, f) => { const b = el('button', c, r); b.textContent = t; b.onclick = f; return b; }, aperta = m && m.stanza && !m.finita; B(aperta ? 'Riprendi il prologo' : 'Comincia', 'grosso', () => { if (aperta) riprendi(); else avvia(q => q.nuova('prologo')); });
+    B('Come si gioca', 'piano', () => comeSiGioca()); tastiComuni(B); el('p', 'dice', P).textContent = 'Si parte dal prologo. Poi scegli con chi giocare: Dough, Donna o Dino.'; piede(P);
+  }
+  function tastiComuni(B) {
+    const bv = B('', 'piano', () => { imp.volume = imp.volume > .6 ? .35 : imp.volume > 0 ? 0 : .7; scrivi('ns_impostazioni', imp); volumi(); tv(); }), tv = () => { bv.textContent = 'Volume: ' + (imp.volume > .6 ? 'alto' : imp.volume > 0 ? 'basso' : 'muto'); }; tv();
+    if (document.fullscreenEnabled) B('Schermo intero', 'piano', () => { document.fullscreenElement ? document.exitFullscreen() : aSchermoIntero(); });
+  }
+  function aSchermoIntero() { const p = document.documentElement.requestFullscreen && document.documentElement.requestFullscreen({ navigationUI: 'hide' }); if (p) p.then(() => tocco() && screen.orientation && screen.orientation.lock ? screen.orientation.lock('landscape') : 0).catch(() => {}); }
+  function piede(P) { const F = el('footer', '', P); F.append('VERSIONE MODIFICATA, non ufficiale. Gioco originale e contenuti © 1992 Dynabyte Software, distribuito gratuitamente: '); const L = el('a', '', F); L.href = 'LICENZA-ORIGINALE.txt'; L.target = '_blank'; L.rel = 'noopener'; L.style.color = 'inherit'; L.textContent = 'licenza originale'; F.append('.'); }
   function apriMenu(titolo) {
+    if (!prologoVisto()) { primaVolta(); return; }
     gioca = false; chiudiAiuto(); lascia(); const M = $('menu'); M.className = 'aperto'; M.textContent = ''; const d = el('div', 'dentro', M), T = el('div', 'tre', el('div', 'logo', d)), P = el('div', 'pannello', d);
     el('h1', '', T).textContent = 'Nippon Safes Inc.'; const F = leggi('ns_finiti') || [], frase = titolo || 'Scegli un personaggio per cominciare la sua storia.';
     const r = el('div', 'riga', P), ultime = automatici(), s = ultime[0], B = (t, c, f) => { const b = el('button', c, r); b.textContent = t; b.onclick = f; return b; };
@@ -567,8 +677,7 @@
     if (['dino', 'donna', 'dough'].every(p => F.includes(p))) B('Il gran finale', 'grosso', () => avvia(q => q.nuova('drki')));
     B('Carica una partita', 'piano', () => apriCarica()); B('Prologo', 'piano', () => avvia(q => q.nuova('prologo'))).title = 'Prologo e introduzione'; B('Come si gioca', 'piano', () => comeSiGioca());
     const bg = B('', 'piano', () => { cambiaGrafica(); tg(); }), tg = () => { bg.textContent = 'Grafica: ' + (imp.hd ? 'nuova' : '1992'); }; tg();
-    const bv = B('', 'piano', () => { imp.volume = imp.volume > .6 ? .35 : imp.volume > 0 ? 0 : .7; scrivi('ns_impostazioni', imp); volumi(); tv(); }), tv = () => { bv.textContent = 'Volume: ' + (imp.volume > .6 ? 'alto' : imp.volume > 0 ? 'basso' : 'muto'); }; tv();
-    B('Schermo intero', 'piano', () => { document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen().catch(() => {}); });
+    tastiComuni(B);
     const dice = el('p', 'dice', P); dice.textContent = frase;
     for (const p of ['dough', 'donna', 'dino']) {                 // i tre ritratti del logo sono i pulsanti dei personaggi
       const b = el('button', 'chi ' + p, T); b.setAttribute('aria-label', CHI[p][0] + '. ' + CHI[p][1]); if (F.includes(p)) el('span', 'fatto', b).textContent = '✓ Finita';
@@ -577,15 +686,26 @@
         const x = leggi('ns_auto_' + p), da = () => { scrivi('ns_aiuti', {}); avvia(q => q.nuova(p)); }; if (!x || !x.s) { da(); return; }
         apriFinestra('Hai già una partita con ' + CHI_NOME[p], x.dove + ', ' + quando(x.quando) + '. Se ricominci, il salvataggio automatico si perde; i quattro posti restano.', [['Continua', () => riparti(x), 1], ['Ricomincia da capo', da], ['Annulla']]); };
     }
-    { const F = el('footer', '', P); F.append('VERSIONE MODIFICATA, non ufficiale. Gioco originale e contenuti © 1992 Dynabyte Software, distribuito gratuitamente: '); const L = el('a', '', F); L.href = 'LICENZA-ORIGINALE.txt'; L.target = '_blank'; L.rel = 'noopener'; L.style.color = 'inherit'; L.textContent = 'licenza originale'; F.append('.'); }
+    piede(P);
   }
   function comeSiGioca() {
-    const L = apriFinestra('Come si gioca', '', [['Ho capito', null, 1]]); L.className = 'comandi';
-    for (const [a, b] of [['Clic', 'cammina o agisci; doppio clic per fare in fretta'], ['Clic destro', 'esamina'], ['Trascina', 'un oggetto dalla borsa sulla scena o su un altro oggetto, per usarlo'], ['H', 'un indizio'], ['F1', 'grafica nuova o del 1992'], ['Salva', 'quattro posti a tua scelta; il gioco salva anche da solo']]) { el('b', '', L).textContent = a; el('span', '', L).textContent = b; }
+    const E = apriFinestra('Come si gioca', '', [['Ho capito', null, 1]]); E.className = 'racconto';
+    const figura = (c, w, h, dis) => { const t = el('canvas', c, E.ultimo || E); t.width = w; t.height = h; const q = t.getContext('2d'); q.imageSmoothingQuality = 'high'; return dis(q); }, foto = (q, f, sx, sy, sw, sh) => { const i = img('hd/' + f), fa = () => q.drawImage(i, sx * i.naturalWidth, sy * i.naturalHeight, sw * i.naturalWidth, sh * i.naturalHeight, 0, 0, q.canvas.width, q.canvas.height); pronta(i) ? fa() : i.addEventListener('load', fa, { once: true }); };
+    figura('veduta', 1280, 430, q => foto(q, 'resest.webp', 0, .1, .93, .5));
+    el('p', '', E).textContent = 'Siamo a Tioko, metropoli giapponese piena di luci, sushi bar, monasteri e guai. Tre ladruncoli sfortunati si ritrovano fuori dal carcere quasi nello stesso momento, con pochi spiccioli in tasca e un solo indirizzo che conta: l\'Hot Sushi, il locale dove si trovano gli affari sbagliati.';
+    const chi = (nome, testo, f, ...r) => { const c = el('div', 'tipo', E); E.ultimo = c; figura('', 300, 340, q => foto(q, f, ...r)); E.ultimo = null; const d = el('div', '', c); el('b', '', d).textContent = nome; el('span', '', d).textContent = testo; };
+    chi('Doug Nuts', 'Lo scassinatore. Occhiali tondi, gran cervello e un arresto dietro l\'altro: per lui il carcere è la casa delle vacanze. Appena uscito gli propongono un colpo da maestro, un Buddha di giada custodito in un monastero.', 'menu.webp', .511, .397, .137, .278);
+    chi('Donna Fatale', 'La ballerina. Sogna i grandi teatri e per ora finisce dentro per il suo numero della bottiglia. Le promettono un provino vero, ma prima serve una katana che appartiene nientemeno che all\'imperatore.', 'menu.webp', .660, .397, .143, .278);
+    chi('Dino Fagioli', 'L\'ex pugile. Buono come il pane, forte come un toro e non proprio una volpe. Vorrebbe solo un lavoro onesto, ma è convinto di aiutare chi in realtà lo mette nei pasticci.', 'menu.webp', .814, .397, .143, .278);
+    chi('Il dottor Ki', 'Occhiali scuri, impermeabile e poche spiegazioni. Che cosa vuole davvero? Lo scopri strada facendo.', 'drki_talk.webp', .02, .0, .86, .96);
+    el('p', '', E).textContent = 'Lo scopo: guida ognuno dei tre fino in fondo alla sua storia. Si svolgono nella stessa città e negli stessi giorni, perciò si incrociano di continuo. Puoi giocarle nell\'ordine che vuoi; quando le hai finite tutte e tre, si apre il gran finale. Parla con tutti, raccogli quello che puoi e prova a combinarlo.';
+    el('h4', '', E).textContent = 'I comandi'; const L = el('div', 'comandi', E);
+    for (const [a, b] of conDito ? [['Tocca', 'cammina o agisci; due tocchi per fare in fretta'], ['Tieni premuto', 'esamina una cosa o un oggetto della borsa'], ['Scorri il dito', 'sulla scena, per leggere i nomi delle cose'], ['Trascina', 'un oggetto dalla borsa sulla scena o su un altro oggetto, per usarlo'], ['Aiuto', 'un indizio'], ['Salva', 'quattro posti a tua scelta; il gioco salva anche da solo']] : [['Clic', 'cammina o agisci; doppio clic per fare in fretta'], ['Clic destro', 'esamina'], ['Trascina', 'un oggetto dalla borsa sulla scena o su un altro oggetto, per usarlo'], ['H', 'un indizio'], ['F1', 'grafica nuova o del 1992'], ['Salva', 'quattro posti a tua scelta; il gioco salva anche da solo']]) { el('b', '', L).textContent = a; el('span', '', L).textContent = b; }
   }
-  function riprendi() { $('menu').className = ''; gioca = true; ultimo = 0; if (ambiente && ambiente.paused) ambiente.play().catch(() => {}); }
+  function riprendi() { $('menu').className = ''; gioca = true; ultimo = 0; }
   function ferma() { fermaSuoni(true); ui.fermaMusica(); }
-  function avvia(f) { ferma(); m = new Motore(D, ui); m.finiti = new Set(leggi('ns_finiti') || []); modaleVista = undefined; f(m); borsaDaRifare = true; riprendi(); }
+  function avvia(f) { ferma(); m = new Motore(D, ui); m.finiti = new Set(leggi('ns_finiti') || []); modaleVista = undefined; f(m); borsaDaRifare = true; if (conDito && !schermoChiesto && document.fullscreenEnabled && !document.fullscreenElement && Math.min(screen.width, screen.height) < 620) { schermoChiesto = true; aSchermoIntero(); } riprendi(); }
+  let schermoChiesto = false;
   function provaStrada() {
     avvia(q => { q.strada = true; q.impostaPg('donna'); for (const f of ['RISTORANTE', 'LETTOLETTERA', 'PICCHIADOPO']) q.globali.add(f); q.inv = ['50Y', '50Y', '100Y', '500Y']; q.cambiaStanza('via1'); });
   }
@@ -593,12 +713,12 @@
 
   // ---------- misure della finestra
   function misura() {
-    const W = innerWidth, H = innerHeight, P = Math.max(132, Math.min(210, W * .11)), Q = 92, a = Math.min((W - P) / 320, H / 200), b = Math.min(W / 320, (H - Q) / 200), lato = a >= b * .97; k = lato ? a : b;
-    $('gioco').classList.toggle('sotto', !lato); const w = Math.floor(320 * k), h = Math.floor(200 * k); palco.style.width = w + 'px'; palco.style.height = h + 'px'; palco.style.setProperty('--k', k);
-    const B = $('borsa'); B.style.width = (lato ? P : w) + 'px'; B.style.height = (lato ? h : Q) + 'px';
-    const r = Math.min(devicePixelRatio || 1, 2560 / w); tela.width = appoggio.width = Math.round(w * r); tela.height = appoggio.height = Math.round(h * r); fondo.width = tela.width; fondo.height = tela.height; fondoFatto = null; scaldate = ''; ridotte.clear(); k = tela.width / 320;
+    const c = getComputedStyle($('gioco')), n = q => parseFloat(c[q]) || 0, W = innerWidth - n('paddingLeft') - n('paddingRight'), H = innerHeight - n('paddingTop') - n('paddingBottom'), basso = H < 520, P = basso ? Math.max(124, Math.min(230, W - 1.6 * H)) : Math.max(132, Math.min(210, W * .11)), Q = 92, a = Math.min((W - P) / 320, H / 200), b = Math.min(W / 320, (H - Q) / 200), lato = a >= b * .97; k = lato ? a : b;
+    const w = Math.floor(320 * k), h = Math.floor(200 * k), ritto = !lato && H - h > 190; $('gioco').classList.toggle('sotto', !lato); $('gioco').classList.toggle('ritto', ritto); $('gioco').classList.toggle('basso', lato && basso); palco.style.width = w + 'px'; palco.style.height = h + 'px'; palco.style.setProperty('--k', k);
+    const B = $('borsa'); B.style.width = (lato ? P : w) + 'px'; B.style.height = (lato ? h : ritto ? H - h : Q) + 'px';
+    const r = conDito ? Math.min(devicePixelRatio || 1, 2, 1600 / w) : Math.min(devicePixelRatio || 1, 2560 / w); tela.width = appoggio.width = Math.round(w * r); tela.height = appoggio.height = Math.round(h * r); fondo.width = tela.width; fondo.height = tela.height; fondoFatto = null; scaldate = ''; ridotte.clear(); k = tela.width / 320;
   }
-  addEventListener('resize', misura); misura();
+  addEventListener('resize', misura); addEventListener('orientationchange', () => setTimeout(misura, 250)); misura();
 
   // ---------- ciclo
   function giro(ora) {
@@ -609,11 +729,11 @@
     if (tocca()) { vita.fatto = m.evento; vita.attesa = gesto(m.evento); } if (!m.evento) vita.fatto = null;
     if (vita.attesa > 0) { vita.attesa -= dt; resto = 0; } else resto += dt;
     while (resto >= BATTITO) {
-      const prima = m.stanza; if (tocca()) break; resto -= BATTITO; m.passoGioco(); if (m.stanza !== prima) { resto = 0; if (!stanzaPronta(ora)) return; } if (m.stanza) { for (const a of m.animazioni()) ricorda(a); ricorda(m.pg); passi(); }
+      const prima = m.stanza; if (tocca()) break; resto -= BATTITO; m.passoGioco(); if (m.stanza !== prima) { resto = 0; if (!stanzaPronta(ora)) return; } if (m.stanza) { for (const a of m.animazioni()) ricorda(a); ricorda(m.pg); }
       if (m.stanza) avanzaColori();
       if (salvaDopo && m.pronto() && !--salvaDopo) salvaDaSolo();
     }
-    if (borsaDaRifare) rifaiBorsa(); vistaModale(); { const t = m.modale || vita.attesa > 0 ? 1 : Math.min(1, resto / BATTITO); prossimoDt = dt; oraVivo = ora; animaVita(dt, t); disegna(t); } aggiornaEtichetta(); scalda();
+    if (borsaDaRifare) rifaiBorsa(); vistaModale(); { const t = m.modale || vita.attesa > 0 ? 1 : Math.min(1, resto / BATTITO); prossimoDt = dt; oraVivo = ora; animaVita(dt, t); if (m.stanza) passi(); disegna(t); } aggiornaEtichetta(); scalda();
   }
   requestAnimationFrame(giro); apriMenu();
   if (/[?&]misura/.test(location.search)) {              // prova di fluidita': il risultato finisce nel registro del server

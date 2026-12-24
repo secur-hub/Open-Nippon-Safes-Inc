@@ -1,9 +1,9 @@
 :root{--ink:#17121c;--carta:#fff4d9;--rosso:#c4302b;--verde:#1f6b49;--oro:#eeb13a;--notte:#231b2b;--font:"Trebuchet MS","Segoe UI",sans-serif}
 *{box-sizing:border-box}html,body{margin:0;height:100%;background:var(--ink);color:var(--carta);font-family:var(--font);overflow:hidden;user-select:none;-webkit-user-select:none}
 button{font:inherit;color:inherit;cursor:pointer}
-#gioco{position:fixed;inset:0;display:flex;align-items:center;justify-content:center}
+#gioco{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}
 #gioco.sotto{flex-direction:column}
-#palco{position:relative;flex:none;overflow:hidden;background:#000;font-size:calc(var(--k)*6.6px)}
+#palco{position:relative;flex:none;overflow:hidden;background:#000;font-size:max(13px,calc(var(--k)*6.6px))}
 #tela,#fondo,#vivo{position:absolute;inset:0;width:100%;height:100%}
 /* cambio di stanza: la scena vecchia resta finche' la nuova e' completa */
 /* un velo unico sopra la scena: sfumando le due tele una per una le figure diventavano trasparenti */
@@ -14,7 +14,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 #borsa{flex:none;display:flex;flex-direction:column;background:var(--notte);border-left:3px solid #000;padding:10px 8px;gap:8px;overflow:hidden}
 #borsa h2{margin:0;font:italic 22px/1 Impact,"Arial Narrow",sans-serif;letter-spacing:.04em;color:var(--oro);text-align:center}
 #oggetti{flex:1;display:grid;grid-template-columns:1fr 1fr;grid-auto-rows:max-content;gap:6px;overflow:hidden auto;align-content:start;scrollbar-width:thin}
-.ogg{position:relative;aspect-ratio:1;border:2px solid #000;border-radius:9px;background:#3a2f45;padding:0;touch-action:none;cursor:grab;transition:transform .12s,background .12s}
+.ogg{position:relative;aspect-ratio:1;border:2px solid #000;border-radius:9px;background:#3a2f45;padding:0;touch-action:pan-y;cursor:grab;transition:transform .12s,background .12s}
 .ogg:hover,.ogg:focus-visible{background:#57476a;transform:scale(1.05);outline:none}.ogg.scelto{background:var(--oro)}.ogg.nuovo{animation:arriva .55s}
 .ogg canvas,#mano canvas{width:100%;height:100%;display:block;pointer-events:none}
 @keyframes arriva{0%{transform:scale(.2) rotate(-25deg)}60%{transform:scale(1.2)}}
@@ -22,7 +22,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 #nomeogg{min-height:2.5em;font-size:14px;line-height:1.2;text-align:center;color:var(--carta)}
 #tasti{display:grid;gap:6px}#tasti button{border:2px solid #000;border-radius:9px;background:#3a2f45;padding:8px 4px;font-size:15px}#tasti button:hover{background:#57476a}
 .sotto #borsa{flex-direction:row;align-items:center;border-left:0;border-top:3px solid #000;padding:8px}
-.sotto #borsa h2{display:none}.sotto #oggetti{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:58px;overflow:auto hidden}.sotto #nomeogg{min-height:0;width:90px;font-size:12px}
+.sotto .ogg{touch-action:pan-x}.sotto #borsa h2{display:none}.sotto #oggetti{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:58px;overflow:auto hidden}.sotto #nomeogg{min-height:0;width:90px;font-size:12px}
 #mano{position:fixed;width:64px;height:64px;margin:-32px 0 0 -32px;pointer-events:none;display:none;z-index:40;filter:drop-shadow(0 4px 5px #000a)}
 /* etichetta */
 #etichetta{position:absolute;pointer-events:none;display:none;transform:translate(-50%,-155%);white-space:nowrap;background:var(--ink);color:var(--carta);border-radius:6px;padding:.18em .6em .24em;font-size:.95em;z-index:5}
@@ -78,10 +78,20 @@ button{font:inherit;color:inherit;cursor:pointer}
 
 /* finestre: salva, carica, conferme */
 #finestra{position:fixed;inset:0;z-index:60;background:#120d17c8;display:grid;place-items:center;padding:16px;font-size:clamp(16px,1.35vw,20px)}
-#finestra .foglio{width:min(100%,34em);max-height:100%;overflow:auto;background:var(--carta);color:var(--ink);border:3px solid var(--ink);border-radius:16px;padding:1em 1.2em 1.1em;line-height:1.38;font-weight:600}
+#finestra .foglio{scrollbar-width:thin;width:min(100%,34em);max-height:100%;overflow:auto;background:var(--carta);color:var(--ink);border:3px solid var(--ink);border-radius:16px;padding:1em 1.2em 1.1em;line-height:1.38;font-weight:600}
 #finestra h3{margin:0 0 .3em;font:italic 1.6em/1.05 Impact,"Arial Narrow",sans-serif;color:var(--rosso);letter-spacing:.02em}#finestra p{margin:.3em 0 .8em;text-wrap:pretty}
-#finestra .elenco{display:grid;grid-template-columns:repeat(auto-fit,minmax(14em,1fr));gap:.5em}#finestra .elenco:not(:empty){margin-bottom:.9em}
+#finestra .elenco{display:grid;grid-template-columns:repeat(auto-fit,minmax(14em,1fr));gap:.5em}#finestra .foglio:has(.racconto){width:min(100%,46em)}#finestra .elenco.racconto{display:block}.racconto .veduta{display:block;width:100%;border-radius:.6em;border:2px solid var(--ink);margin:.2em 0 .7em}.racconto .tipo{display:grid;grid-template-columns:5.6em 1fr;gap:.9em;align-items:center;margin:0 0 .75em}.racconto .tipo canvas{width:100%;border:2px solid var(--ink);border-radius:.5em;background:#cfa66a}.racconto .tipo b{display:block;color:var(--rosso);font-size:1.1em}.racconto h4{margin:.9em 0 .2em;font:italic 1.25em/1.1 Impact,"Arial Narrow",sans-serif;color:var(--rosso)}
+#finestra .elenco:not(:empty){margin-bottom:.9em}
 #finestra .bottoni{display:flex;flex-wrap:wrap;gap:.5em}#finestra button{border:2px solid var(--ink);border-radius:.55em;padding:.4em .9em;font-weight:700;background:none}#finestra button.si{background:var(--verde);color:var(--carta)}
 #finestra .posto{display:grid;text-align:left;font-weight:600;padding:.5em .8em}#finestra .posto b{color:var(--rosso);font-size:.85em}#finestra .posto small{font-size:.82em;min-height:1.2em}
 #finestra button:hover,#finestra button:focus-visible{background:var(--oro);color:var(--ink);outline:none}
 @media (min-aspect-ratio:18/10){#menu .logo{mask-image:linear-gradient(90deg,#0000,#000 7%,#000 97%,#0000)}}
+
+/* telefono e tavoletta */
+html{-webkit-text-size-adjust:100%;overscroll-behavior:none}body,button{-webkit-tap-highlight-color:transparent;-webkit-touch-callout:none;touch-action:manipulation}#tela{touch-action:none}
+.nuvola.lei{max-height:92%;overflow:auto;scrollbar-width:thin}
+.basso #borsa{padding:6px;gap:5px}.basso #borsa h2{display:none}.basso #nomeogg{min-height:1.25em;font-size:12px}.basso #tasti{grid-template-columns:1fr 1fr;gap:5px}.basso #tasti button{padding:0 2px;min-height:40px;font-size:13px}.basso #oggetti{gap:5px}
+.ritto{justify-content:flex-start!important}.ritto #borsa{flex-direction:column;align-items:stretch;padding:12px;gap:10px}.ritto .ogg{touch-action:pan-y}.ritto #oggetti{grid-auto-flow:row;grid-auto-columns:auto;grid-template-columns:repeat(auto-fill,minmax(64px,1fr));overflow:hidden auto}.ritto #nomeogg{width:auto;font-size:15px;min-height:1.3em}.ritto #tasti{grid-auto-flow:row;grid-template-columns:1fr 1fr;gap:8px}.ritto #tasti button{min-height:46px}
+@media (pointer:coarse){.scelte button,.nuvola button,#finestra button,#menu button:not(.chi){min-height:42px}.ogg:hover{transform:none;background:#3a2f45}.ogg.scelto:hover{background:var(--oro)}#etichetta{transform:translate(-50%,-240%)}}
+@media (max-height:520px) and (min-aspect-ratio:13/10){#menu .pannello{left:-6%;width:53%;top:32%;height:54%;font-size:12.5px;gap:8px}#menu .riga{gap:6px}#menu .piano{padding:.3em .7em}#menu .grosso{font-size:1.1em;padding:.3em .9em}#menu button:not(.chi){min-height:36px}#menu .dice{min-height:0;font-size:1.05em}#menu footer{font-size:10.5px;line-height:1.3}}
+@media (max-height:520px) and (max-width:700px) and (min-aspect-ratio:13/10){#menu .pannello{left:0;width:46%}}

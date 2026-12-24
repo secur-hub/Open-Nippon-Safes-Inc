@@ -30,11 +30,12 @@ Rifacimento amatoriale e gratuito per Windows di *Nippon Safes Inc.*, l'avventur
 
 1. Scarica il progetto (Code → Download ZIP) ed estrailo.
 2. Su Windows apri `gioco/Gioca.cmd` (usa Microsoft Edge). In alternativa apri `gioco/index.html` in un browser.
-3. Scegli Donna Fatale, Dough Nuts o Dino Fagioli.
+3. La prima volta si comincia dal prologo, come nell'originale; poi scegli Donna Fatale, Dough Nuts o Dino Fagioli.
 
 - **Clic**: cammina o agisci. **Clic destro**: esamina.
 - **Trascina** un oggetto dalla borsa sulla scena o su un altro oggetto per usarlo.
 - **H** o *Aiuto*: un indizio (non svela mai la soluzione). **F1**: grafica nuova o originale.
+- **Sul telefono**: tocca per agire, tieni premuto per esaminare, scorri il dito per leggere i nomi delle cose, trascina gli oggetti dalla borsa.
 - Il gioco salva da solo; *Salva* e *Carica* gestiscono quattro posti a scelta.
 
 ## Che cosa cambia rispetto all'originale
@@ -43,7 +44,8 @@ Rifacimento amatoriale e gratuito per Windows di *Nippon Safes Inc.*, l'avventur
 - Fondali, personaggi e oggetti ridisegnati con l'aiuto di un'intelligenza artificiale, a partire dalla grafica originale.
 - Personaggi animati con uno scheletro: camminata continua, respiro, gesti, luce della stanza sul corpo. Percorsi, tempi della storia ed enigmi restano quelli originali.
 - Acqua, fiamme, insegne ed esplosioni animate dal vivo; Donna balla davvero sul palco dell'Hot Sushi e il barista asciuga i bicchieri.
-- Musiche risuonate dalle note originali con strumenti nuovi, effetti sonori rifatti e un ambiente per ogni luogo. Con la grafica originale (**F1**) tornano anche i suoni del 1992.
+- Musiche risuonate dalle note originali con strumenti nuovi, effetti sonori rifatti. Ogni luogo ha il suo ambiente, fatto di registrazioni vere e di suoni sparsi a caso, che non si ripete mai uguale; i passi cambiano con il pavimento e cadono quando il piede tocca terra. Con la grafica originale (**F1**) tornano anche i suoni del 1992.
+- Schermata e comandi adatti anche a telefoni e tavolette.
 - Inventario più semplice, indizi, salvataggi; tolta la schermata della password.
 
 ## Cartelle
@@ -51,6 +53,13 @@ Rifacimento amatoriale e gratuito per Windows di *Nippon Safes Inc.*, l'avventur
 - `gioco/`: il gioco. `gioco/prove/`: prove automatiche (Node.js), per esempio `node gioco/prove/prova.js`.
 - `strumenti/`: script usati per estrarre i dati e ritagliare le immagini (alcuni richiedono file di lavorazione non inclusi).
 - `game_orig/`: i file originali Amiga, con la loro licenza.
+
+## Suoni registrati
+
+Pezzi brevi, tagliati e ripuliti con `strumenti/suoni_veri.py`, da registrazioni di pubblico dominio o CC0. Grazie a chi le ha condivise.
+
+- Da Wikimedia Commons: [Forest lawn creek](https://commons.wikimedia.org/wiki/File:Forest_lawn_creek.ogg), [Water flowing pouring trickling](https://commons.wikimedia.org/wiki/File:Water_flowing_pouring_trickling.ogg), [Gutter](https://commons.wikimedia.org/wiki/File:Gutter.ogg), [Fountain in toulouse](https://commons.wikimedia.org/wiki/File:Fountain_in_toulouse.ogg), [Water bubbles chortling](https://commons.wikimedia.org/wiki/File:Water_bubbles_chortling.ogg), [Kitchen sink draining water](https://commons.wikimedia.org/wiki/File:Kitchen_sink_draining_water.ogg), [Shishiodoshi-LS100103](https://commons.wikimedia.org/wiki/File:Shishiodoshi-LS100103.ogg), [Two Lane Road in Kelowna at Midnight](https://commons.wikimedia.org/wiki/File:Two_Lane_Road_in_Kelowna_at_Midnight.flac), [citystreet3 di Sagetyrtle](https://commons.wikimedia.org/wiki/File:Sagetyrtle_-_citystreet3_%28cc0%29_%28freesound%29.mp3), [Car Horn](https://commons.wikimedia.org/wiki/File:Car_Horn.wav), [Cafe ambiance](https://commons.wikimedia.org/wiki/File:Cafe_ambiance.ogg), [211146 unfa another-crowd](https://commons.wikimedia.org/wiki/File:211146_unfa_another-crowd.flac), [Garden at Pioneer Works](https://commons.wikimedia.org/wiki/File:Garden_at_Pioneer_Works.wav), [蝉鸣](https://commons.wikimedia.org/wiki/File:%E8%9D%89%E9%B8%A3.ogg).
+- Passi: [Red Library: Footsteps 1](https://archive.org/details/Red_Library_Footsteps_1) (CC0), archive.org.
 
 ## Licenza
 
