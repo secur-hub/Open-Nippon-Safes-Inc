@@ -753,7 +753,7 @@
   function clic(x, y, destro, doppio) {
     if (document.querySelector('.scelte')) { chiudiScelte(); return; }
     if (m.saltabile()) { saltaTitoli(); return; }
-    if (conDito && !mano && !destro) usciteFino = performance.now() + 3500;
+    if (conDito && !mano && !destro) usciteFino = performance.now() + 1800;
     if (m.cammino) { if (doppio) svelto = true; return; }
     if (!m.pronto() || palco.classList.contains('carica')) return; svelto = doppio;
     if (mano) { if (destro) lascia(); else usaQui(mano, x, y); return; }
@@ -804,7 +804,7 @@
   /* telefono: non c'e' un puntatore che passa sopra le cose, quindi quando si tocca la scena per camminare compaiono le frecce delle uscite, da toccare (VIE.frecce); poco dopo spariscono. Se l'uscita e' fuori vista la freccia sta sul bordo e indica da che parte cercarla */
   let uscite = [], usciteViste = '', usciteOra = 0, usciteFino = 0, scelta1 = null;      // scelta1: freccia toccata mentre si cammina, parte appena ci si ferma
   function mostraUscite() {
-    if (scelta1 && scelta1.dove !== m.nome) scelta1 = null; if (scelta1 && m.pronto()) { const q = scelta1; scelta1 = null; agisci({ t: q.z.t, z: q.z }, q.x, q.y); } if (m.cammino && usciteFino > performance.now()) usciteFino = Math.max(usciteFino, performance.now() + 2500);
+    if (scelta1 && scelta1.dove !== m.nome) scelta1 = null; if (scelta1 && m.pronto()) { const q = scelta1; scelta1 = null; agisci({ t: q.z.t, z: q.z }, q.x, q.y); }
     const E = $('uscite'), si = conDito && performance.now() < usciteFino && gioca && m.stanza && !m.modale && !m.bloccato && !m.pausa && !m.cambio && !m.finita && !mano && !dentroAperto() && !borsaAperta() && m.visibile(m.pg) && !palco.classList.contains('carica');
     E.classList.toggle('si', !!si); if (!si) return;
     if (performance.now() - usciteOra > 200 || usciteViste.split('|')[0] !== m.nome) {

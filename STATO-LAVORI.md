@@ -209,7 +209,7 @@ Tutto in fondo a `schermo.js` ("misure della finestra e telecamera") e nelle ult
 - Il pulsante con gli angoli passa da scena intera a ingrandita; la scelta resta salvata (`intera`, `grande` in `ns_impostazioni`), una per orientamento.
 - Con un oggetto in mano, vicino al bordo la vista scorre da sola.
 - Primi piani e scene di racconto, dove il protagonista non c'è, si vedono interi.
-- **Frecce delle uscite** (`mostraUscite` in `schermo.js`, `VIE.frecce` in `vie.js`): solo col dito. Toccando la scena per camminare compaiono per qualche secondo, senza nomi, e si toccano per uscire, anche mentre il personaggio cammina. Se l'uscita è fuori vista stanno sul bordo. Ci sono solo per strade e porte già aperte: quelle chiuse restano da scoprire.
+- **Frecce delle uscite** (`mostraUscite` in `schermo.js`, `VIE.frecce` in `vie.js`): solo col dito. Toccando la scena per camminare compaiono per meno di due secondi (`usciteFino`), senza nomi, e si toccano per uscire, anche mentre il personaggio cammina. Se l'uscita è fuori vista stanno sul bordo. Ci sono solo per strade e porte già aperte: quelle chiuse restano da scoprire.
 - **Tangenziale:** nel 1992 i passaggi sono riquadri invisibili in mezzo alla strada. Col dito toccare l'asfalto fa solo camminare: si esce con le frecce. Con il mouse come prima.
 - Gesti: tocco = agisci, due tocchi = svelto, tieni premuto = esamina, scorri = sposta la vista (o leggi i nomi, se la scena è intera).
 - Computer e tavolette in orizzontale: come prima, borsa a destra.
