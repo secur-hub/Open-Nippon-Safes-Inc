@@ -1,0 +1,505 @@
+1|en bas
+2|au fond
+3|D'ici : 
+4|Depuis la résidence impériale : 
+5|Depuis la trappe en fer : 
+6|, puis 
+7|Fanfanophren
+8|Handreoptis
+9|la reine Raphaella
+10|Tutankraxis
+11|Cheopippo
+12|Le premier à gauche est le plus petit. Sur le trône s'assoit le deuxième.
+13| Pour l'instant, 
+14|déjà à la bonne place : 
+15|déjà à la bonne place : 
+16| Pour l'instant, personne n'est à la bonne place.
+17|Le directeur de la prison t'a trouvé un travail.
+18|On t'attend au musée.
+19|Cherche l'entrée, juste ici devant toi.
+20|En bas à gauche, près de l'entrée, il y a quelque chose à enlever sur le mur.
+21|Derrière le panneau il y a quatre interrupteurs. Une seule combinaison ouvre la chambre forte.
+22|Presque tous allumés : un seul doit rester éteint. Lequel ?
+23|Quelque chose s'est ouvert : va voir.
+24|La porte de la chambre forte est ouverte.
+25|Cette fois, la bonne porte est la porte blindée.
+26|Tu es enfermé. Avec un peu plus de force, tu pourrais casser quelque chose. Tu as faim ?
+27|Dans cette salle il y a quelque chose de très nourrissant, mais il faut l'ouvrir. Ici, rien n'est seulement une œuvre d'art.
+28|Regarde bien les statuettes : l'une d'elles tient quelque chose de très tranchant.
+29|Maintenant Dino est très fort. Qu'est-ce qu'il pourrait casser ?
+30|Dans le bloc de plexiglas il y a quelque chose d'utile.
+31|Regarde vers la porte : un des objets exposés est en plastique transparent, et les muscles de Dino le démangent.
+32|Pour qu'on t'ouvre, il faut déclencher l'alarme. Au plafond il y a des détecteurs d'incendie…
+33|Il faut du feu. Ce que tu as trouvé dans le cube est vide : avec quoi le recharger ?
+34|Dans la salle il y a un liquide qui prend feu. D'habitude il sert à mesurer quelque chose.
+35|Maintenant il faut quelque chose qui brûle bien.
+36|Tant de tableaux… et il y en a un que Dino trouve vraiment être une « croûte affreuse ».
+37|Un seul tableau se décroche du mur. Pauvre dame, elle va perdre son sourire.
+38|Le tableau brûle : qui doit s'en apercevoir ?
+39|Les détecteurs d'incendie sont les trois petits points au plafond.
+40|Regarde en haut : ces petits points ne sont pas des décorations.
+41|Il y a toujours une place vide, et Dino y pousse le sarcophage que tu touches. Il faut les remettre en ordre.
+42|Avec le clic droit tu lis leurs noms. À la fin, la place vide doit être la dernière à droite.
+43|Quelqu'un t'attend à l'extérieur du musée.
+44|Un louche personnage devant le musée a un petit travail pour toi.
+45|Reste dans les parages et écoute. Pas besoin de tout comprendre : Dino non plus ne comprend pas.
+46|Tu dois aller à la tour TV. Qui connaît le chemin ?
+47|Devant le musée il y a un taxi.
+48|Même si le chauffeur ne te laisse pas monter, reste écouter ce que dit sa radio.
+49|Pour le métro il faut 100 yens. Où les gens jettent-ils leurs pièces ?
+50|Dans le parc il y a une fontaine où quelque chose brille.
+51|Regarde bien dans la fontaine : quelqu'un a fait un vœu. 
+52|Les billets de métro s'achètent dans la rue à côté de la place du Hot Sushi.
+53|C'est le marchand de journaux qui les vend. D'abord tu demandes, ensuite tu paies.
+54|La radio a parlé d'un quartier : c'est celui qu'il faut demander au marchand de journaux.
+55|La porte de la tour TV est bloquée et Dino casse tout. Il faut un outil, mais tu n'as pas d'argent.
+56|Honest Chan, devant le Hot Sushi, fait du troc.
+57|Le bon outil est sur l'étal de Chan. Dino a dans sa poche une chose qui ne lui sert plus.
+58|Maintenant tu peux ouvrir la porte de la tour TV.
+59|La tour est sur la place de Kinza : prends le métro.
+60|Cette porte ne s'ouvre pas en poussant : tu as déjà fait le bon échange.
+61|En haut de la tour il y a un homme qui a besoin de parler.
+62|Monte tout en haut et parle-lui.
+63|Pas besoin d'être un génie pour consoler quelqu'un. Heureusement.
+64|Cet homme a laissé quelque chose là-haut.
+65|Dehors il y a du vent, et il n'a plus rien sur la tête.
+66|Regarde par terre, là où il était.
+67|Il y a une jolie demoiselle qui pleure, sur la place de Kinza.
+68|Donna Fatale est sur la place, près de l'arène de sumo.
+69|Une larme, un sourire, et Dino tombe dans le panneau. Elle est près de l'arène.
+70|Pour l'aider tu dois combattre. Qui organise les combats ?
+71|L'arène de sumo est sur la place de Kinza.
+72|Demande au petit homme de l'arène comment s'inscrire.
+73|Pour se faire entendre de Mr. Y il faut une force spéciale. Et tu sais déjà ce qui la donne…
+74|Devant le musée des tracts s'envolent : l'un d'eux parle justement de ton plat préféré.
+75|Chaque tract est différent : lis-les. Le bon intéresse un cuisinier. 
+76|Il faut encore 100 yens pour le métro. Tu as quelque chose pour ramasser des pièces ?
+77|L'homme de la tour t'a laissé une chose qui, tenue à l'envers, ramasse les pièces.
+78|Dans la rue du kiosque passent beaucoup de gens généreux.
+79|Les bains Sento sont dans un autre quartier : Subu.
+80|Achète le billet pour Subu au marchand de journaux.
+81|Le petit homme de l'arène t'a dit le quartier : le reste, tu sais déjà le faire.
+82|Mr. Y ne reçoit que les forts.
+83|Pour être reçu, il faut te faire entendre.
+84|À mains nues, ce gong ne fait pas de bruit. Mais chez le cuisinier tu as pris quelque chose de puissant.
+85|Mr. Y t'a donné une phrase à rapporter.
+86|Va la répéter au petit homme de l'arène.
+87|Dino a peu de mémoire, mais si tu insistes la phrase lui reviendra.
+88|Tu ne pèses pas assez. Quelqu'un sur la place de Kinza peut t'aider, mais il veut quelque chose en échange.
+89|Doug veut un billet pour le combat de sumo.
+90|Parle à Doug sur la place, puis retourne là où tu as signé le contrat : il y a quelque chose sur ce comptoir.
+91|Tu as ce que Doug voulait.
+92|Doug est sur la place de Kinza.
+93|Un billet contre un bon : cherche-le sur la place.
+94|Avec ce bon on mange gratis. Et toi, tu dois grossir.
+95|Le restaurant Kaiten-Zushi est dans le parc.
+96|Dino a un bon et une faim de loup. 
+97|Maintenant tu pèses assez.
+98|Le combat t'attend à l'arène.
+99|Le public n'attend que toi, à Kinza.
+100|Comment entrer chez Mitsushita ? Peut-être qu'ils cherchent quelqu'un.
+101|Le marchand de journaux a un journal avec les annonces.
+102|Les offres d'emploi sont dans le journal. Lis-le sans t'éloigner du kiosque.
+103|Ils cherchent des volontaires : c'est ta chance.
+104|Mitsushita est en face du musée.
+105|Près du portail il y a un interphone. Fais comprendre que tu as lu l'annonce.
+106|Ils cherchent un cobaye : ni trop malin, ni complètement stupide.
+107|Si tu te trompes partout ils ne veulent pas de toi, si tu en sais trop non plus.
+108|Une seule bonne réponse suffit largement. Pour le reste… fais ton Dino.
+109|Maintenant tu es un génie : ici tu ne dois faire aucune erreur.
+110|Pense à l'école : les étoiles, les navigateurs, les boules, les décharges.
+111|Compte : quand ce jeu est sorti, les planètes étaient encore celles d'autrefois. Colomb, tout le monde connaît. Pour la sphère, souviens-toi du cours de géométrie, et la force entre deux charges diminue avec le carré de la distance.
+112|L'ordinateur commande la porte, mais il n'est pas branché.
+113|Un ordinateur sans câble n'est qu'un bibelot.
+114|Derrière un panneau il y a une prise vide.
+115|Il faut la bonne disquette. Examine l'ordinateur : quel système utilise-t-il ?
+116|Dans les quatre porte-disquettes, une seule disquette s'entend avec un système aussi vieux.
+117|Cherche le langage des comptables : Kos, celui du Hot Sushi, le connaissait bien aussi.
+118|Dans le hall de Mitsushita il y a quelque chose d'utile caché.
+119|Regarde dans les tiroirs.
+120|Ne t'arrête pas au premier tiroir. Et regarde ensuite ce qu'il y a dans ce que tu trouves.
+121|Il te faut quelque chose pour transporter de l'eau.
+122|Dans le hall il y a quelque chose qui peut la contenir.
+123|Ces fleurs peuvent se passer de leur pot.
+124|Le deuxième laboratoire est fermé, mais il y a une grille… si seulement tu étais plus petit.
+125|L'interrupteur du milieu allume la machine de droite.
+126|Ouvre d'abord le petit passage, puis deviens petit.
+127|Dans ce laboratoire on cultive des choses étranges.
+128|Dans le deuxième laboratoire il y a de la terre nue.
+129|Dans le sac du hall il y avait trois choses, mais une seule se plante.
+130|Pour pousser, une plante a besoin de…
+131|Ici il n'y a pas de soleil, mais au moins à boire…
+132|Un pot à fleurs ne doit pas forcément contenir des fleurs.
+133|Quelque chose d'énorme a poussé.
+134|Ce super haricot a l'air bon.
+135|Ne le laisse pas sur la plante.
+136|Le robot garde l'aimant. Avec de la gentillesse, on ne passe pas.
+137|Avec la force qu'il faut, tout finit par tomber.
+138|Tu as déjà cassé un cube en plexiglas : la recette est la même, la cible est plus grosse.
+139|Le robot n'est plus un problème.
+140|Prends ce pour quoi tu es venu.
+141|C'est dans le coin que le robot défendait.
+142|Tu as l'aimant. Il ne te reste plus qu'à sortir.
+143|La sortie est ouverte maintenant.
+144|Retourne là où tu es entré la première fois.
+145|Avant de quitter le périphérique, regarde autour de toi : quelque chose peut servir.
+146|Près de « Last Food » il y a quelque chose à ramasser.
+147|Là où l'on mange vite, quelqu'un oublie toujours une sauce.
+148|À pied, c'est loin. Comment demander à se faire emmener ?
+149|Il faut une pancarte avec ta destination.
+150|Cherche de l'autre côté de la route une pancarte avec ta destination.
+151|Tu as la pancarte : maintenant montre-toi aux conducteurs.
+152|Montre la pancarte aux voitures, du bon côté de la route.
+153|Le côté de la route compte aussi : les voitures doivent aller vers la ville.
+154|Au Hot Sushi, quelqu'un te cherche.
+155|Un étrange type est assis dans le séparé.
+156|Le barman le sait : demande-lui.
+157|Tu es fauchée. Qui pourrait te donner de l'argent ?
+158|Max et Kos, au Hot Sushi, ont un petit travail.
+159|Les deux au comptoir aiment les compliments. Et ils ont faim.
+160|Deux hot-dogs, avec de la moutarde.
+161|Le vendeur est dans le parc.
+162|L'argent, ce sont eux qui te l'ont donné. Accepte même s'il manque quelque chose. 
+163|Il manque quelque chose à ces hot-dogs.
+164|Le vendeur n'a plus de moutarde, mais toi…
+165|La sauce, tu l'avais vue en sortant de prison, là où l'on mange vite.
+166|Quelqu'un a faim.
+167|Max et Kos attendent au Hot Sushi.
+168|Vérifie d'abord qu'il ne manque rien, puis retourne au Hot Sushi.
+169|Le katana est à la résidence impériale. Comment entrer ?
+170|Il y a une affiche : ils cherchent du personnel.
+171|Lis l'annonce devant la résidence, puis fais-toi entendre.
+172|Tu dois apprendre à préparer le thé. Qui s'y connaît ?
+173|Dans la rue du kiosque passe une geisha.
+174|Une geisha sait tout sur le thé : si tu en vois passer une, attrape-la au vol.
+175|L'école de thé est à Kinza : il faut prendre le métro.
+176|Deux pièces de 50 yens suffisent pour le billet.
+177|Compte ta petite monnaie. L'argent qu'on t'a donné pour les hot-dogs était faux.
+178|Renseigne-toi à l'école de thé.
+179|La geisha est sur la place de Kinza.
+180|Fais-toi dire combien ça coûte d'apprendre vraiment tout.
+181|50.000 yens ! Où trouver autant d'argent ?
+182|Lis l'affiche de l'arène.
+183|À l'arène, le prix est exactement la somme qu'il te faut.
+184|Il te faut quelqu'un de grand, de fort et de… naïf.
+185|Dino Fagioli est là, sur la place.
+186|Une larme fait des miracles avec un cœur tendre de cent trente kilos.
+187|Dino ne battra jamais le champion… à moins que le champion soit fatigué. Où loge-t-il ?
+188|Les journaux sportifs parlent de lui.
+189|Le champion aime lire des articles sur lui-même, et le kiosque n'est pas loin.
+190|Il faut encore de l'argent. Quelqu'un jette des choses qu'un magasin pourrait rembourser.
+191|Dans la ruelle, quelqu'un a laissé un déchet parfumé.
+192|Regarde par terre, dans la ruelle.
+193|Un flacon vide ne vaut rien. Plein, par contre…
+194|Un flacon de parfum et un flacon d'eau, une fois fermés, se ressemblent.
+195|Dans le parc, l'eau ne manque pas. 
+196|Ce « parfum » peut être rendu.
+197|Les Grands Magasins remboursent les produits.
+198|Une caissière ne renifle jamais ce qu'on lui rapporte.
+199|L'hôtel du champion est à Tozaiku.
+200|Il faut un autre billet de métro.
+201|La revue t'a dit le quartier : le reste, tu sais déjà le faire.
+202|Le concierge ne dit pas dans quelle chambre est Futotta. Mais si tu lui laisses quelque chose…
+203|Le concierge ne dit rien, mais le courrier, il le distribue.
+204|Écris deux lignes à Futotta et regarde où elles finissent.
+205|Où est passé ton message ?
+206|Regarde les casiers derrière le concierge.
+207|Le numéro du casier est aussi celui de la chambre.
+208|Il faut éloigner le concierge. Il y a quelque chose d'écrit sur le stylo de l'hôtel.
+209|Il faut éloigner le concierge avec un coup de téléphone. Regarde bien le stylo qu'il t'a donné.
+210|Femme, bombes… rien ne lui fait peur. Mais il y a une chose qu'il paie encore à crédit.
+211|La voie est libre.
+212|Monte avec l'ascenseur.
+213|Monte avant que le concierge revienne. Le numéro, tu le connais déjà.
+214|Le champion est épuisé maintenant. Qui aura gagné ?
+215|Retourne voir Dino.
+216|Ton héros est resté là où tu l'avais laissé.
+217|Tu as l'argent pour le cours.
+218|La geisha de l'école de thé t'attend.
+219|Quand on paie, 172 thés s'apprennent vite.
+220|Maintenant tu as le diplôme.
+221|À la résidence on cherchait une femme de chambre.
+222|Essaie encore de te faire entendre : tes papiers sont en règle maintenant.
+223|Dans le salon il y a quelque chose de caché.
+224|Regarde derrière les meubles.
+225|Un des meubles du salon n'est pas un meuble normal.
+226|Cinq trous étranges, tout proches. Qu'est-ce qui a cinq bouts ?
+227|La « clé » est au musée, mais elle ne s'enlève pas toute seule. Il te manque l'outil.
+228|Un jardinier distrait a oublié quelque chose. 
+229|Maintenant tu as quelque chose qui coupe.
+230|Au musée, quelqu'un peut s'en passer.
+231|Les statues ne sentent pas la douleur. Le gardien n'est pas là.
+232|Tu as dans ton sac la clé du coffre-fort, même si elle n'en a pas l'air.
+233|Cinq doigts, cinq trous.
+234|Cinq trous, cinq doigts : donne un coup de main au coffre-fort.
+235|Pas de katana, mais il y a une feuille.
+236|Prends l'autographe et lis-le.
+237|Qui l'a écrit ? Regarde-le bien, dans ton sac.
+238|L'empereur ne se montre pas.
+239|Dans le salon il y a la porte de sa chambre.
+240|La porte au fond du salon est fermée, mais quelqu'un soupire à l'intérieur.
+241|Qu'est devenu le katana ? Quelqu'un à la résidence le sait.
+242|Le secrétaire est dans l'entrée.
+243|Le secrétaire adore les potins : interroge-le sur tout le monde, pas seulement sur l'empereur.
+244|La vieille femme de chambre est en prison. Qui connais-tu qui sait faire évader les gens ?
+245|Doug Nuts habite dans la ruelle.
+246|Le génie de la ruelle a un faible pour les jolies filles.
+247|À quoi ressemble cette Susy Yong ?
+248|Il y a un poster d'elle quelque part.
+249|Le visage de Susy est accroché dans la rue où tu passes toujours.
+250|Pour lui ressembler il faut un bon esthéticien.
+251|Dans la rue des Grands Magasins les enseignes changent : l'une est celle d'un salon de beauté.
+252|L'enseigne n'est pas toujours la même : si ce n'est pas la bonne, repasse plus tard.
+253|Le salon de beauté est à Subu.
+254|Il te reste 100 yens pour le métro.
+255|Le quartier était écrit sur l'enseigne. Tu devrais encore avoir une pièce.
+256|Figaro peut te transformer.
+257|Le salon de beauté est sur la place de Subu.
+258|Figaro doit savoir à qui tu veux ressembler : apporte un modèle.
+259|Maintenant tu ressembles à Susy.
+260|L'empereur ne pourra pas résister.
+261|Tu as le bon visage : montre-toi à celui qui rêve de toi la nuit.
+262|L'empereur est amoureux d'une chanteuse. Tu dois savoir chanter, et pour apprendre il faut un disque.
+263|Ce qu'il te faut, les Grands Magasins te le donneront en échange de quelque chose.
+264|Pendant que tu es chez Doug, jette un œil dans ses meubles.
+265|Ce CD-ROM ne joue pas de musique.
+266|Les Grands Magasins échangent les produits.
+267|Tu te souviens de la caissière qui rembourse tout ? Elle échange aussi.
+268|Tu as le disque. Où apprend-on à chanter ?
+269|Dans la tour TV, à Kinza, il y a un karaoké.
+270|Le professeur de chant est une machine, et elle n'accepte que le bon disque.
+271|Il te prend pour une impostrice : tu dois lui prouver que tu es Susy.
+272|Tu as appris la chanson ?
+273|Le visage ne suffit plus : maintenant il doit entendre la voix.
+274|Tu es prisonnière ! Fouille partout.
+275|Dans la chambre de l'empereur il y a deux armoires.
+276|Dans l'une des deux armoires il y a un secret embarrassant.
+277|Ce que tu as trouvé ne sert à rien comme ça : il lui manque quelque chose.
+278|Tu as regardé une armoire. Et l'autre ?
+279|Là où il y a une poupée, il y a sûrement aussi de quoi la gonfler.
+280|Tu as trouvé deux choses dans les deux armoires. Ce n'est pas un hasard.
+281|L'une est toute molle, l'autre est sous pression.
+282|Ne cherche pas loin : tu as déjà tout dans ton sac.
+283|Avec ça on peut atterrir en douceur.
+284|Dans le salon il y a une fenêtre.
+285|La porte est fermée à clé, mais ce n'est pas la seule sortie. Un atterrissage en douceur, c'est mieux.
+286|Doug attend la lettre de recommandation.
+287|Retourne chez Doug.
+288|Doug a tenu sa promesse : à toi de tenir la tienne.
+289|La clé ouvre une crypte secrète dans la résidence.
+290|Regarde bien les murs de l'entrée.
+291|Les tableaux de la résidence cachent plus qu'ils ne montrent.
+292|Tu as le katana !
+293|Va-t'en d'ici.
+294|La porte est la même que d'habitude.
+295|À peine sorti de prison, tu as déjà du courrier.
+296|Il y a une lettre dans ton sac.
+297|Qui a payé la caution ? C'est écrit, dans ton sac.
+298|Il y a un téléphone pour les taxis, mais tu n'as pas de jetons.
+299|Un petit bout de métal pourrait faire contact. Les gens jettent de tout.
+300|Là où l'on boit quelque chose en vitesse, on jette les canettes. Fouille.
+301|Tu as quelque chose qui conduit le courant.
+302|Réfléchis à comment appeler quelqu'un sans payer.
+303|Pas de jeton ? Un génie ne paie pas ses coups de fil. Et montre-toi sûr de toi avec le chauffeur.
+304|Fais ami-ami avec le chauffeur de taxi.
+305|Regarde le tableau de bord : il a une passion.
+306|Observe l'intérieur du taxi : ce qui pend devant en dit long sur lui. Puis fais-lui un compliment.
+307|Quelqu'un t'attend au Hot Sushi.
+308|L'étrange type ne te reconnaît pas : prouve-lui qui tu es.
+309|La preuve que c'est bien toi, c'est ce qui t'a amené jusqu'ici.
+310|Où est ce monastère ?
+311|Max et Kos savent tout.
+312|Les deux au comptoir se disputent au début : insiste.
+313|Pour le monastère il faut un taxi.
+314|Le chauffeur de taxi est devant le musée.
+315|Il a bonne mémoire. Tu te souviens de sa passion ?
+316|Un billet pour le sumo… où est l'arène ?
+317|Max et Kos le savent, mais ils ont soif.
+318|Les souvenirs reviennent avec quelque chose de frais. Tu as juste de quoi en payer un.
+319|Passe chez toi.
+320|Tu habites dans la ruelle et tu as la clé.
+321|Une des choses qu'on t'a rendues à la sortie de prison ouvre une porte dans la ruelle.
+322|Un bon voleur garde ses outils chez lui.
+323|Regarde bien où tu ranges tes affaires.
+324|Les maisons des voleurs sont pleines de choses utiles : ouvre tout.
+325|Chez toi il y a aussi quelque chose à démonter.
+326|Un des meubles cache un appareil qui fait de la musique.
+327|Les haut-parleurs marchent grâce à un aimant, et tu as de quoi démonter.
+328|Il faut des pièces pour le métro. Où met-on des pièces ?
+329|Devant le musée il y a une boîte pleine de la monnaie des autres.
+330|Un coup de clé anglaise bien placé vaut mieux qu'un long discours.
+331|L'arène est à Kinza.
+332|Le marchand de journaux vend les billets de métro.
+333|Max et Kos t'ont dit le quartier de l'arène.
+334|Qui peut te procurer un billet pour le sumo ?
+335|Dino Fagioli, sur la place de Kinza.
+336|Ce grand gaillard sur la place ferait n'importe quoi pour dix kilos de plus.
+337|Dino doit manger énormément, et gratis.
+338|Au restaurant du parc il y a un concours.
+339|Ce qui est écrit sur le mur du restaurant intéresse un génie. 
+340|Des billes dans un vase : qui a beaucoup de billes identiques ?
+341|Lis la publicité dans la station de Kinza.
+342|Dans les stations la publicité sert à quelque chose : lis-la.
+343|Il faut une autre pièce. Dans le parc il y a des types qui cherchent une boîte.
+344|Les tracts qui tombent devant le musée sont tous différents : lis-les.
+345|Des punks cherchent un endroit où s'amuser. En échange ils laissent quelque chose. 
+346|Une vieille bande dessinée peut valoir quelque chose.
+347|Qui vend des journaux ?
+348|Celui qui vend du papier imprimé en achète parfois. N'accepte pas la première offre.
+349|La salle Pacinko est à Subu.
+350|Achète le billet au marchand de journaux.
+351|L'affiche disait le quartier : le reste, tu sais déjà le faire.
+352|Il te faut un vase identique à celui du concours.
+353|Chan a des vases et fait du troc.
+354|Un outil a déjà fait son devoir. Choisis le vase de la bonne taille.
+355|Gagner au Pacinko est difficile… à moins de tricher.
+356|Les billes sont en métal. Ça ne te dit rien ?
+357|Pour commencer il t'en suffit d'une : quelqu'un l'a oubliée dans un guichet.
+358|Combien de billes tiennent dans le vase ?
+359|Pas besoin de deviner, si l'on peut compter.
+360|Tu as tout dans ton sac : refais le vase du concours.
+361|Maintenant tu connais la réponse du concours.
+362|Dis-la au cuisinier du restaurant.
+363|Le cuisinier attend un nombre précis, et toi, tu as compté.
+364|Ce bon va faire un heureux.
+365|Dino t'avait promis un billet.
+366|Il y a des gens qui vendraient leur âme pour manger gratis.
+367|Maintenant tu peux faire la paix avec le chauffeur de taxi.
+368|Il est devant le musée.
+369|Offre-lui la soirée de ses rêves.
+370|Le monastère ne laisse pas entrer n'importe qui.
+371|Demande à l'interphone comment on entre.
+372|Insiste à l'interphone : tôt ou tard il dit ce qu'il faut.
+373|Qui connaît quelqu'un de très important ?
+374|Quelqu'un te cherche chez toi.
+375|Tu as de la visite : quelqu'un a trouvé la porte ouverte.
+376|Pour une évasion il faut du matériel. As-tu regardé ton courrier ?
+377|Ta boîte aux lettres est dans la ruelle.
+378|Le facteur passe plus d'une fois : vide la boîte et reviens plus tard.
+379|Comment arriver sous la prison ?
+380|Max et Kos le savent, comme toujours.
+381|Ces deux-là savent toujours tout, mais ce n'est jamais gratis.
+382|Où gagne-t-on des cigares ?
+383|À la salle Pacinko on échange les billes.
+384|Les billes du Pacinko valent des prix. Où les retire-t-on ?
+385|Tu as de quoi fumer pour Max et Kos.
+386|Apporte-les au Hot Sushi.
+387|Quelqu'un attend de fumer, au comptoir.
+388|Dans le tunnel il y a une trappe en fer. Il te manque un outil que tu avais.
+389|Chan a ta clé anglaise.
+390|Chan rend volontiers ce qu'il a pris, si tu lui rapportes ce qui est à lui.
+391|À la station de Subu il y a maintenant un passage.
+392|Au fond du tunnel il y a une trappe.
+393|Cette trappe a de bien gros boulons.
+394|Pour l'explosif il faut un trou dans le mur.
+395|Dans les égouts quelqu'un a travaillé avant toi.
+396|Un ouvrier a laissé ses outils au fond d'une galerie. 
+397|Sous les cellules il y a un mur fragile.
+398|D'abord le trou, ensuite le boum.
+399|C'est ce mur-là. 
+400|Tu as trois choses pour ce travail : utilise-les dans le bon ordre, et garde la dernière en main.
+401|La femme de chambre t'a donné une clé. À qui sert-elle ?
+402|À Donna Fatale.
+403|Donna connaît le chemin de ta maison.
+404|Avec cette lettre toutes les portes s'ouvrent.
+405|Même celle du monastère.
+406|Ton ami chauffeur t'emmène maintenant partout. À l'interphone, fais-toi recommander.
+407|La patience est la première des vertus.
+408|Le jardin doit être débarrassé de toutes ses feuilles.
+409|Il y en a six, et ne te laisse pas distraire avant de les avoir toutes. C'est à ça que sert le bâton.
+410|Tu as fini : quelqu'un doit le savoir.
+411|Le moine est à la cuisine.
+412|Le moine cuisine : rassure-le, puis montre-toi de nouveau dehors.
+413|Le maître pose des énigmes : il faut plusieurs bonnes réponses de suite.
+414|Réfléchis calmement. Si tu te trompes, tu recommences depuis les feuilles.
+415|Mandarines : pars de la dernière et remonte. Samouraïs : celui qui ne ment jamais te dit déjà qui bat qui. Marinier : pense aux deux trajets. Saké : ce qui manque d'un côté est de l'autre. Ville : appelle x l'âge du temps.
+416|Maintenant tu sais soulever les choses, mais tant que tu récites tu ne peux pas bouger. Il te faut quelqu'un qui répète tout ce qu'il entend…
+417|Dans le jardin il y a des oiseaux très bavards. Pour en attraper un il faut un piège, et un piège commence… à la cuisine.
+418|Fouille les cellules des autres moines : l'un d'eux n'est pas si pacifique.
+419|Les poissons s'échappent toujours.
+420|Tu as trouvé quelque chose qui peut les calmer. Même trop.
+421|Vivants, ils s'échappent. Pauvres bêtes.
+422|Dans le poisson, rien ne se perd.
+423|Fais-les bouillir longtemps, et ils deviennent collants.
+424|À la cuisine il y a une marmite qui bout.
+425|La colle doit être étalée sur quelque chose de large.
+426|Ta cellule est nue, mais il y a quand même quelque chose.
+427|On dort dessus, dans les cellules.
+428|Un oiseau ne descend que s'il y a à manger.
+429|La gourmandise est son point faible.
+430|Dans ta cellule il y a quelque chose à manger.
+431|Tu as tout pour le piège.
+432|D'abord ce qui colle, ensuite ce qui attire.
+433|Le bon endroit est le jardin, sous les oiseaux.
+434|Attends qu'il descende.
+435|Quand il est collé, prends-le.
+436|Pour l'emporter il te faut quelque chose qui ferme : le moine te l'a donné le premier jour.
+437|L'oiseau a appris la leçon.
+438|Maintenant tu peux avoir les mains libres.
+439|Le truc appris du gourou marche aussi avec les grosses statues, si quelqu'un continue de réciter à ta place.
+440|Le monastère est au sommet d'une montagne : pour s'enfuir il faut voler.
+441|Il faut quelque chose de grand et de léger.
+442|Les cellules des autres moines ne sont pas fermées à clé.
+443|La toile seule ne suffit pas.
+444|Il faut l'accrocher à quelque chose.
+445|Dans la première cour il y a des cordes, à la cuisine quelque chose qui coupe.
+446|Tu as tout pour voler.
+447|Une pièce retient l'air, l'autre te retient, toi.
+448|Dans ton sac tu as la toile et les cordes.
+449|Tu as le Bouddha et le parachute.
+450|On saute de la première cour.
+451|Là où finit la première cour commence le vide. Courage.
+452|Chan
+453|Max et Kos
+454|étrange type
+455|main de la statue
+456|vendeur de hot-dogs
+457|porte de la résidence
+458|porte de l'empereur
+459|guichet des prix
+460|porte d'entrée
+461|Dino
+462|Donna
+463|Doug
+sinistra|à gauche
+destra|à droite
+ e $1| et $1
+auto|voitures
+barman|barman
+buco|trou
+buddha|bouddha
+cassaforte|coffre-fort
+cassiera|caissière
+computer|ordinateur
+corda|corde
+cubo|cube
+cuoco|cuisinier
+fessura|fente
+fontana|fontaine
+geisha|geisha
+giornalaio|marchand de journaux
+gong|gong
+gracula|oiseau
+karaoke|karaoké
+macchina|machine
+muro|mur
+nicchia|niche
+pallina|bille
+parchimetro|parcmètre
+passante|piéton
+pentola|marmite
+pesci|poissons
+porta|porte
+portello|trappe
+presa|prise
+punk|punk
+quadro|tableau
+radio|radio
+robot|robot
+rubinetto|robinet
+taxista|chauffeur de taxi
+telefono|téléphone
+televisore|télévision
+terra|terre
+terreno|terre
+tornello|tourniquet

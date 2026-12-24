@@ -1,0 +1,23 @@
+# italiano|inglese|francese|tedesco: le poche scritte che la versione internazionale aveva dimenticato o lasciato in italiano
+barra|bar|barre|Stange
+telefona all' hotel|phone the hotel|téléphone à l'hôtel|Rufe das Hotel an
+Residenza|Residence|Résidence|Residenz
+residenza|residence|résidence|Residenz
+corridoio|corridor|couloir|Korridor
+uscita|exit|sortie|Ausgang
+porta|door|porte|Tür
+portone|door|porte|Tor
+scale|stairs|escalier|Treppe
+passante|pedestrian|piéton|Fußgänger
+piazza|square|place|Platz
+via|street|rue|Straße
+cartello|sign|pancarte|Schild
+cassaforte|safe|coffre-fort|Tresor
+manifesto|poster|affiche|Plakat
+citofono|intercom|interphone|Sprechanlage
+Ristorante|Restaurant|Restaurant|Restaurant
+mangia il superfagiolo|eat the superbean|mange le super haricot|Iß die Superbohne
+videogames|video games|jeux vidéo|Videospiele
+ohh! ci sono un sacco di belle cose!|ohh! there are lots of nice things!|ohh! il y a plein de belles choses!|Ohh! Da gibt es jede Menge schöne Sachen!
+"KAITEN-ZUSHI/PROSSIMA APERTURA"|"KAITEN-ZUSHI/OPENING SOON"|"KAITEN-ZUSHI/OUVERTURE PROCHAINE"|"KAITEN-ZUSHI/DEMNÄCHST ERÖFFNUNG"
+e' l' esplosivo che avevo ordinato|it's the explosive I had ordered|c'est l'explosif que j'avais commandé|Das ist der Sprengstoff, den ich bestellt hatte

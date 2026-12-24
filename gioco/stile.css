@@ -57,6 +57,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 .piano{border:2px solid #ffffff40;border-radius:.6em;background:#17121ccc;padding:.55em .95em;font-size:1em}.piano:hover{border-color:var(--oro)}
 #menu button:focus-visible{outline:3px solid var(--oro);outline-offset:2px}
 #menu .dice{margin:0;font-size:1.15em;font-weight:700;line-height:1.35;min-height:2.7em;text-wrap:pretty}
+#menu .lingue{display:flex;flex-wrap:wrap;gap:.2em 1em}#menu .lingue button{border:0;background:none;color:#e2d8bd;padding:.35em 0;font-size:1em;text-decoration:underline transparent;text-underline-offset:.3em}#menu .lingue button:hover{text-decoration-color:currentColor}#menu .lingue .scelta{color:#ffc24a;font-weight:700;text-decoration-color:currentColor}
 #menu footer{margin-top:auto;font-size:max(11px,.82em);color:#e2d8bd;line-height:1.4}
 .chi{position:absolute;top:33.5%;height:48.5%;padding:0;border:0;border-radius:.6em;background:none;cursor:pointer;transition:background .15s,box-shadow .15s}.chi.dough{left:41.5%;width:17.4%}.chi.donna{left:59.2%;width:17.8%}.chi.dino{left:77.4%;width:18.1%}
 .chi:hover,#menu .chi:focus-visible{background:#ffffff1c;box-shadow:0 0 0 4px var(--oro),0 0 26px #eeb13a99;outline:none}
@@ -95,3 +96,5 @@ html{-webkit-text-size-adjust:100%;overscroll-behavior:none}body,button{-webkit-
 @media (pointer:coarse){.scelte button,.nuvola button,#finestra button,#menu button:not(.chi){min-height:42px}.ogg:hover{transform:none;background:#3a2f45}.ogg.scelto:hover{background:var(--oro)}#etichetta{transform:translate(-50%,-240%)}}
 @media (max-height:520px) and (min-aspect-ratio:13/10){#menu .pannello{left:-6%;width:53%;top:32%;height:54%;font-size:12.5px;gap:8px}#menu .riga{gap:6px}#menu .piano{padding:.3em .7em}#menu .grosso{font-size:1.1em;padding:.3em .9em}#menu button:not(.chi){min-height:36px}#menu .dice{min-height:0;font-size:1.05em}#menu footer{font-size:10.5px;line-height:1.3}}
 @media (max-height:520px) and (max-width:700px) and (min-aspect-ratio:13/10){#menu .pannello{left:0;width:46%}}
+/* telefono in verticale: le risposte stanno sotto la scena, cosi' non coprono la domanda */
+.ritto #palco:has(.nuvola.lei){overflow:visible;z-index:5}.ritto .nuvola.lei{left:8px;width:calc(100% - 16px);top:calc(100% + 14px);bottom:auto;max-height:calc(var(--sotto) - 26px);box-shadow:0 0 0 100vmax #17121c8c;clip-path:inset(-14px -8px -100vmax)}.ritto .nuvola.lei::after{display:none}.ritto .nuvola.lui{max-width:66%}

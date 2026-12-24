@@ -10,7 +10,7 @@ prova('nessun indizio svela la mossa, la combinazione o la risposta', () => {
 prova('"Usa ... con ...": ogni cosa su cui si usa un oggetto ha un nome che non e\' un\'azione', () => {
   const m = new Motore(D), V = new Set(); for (const k in D.stanze) { const [c, st] = k.split('/'), car = { dinoit: 'dino', donnait: 'donna', doughit: 'dough', drkiit: 'drki' }[c]; if (!car || st === 'common') continue; const n = new Motore(D); n.impostaPg(car); n.cambiaStanza(st);
     for (const z of n.elenco().concat(n.animazioni())) { if (!z.o || z.t === 'MERGE' || z.r && z.r[0] === -1 || !z.r && z.k !== 'A' || /^dropvola/.test(z.n)) continue; const tolta = z.f.REMOVE; z.f.REMOVE = 0; const r = z.r || [z.x, z.y, z.x + z.w, z.y + z.h], x = (r[0] + r[2]) / 2, y = (r[1] + r[3]) / 2, h = n.colpisci({ o: z.o }, x, y); if (h === z) V.add(st + '/' + z.n + '=' + A.bersaglio(n, z.o, x, y)); z.f.REMOVE = tolta; } }
-  const brutti = [...V].filter(v => /=(null|undefined|)$|=(inserisci|metti|fai|compra|baratta|offri|mostra|cambia|taglia|chiedi|posa|consegna|riempi|telefona)\b/.test(v)); console.log('     controllati', V.size); assert.deepEqual(brutti, []);
+  if (process.env.V) console.log([...V].join('\n')); const brutti = [...V].filter(v => /=(null|undefined|)$|=(inserisci|metti|fai|compra|baratta|offri|mostra|cambia|taglia|chiedi|posa|consegna|riempi|telefona)\b/.test(v)); console.log('     controllati', V.size); assert.deepEqual(brutti, []);
 });
 /* partite vere: a ogni mossa l'aiuto deve esserci, e un passo gia' superato non deve mai tornare */
 let S = {}; try { S = require('./soluzioni.js'); } catch (e) { console.log('     nessuna partita da seguire'); }
@@ -21,8 +21,8 @@ for (const car in S) if (A.STORIE[car]) prova('partita di ' + car + (S[car].fini
   if (process.env.V) console.log(righe.map(r => '       ' + r).join('\n')); console.log('     mosse', n, 'aiuti diversi', finiti.size + 1, 'di', L.length, tornati.size ? 'tornati: ' + [...tornati].join(', ') : ''); 
 });
 prova('museo vero: l\'aiuto dice giusto quali sarcofagi sono a posto, prima e dopo ogni spinta', () => {
-  const chi = ['Fanfanophren', 'Handreoptis', 'la regina Raphaella', 'Tutankraxis', 'Cheopippo'], posti = [35, 68, 101, 134, 167];
+  const chi = ['Fanfanophren', 'Handreoptis', 'Raphaella', 'Tutankraxis', 'Cheopippo'], posti = [35, 68, 101, 134, 167];
   const m = new Motore(D); m.impostaPg('dino'); m.globali.add('LETTOLETTERA'); m.globali.add('ENTEREDRES'); m.locali['dinoit/museo'] = new Set(['VISITED', 'GOTPANEL', 'GOTESTIN']); m.locali['dinoit/caveau'] = new Set(['VISITED']); m.cambiaStanza('museo'); G.avanti(m, () => 0);
   const spingi = n => { const z = m.cerca('sarc' + n); for (const [x, y] of G.punti(z)) { const p = m.naturale(x, y).prima; if (p && p.z === z && p.t === 'GET') { assert(m.fai(z, x, y)); G.avanti(m, () => 0); return; } } throw new Error('sarc' + n + ' non cliccabile'); };
-  const guarda = () => { const p = A.passo(m); assert.equal(p.id, 'dino/sarcofagi'); const t = p.testi[2].split('Adesso')[1]; chi.forEach((c, i) => assert.equal(t.includes(c), m.cerca('sarc' + (i + 1)).r[0] === posti[i], c + ': ' + t)); }; guarda(); for (const n of [4, 2, 5, 1, 3, 1]) { spingi(n); guarda(); } console.log('     ' + A.passo(m).testi[2]);
+  const guarda = () => { const p = A.passo(m); assert.equal(p.id, 'dino/sarcofagi'); const t = p.testi[2].split(/Adesso|Right now|Pour l'instant|Im Moment/)[1]; chi.forEach((c, i) => assert.equal(t.includes(c), m.cerca('sarc' + (i + 1)).r[0] === posti[i], c + ': ' + t)); }; guarda(); for (const n of [4, 2, 5, 1, 3, 1]) { spingi(n); guarda(); } console.log('     ' + A.passo(m).testi[2]);
 });

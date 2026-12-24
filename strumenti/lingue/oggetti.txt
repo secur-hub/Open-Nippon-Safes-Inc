@@ -1,0 +1,118 @@
+# oggetto|inglese|francese|tedesco: i nomi degli oggetti in borsa
+PRISON|sign for Prison|pancarte pour Prison|Schild nach Prison
+TIOKO|sign for Tyoko|pancarte pour Tyoko|Schild nach Tyoko
+MOSTARDA|mustard|moutarde|Senf
+HOTSENZA|hot dogs|hot-dogs|Hotdogs
+HOTCON|hot dogs with mustard|hot-dogs à la moutarde|Hotdogs mit Senf
+VICE|Vice perfume|parfum Vice|Parfum Vice
+VICEVUOTO|empty Vice bottle|flacon vide de Vice|leeres Vice-Fläschchen
+VICEPIENO|full Vice bottle|flacon plein de Vice|volles Vice-Fläschchen
+ROSSETTO|lipstick|rouge à lèvres|Lippenstift
+SMALTO|nail polish|vernis à ongles|Nagellack
+DEODORANTE|deodorant|déodorant|Deodorant
+DEPILATORE|hair remover|épilateur|Epiliergerät
+50Y|50 yen coin|pièce de 50 yens|50-Yen-Münze
+100Y|100 yen coin|pièce de 100 yens|100-Yen-Münze
+500Y|500 yen coin|pièce de 500 yens|500-Yen-Münze
+KINZA|metro ticket to Kinza|billet de métro pour Kinza|U-Bahn-Karte nach Kinza
+TOZAIKU|metro ticket to Tozaiku|billet de métro pour Tozaiku|U-Bahn-Karte nach Tozaiku
+SUBU|metro ticket to Subu|billet de métro pour Subu|U-Bahn-Karte nach Subu
+DIVA|poster of the diva|poster de la diva|Poster der Diva
+PENNA|pen|stylo|Stift
+50000Y|50,000 yen banknote|billet de 50.000 yens|50.000-Yen-Schein
+AUTOGRAFO|autograph|autographe|Autogramm
+SGONFIA|deflated doll|poupée dégonflée|schlaffe Puppe
+GONFIA|inflated doll|poupée gonflée|aufgeblasene Puppe
+BOMBOLETTA|gas canister|bombonne|Spraydose
+SCATOLA|box|boîte|Schachtel
+VASETTO|small pot|petit vase|kleine Tonvase
+MANDATO|warrant|mandat|Haftbefehl
+CD|compact disc|compact disc|Compact Disc
+SPORT|sports magazine|revue sportive|Sportzeitschrift
+SEGA|saw|scie|Säge
+KATANA|katana|katana|Katana
+CDROM|CD-ROM|CD-ROM|CD-ROM
+MINESTRACLOSE|bean soup|soupe aux haricots|Bohnensuppe
+MINESTRAOPEN|opened soup|soupe ouverte|offene Suppe
+SUPERFAGIOLI|super bean power|super force des haricots|Superkraft der Bohnen
+ACCENDINO|lighter|briquet|Feuerzeug
+ACCENDINOACCESO|lit lighter|briquet allumé|brennendes Feuerzeug
+TERMOMETRO|thermometer|thermomètre|Thermometer
+APRISCATOLE|Bobo, the statuette|Bobo, la statuette|Bobo, die Statuette
+QUADRO1|Gioconda|Gioconda|Gioconda
+QUADROBRUCIA|burning Gioconda|Gioconda en flammes|brennende Gioconda
+ESTINTORE|fire extinguisher|extincteur|Feuerlöscher
+BRUGOLA|Allen key|clé Allen|Inbusschlüssel
+MANIGLIA|broken handle|poignée cassée|abgebrochene Klinke
+CAPPELLO|hat|chapeau|Hut
+PACCO|parcel|paquet|Paket
+DROGA|white powder|poudre blanche|weißes Pulver
+VOLA1|sales leaflet|tract des soldes|Flugblatt vom Schlussverkauf
+VOLA2|bean leaflet|tract des haricots|Flugblatt mit den Bohnen
+VOLA3|Dead Mouse leaflet|tract de la Souris Morte|Flugblatt der Toten Maus
+VOLA4|restaurant leaflet|tract du restaurant|Flugblatt des Restaurants
+VOLA5|Sento baths leaflet|tract des bains Sento|Flugblatt der Bäder Sento
+VOLA6|donation leaflet|tract de la donation|Spendenflugblatt
+BIGLIETTOSUMO|sumo ticket|billet pour le sumo|Sumo-Karte
+BUONO|meal voucher|bon de repas|Essensgutschein
+GIORNALE|newspaper|journal|Zeitung
+SACCHETTO|bag|sac en plastique|Beutel
+SPAGHETTI|spaghetti|spaghettis|Spaghetti
+FINOCCHIO|fennel|fenouil|Fenchel
+FAGIOLI|beans|haricots|Bohnen
+SUPERFAGIOLO|superbean|super haricot|Superbohne
+FIORI|flower pot|pot à fleurs|Blumenvase
+FIORIPIENO|pot full of water|pot plein d'eau|Vase voll Wasser
+CAVO|cable|câble|Kabel
+CPL|COBOL floppy disk|disquette COBOL|COBOL-Diskette
+MAX|Max floppy disk|disquette Max|Max-Diskette
+XXX|XXX floppy disk|disquette XXX|XXX-Diskette
+NIPPON|Nippon Safes floppy disk|disquette Nippon Safes|Nippon-Safes-Diskette
+MAGNETE|magnet|aimant|Magnet
+MANINA|statue's hand|main de la statue|Hand der Statue
+KRES|residence key|clé de la résidence|Schlüssel der Residenz
+SOPRA1|knick-knack|bibelot|Ziergegenstand
+SOPRA2|knick-knack|bibelot|Ziergegenstand
+CANTA|Susy's song|chanson de Susy|Susys Lied
+PARACADUTE|parachute|parachute|Fallschirm
+LETTERA|Dr. Ki's letter|lettre du Dr. Ki|Brief von Dr. Ki
+1000Y|1000 yen banknote|billet de 1000 yens|1000-Yen-Schein
+KCASA|house key|clé de la maison|Wohnungsschlüssel
+LATTINA|can|canette|Dose
+LINGUETTA|ring pull|languette|Deckellasche
+PACCOLETTERA|letter from the parcel|lettre du paquet|Brief aus dem Paket
+BIRRA|beer|bière|Bier
+MONETA|100 yen coin|pièce de 100 yens|100-Yen-Münze
+FUMETTO|comic|bande dessinée|Comic
+CHIAVEING|wrench|clé anglaise|Engländer
+TVTELE|TV remote control|télécommande de la télé|Fernbedienung
+TELE|detonator|détonateur|Zünder
+PLASTIC|explosive|explosif|Sprengstoff
+COSSIGA|pickaxe|pioche|Spitzhacke
+PALA|shovel|pelle|Schaufel
+KCRIPTA|crypt key|clé de la crypte|Schlüssel der Krypta
+VASO|pot|vase|Tonvase
+VASINO|small pot|petit vase|kleine Tonvase
+PALLINA|ball|bille|Kugel
+PALLINE|balls|billes|Kugeln
+VASOPALLE|pot of balls|vase de billes|Vase mit Kugeln
+SIGARI|cigars|cigares|Zigarren
+MEDITA|meditation|méditation|Meditation
+SACCO|sack|sac|Sack
+BASTONE|stick|bâton|Stock
+STUOIA|mat|natte|Matte
+CIOTOLA|rice bowl|bol de riz|Reisschale
+VELENO|poison|poison|Gift
+PESCI|fish|poissons|Fische
+COLLA|fish glue|colle de poisson|Fischleim
+STUOIACOLLA|sticky mat|natte poisseuse|klebrige Matte
+COLTELLO|knife|couteau|Messer
+CORDA|rope|corde|Seil
+LENZUOLO|sheet|drap|Bettuch
+SEXY|sexy magazine|magazine sexy|Sexzeitschrift
+UCCELLO|grackle|oiseau|Grakula
+BUDDINO|small buddha|petit bouddha|kleiner Buddha
+BUDDA|jade Buddha|Bouddha en jade|Jade-Buddha
+TOPO|mouse|souris|Maus
+CRAVATTA|tie|cravate|Krawatte
+CIONDOLO|fob|colifichet|Anhänger

@@ -5,7 +5,7 @@ const prova = (n, f) => { if (quale++ % parti !== parte) return; try { f(); ok++
 const stanzaDi = (car, st, extra) => { const m = new Motore(D); m.impostaPg(car); extra && extra(m); m.cambiaStanza(st); return m; };
 const fermo = m => !m.cammino && !m.evento && !m.attesa && !m.cambio;
 function gira(m, max = 900) { let n = 0; do { m.passoGioco(); n++; } while (!m.modale && !fermo(m) && n < max); return n; }
-function chiudi(m, scelta) { let n = 0; while (m.modale && n++ < 60) { if (m.modale.fase === 'risposte') { const i = scelta ? m.modale.risposte.findIndex(r => r.t.includes(scelta)) : 0; m.scegli(i < 0 ? 0 : i); } else m.avanti(); } gira(m); }
+function chiudi(m, scelta) { let n = 0; while (m.modale && n++ < 60) { if (m.modale.fase === 'risposte') { const i = scelta ? m.modale.risposte.findIndex(r => it(r.t).includes(scelta)) : 0; m.scegli(i < 0 ? 0 : i); } else m.avanti(); } gira(m); }
 const fai = (m, x, y, t) => { const a = m.azioni(x, y).find(q => q.t === t); assert(a, 'nessuna azione ' + t + ' in ' + x + ',' + y); assert(m.fai(a.z, x, y)); gira(m); };
 
 prova('le 174 stanze si aprono e girano 1200 fotogrammi', () => {
@@ -26,6 +26,7 @@ prova('ordine dei comandi: dall\'ultima riga alla prima', () => {
   const m = stanzaDi('donna', 'via1'); m.inv = ['SPORT']; m.flagLocali().add('DATO50');
   m.esegui(m.cerca('vicolo').c, null); assert.deepEqual(m.inv, ['50Y']); assert(!m.flagLocali().has('DATO50'));   // prima GET (serve DATO50), poi CLEAR
 });
+const it = t => globalThis.ITALIANO && ITALIANO.get(t) || t;      // le prove cercano parole italiane anche quando il gioco e' in un'altra lingua
 const via = (inv, gl) => stanzaDi('donna', 'via1', m => { m.inv = inv.slice(); (gl || []).forEach(g => m.globali.add(g)); });
 prova('via1: la rivista c\'e\' solo dopo il ristorante', () => {
   assert(via([]).cerca('sport').f.REMOVE); const m = via([], ['RISTORANTE']); fai(m, 40, 126, 'GET'); assert.deepEqual(m.inv, ['SPORT']); assert(m.cerca('sport').f.REMOVE);
@@ -38,11 +39,11 @@ prova('via1: la geisha rivela KINZA solo se si conosce la lettera', () => {
     assert.equal(m.modale.risposte.length, sa ? 2 : 1); chiudi(m, 'scuola'); assert.equal(m.globali.has('KINZA'), !!sa); assert.equal(m.punti, sa ? 5 : 0);
   }
 });
-function chiediBiglietto(m, dove) { fai(m, 10, 155, 'SPEAK'); assert.equal(m.modale.zona.n, 'giornalaio'); m.scegli(0); m.avanti(); const i = m.modale.risposte.findIndex(r => r.t.includes(dove)); if (i < 0) { chiudi(m); return false; } m.scegli(i); chiudi(m); return true; }
+function chiediBiglietto(m, dove) { fai(m, 10, 155, 'SPEAK'); assert.equal(m.modale.zona.n, 'giornalaio'); m.scegli(0); m.avanti(); const i = m.modale.risposte.findIndex(r => it(r.t).includes(dove)); if (i < 0) { chiudi(m); return false; } m.scegli(i); chiudi(m); return true; }
 prova('via1: biglietto KINZA con due monete da 50', () => {
   const m = via(['50Y', '50Y', '500Y'], ['KINZA']); assert(!m.usa('50Y', 12, 155), 'prima di chiedere non si compra');
-  assert(chiediBiglietto(m, 'KINZA')); assert(m.usa('500Y', 12, 155)); gira(m); assert(/falsa/.test(m.modale.domanda.t)); chiudi(m); assert(m.ha('500Y'));
-  assert(m.usa('50Y', 12, 155)); gira(m); assert(/ancora 50/.test(m.modale.domanda.t)); chiudi(m); assert.deepEqual(m.inv, ['50Y', '500Y']);
+  assert(chiediBiglietto(m, 'KINZA')); assert(m.usa('500Y', 12, 155)); gira(m); assert(/falsa/.test(it(m.modale.domanda.t))); chiudi(m); assert(m.ha('500Y'));
+  assert(m.usa('50Y', 12, 155)); gira(m); assert(/ancora 50/.test(it(m.modale.domanda.t))); chiudi(m); assert.deepEqual(m.inv, ['50Y', '500Y']);
   assert(m.usa('50Y', 12, 155)); gira(m); assert.deepEqual(m.inv.sort(), ['500Y', 'KINZA']); assert(!chiediBiglietto(m, 'KINZA'), 'non si ricompra');
 });
 prova('via1: andarsene a meta\' pagamento restituisce la moneta', () => {
@@ -94,7 +95,7 @@ prova('cio\' che "Mostra" indica ha un nome anche al passaggio del mouse', () =>
   const muti = [];
   for (const k in D.stanze) { const [c, s] = k.split('/'); if (s === 'common' || c === 'it') continue; const m = stanzaDi({ dinoit: 'dino', donnait: 'donna', doughit: 'dough', drkiit: 'drki' }[c], s);
     for (const z of m.elenco()) { if (z.f.REMOVE || z.f.NONAME || !z.l || z.o || ['NONE', 'MERGE', 'TRAP'].includes(z.t) || !z.r || z.r[0] < 0 || z.r[2] <= z.r[0]) continue; const x = (z.r[0] + Math.min(320, z.r[2])) / 2, y = (z.r[1] + Math.min(200, z.r[3])) / 2; if (x < 0 || x > 320 || y < 0 || y > 200) continue; if (!m.indica(x, y)) muti.push(k + '/' + z.n + ' ' + z.t); } }
-  assert(!muti.length, 'senza nome: ' + muti.join('; ')); const m = stanzaDi('dino', 'museo'); assert.equal(m.indica(115, 150).l, 'sarcofago');
+  assert(!muti.length, 'senza nome: ' + muti.join('; ')); const m = stanzaDi('dino', 'museo'); assert.equal(it(m.indica(115, 150).l), 'sarcofago');
 });
 const museo = () => { const m = stanzaDi('dino', 'museo', q => { q.globali.add('ENTEREDRES'); q.locali['dinoit/museo'] = new Set(['VISITED']); }); gira(m); return m; };
 const statue = m => [1, 2, 3, 4, 5].map(n => m.cerca('sarc' + n).r[0]);

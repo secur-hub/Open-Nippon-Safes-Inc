@@ -1,0 +1,505 @@
+1|at the bottom
+2|at the back
+3|From here: 
+4|From the imperial residence: 
+5|From the iron hatch: 
+6|, then 
+7|Fanfanophren
+8|Handreoptis
+9|Queen Raphaella
+10|Tutankraxis
+11|Cheopippo
+12|The first one on the left is the shortest. The second one sits on the throne.
+13| Right now, 
+14|already in the right place: 
+15|already in the right place: 
+16| Right now nobody is in the right place.
+17|The prison governor has found you a job.
+18|They're expecting you at the museum.
+19|Look for the entrance, right here in front of you.
+20|At the bottom left, near the way in, there's something on the wall you can remove.
+21|Behind the panel there are four switches. Only one combination opens the vault.
+22|Nearly all of them on: just one has to stay off. Which one?
+23|Something has opened: go and see.
+24|The vault door is open.
+25|This time the right door is the armoured one.
+26|You're locked in. With a bit more strength you could break something. Hungry?
+27|There's something very nourishing in this room, but it has to be opened. Nothing in here is just a work of art.
+28|Take a good look at the statuettes: one of them is holding something very sharp.
+29|Dino is incredibly strong now. What could he break?
+30|There's something useful inside the block of plexiglass.
+31|Look towards the door: one of the exhibits is made of clear plastic, and Dino's muscles are itching.
+32|To get someone to open up, you have to set off the alarm. There are fire sensors on the ceiling…
+33|You need fire. The thing you found in the cube is empty: what could you refill it with?
+34|There's a liquid in the room that catches fire. It's normally used to measure something.
+35|Now you need something that burns well.
+36|So many paintings… and there's one that Dino really can't stand.
+37|Only one painting comes off the wall. Poor lady, that will wipe the smile off her face.
+38|The painting is on fire: who needs to notice?
+39|The fire sensors are the three little dots on the ceiling.
+40|Look up: those dots aren't decorations.
+41|There's always one empty spot, and Dino pushes the sarcophagus you touch into it. They have to be put back in order.
+42|Right-click to read their names. In the end the empty spot must be the last one on the right.
+43|Someone is waiting for you outside the museum.
+44|A shady type in front of the museum has a little job for you.
+45|Stick around and listen. You don't have to understand everything: Dino doesn't either.
+46|You have to get to the TV tower. Who knows the way?
+47|There's a taxi in front of the museum.
+48|Even if the driver won't take you, stay and listen to what his radio says.
+49|The metro costs 100 yen. Where do people throw their coins away?
+50|There's a fountain in the park with something shiny in it.
+51|Look carefully inside the fountain: somebody made a wish. 
+52|Metro tickets are sold in the street next to the Hot Sushi square.
+53|The newspaper seller has them. Ask first, pay later.
+54|The radio mentioned a district: that's what you have to ask the newspaper seller for.
+55|The TV tower door is jammed and Dino breaks everything. You need a tool, but you have no money.
+56|Honest Chan, outside the Hot Sushi, does swaps.
+57|The right tool is on Chan's stall. Dino has something in his pocket that he doesn't need any more.
+58|Now you can open the TV tower door.
+59|The tower is in Kinza square: take the metro.
+60|Shoving won't open that door: you've already made the right swap.
+61|At the top of the tower there's a man who needs to talk.
+62|Go to the top and talk to him.
+63|You don't have to be a genius to comfort someone. Just as well.
+64|That man left something up there.
+65|It's windy out there, and his head is bare now.
+66|Look on the floor, where he was standing.
+67|There's a pretty young lady crying in Kinza square.
+68|Donna Fatale is in the square, near the sumo arena.
+69|One tear, one smile, and Dino falls for it. She's near the arena.
+70|To help her you have to fight. Who organises the matches?
+71|The sumo arena is in Kinza square.
+72|Ask the little man at the arena how to sign up.
+73|To make Mr. Y hear you, you need a special kind of strength. And you already know what gives you that…
+74|Leaflets are blowing about in front of the museum: one is about your very favourite dish.
+75|Every leaflet is different: read them. The right one will interest a cook. 
+76|You need another 100 yen for the metro. Have you got anything to collect coins in?
+77|The man on the tower left you something that collects coins when you hold it upside down.
+78|Lots of generous people walk down the newsstand street.
+79|The Sento baths are in another district: Subu.
+80|Buy the ticket to Subu from the newspaper seller.
+81|The little man at the arena told you the district: you already know how to do the rest.
+82|Mr. Y only sees strong people.
+83|If you want to be received, you have to be heard.
+84|That gong makes no noise with bare hands. But you did get something powerful from the cook.
+85|Mr. Y gave you a sentence to pass on.
+86|Go and repeat it to the little man at the arena.
+87|Dino has a poor memory, but if you insist the sentence will come back to him.
+88|You don't weigh enough. Someone in Kinza square can help you, but wants something in return.
+89|Doug wants a ticket for the sumo match.
+90|Talk to Doug in the square, then go back to where you signed the contract: there's something on that desk.
+91|You have what Doug wanted.
+92|Doug is in Kinza square.
+93|A ticket for a voucher: look for him in the square.
+94|That voucher gets you a free meal. And you need to put on weight.
+95|The Kaiten-Zushi restaurant is in the park.
+96|Dino has a voucher and he's hungry as a wolf. 
+97|Now you weigh enough.
+98|The match is waiting for you at the arena.
+99|The crowd is waiting just for you, in Kinza.
+100|How do you get into Mitsushita? Maybe they're looking for someone.
+101|The newspaper seller has a paper with the ads in it.
+102|The job ads are in the newspaper. Read it without going far from the newsstand.
+103|They're looking for volunteers: here's your chance.
+104|Mitsushita is opposite the museum.
+105|There's an intercom next to the door. Let them know you've read the ad.
+106|They want a guinea pig: not too smart, not completely stupid.
+107|If you get everything wrong they don't want you, and if you know too much they don't either.
+108|One right answer is more than enough. For the rest… just be Dino.
+109|You're a genius now: here you mustn't get anything wrong.
+110|Think of school: stars, sailors, spheres, sparks.
+111|Count: when this game came out the planets were still the old ones. Everybody knows Columbus. For the sphere, remember your geometry lessons, and the force between two charges falls with the square of the distance.
+112|The computer controls the door, but it isn't connected.
+113|A computer without a cable is just an ornament.
+114|There's an empty socket behind a panel.
+115|You need the right floppy disk. Examine the computer: what system does it use?
+116|In the four disk boxes, only one disk gets on with a system that old.
+117|Look for the accountants' language: Kos, the one at the Hot Sushi, knew it well too.
+118|There's something useful hidden in the Mitsushita hall.
+119|Look in the drawers.
+120|Don't stop at the first drawer. And then look at what's inside the thing you find.
+121|You need something to carry water in.
+122|There's something in the hall that can hold it.
+123|Those flowers can do without their pot.
+124|The second lab is locked, but there's a grating… if only you were smaller.
+125|The switch in the middle turns on the machine on the right.
+126|First open the small way, then become small.
+127|Strange things are grown in this lab.
+128|There's some bare soil in the second lab.
+129|There were three things in the bag from the hall, but only one can be planted.
+130|To grow, a plant needs…
+131|There's no sun in here, but at least a drink…
+132|A flower pot doesn't have to hold flowers.
+133|Something enormous has grown.
+134|That superbean looks good.
+135|Don't leave it on the plant.
+136|The robot is guarding the magnet. Asking nicely won't get you past it.
+137|With the right strength, anything falls down.
+138|You've already broken a plexiglass cube: same recipe, bigger target.
+139|The robot isn't a problem any more.
+140|Take what you came for.
+141|It's in the corner the robot was guarding.
+142|You have the magnet. All that's left is to get out.
+143|The exit is open now.
+144|Go back to where you first came in.
+145|Before you leave the highway, look around: something might come in handy.
+146|There's something to pick up near "Last Food".
+147|Where people eat in a hurry, somebody always leaves a sauce behind.
+148|It's too far to walk. How do you ask for a lift?
+149|You need a sign saying where you're going.
+150|Look across the road for a sign with your destination on it.
+151|You have the sign: now let the drivers see you.
+152|Show the sign to the cars, from the right side of the road.
+153|The side of the road matters too: the cars have to be heading for the city.
+154|Someone at the Hot Sushi is looking for you.
+155|A weird guy is sitting in the booth.
+156|The barman knows: ask him.
+157|You're broke. Who could give you some money?
+158|Max and Kos, at the Hot Sushi, have a little job.
+159|Those two at the counter love compliments. And they're hungry.
+160|Two hot dogs, with mustard.
+161|The vendor is in the park.
+162|They gave you the money. Say yes even if something is missing. 
+163|Something is missing from those hot dogs.
+164|The vendor has run out of mustard, but you…
+165|You saw the dressing as soon as you left prison, where people eat in a hurry.
+166|Somebody is hungry.
+167|Max and Kos are waiting at the Hot Sushi.
+168|First make sure nothing is missing, then go back to the Hot Sushi.
+169|The katana is in the imperial residence. How do you get in?
+170|There's a notice: they're looking for staff.
+171|Read the notice outside the residence, then make yourself heard.
+172|You have to learn how to make tea. Who's an expert?
+173|A geisha walks down the newsstand street.
+174|A geisha knows everything about tea: if you see one go by, don't let her get away.
+175|The tea school is in Kinza: you'll need the metro.
+176|Two 50 yen coins are enough for the ticket.
+177|Count your small change. The money they gave you for the hot dogs was fake.
+178|Ask about the tea school.
+179|The geisha is in Kinza square.
+180|Find out how much it costs to learn absolutely everything.
+181|50,000 yen! Where can you find that much money?
+182|Read the poster at the arena.
+183|The prize at the arena is exactly the amount you need.
+184|You need someone big, strong and… naive.
+185|Dino Fagioli is right there in the square.
+186|A tear works wonders on a tender heart weighing a hundred and thirty kilos.
+187|Dino will never beat the champion… unless the champion is tired. Where is he staying?
+188|The sports papers talk about him.
+189|The champion loves reading about himself, and the newsstand isn't far.
+190|You need more money. Somebody throws away things that a shop might refund.
+191|Someone left some sweet-smelling rubbish in the alley.
+192|Look on the ground, in the alley.
+193|An empty bottle isn't worth anything. A full one, though…
+194|A bottle of perfume and a bottle of water look alike when they're closed.
+195|There's plenty of water in the park. 
+196|That "perfume" can be returned.
+197|The department store refunds its products.
+198|A cashier never sniffs what you bring back.
+199|The champion's hotel is in Tozaiku.
+200|You need another metro ticket.
+201|The magazine told you the district: you already know how to do the rest.
+202|The door-keeper won't say which room Futotta is in. But if you leave him something…
+203|The door-keeper won't say a word, but he does deliver the mail.
+204|Write Futotta a couple of lines and watch where they end up.
+205|Where did your message go?
+206|Look at the pigeonholes behind the door-keeper.
+207|The number of the pigeonhole is also the number of the room.
+208|You have to get rid of the door-keeper. There's something written on the hotel pen.
+209|A phone call will get rid of the door-keeper. Take a good look at the pen he gave you.
+210|Wife, bombs… nothing scares him. But there's one thing he's still paying off in instalments.
+211|The coast is clear.
+212|Take the lift up.
+213|Go up before the door-keeper comes back. You already know the number.
+214|The champion is exhausted now. Who will have won?
+215|Go back to Dino.
+216|Your hero is still where you left him.
+217|You have the money for the course.
+218|The geisha at the tea school is waiting for you.
+219|When you pay, 172 kinds of tea are quickly learned.
+220|You have your diploma now.
+221|They were looking for a maid at the residence.
+222|Try making yourself heard again: your papers are in order now.
+223|There's something hidden in the hall.
+224|Look behind the furniture.
+225|One of the pieces of furniture in the hall is no ordinary one.
+226|Five strange holes, all close together. What has five tips?
+227|The "key" is in the museum, but it won't come off by itself. You're missing the tool.
+228|An absent-minded gardener left something behind. 
+229|Now you have something that cuts.
+230|Somebody at the museum can do without it.
+231|Statues feel no pain. The guard isn't there.
+232|You have the key to the safe in your bag, even if it doesn't look like one.
+233|Five fingers, five holes.
+234|Five holes, five fingers: give the safe a hand.
+235|No katana, but there is a sheet of paper.
+236|Take the autograph and read it.
+237|Who wrote it? Look at it carefully, in your bag.
+238|The emperor won't show himself.
+239|The door to his room is in the hall.
+240|The door at the end of the hall is locked, but somebody inside is sighing.
+241|What happened to the katana? Somebody at the residence knows.
+242|The secretary is in the entrance.
+243|The secretary loves gossip: ask him about everybody, not just the emperor.
+244|The old maid is in prison. Who do you know who can break people out?
+245|Doug Nuts lives in the alley.
+246|The genius of the alley has a soft spot for pretty girls.
+247|What does this Susy Yong look like?
+248|There's a poster of her around.
+249|Susy's face is hanging in the street you always walk down.
+250|To look like her you need a good beautician.
+251|In the department store street the signs keep changing: one is for a beauty salon.
+252|The sign isn't always the same: if it's not the right one, come back later.
+253|The beauty salon is in Subu.
+254|You have 100 yen left for the metro.
+255|The district was written on the sign. You should still have a coin.
+256|Figaro can transform you.
+257|The beauty salon is in Subu square.
+258|Figaro has to know who you want to look like: bring a model.
+259|You look like Susy now.
+260|The emperor won't be able to resist.
+261|You have the right face: show it to the man who dreams of you at night.
+262|The emperor is in love with a singer. You have to be able to sing, and to learn you need a disc.
+263|They'll swap it for what you need at the department store, if you bring something in exchange.
+264|While you're at Doug's, take a peek in his furniture.
+265|That CD-ROM doesn't play music.
+266|The department store exchanges products.
+267|Remember the cashier who refunds everything? She does exchanges too.
+268|You have the disc. Where can you learn to sing?
+269|There's a karaoke in the TV tower, in Kinza.
+270|The singing teacher is a machine, and it only takes the right disc.
+271|He thinks you're an impostor: you have to prove you're Susy.
+272|Have you learned the song?
+273|The face isn't enough any more: now he has to hear the voice.
+274|You're a prisoner! Search everywhere.
+275|There are two wardrobes in the emperor's room.
+276|One of the two wardrobes holds an embarrassing secret.
+277|What you've found is no use like that: it's missing something.
+278|You've looked in one wardrobe. What about the other?
+279|Where there's a doll, there's bound to be a way to inflate it.
+280|You found two things in the two wardrobes. That's no coincidence.
+281|One is limp, the other is under pressure.
+282|Don't look far: you already have everything in your bag.
+283|With that you can have a soft landing.
+284|There's a window in the hall.
+285|The door is locked, but it's not the only way out. A soft landing would be better.
+286|Doug is waiting for the letter of recommendation.
+287|Go back to Doug's house.
+288|Doug kept his promise: now it's your turn to keep yours.
+289|The key opens a secret crypt in the residence.
+290|Take a good look at the walls of the entrance.
+291|The paintings in the residence hide more than they show.
+292|You have the katana!
+293|Get out of here.
+294|The door is the usual one.
+295|You're barely out of prison and you've already got mail.
+296|There's a letter in your bag.
+297|Who paid the bail? It's written down in your bag.
+298|There's a phone for taxis, but you have no tokens.
+299|A bit of metal might make contact. People throw all sorts of things away.
+300|Where people have a quick drink, they throw away cans. Have a rummage.
+301|You have something that conducts electricity.
+302|Think of a way to call someone without paying.
+303|No token? A genius doesn't pay for phone calls. And be confident with the taxi driver.
+304|Make friends with the taxi driver.
+305|Look at the dashboard: he has a passion.
+306|Observe the inside of the taxi: what's hanging in front says a lot about him. Then pay him a compliment.
+307|Someone is waiting for you at the Hot Sushi.
+308|The weird guy doesn't recognise you: show him who you are.
+309|The proof that it's really you is the thing that brought you here.
+310|Where is this monastery?
+311|Max and Kos know everything.
+312|The two at the counter argue at first: keep at it.
+313|You need a taxi to get to the monastery.
+314|The taxi driver is in front of the museum.
+315|He has a good memory. Do you remember what his passion is?
+316|A sumo ticket… where's the arena?
+317|Max and Kos know, but they're thirsty.
+318|Memories come back with something cold. You have just enough money for one.
+319|Drop by your house.
+320|You live in the alley and you have the key.
+321|One of the things they gave you back when you left prison opens a door in the alley.
+322|A good thief keeps his tools at home.
+323|Look carefully where you keep your things.
+324|Thieves' houses are full of useful stuff: open everything.
+325|There's also something to take apart at home.
+326|One of the pieces of furniture hides a machine that plays.
+327|Loudspeakers work thanks to a magnet, and you have something to take them apart with.
+328|You need coins for the metro. Where do people put coins in?
+329|In front of the museum there's a box full of other people's change.
+330|One well-placed blow with a wrench is worth a thousand words.
+331|The arena is in Kinza.
+332|The newspaper seller sells metro tickets.
+333|Max and Kos told you which district the arena is in.
+334|Who can get you a sumo ticket?
+335|Dino Fagioli, in Kinza square.
+336|That big lad in the square would do anything for another ten kilos.
+337|Dino needs to eat a huge amount, for free.
+338|There's a competition at the restaurant in the park.
+339|What's written on the restaurant wall is interesting to a genius. 
+340|Balls in a pot: who has lots of identical balls?
+341|Read the advert in Kinza station.
+342|The adverts in the stations are good for something: read them.
+343|You need another coin. There are some guys in the park looking for a club.
+344|The leaflets falling in front of the museum are all different: read them.
+345|Some punks are looking for a place to have fun. They leave something in return. 
+346|An old comic can be worth something.
+347|Who sells newspapers?
+348|People who sell printed paper sometimes buy it. Don't accept the first offer.
+349|The Pacinko hall is in Subu.
+350|Buy the ticket from the newspaper seller.
+351|The poster told you the district: you already know how to do the rest.
+352|You need a pot just like the one in the competition.
+353|Chan has pots and does swaps.
+354|One tool has already done its duty. Choose the pot of the right size.
+355|Winning at Pacinko is hard… unless you cheat.
+356|The balls are made of metal. Does that tell you anything?
+357|One is enough to get started: somebody forgot it in a hatch.
+358|How many balls fit in the pot?
+359|No need to guess, if you can count.
+360|You have everything in your bag: rebuild the pot from the competition.
+361|Now you know the answer to the competition.
+362|Tell it to the cook at the restaurant.
+363|The cook is waiting for an exact number, and you've counted it.
+364|That voucher will make somebody happy.
+365|Dino promised you a ticket.
+366|Some people would sell their soul to eat for free.
+367|Now you can make up with the taxi driver.
+368|He's in front of the museum.
+369|Treat him to the night of his dreams.
+370|The monastery doesn't let just anyone in.
+371|Ask the intercom how to get in.
+372|Keep on at the intercom: sooner or later it says what you need.
+373|Who knows somebody very important?
+374|Somebody is looking for you at home.
+375|You have a visitor: somebody found the door open.
+376|You need equipment for a jailbreak. Have you checked your mail?
+377|Your mailbox is in the alley.
+378|The postman comes more than once: empty the mailbox and come back later.
+379|How do you get underneath the prison?
+380|Max and Kos know, as always.
+381|Those two always know everything, but it's never free.
+382|Where can you win cigars?
+383|You can exchange the balls at the Pacinko hall.
+384|Pacinko balls are worth prizes. Where do you collect them?
+385|You have a smoke for Max and Kos.
+386|Take them to the Hot Sushi.
+387|Somebody at the counter is dying for a smoke.
+388|There's an iron hatch in the tunnel. You're missing a tool you used to have.
+389|Chan has your wrench.
+390|Chan gladly gives back what he took, if you return what was his.
+391|There's a way through at Subu station now.
+392|There's a hatch at the end of the tunnel.
+393|That hatch has some pretty big bolts.
+394|The explosive needs a hole in the wall.
+395|Somebody was working in the sewers before you.
+396|A workman left his tools at the end of a tunnel. 
+397|There's a weak wall under the cells.
+398|First the hole, then the bang.
+399|That's the wall. 
+400|You have three things for this job: use them in the right order, and keep the last one in your own hand.
+401|The maid gave you a key. Who needs it?
+402|Donna Fatale does.
+403|Donna knows the way to your house.
+404|That letter opens every door.
+405|Even the monastery's.
+406|Your taxi driver friend will take you anywhere now. At the intercom, let your reference do the talking.
+407|Patience is the first virtue.
+408|The garden must be cleared of every leaf.
+409|There are six of them, and don't get distracted before you've got them all. That's what the stick is for.
+410|You're done: somebody should know.
+411|The monk is in the kitchen.
+412|The monk is cooking: reassure him, then let him see you outside again.
+413|The master asks riddles: you need several right answers in a row.
+414|Think it over calmly. If you get one wrong, you start again from the leaves.
+415|Mandarins: start from the last one and work back. Samurai: the one who never lies already tells you who beats whom. Boatman: think of both trips. Wine: what's missing on one side is on the other. City: call x the age of time.
+416|You can lift things now, but while you're chanting you can't move. You need someone who repeats everything they hear…
+417|There are some very chatty birds in the garden. To catch one you need a trap, and a trap starts… in the kitchen.
+418|Search the other monks' cells: one of them isn't so peaceful.
+419|The fish always get away.
+420|You've found something that can calm them down. Even too much.
+421|Alive, they get away. Poor creatures.
+422|No part of a fish goes to waste.
+423|Boil them for a long time and they turn sticky.
+424|There's a pot boiling in the kitchen.
+425|The glue has to be spread on something wide.
+426|Your cell is bare, but there is something in it.
+427|People sleep on it, in the cells.
+428|A bird only comes down if there's food.
+429|Greed is its weak point.
+430|There's something to eat in your cell.
+431|You have everything for the trap.
+432|First the thing that sticks, then the thing that attracts.
+433|The right place is the garden, under the birds.
+434|Wait for it to come down.
+435|Once it's stuck, grab it.
+436|To take it with you, you need something that closes: the monk gave it to you on the first day.
+437|The grackle has learned its lesson.
+438|Now your hands can be free.
+439|The trick you learned from the guru works on big statues too, if someone keeps chanting in your place.
+440|The monastery is on top of a mountain: to escape you have to fly.
+441|You need something big and light.
+442|The other monks' cells aren't locked.
+443|The cloth alone isn't enough.
+444|It has to hang from something.
+445|There are some ropes in the first courtyard, and something that cuts in the kitchen.
+446|You have everything you need to fly.
+447|One piece holds the air, the other holds you.
+448|You have the cloth and the cords in your bag.
+449|You have the Buddha and the parachute.
+450|The place to jump is the first courtyard.
+451|Where the first courtyard ends, the void begins. Be brave.
+452|Chan
+453|Max and Kos
+454|weird guy
+455|statue's hand
+456|hot dog vendor
+457|residence door
+458|emperor's door
+459|prize hatch
+460|front door
+461|Dino
+462|Donna
+463|Doug
+sinistra|left
+destra|right
+ e $1| and $1
+auto|cars
+barman|barman
+buco|hole
+buddha|buddha
+cassaforte|safe
+cassiera|cashier
+computer|computer
+corda|rope
+cubo|cube
+cuoco|cook
+fessura|slot
+fontana|fountain
+geisha|geisha
+giornalaio|newspaper seller
+gong|gong
+gracula|grackle
+karaoke|karaoke
+macchina|machine
+muro|wall
+nicchia|niche
+pallina|ball
+parchimetro|parking meter
+passante|pedestrian
+pentola|pot
+pesci|fish
+porta|door
+portello|hatch
+presa|socket
+punk|punk
+quadro|painting
+radio|radio
+robot|robot
+rubinetto|tap
+taxista|taxi driver
+telefono|phone
+televisore|TV
+terra|soil
+terreno|soil
+tornello|turnstile

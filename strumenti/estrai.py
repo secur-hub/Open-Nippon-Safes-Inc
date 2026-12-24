@@ -48,10 +48,11 @@ def unpp(d):
 
 def archivio(src,dst,a):
     man=[]; visti={}
-    d=open(os.path.join(src,a),'rb').read(); off=0x4000; i=0
-    while i<384 and d[0x16+i*32]:
+    d=open(os.path.join(src,a),'rb').read(); i=0
+    posti,tab,off=(180,0x1696,0x1966) if d[0x1966:0x196a]==b'PP20' else (384,0x3016,0x4000)      # la versione internazionale ha una testata piu' corta
+    while i<posti and d[0x16+i*32]:
         name=d[0x16+i*32:0x36+i*32].split(b'\0')[0].decode('latin1')
-        size=struct.unpack_from('>I',d,0x3016+i*4)[0]
+        size=struct.unpack_from('>I',d,tab+i*4)[0]
         raw=d[off:off+size]; e=dict(arch=a,nome=name,offset=off,size=size,ok=len(raw)==size)
         parts=[re.sub(r'[^\w.\-+ ]','_',p) for p in name.split('/') if p not in('','.','..')]
         if raw[:4]==b'PP20':

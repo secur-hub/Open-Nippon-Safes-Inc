@@ -1,0 +1,157 @@
+# italiano|inglese|francese|tedesco: le scritte dell'interfaccia, che nell'originale non c'erano. {0} {1}... vengono riempiti dal gioco
+Borsa|Bag|Sac|Tasche
+Inventario|Inventory|Inventaire|Inventar
+Un suggerimento per andare avanti (H)|A hint to get you going (H)|Un indice pour avancer (H)|Ein Tipp zum Weiterkommen (H)
+Riprendi una partita salvata|Resume a saved game|Reprendre une partie sauvegardée|Einen Spielstand laden
+Menu (Esc)|Menu (Esc)|Menu (Échap)|Menü (Esc)
+Menu|Menu|Menu|Menü
+Lingua|Language|Langue|Sprache
+Nippon Safes Inc. – versione Windows modificata|Nippon Safes Inc. – modified Windows version|Nippon Safes Inc. – version Windows modifiée|Nippon Safes Inc. – veränderte Windows-Version
+. Se ricominci, il salvataggio automatico si perde; i quattro posti restano.|. If you start again, the automatic save is lost; the four slots stay.|. Si tu recommences, la sauvegarde automatique est perdue ; les quatre emplacements restent.|. Wenn Du neu anfängst, geht der automatische Spielstand verloren; die vier Plätze bleiben.
+Adesso non si può salvare: lascia finire la scena.|You can't save right now: let the scene finish.|Impossible de sauvegarder maintenant : laisse finir la scène.|Speichern geht gerade nicht: Lass die Szene zu Ende gehen.
+Ai piedi del monastero|At the foot of the monastery|Au pied du monastère|Am Fuß des Klosters
+Aiuto|Hint|Aide|Hilfe
+Altruista, ingenuo, pasticcione: un tipo sucker.|Altruist, naive, muddler: a sucker type.|Altruiste, ingénu, faiseur d'embrouilles : un type sucker.|Selbstlos, naiv, chaotisch: ein Typ Sucker.
+Annulla|Cancel|Annuler|Abbrechen
+Apri|Open|Ouvre|Öffne
+Arena del sumo|Sumo arena|Arène de sumo|Sumo-Arena
+Automatico|Automatic|Automatique|Automatisch
+Bagni Sento|Sento baths|Bains Sento|Bäder Sento
+Bloccato? Premi Aiuto.|Stuck? Press Hint.|Bloqué ? Appuie sur Aide.|Kommst Du nicht weiter? Drück auf Hilfe.
+C'è una scena in corso: se esci adesso riprendi dall'ultimo salvataggio automatico.|A scene is playing: if you leave now you'll resume from the last automatic save.|Une scène est en cours : si tu sors maintenant, tu reprendras à la dernière sauvegarde automatique.|Gerade läuft eine Szene: Wenn Du jetzt gehst, geht es beim letzten automatischen Spielstand weiter.
+Carica una partita|Load a game|Charger une partie|Spiel laden
+Carica|Load|Charger|Laden
+Caricare questa partita?|Load this game?|Charger cette partie ?|Diesen Spielstand laden?
+Casa di Doug|Doug's house|Maison de Doug|Dougs Wohnung
+Caveau del museo|Museum vault|Chambre forte du musée|Tresorraum des Museums
+Cima della torre TV|Top of the TV tower|Sommet de la tour TV|Spitze des TV Towers
+Clic destro|Right-click|Clic droit|Rechtsklick
+Clic|Click|Clic|Klick
+Come si gioca|How to play|Comment jouer|Spielanleitung
+Comincia|Start|Commencer|Los geht's
+Continua|Continue|Continuer|Weiter
+Continua: {0}, {1}|Continue: {0}, {1}|Continuer : {0}, {1}|Weiter: {0}, {1}
+Davanti al museo|In front of the museum|Devant le musée|Vor dem Museum
+Dentro la residenza|Inside the residence|Dans la résidence|In der Residenz
+Dimmi di più|Tell me more|Dis-m'en plus|Mehr verraten
+Esamina|Examine|Examine|Untersuche
+Fine. Grazie per aver giocato!|The end. Thanks for playing!|Fin. Merci d'avoir joué !|Ende. Danke fürs Spielen!
+Fogne|Sewers|Égouts|Abflüsse
+Fuori dal carcere|Outside the prison|Devant la prison|Vor dem Gefängnis
+Geniale, intraprendente, opportunista: un tipo smart.|Brilliant, enterprising, opportunist: a smart type.|Génial, entreprenant, opportuniste : un type smart.|Genial, unternehmungslustig, opportunistisch: ein Typ Smart.
+Giardino del monastero|Monastery garden|Jardin du monastère|Klostergarten
+Grandi Magazzini|Department store|Grands Magasins|Kaufhaus
+Grotta|Cave|Grotte|Grotte
+Hai concluso la storia di {0}!|You've finished {0}'s story!|Tu as terminé l'histoire de {0} !|Du hast die Geschichte von {0} beendet!
+Hai già una partita con {0}|You already have a game with {0}|Tu as déjà une partie avec {0}|Du hast schon ein Spiel mit {0}
+Ho capito|Got it|Compris|Verstanden
+Hotel|Hotel|Hôtel|Hotel
+I comandi|Controls|Les commandes|Steuerung
+Il dottor Ki|Doctor Ki|Le docteur Ki|Doktor Ki
+Il gioco ha appena salvato da solo questo punto: lo ritrovi con Continua. Se vuoi, tienilo anche in uno dei quattro posti.|The game has just saved this point by itself: you'll find it under Continue. If you like, keep it in one of the four slots too.|Le jeu vient de sauvegarder tout seul ici : tu retrouveras la partie avec Continuer. Si tu veux, garde-la aussi dans un des quatre emplacements.|Das Spiel hat gerade von selbst gespeichert: Mit Weiter machst Du hier weiter. Wenn Du willst, behalte den Stand auch auf einem der vier Plätze.
+Il gran finale|The grand finale|Le grand final|Das große Finale
+In viaggio|On the road|En route|Unterwegs
+Intrigante, vanitosa, senza scrupoli: un tipo sexy.|Scheming, vain, unscrupulous: a sexy type.|Intrigante, vaniteuse, sans scrupules : un type sexy.|Intrigant, eitel, skrupellos: ein Typ Sexy.
+L'ex pugile. Buono come il pane, forte come un toro e non proprio una volpe. Vorrebbe solo un lavoro onesto, ma è convinto di aiutare chi in realtà lo mette nei pasticci.|The former boxer. Good as gold, strong as an ox and not exactly the sharpest tool in the box. All he wants is an honest job, but he's convinced he's helping people who are really getting him into trouble.|L'ancien boxeur. Bon comme le pain, fort comme un bœuf et pas vraiment une lumière. Il voudrait seulement un travail honnête, mais il est convaincu d'aider des gens qui, en réalité, le mettent dans le pétrin.|Der ehemalige Boxer. Herzensgut, stark wie ein Stier und nicht gerade der Schlauste. Er will nur eine ehrliche Arbeit, glaubt aber, Leuten zu helfen, die ihn in Wahrheit in Schwierigkeiten bringen.
+La ballerina. Sogna i grandi teatri e per ora finisce dentro per il suo numero della bottiglia. Le promettono un provino vero, ma prima serve una katana che appartiene nientemeno che all'imperatore.|The dancer. She dreams of the great theatres, but for now her bottle act lands her in jail. She's promised a real audition, but first somebody wants a katana that belongs to none other than the emperor.|La danseuse. Elle rêve des grands théâtres, et pour l'instant son numéro de la bouteille l'envoie en prison. On lui promet une vraie audition, mais il faut d'abord un katana qui appartient à l'empereur en personne.|Die Tänzerin. Sie träumt von großen Theatern, landet aber vorerst wegen ihrer Flaschennummer im Gefängnis. Man verspricht ihr ein echtes Vorsprechen, doch vorher braucht es ein Katana, das niemand Geringerem als dem Kaiser gehört.
+Laboratorio|Laboratory|Laboratoire|Labor
+Lasci la partita di adesso e riprendi {0}, {1}, {2}.|You'll leave the current game and resume {0}, {1}, {2}.|Tu quittes la partie en cours et tu reprends {0}, {1}, {2}.|Du verlässt das laufende Spiel und machst weiter mit {0}, {1}, {2}.
+Lo scassinatore. Occhiali tondi, gran cervello e un arresto dietro l'altro: per lui il carcere è la casa delle vacanze. Appena uscito gli propongono un colpo da maestro, un Buddha di giada custodito in un monastero.|The safe-cracker. Round glasses, a great brain and one arrest after another: prison is his holiday home. As soon as he's out he's offered a masterstroke, a jade Buddha kept in a monastery.|Le perceur de coffres. Lunettes rondes, grand cerveau et une arrestation après l'autre : la prison est sa maison de vacances. À peine sorti, on lui propose un coup de maître, un Bouddha de jade gardé dans un monastère.|Der Tresorknacker. Runde Brille, großer Verstand und eine Verhaftung nach der anderen: Das Gefängnis ist sein Ferienhaus. Kaum draußen, bietet man ihm einen Meistercoup an, einen Jade-Buddha in einem Kloster.
+Lo scopo: guida ognuno dei tre fino in fondo alla sua storia. Si svolgono nella stessa città e negli stessi giorni, perciò si incrociano di continuo. Puoi giocarle nell'ordine che vuoi; quando le hai finite tutte e tre, si apre il gran finale. Parla con tutti, raccogli quello che puoi e prova a combinarlo.|The goal: guide each of the three to the end of their story. The stories take place in the same city and on the same days, so they keep crossing paths. Play them in any order you like; when you've finished all three, the grand finale opens. Talk to everyone, pick up what you can and try combining it.|Le but : conduire chacun des trois jusqu'au bout de son histoire. Elles se déroulent dans la même ville et les mêmes jours, et se croisent donc sans cesse. Joue-les dans l'ordre que tu veux ; quand tu les as finies toutes les trois, le grand final s'ouvre. Parle à tout le monde, ramasse ce que tu peux et essaie de le combiner.|Das Ziel: Führe jeden der drei bis ans Ende seiner Geschichte. Alle spielen in derselben Stadt und an denselben Tagen und kreuzen sich deshalb ständig. Du kannst sie in beliebiger Reihenfolge spielen; wenn Du alle drei beendet hast, beginnt das große Finale. Sprich mit allen, sammle ein, was Du kannst, und versuche, es zu kombinieren.
+Metrò|Metro|Métro|U-Bahn
+Monastero|Monastery|Monastère|Kloster
+Museo|Museum|Musée|Museum
+Nel posto {0} c'è già {1}, {2}, {3}.|Slot {0} already holds {1}, {2}, {3}.|L'emplacement {0} contient déjà {1}, {2}, {3}.|Auf Platz {0} liegt schon {1}, {2}, {3}.
+Non c'è ancora nessuna partita salvata.|There are no saved games yet.|Il n'y a pas encore de partie sauvegardée.|Es gibt noch keinen Spielstand.
+Non riesco a salvare: la memoria del browser è bloccata.|Can't save: the browser's storage is blocked.|Impossible de sauvegarder : la mémoire du navigateur est bloquée.|Speichern nicht möglich: Der Browserspeicher ist gesperrt.
+Non succede niente.|Nothing happens.|Il ne se passe rien.|Nichts passiert.
+Notte a Tioko|Night in Tyoko|Nuit à Tyoko|Nacht in Tyoko
+Occhiali scuri, impermeabile e poche spiegazioni. Che cosa vuole davvero? Lo scopri strada facendo.|Dark glasses, a raincoat and few explanations. What does he really want? You'll find out along the way.|Lunettes noires, imperméable et peu d'explications. Que veut-il vraiment ? Tu le découvriras en chemin.|Dunkle Brille, Regenmantel und kaum Erklärungen. Was will er wirklich? Das findest Du unterwegs heraus.
+Ora scegli con chi giocare.|Now choose who to play.|Maintenant, choisis avec qui jouer.|Wähl jetzt, mit wem Du spielen willst.
+Parco|Park|Parc|Park
+Parco, i punk|Park, the punks|Parc, les punks|Park, die Punks
+Parla|Talk to|Parle à|Sprich mit
+Partita salvata.|Game saved.|Partie sauvegardée.|Spiel gespeichert.
+Piazza dell'Hot Sushi|Hot Sushi square|Place du Hot Sushi|Hot-Sushi-Platz
+Piazza di Kinza|Kinza square|Place de Kinza|Platz von Kinza
+Piazza di Subu|Subu square|Place de Subu|Platz von Subu
+Posto {0}|Slot {0}|Emplacement {0}|Platz {0}
+Prendi|Take|Prends|Nimm
+Prologo e introduzione|Prologue and introduction|Prologue et introduction|Prolog und Einführung
+Prologo|Prologue|Prologue|Prolog
+Questa è solo una prova della strada: gli aiuti ci sono nelle storie complete.|This is only a test of the street: hints are in the full stories.|Ceci n'est qu'un essai de la rue : les aides sont dans les histoires complètes.|Das ist nur ein Test der Straße: Hilfe gibt es in den vollständigen Geschichten.
+Questa è solo una prova: non si salva.|This is only a test: it can't be saved.|Ceci n'est qu'un essai : pas de sauvegarde.|Das ist nur ein Test: Speichern geht nicht.
+Qui non c'è niente da risolvere: goditi la scena.|There's nothing to solve here: enjoy the scene.|Ici il n'y a rien à résoudre : profite de la scène.|Hier gibt es nichts zu lösen: Genieß die Szene.
+Residenza imperiale|Imperial residence|Résidence impériale|Kaiserliche Residenz
+Resta nel gioco|Stay in the game|Rester dans le jeu|Im Spiel bleiben
+Ricomincia da capo|Start over|Recommencer|Neu anfangen
+Riprendi il prologo|Resume the prologue|Reprendre le prologue|Prolog fortsetzen
+Riprendi|Resume|Reprendre|Fortsetzen
+Ristorante|Restaurant|Restaurant|Restaurant
+Sala Pacinko|Pacinko hall|Salle Pacinko|Pacinko-Halle
+Salone della residenza|Residence hall|Salon de la résidence|Salon der Residenz
+Salone di bellezza|Beauty salon|Salon de beauté|Schönheitssalon
+Salva e vai al menu|Save and go to the menu|Sauvegarder et aller au menu|Speichern und zum Menü
+Salva la partita|Save the game|Sauvegarder la partie|Spiel speichern
+Salva|Save|Sauver|Speichern
+Scegli da dove riprendere.|Choose where to resume.|Choisis où reprendre.|Wähl, wo es weitergeht.
+Scegli dove salvare.|Choose where to save.|Choisis où sauvegarder.|Wähl, wo gespeichert wird.
+Scegli un altro posto|Choose another slot|Choisir un autre emplacement|Anderen Platz wählen
+Scegli un personaggio per cominciare la sua storia.|Choose a character to start their story.|Choisis un personnage pour commencer son histoire.|Wähl eine Figur, um ihre Geschichte zu beginnen.
+Schermo intero|Full screen|Plein écran|Vollbild
+Scorri il dito|Slide your finger|Glisse le doigt|Finger bewegen
+Si parte dal prologo. Poi scegli con chi giocare: Dough, Donna o Dino.|It all starts with the prologue. Then you choose who to play: Dough, Donna or Dino.|On commence par le prologue. Ensuite tu choisis avec qui jouer : Dough, Donna ou Dino.|Es beginnt mit dem Prolog. Danach wählst Du, mit wem Du spielst: Dough, Donna oder Dino.
+Siamo a Tioko, metropoli giapponese piena di luci, sushi bar, monasteri e guai. Tre ladruncoli sfortunati si ritrovano fuori dal carcere quasi nello stesso momento, con pochi spiccioli in tasca e un solo indirizzo che conta: l'Hot Sushi, il locale dove si trovano gli affari sbagliati.|We're in Tyoko, a Japanese metropolis full of lights, sushi bars, monasteries and trouble. Three unlucky petty thieves find themselves out of prison at almost the same moment, with a little loose change in their pockets and only one address that matters: the Hot Sushi, the place to go for the wrong kind of business.|Nous sommes à Tyoko, métropole japonaise pleine de lumières, de bars à sushis, de monastères et d'ennuis. Trois petits voleurs malchanceux se retrouvent hors de prison presque au même moment, avec quelques pièces en poche et une seule adresse qui compte : le Hot Sushi, l'endroit où l'on trouve les mauvaises affaires.|Wir sind in Tyoko, einer japanischen Metropole voller Lichter, Sushi-Bars, Klöster und Ärger. Drei glücklose kleine Diebe kommen fast im selben Moment aus dem Gefängnis, mit ein bisschen Kleingeld in der Tasche und nur einer Adresse, die zählt: das Hot Sushi, das Lokal für die falschen Geschäfte.
+Sovrascrivere?|Overwrite?|Remplacer ?|Überschreiben?
+Sovrascrivi|Overwrite|Remplacer|Überschreiben
+Sposta|Move|Déplace|Verschiebe
+Stanza dell'imperatore|Emperor's room|Chambre de l'empereur|Zimmer des Kaisers
+Stazione di Kinza|Kinza station|Station de Kinza|Station Kinza
+Stazione di Subu|Subu station|Station de Subu|Station Subu
+Stazione di Tozaiku|Tozaiku station|Station de Tozaiku|Station Tozaiku
+Tangenziale|Highway|Périphérique|Umgehungsstraße
+Tieni premuto|Press and hold|Appui long|Gedrückt halten
+Tocca dove vuoi usarlo.|Tap where you want to use it.|Touche l'endroit où l'utiliser.|Tippe dorthin, wo Du es benutzen willst.
+Tocca|Tap|Touche|Tippen
+Torre TV|TV tower|Tour TV|TV Tower
+Trascina|Drag|Glisse|Ziehen
+Tunnel del metrò|Metro tunnel|Tunnel du métro|U-Bahn-Tunnel
+Ufficio del direttore|Director's office|Bureau du directeur|Büro des Direktors
+Un ultimo indizio|One last hint|Un dernier indice|Ein letzter Tipp
+Usa |Use |Utilise |Benutze 
+Usa|Use|Utilise|Benutze
+ con | with | avec | mit 
+VERSIONE MODIFICATA, non ufficiale. Gioco originale e contenuti © 1992 Dynabyte Software, distribuito gratuitamente: |MODIFIED VERSION, unofficial. Original game and content © 1992 Dynabyte Software, distributed free of charge: |VERSION MODIFIÉE, non officielle. Jeu original et contenus © 1992 Dynabyte Software, distribués gratuitement : |VERÄNDERTE VERSION, inoffiziell. Originalspiel und Inhalte © 1992 Dynabyte Software, kostenlos verbreitet: 
+licenza originale|original licence|licence originale|Originallizenz
+Vai al menu|Go to the menu|Aller au menu|Zum Menü
+Vai|Go to|Va vers|Geh zu
+Via dei Grandi Magazzini|Department store street|Rue des Grands Magasins|Kaufhausstraße
+Via dell'edicola|Newsstand street|Rue du kiosque|Kioskstraße
+Vicolo|Alley|Ruelle|Gasse
+Volume: alto|Volume: high|Volume : fort|Lautstärke: laut
+Volume: basso|Volume: low|Volume : faible|Lautstärke: leise
+Volume: muto|Volume: off|Volume : muet|Lautstärke: aus
+Grafica: nuova|Graphics: new|Graphismes : nouveaux|Grafik: neu
+Grafica: 1992|Graphics: 1992|Graphismes : 1992|Grafik: 1992
+Vuoi andare al menu?|Go to the menu?|Aller au menu ?|Zum Menü gehen?
+Vuoto|Empty|Vide|Leer
+cammina o agisci; doppio clic per fare in fretta|walk or act; double-click to hurry|marcher ou agir ; double clic pour aller vite|gehen oder handeln; Doppelklick, um zu eilen
+cammina o agisci; due tocchi per fare in fretta|walk or act; tap twice to hurry|marcher ou agir ; deux touches pour aller vite|gehen oder handeln; zweimal tippen, um zu eilen
+esamina una cosa o un oggetto della borsa|examine a thing or an object in your bag|examiner une chose ou un objet du sac|ein Ding oder einen Gegenstand in der Tasche untersuchen
+esamina|examine|examiner|untersuchen
+grafica nuova o del 1992|new or 1992 graphics|graphismes nouveaux ou de 1992|neue Grafik oder die von 1992
+prima di oggi|before today|avant aujourd'hui|vor heute
+oggi alle {0}|today at {0}|aujourd'hui à {0}|heute um {0}
+{0} alle {1}|{0} at {1}|{0} à {1}|{0} um {1}
+quattro posti a tua scelta; il gioco salva anche da solo|four slots of your choice; the game also saves by itself|quatre emplacements au choix ; le jeu sauvegarde aussi tout seul|vier Plätze zur Wahl; das Spiel speichert auch von selbst
+sulla scena, per leggere i nomi delle cose|over the scene, to read the names of things|sur la scène, pour lire le nom des choses|über die Szene, um die Namen der Dinge zu lesen
+un indizio|a hint|un indice|ein Tipp
+un oggetto dalla borsa sulla scena o su un altro oggetto, per usarlo|an object from your bag onto the scene or another object, to use it|un objet du sac sur la scène ou sur un autre objet, pour l'utiliser|einen Gegenstand aus der Tasche auf die Szene oder einen anderen Gegenstand, um ihn zu benutzen
+✓ Finita|✓ Finished|✓ Terminée|✓ Beendet
+CLICCA PER COMINCIARE|CLICK TO START|CLIQUE POUR COMMENCER|KLICKE, UM ZU BEGINNEN
+COMPLIMENTI!|CONGRATULATIONS!|FÉLICITATIONS !|GRATULATION!
+HAI FINITO QUESTA PARTE|YOU HAVE FINISHED THIS PART|TU AS FINI CETTE PARTIE|DU HAST DIESEN TEIL BEENDET
+ORA COMPLETA IL RESTO|NOW COMPLETE THE REST|MAINTENANT, TERMINE LE RESTE|JETZT BEENDE DEN REST
+DELL'AVVENTURA|OF THE ADVENTURE|DE L'AVENTURE|DES ABENTEUERS
+HAI FINITO LE TRE PARTI|YOU HAVE FINISHED THE THREE PARTS|TU AS FINI LES TROIS PARTIES|DU HAST DIE DREI TEILE BEENDET
+ED ORA IL GRAN FINALE|AND NOW THE GRAND FINALE|ET MAINTENANT LE GRAND FINAL|UND NUN DAS GROSSE FINALE

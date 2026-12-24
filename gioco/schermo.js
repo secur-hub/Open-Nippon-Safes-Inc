@@ -1,6 +1,7 @@
 /* Nippon Safes, versione Windows modificata - schermo, comandi, suoni. */
 (function () {
   'use strict';
+  const tr = LINGUA.T;
   const D = window.DATI, HD = window.HD || { stanze: {}, passo: {} }, $ = i => document.getElementById(i);
   const tela = $('tela'), fondo = $('fondo'), gf = fondo.getContext('2d', { alpha: false }), palco = $('palco'), g = tela.getContext('2d'), appoggio = document.createElement('canvas'), ga = appoggio.getContext('2d');
   const BATTITO = 33;                                   // ms per fotogramma di gioco
@@ -345,9 +346,13 @@
     if (p && p.tipo === 'scossa') { g.fillStyle = 'rgba(210,20,10,' + (.55 * Math.abs(Math.sin(p.n / p.durata * Math.PI * 3))) + ')'; g.globalCompositeOperation = 'multiply'; g.fillRect(0, 0, W, A); g.globalCompositeOperation = 'source-over'; }   // l'originale lampeggia a ogni fotogramma: qui tre onde lente, per non dare fastidio agli occhi
   }
 
+  // le scritte fisse della pagina
+  if (LINGUA.cod !== 'it') { document.title = tr(document.title); for (const e of document.querySelectorAll('#borsa,#borsa h2,#tasti button')) { for (const a of ['title', 'aria-label']) if (e.hasAttribute(a)) e.setAttribute(a, tr(e.getAttribute(a))); if (!e.children.length) e.textContent = tr(e.textContent); } }
+
   // ---------- testi: accenti e apostrofi della tastiera Amiga
   const RESTA = new Set(['po', 'mo', 'va', 'fa', 'da', 'di', 'sta', 'to', 'be', 'cos', 'ca']);
   function bello(s) {
+    if (LINGUA.cod !== 'it') return LINGUA.bello(s, m ? m.punti : 0);
     s = s.replace(/@@/g, '…').replace(/%s/g, m ? m.punti : 0).replace(/\s*\/\s*/g, '\n').replace(/([a-zàèéìòù])' +(?=[aeiouhàèéìòù])/gi, (t, a, p, q) => { const w = q.slice(0, p + 1).match(/[a-zàèéìòù]+$/i)[0].toLowerCase(); return /[bcdfglmnrstvz]$/.test(w) ? a + "'" : t; });
     s = s.replace(/([a-zàèéìòù]*)([aeiou])'(?![a-z])/gi, (t, a, v) => { const w = (a + v).toLowerCase(); if (RESTA.has(w)) return t; const acuto = /(ch|^n|^s|ventitr|tr)e$/.test(w); return a + ({ a: 'à', e: acuto ? 'é' : 'è', i: 'ì', o: 'ò', u: 'ù', A: 'À', E: 'È', I: 'Ì', O: 'Ò', U: 'Ù' })[v]; });
     s = s.replace(/([a-zàèéìòù"][!?.] +)([a-zàèéìòù])/g, (t, p, l) => p + l.toUpperCase());
@@ -440,7 +445,7 @@
     oggetto(o, preso) { if (preso) { nuovo = o; breve(/\dY$/.test(o) ? 'moneta' : /SPORT|DIVA|KINZA|SUBU|TOZAIKU|AUTOGRAFO|PRISON|TIOKO/.test(o) ? 'carta' : 'preso'); } else if (/\dY$/.test(o)) breve('moneta', .4); if (mano === o && m && !m.ha(o)) lascia(); borsaDaRifare = true; },
     speciale(n) { console.info('effetto originale non ancora rifatto:', n); },
     finita(c) { const l = new Set(leggi('ns_finiti') || []); l.add(c); scrivi('ns_finiti', [...l]); },
-    fine(c) { ferma(); if (c === 'intro') scrivi('ns_prologo', 1); apriMenu(c === 'intro' ? 'Ora scegli con chi giocare.' : c ? 'Hai concluso la storia di ' + CHI[c][0] + '!' : 'Fine. Grazie per aver giocato!'); }
+    fine(c) { ferma(); if (c === 'intro') scrivi('ns_prologo', 1); apriMenu(c === 'intro' ? tr('Ora scegli con chi giocare.') : c ? tr('Hai concluso la storia di {0}!', CHI[c][0]) : tr('Fine. Grazie per aver giocato!')); }
   };
   let nuovo = null, borsaDaRifare = true, salvaDopo = 0;
 
@@ -466,14 +471,14 @@
   function prendiInMano(o) { mano = o; const e = $('mano'); e.textContent = ''; const c = document.createElement('canvas'); e.append(c); icona(c, o, 128); e.style.display = 'block'; if (punta) sposta(punta.cx, punta.cy); palco.classList.add('preso'); document.querySelectorAll('.ogg').forEach(b => b.classList.toggle('scelto', b.dataset.o === o)); $('nomeogg').textContent = ''; breve('tocco', .4); }
   function lascia() { mano = null; $('usacon').style.display = 'none'; $('mano').style.display = 'none'; palco.classList.remove('preso'); document.querySelectorAll('.ogg.scelto').forEach(b => b.classList.remove('scelto')); $('nomeogg').textContent = ''; }
   function sposta(x, y) { const e = $('mano'); e.style.left = x + 'px'; e.style.top = y + 'px'; }
-  function nonVa(o) { breve('niente'); aVuoto++; const b = document.querySelector('.ogg[data-o="' + CSS.escape(o) + '"]'); if (b) { b.classList.remove('no'); void b.offsetWidth; b.classList.add('no'); } avviso('Non succede niente.'); }
+  function nonVa(o) { breve('niente'); aVuoto++; const b = document.querySelector('.ogg[data-o="' + CSS.escape(o) + '"]'); if (b) { b.classList.remove('no'); void b.offsetWidth; b.classList.add('no'); } avviso(tr('Non succede niente.')); }
   function unisci(a, b) { if (!m.pronto()) return; if (!m.unisci(a, b)) nonVa(a); lascia(); }
   function usaQui(o, x, y) { if (!m.pronto()) return; if (!m.usa(o, x, y)) nonVa(o); lascia(); }
   let tAvviso; function avviso(t) { const e = $('avviso'); e.textContent = t; e.classList.add('si'); clearTimeout(tAvviso); tAvviso = setTimeout(() => e.classList.remove('si'), 1500); }
 
   // ---------- clic sulla scena
-  const VERBI = { SCALE: 'Usa', SPEAK: 'Parla', GET: 'Prendi', DOOR: 'Vai', COMMAND: '', EXAMINE: 'Esamina' };
-  const verbo = a => a.t === 'GET' && /^sarc\d$/.test(a.z.n) ? 'Sposta' : a.t === 'DOOR' && a.z.f.CLOSED && !a.z.f.LOCKED ? 'Apri' : VERBI[a.t];
+  const VERBI = { SCALE: tr('Usa'), SPEAK: tr('Parla'), GET: tr('Prendi'), DOOR: tr('Vai'), COMMAND: '', EXAMINE: tr('Esamina') };
+  const verbo = a => a.t === 'GET' && /^sarc\d$/.test(a.z.n) ? tr('Sposta') : a.t === 'DOOR' && a.z.f.CLOSED && !a.z.f.LOCKED ? tr('Apri') : VERBI[a.t];
   function inScena(v) { const r = tela.getBoundingClientRect(); return [(v.clientX - r.left) / r.width * 320, (v.clientY - r.top) / r.height * 200]; }
   const dentro = (x, y) => x >= 0 && x < 320 && y >= 0 && y < 200;
   function chiudiScelte() { document.querySelectorAll('.scelte').forEach(e => e.remove()); }
@@ -488,18 +493,18 @@
     if (destro) { const e = A.find(a => a.t === 'EXAMINE'); if (e) agisci(e, x, y); else { const l = m.etichetta(null, x, y); if (l) avviso(bello(l)); } return; }
     const { prima, altre } = m.naturale(x, y);
     if (altre.length) {
-      const e = document.createElement('div'); e.className = 'scelte'; for (const a of [prima, ...altre]) { const b = document.createElement('button'); b.textContent = [verbo(a) || 'Usa', a.z.l && !a.z.f.NONAME ? bello(a.z.l).toLowerCase() : ''].join(' ').trim(); b.onclick = v => { v.stopPropagation(); agisci(a, x, y); }; e.append(b); }
+      const e = document.createElement('div'); e.className = 'scelte'; for (const a of [prima, ...altre]) { const b = document.createElement('button'); b.textContent = [verbo(a) || tr('Usa'), a.z.l && !a.z.f.NONAME ? LINGUA.minimo(bello(a.z.l)) : ''].join(' ').trim(); b.onclick = v => { v.stopPropagation(); agisci(a, x, y); }; e.append(b); }
       e.style.left = Math.max(15, Math.min(85, x / 3.2)) + '%'; e.style.top = Math.max(10, Math.min(90, y / 2)) + '%'; palco.append(e); e.firstChild.focus(); return;
     }
     if (prima) agisci(prima, x, y); else m.vai(x, y);
   }
   /* con un oggetto in mano: "Usa accendino con termometro", sulla scena e nella borsa */
-  const PROPRI = /^(Chan|Doug|Donna|Dino|Dr\.|Max|Mr\.|Bobo|Gioconda|Figaro|Hot Sushi|CD|Buddha)\b/, minimo = t => PROPRI.test(t) ? t : t[0].toLowerCase() + t.slice(1);
+  const minimo = LINGUA.minimo;
   function aggiornaUsa() {
     const e = $('usacon'); if (!mano || !punta || !gioca || !m || m.modale || aiutoAperto()) { e.style.display = 'none'; return; }
     const s = document.elementFromPoint(punta.cx, punta.cy), b = s && s.closest && s.closest('.ogg'); let t = null;
     if (b) { if (b.dataset.o !== mano) t = nomeOgg(b.dataset.o); } else if (s === tela && dentro(punta.x, punta.y) && !m.bloccato) t = AIUTI.bersaglio(m, mano, punta.x, punta.y);
-    const testo = mano + '|' + t; if (e._t !== testo) { e._t = testo; e.textContent = ''; e.append('Usa '); el('b', '', e).textContent = minimo(nomeOgg(mano)); e.append(' con '); if (t) el('b', '', e).textContent = minimo(bello(t)); else e.append('…'); e.classList.toggle('pronto', !!t); }
+    const testo = mano + '|' + t; if (e._t !== testo) { e._t = testo; e.textContent = ''; e.append(tr('Usa ')); el('b', '', e).textContent = minimo(nomeOgg(mano)); e.append(tr(' con ')); if (t) el('b', '', e).textContent = minimo(bello(t)); else e.append('…'); e.classList.toggle('pronto', !!t); }
     e.style.display = 'block'; const w = e.offsetWidth / 2 + 6; e.style.left = Math.max(w, Math.min(innerWidth - w, punta.cx)) + 'px'; e.style.top = Math.max(e.offsetHeight + 4, punta.cy - 36) + 'px';
   }
   // ---------- aiuti graduali (i testi e i passi sono in aiuti.js)
@@ -509,16 +514,16 @@
     if (!m || !gioca) return; chiudiAiuto(); lascia(); chiudiScelte(); $('b_aiuto').classList.remove('chiama'); aVuoto = 0; secondi = 0;
     const p = m.strada ? null : AIUTI.passo(m), visti = leggi('ns_aiuti') || {}, v = el('div', '', palco); v.id = 'aiuto'; v.onclick = q => { if (q.target === v) chiudiAiuto(); };
     const f = el('div', 'foglio', v), rifai = () => {
-      f.textContent = ''; el('h3', '', f).textContent = 'Aiuto'; const n = p ? Math.min(p.testi.length, visti[p.id] || 1) : 0; if (p && visti[p.id] !== n) { visti[p.id] = n; scrivi('ns_aiuti', visti); }
-      if (p) for (const t of p.testi.slice(0, n)) el('p', '', f).textContent = t; else el('p', '', f).textContent = m.strada ? 'Questa è solo una prova della strada: gli aiuti ci sono nelle storie complete.' : 'Qui non c\'è niente da risolvere: goditi la scena.';
-      const r = el('div', 'bottoni', f), ok = el('button', n && n < p.testi.length ? '' : 'si', r); ok.textContent = 'Ho capito'; ok.onclick = chiudiAiuto;
-      if (n && n < p.testi.length) { const b = el('button', 'si', null); r.prepend(b); b.textContent = n === p.testi.length - 1 ? 'Un ultimo indizio' : 'Dimmi di più'; b.onclick = () => { breve('tocco', .4); visti[p.id] = n + 1; scrivi('ns_aiuti', visti); rifai(); }; b.focus({ focusVisible: false }); } else ok.focus({ focusVisible: false });
+      f.textContent = ''; el('h3', '', f).textContent = tr('Aiuto'); const n = p ? Math.min(p.testi.length, visti[p.id] || 1) : 0; if (p && visti[p.id] !== n) { visti[p.id] = n; scrivi('ns_aiuti', visti); }
+      if (p) for (const t of p.testi.slice(0, n)) el('p', '', f).textContent = t; else el('p', '', f).textContent = m.strada ? tr('Questa è solo una prova della strada: gli aiuti ci sono nelle storie complete.') : tr('Qui non c\'è niente da risolvere: goditi la scena.');
+      const r = el('div', 'bottoni', f), ok = el('button', n && n < p.testi.length ? '' : 'si', r); ok.textContent = tr('Ho capito'); ok.onclick = chiudiAiuto;
+      if (n && n < p.testi.length) { const b = el('button', 'si', null); r.prepend(b); b.textContent = n === p.testi.length - 1 ? tr('Un ultimo indizio') : tr('Dimmi di più'); b.onclick = () => { breve('tocco', .4); visti[p.id] = n + 1; scrivi('ns_aiuti', visti); rifai(); }; b.focus({ focusVisible: false }); } else ok.focus({ focusVisible: false });
     }; rifai(); breve('tocco', .4);
   }
   $('b_aiuto').onclick = () => aiutoAperto() ? chiudiAiuto() : apriAiuto();
   setInterval(() => {                                      // fermi da un po' sullo stesso passo, o tanti tentativi a vuoto: il pulsante si fa notare, senza svelare niente
     if (!m || !gioca || document.hidden || aiutoAperto() || m.strada) return; const p = AIUTI.passo(m), id = p && p.id; if (id !== passoVisto) { passoVisto = id; secondi = 0; aVuoto = 0; $('b_aiuto').classList.remove('chiama'); return; }
-    if (id && (++secondi === 240 || aVuoto >= 4) && !$('b_aiuto').classList.contains('chiama')) { aVuoto = 0; $('b_aiuto').classList.add('chiama'); avviso('Bloccato? Premi Aiuto.'); }
+    if (id && (++secondi === 240 || aVuoto >= 4) && !$('b_aiuto').classList.contains('chiama')) { aVuoto = 0; $('b_aiuto').classList.add('chiama'); avviso(tr('Bloccato? Premi Aiuto.')); }
   }, 1000);
   function aggiornaEtichetta() {
     aggiornaUsa();
@@ -528,7 +533,7 @@
       if (!mano) { const i = m.indica(x, y); if (i) { l = i.l; if (i.a) { v = verbo(i.a); c = true; } } }
     }
     palco.classList.toggle('mano', c); if (!l) { e.style.display = 'none'; return; }
-    e.textContent = ''; if (v) { const b = document.createElement('b'); b.textContent = v; e.append(b); } const t = bello(l); e.append(v && !/^(Chan|Doug|Donna|Dino|Hot Sushi)\b/.test(t) ? t[0].toLowerCase() + t.slice(1) : t); e.style.display = 'block';
+    e.textContent = ''; if (v) { const b = document.createElement('b'); b.textContent = v; e.append(b); } const t = bello(l); e.append(v ? LINGUA.minimo(t) : t); e.style.display = 'block';
     const w = e.offsetWidth / 2 + 4, W = palco.clientWidth; e.style.left = Math.max(w, Math.min(W - w, punta.x / 320 * W)) + 'px'; e.style.top = Math.max(e.offsetHeight * 1.7, punta.y / 200 * palco.clientHeight) + 'px';
   }
 
@@ -559,7 +564,7 @@
   });
   document.addEventListener('pointerup', v => {
     const t = trascino, w = alDito(v); trascino = null; if (!t) return; clearTimeout(t.timer); if (!gioca || t.lungo) return;
-    if (!t.mosso) { t.gia ? lascia() : prendiInMano(t.o); if (conDito) { $('mano').style.display = 'none'; punta = null; if (mano) { $('nomeogg').textContent = nomeOgg(t.o); avviso('Tocca dove vuoi usarlo.'); } } else sposta(v.clientX, v.clientY); return; }
+    if (!t.mosso) { t.gia ? lascia() : prendiInMano(t.o); if (conDito) { $('mano').style.display = 'none'; punta = null; if (mano) { $('nomeogg').textContent = nomeOgg(t.o); avviso(tr('Tocca dove vuoi usarlo.')); } } else sposta(v.clientX, v.clientY); return; }
     v = w; senzaPunta(0);
     const s = document.elementFromPoint(v.clientX, v.clientY), b = s && s.closest && s.closest('.ogg');
     if (b && b.dataset.o !== t.o) unisci(t.o, b.dataset.o); else if (s === tela) { const [x, y] = inScena(v); usaQui(t.o, x, y); } else lascia();
@@ -606,7 +611,7 @@
       } else v.onclick = avanza;
     } else if (f.tipo === 'titoli') {
       const s = el('div', '', v); s.style.cssText = 'position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;gap:.5em;text-align:center;font:700 calc(var(--k)*13px)/1.25 Impact,"Trebuchet MS",sans-serif;letter-spacing:.03em;color:#fff4d9;text-shadow:0 .08em 0 #17121c,0 0 .4em #17121c,0 0 .15em #17121c'; if (!f.tempo) v.classList.add('scuro');
-      let n = -1; const altra = () => { if (m.modale !== f || !s.isConnected) return; if (++n >= f.pagine.length) return; s.textContent = ''; for (const r of f.pagine[n]) if (r) el('div', '', s).textContent = r; if (f.tempo) setTimeout(altra, f.tempo); }; altra(); v.onclick = avanza;
+      let n = -1; const altra = () => { if (m.modale !== f || !s.isConnected) return; if (++n >= f.pagine.length) return; s.textContent = ''; for (const r of f.pagine[n]) if (r) el('div', '', s).textContent = tr(r); if (f.tempo) setTimeout(altra, f.tempo); }; altra(); v.onclick = avanza;
     } else if (f.tipo === 'slide') {
       const s = el('div', 'slide', v), c = el('canvas', '', s); c.width = 1280; c.height = 800; const q = c.getContext('2d'), nv = imp.hd && f.img && HD.vignette && HD.vignette[base(f.img)], iv = nv && img('hd/' + nv), dis = () => { if (iv && pronta(iv)) { q.imageSmoothingQuality = 'high'; q.drawImage(iv, 0, 0, 1280, 800); } else if (!iv || iv._rotta) pixel(q, f.img, 0, 0, 0, 1280, 800); }; dis(); if (iv) { iv.addEventListener('load', dis, { once: true }); iv.addEventListener('error', () => { iv._rotta = true; dis(); }, { once: true }); } if (f.img) img('orig/' + D.immagini[f.img][0]).addEventListener('load', dis, { once: true });
       if (f.testo) el('p', '', s).textContent = [].concat(f.testo).join(' ').replace(/\\n/g, ' '); v.onclick = avanza;
@@ -618,9 +623,9 @@
   }
 
   // ---------- salvataggi: uno automatico per personaggio e quattro posti a scelta. Ognuno: { s: partita, quando, dove }
-  const LUOGHI = { ufficio: 'Ufficio del direttore', museo: 'Museo', caveau: 'Caveau del museo', estmuseo: 'Davanti al museo', endtgz: 'Davanti al museo', plaza1: 'Piazza dell\'Hot Sushi', intsushi: 'Hot Sushi', hotsushi: 'Hot Sushi', via1: 'Via dell\'edicola', via2: 'Via dei Grandi Magazzini', vicolo: 'Vicolo', market: 'Grandi Magazzini', resest: 'Residenza imperiale', resint: 'Dentro la residenza', salone: 'Salone della residenza', stanzaimp: 'Stanza dell\'imperatore', metro: 'Metrò', metrolab1: 'Tunnel del metrò', metrolab2: 'Tunnel del metrò', kinza: 'Stazione di Kinza', subu: 'Stazione di Subu', tozaiku: 'Stazione di Tozaiku', plaza2: 'Piazza di Subu', plaza4: 'Piazza di Kinza', tvtower: 'Torre TV', towertop: 'Cima della torre TV', arenasumo: 'Arena del sumo', sento: 'Bagni Sento', sentoantic: 'Bagni Sento', ristoint: 'Ristorante', punks: 'Parco, i punk', pacinko: 'Sala Pacinko', pacinkoexa: 'Sala Pacinko', salonbeaute: 'Salone di bellezza', hotelest: 'Hotel', corrihotel: 'Hotel', hotel: 'Hotel', corpohall: 'Mitsushita', salatest: 'Mitsushita', labo1: 'Laboratorio', labo2: 'Laboratorio', casadough: 'Casa di Doug', estcarcere: 'Fuori dal carcere', taxint: 'Taxi', basemon: 'Ai piedi del monastero', piazzale1: 'Monastero', piazzale2: 'Giardino del monastero', guru: 'Monastero', cucina: 'Monastero', corridoio: 'Monastero', salabudda: 'Monastero', estgrotta: 'Grotta', intgrotta: 'Grotta', fornace: 'Grotta', night: 'Notte a Tioko' };
-  const luogo = n => LUOGHI[n] || (/^parco/.test(n) ? 'Parco' : /^fogne/.test(n) ? 'Fogne' : /^tgz/.test(n) ? 'Tangenziale' : /^cella/.test(n) ? 'Monastero' : 'In viaggio'), POSTI_S = [1, 2, 3, 4];
-  const quando = t => { if (!t) return 'prima di oggi'; const d = new Date(t), o = d.toLocaleTimeString('it-IT', { hour: '2-digit', minute: '2-digit' }); return (d.toDateString() === new Date().toDateString() ? 'oggi' : d.toLocaleDateString('it-IT', { day: 'numeric', month: 'long' })) + ' alle ' + o; };
+  const LUOGHI = { ufficio: tr('Ufficio del direttore'), museo: tr('Museo'), caveau: tr('Caveau del museo'), estmuseo: tr('Davanti al museo'), endtgz: tr('Davanti al museo'), plaza1: tr('Piazza dell\'Hot Sushi'), intsushi: 'Hot Sushi', hotsushi: 'Hot Sushi', via1: tr('Via dell\'edicola'), via2: tr('Via dei Grandi Magazzini'), vicolo: tr('Vicolo'), market: tr('Grandi Magazzini'), resest: tr('Residenza imperiale'), resint: tr('Dentro la residenza'), salone: tr('Salone della residenza'), stanzaimp: tr('Stanza dell\'imperatore'), metro: tr('Metrò'), metrolab1: tr('Tunnel del metrò'), metrolab2: tr('Tunnel del metrò'), kinza: tr('Stazione di Kinza'), subu: tr('Stazione di Subu'), tozaiku: tr('Stazione di Tozaiku'), plaza2: tr('Piazza di Subu'), plaza4: tr('Piazza di Kinza'), tvtower: tr('Torre TV'), towertop: tr('Cima della torre TV'), arenasumo: tr('Arena del sumo'), sento: tr('Bagni Sento'), sentoantic: tr('Bagni Sento'), ristoint: tr('Ristorante'), punks: tr('Parco, i punk'), pacinko: tr('Sala Pacinko'), pacinkoexa: tr('Sala Pacinko'), salonbeaute: tr('Salone di bellezza'), hotelest: tr('Hotel'), corrihotel: tr('Hotel'), hotel: tr('Hotel'), corpohall: 'Mitsushita', salatest: 'Mitsushita', labo1: tr('Laboratorio'), labo2: tr('Laboratorio'), casadough: tr('Casa di Doug'), estcarcere: tr('Fuori dal carcere'), taxint: 'Taxi', basemon: tr('Ai piedi del monastero'), piazzale1: tr('Monastero'), piazzale2: tr('Giardino del monastero'), guru: tr('Monastero'), cucina: tr('Monastero'), corridoio: tr('Monastero'), salabudda: tr('Monastero'), estgrotta: tr('Grotta'), intgrotta: tr('Grotta'), fornace: tr('Grotta'), night: tr('Notte a Tioko') };
+  const luogo = n => LUOGHI[n] || (/^parco/.test(n) ? tr('Parco') : /^fogne/.test(n) ? tr('Fogne') : /^tgz/.test(n) ? tr('Tangenziale') : /^cella/.test(n) ? tr('Monastero') : tr('In viaggio')), POSTI_S = [1, 2, 3, 4];
+  const quando = t => { if (!t) return tr('prima di oggi'); const d = new Date(t), o = d.toLocaleTimeString(LINGUA.PAESE, { hour: '2-digit', minute: '2-digit' }); return d.toDateString() === new Date().toDateString() ? tr('oggi alle {0}', o) : tr('{0} alle {1}', d.toLocaleDateString(LINGUA.PAESE, { day: 'numeric', month: 'long' }), o); };
   const incarta = s => ({ s, quando: Date.now(), dove: luogo(s.stanza) }), inCorso = () => m && m.stanza && !m.finita && !m.strada && /^(dino|donna|dough|drki)$/.test(m.car) ? m : null;
   { const v = leggi('ns_partita'); if (v && v.car && !leggi('ns_auto_' + v.car)) scrivi('ns_auto_' + v.car, { s: v, quando: 0, dove: luogo(v.stanza) }); }     // la partita salvata dalle versioni precedenti
   const automatici = () => ['dino', 'donna', 'dough', 'drki'].map(c => leggi('ns_auto_' + c)).filter(x => x && x.s).sort((a, b) => b.quando - a.quando);
@@ -633,74 +638,84 @@
     for (const [t, fa, si] of bottoni) { const b = el('button', si ? 'si' : '', r); b.textContent = t; b.onclick = () => { chiudiFinestra(); if (fa) fa(); }; if (si && !primo) primo = b; } (primo || r.lastChild).focus({ focusVisible: false }); breve('tocco', .4); return L;
   }
   function conSalvataggio(f) {                             // mentre si cammina aspetta che il personaggio si fermi
-    if (!m || !gioca) return; if (!inCorso()) { avviso('Questa è solo una prova: non si salva.'); return; } let n = 0;
-    (function prova() { const s = m.salva(); if (s) { f(s); return; } if (m.cammino && n++ < 40) { setTimeout(prova, 150); return; } avviso('Adesso non si può salvare: lascia finire la scena.'); })();
+    if (!m || !gioca) return; if (!inCorso()) { avviso(tr('Questa è solo una prova: non si salva.')); return; } let n = 0;
+    (function prova() { const s = m.salva(); if (s) { f(s); return; } if (m.cammino && n++ < 40) { setTimeout(prova, 150); return; } avviso(tr('Adesso non si può salvare: lascia finire la scena.')); })();
   }
-  const voce = (p, x, sopra) => { const b = el('button', 'posto', p); el('b', '', b).textContent = sopra; el('span', '', b).textContent = x ? CHI_NOME[x.s.car] + ', ' + x.dove : 'Vuoto'; el('small', '', b).textContent = x ? quando(x.quando) : ''; return b; }, CHI_NOME = { dino: 'Dino', donna: 'Donna', dough: 'Doug', drki: 'Dr. Ki' };
+  const voce = (p, x, sopra) => { const b = el('button', 'posto', p); el('b', '', b).textContent = sopra; el('span', '', b).textContent = x ? CHI_NOME[x.s.car] + ', ' + x.dove : tr('Vuoto'); el('small', '', b).textContent = x ? quando(x.quando) : ''; return b; }, CHI_NOME = { dino: 'Dino', donna: 'Donna', dough: 'Doug', drki: 'Dr. Ki' };
   function apriSalva(s, dopo) {
-    const L = apriFinestra('Salva la partita', 'Scegli dove salvare.', [['Annulla']]);
-    for (const n of POSTI_S) { const x = leggi('ns_posto_' + n), fatto = () => { chiudiFinestra(); scrivi('ns_posto_' + n, incarta(s)); scrivi('ns_auto_' + s.car, incarta(s)); if (leggi('ns_posto_' + n)) avviso('Partita salvata.'); else avviso('Non riesco a salvare: la memoria del browser è bloccata.'); if (dopo) dopo(); };
-      voce(L, x && x.s ? x : null, 'Posto ' + n).onclick = () => x && x.s ? apriFinestra('Sovrascrivere?', 'Nel posto ' + n + ' c\'è già ' + CHI_NOME[x.s.car] + ', ' + x.dove + ', ' + quando(x.quando) + '.', [['Scegli un altro posto', () => apriSalva(s, dopo), 1], ['Sovrascrivi', fatto]]) : fatto(); }
+    const L = apriFinestra(tr('Salva la partita'), tr('Scegli dove salvare.'), [[tr('Annulla')]]);
+    for (const n of POSTI_S) { const x = leggi('ns_posto_' + n), fatto = () => { chiudiFinestra(); scrivi('ns_posto_' + n, incarta(s)); scrivi('ns_auto_' + s.car, incarta(s)); if (leggi('ns_posto_' + n)) avviso(tr('Partita salvata.')); else avviso(tr('Non riesco a salvare: la memoria del browser è bloccata.')); if (dopo) dopo(); };
+      voce(L, x && x.s ? x : null, tr('Posto {0}', n)).onclick = () => x && x.s ? apriFinestra(tr('Sovrascrivere?'), tr('Nel posto {0} c\'è già {1}, {2}, {3}.', n, CHI_NOME[x.s.car], luogo(x.s.stanza), quando(x.quando)), [[tr('Scegli un altro posto'), () => apriSalva(s, dopo), 1], [tr('Sovrascrivi'), fatto]]) : fatto(); }
   }
   function riparti(x) { avvia(q => q.carica(x.s)); }
   function apriCarica() {
-    const A = automatici(), P = POSTI_S.map(n => [n, leggi('ns_posto_' + n)]).filter(([, x]) => x && x.s), L = apriFinestra('Carica una partita', A.length || P.length ? 'Scegli da dove riprendere.' : 'Non c\'è ancora nessuna partita salvata.', [['Annulla']]);
-    const scegli = x => { if (!gioca || !inCorso()) { chiudiFinestra(); riparti(x); return; } apriFinestra('Caricare questa partita?', 'Lasci la partita di adesso e riprendi ' + CHI_NOME[x.s.car] + ', ' + x.dove + ', ' + quando(x.quando) + '.', [['Resta nel gioco', null, 1], ['Carica', () => riparti(x)]]); };
-    for (const [n, x] of P) voce(L, x, 'Posto ' + n).onclick = () => scegli(x); for (const x of A) voce(L, x, 'Automatico').onclick = () => scegli(x);
+    const A = automatici(), P = POSTI_S.map(n => [n, leggi('ns_posto_' + n)]).filter(([, x]) => x && x.s), L = apriFinestra(tr('Carica una partita'), A.length || P.length ? tr('Scegli da dove riprendere.') : tr('Non c\'è ancora nessuna partita salvata.'), [[tr('Annulla')]]);
+    const scegli = x => { if (!gioca || !inCorso()) { chiudiFinestra(); riparti(x); return; } apriFinestra(tr('Caricare questa partita?'), tr('Lasci la partita di adesso e riprendi {0}, {1}, {2}.', CHI_NOME[x.s.car], luogo(x.s.stanza), quando(x.quando)), [[tr('Resta nel gioco'), null, 1], [tr('Carica'), () => riparti(x)]]); };
+    for (const [n, x] of P) voce(L, x, tr('Posto {0}', n)).onclick = () => scegli(x); for (const x of A) voce(L, x, tr('Automatico')).onclick = () => scegli(x);
   }
   function chiediMenu() {
     if (!m || !gioca) return; if (!inCorso()) { apriMenu(); return; } const s = m.salva(); if (s) scrivi('ns_auto_' + m.car, incarta(s));
-    apriFinestra('Vuoi andare al menu?', s ? 'Il gioco ha appena salvato da solo questo punto: lo ritrovi con Continua. Se vuoi, tienilo anche in uno dei quattro posti.' : 'C\'è una scena in corso: se esci adesso riprendi dall\'ultimo salvataggio automatico.', [['Resta nel gioco', null, 1], ...(s ? [['Salva e vai al menu', () => apriSalva(s, () => apriMenu())]] : []), ['Vai al menu', () => apriMenu()]]);
+    apriFinestra(tr('Vuoi andare al menu?'), s ? tr('Il gioco ha appena salvato da solo questo punto: lo ritrovi con Continua. Se vuoi, tienilo anche in uno dei quattro posti.') : tr('C\'è una scena in corso: se esci adesso riprendi dall\'ultimo salvataggio automatico.'), [[tr('Resta nel gioco'), null, 1], ...(s ? [[tr('Salva e vai al menu'), () => apriSalva(s, () => apriMenu())]] : []), [tr('Vai al menu'), () => apriMenu()]]);
   }
 
   // ---------- menu
-  const CHI = { donna: ['Donna Fatale', 'Intrigante, vanitosa, senza scrupoli: un tipo sexy.'], dough: ['Dough Nuts', 'Geniale, intraprendente, opportunista: un tipo smart.'], dino: ['Dino Fagioli', 'Altruista, ingenuo, pasticcione: un tipo sucker.'] };
+  const CHI = { donna: ['Donna Fatale', tr('Intrigante, vanitosa, senza scrupoli: un tipo sexy.')], dough: ['Dough Nuts', tr('Geniale, intraprendente, opportunista: un tipo smart.')], dino: ['Dino Fagioli', tr('Altruista, ingenuo, pasticcione: un tipo sucker.')] };
   /* la prima volta si comincia dal prologo, come nell'originale: niente scelta del personaggio e niente salti finche' non e' finito */
   const prologoVisto = () => !!leggi('ns_prologo') || (leggi('ns_finiti') || []).length > 0 || automatici().length > 0 || POSTI_S.some(n => { const x = leggi('ns_posto_' + n); return x && x.s; });
   function primaVolta() {
     gioca = false; chiudiAiuto(); lascia(); const M = $('menu'); M.className = 'aperto prima'; M.textContent = ''; const d = el('div', 'dentro', M), T = el('div', 'tre', el('div', 'logo', d)), P = el('div', 'pannello', d); el('h1', '', T).textContent = 'Nippon Safes Inc.';
-    const r = el('div', 'riga', P), B = (t, c, f) => { const b = el('button', c, r); b.textContent = t; b.onclick = f; return b; }, aperta = m && m.stanza && !m.finita; B(aperta ? 'Riprendi il prologo' : 'Comincia', 'grosso', () => { if (aperta) riprendi(); else avvia(q => q.nuova('prologo')); });
-    B('Come si gioca', 'piano', () => comeSiGioca()); tastiComuni(B); el('p', 'dice', P).textContent = 'Si parte dal prologo. Poi scegli con chi giocare: Dough, Donna o Dino.'; piede(P);
+    const r = el('div', 'riga', P), B = (t, c, f) => { const b = el('button', c, r); b.textContent = t; b.onclick = f; return b; }, aperta = m && m.stanza && !m.finita; B(aperta ? tr('Riprendi il prologo') : tr('Comincia'), 'grosso', () => { if (aperta) riprendi(); else avvia(q => q.nuova('prologo')); });
+    B(tr('Come si gioca'), 'piano', () => comeSiGioca()); tastiComuni(B); lingue(P); el('p', 'dice', P).textContent = tr('Si parte dal prologo. Poi scegli con chi giocare: Dough, Donna o Dino.'); piede(P);
   }
   function tastiComuni(B) {
-    const bv = B('', 'piano', () => { imp.volume = imp.volume > .6 ? .35 : imp.volume > 0 ? 0 : .7; scrivi('ns_impostazioni', imp); volumi(); tv(); }), tv = () => { bv.textContent = 'Volume: ' + (imp.volume > .6 ? 'alto' : imp.volume > 0 ? 'basso' : 'muto'); }; tv();
-    if (document.fullscreenEnabled) B('Schermo intero', 'piano', () => { document.fullscreenElement ? document.exitFullscreen() : aSchermoIntero(); });
+    const bv = B('', 'piano', () => { imp.volume = imp.volume > .6 ? .35 : imp.volume > 0 ? 0 : .7; scrivi('ns_impostazioni', imp); volumi(); tv(); }), tv = () => { bv.textContent = imp.volume > .6 ? tr('Volume: alto') : imp.volume > 0 ? tr('Volume: basso') : tr('Volume: muto'); }; tv();
+    if (document.fullscreenEnabled) B(tr('Schermo intero'), 'piano', () => { document.fullscreenElement ? document.exitFullscreen() : aSchermoIntero(); });
+  }
+  /* la lingua cambia ricaricando la pagina: prima si mette al sicuro la partita aperta */
+  function lingue(P) {
+    const F = el('div', 'lingue', P); F.setAttribute('role', 'group'); F.setAttribute('aria-label', tr('Lingua'));
+    for (const c in LINGUA.LINGUE) { const b = el('button', c === LINGUA.cod ? 'scelta' : '', F); b.textContent = LINGUA.LINGUE[c]; b.lang = c; if (c === LINGUA.cod) b.setAttribute('aria-current', 'true'); b.onclick = () => cambiaLingua(c); }
+  }
+  function cambiaLingua(c) {
+    if (c === LINGUA.cod) return; const via = () => { try { localStorage.setItem('ns_lingua', c); location.reload(); } catch (e) { const u = new URL(location.href); u.searchParams.set('lingua', c); location.replace(u); } };   // memoria bloccata: la lingua viaggia nell\'indirizzo
+    if (m && m.stanza && inCorso()) { const s = m.salva(); if (!s) { apriFinestra(LINGUA.LINGUE[c], tr('C\'è una scena in corso: se esci adesso riprendi dall\'ultimo salvataggio automatico.'), [[tr('Resta nel gioco'), null, 1], [LINGUA.LINGUE[c], via]]); return; } scrivi('ns_auto_' + m.car, incarta(s)); }
+    via();
   }
   function aSchermoIntero() { const p = document.documentElement.requestFullscreen && document.documentElement.requestFullscreen({ navigationUI: 'hide' }); if (p) p.then(() => tocco() && screen.orientation && screen.orientation.lock ? screen.orientation.lock('landscape') : 0).catch(() => {}); }
-  function piede(P) { const F = el('footer', '', P); F.append('VERSIONE MODIFICATA, non ufficiale. Gioco originale e contenuti © 1992 Dynabyte Software, distribuito gratuitamente: '); const L = el('a', '', F); L.href = 'LICENZA-ORIGINALE.txt'; L.target = '_blank'; L.rel = 'noopener'; L.style.color = 'inherit'; L.textContent = 'licenza originale'; F.append('.'); }
+  function piede(P) { const F = el('footer', '', P); F.append(tr('VERSIONE MODIFICATA, non ufficiale. Gioco originale e contenuti © 1992 Dynabyte Software, distribuito gratuitamente: ')); const L = el('a', '', F); L.href = 'LICENZA-ORIGINALE.txt'; L.target = '_blank'; L.rel = 'noopener'; L.style.color = 'inherit'; L.textContent = tr('licenza originale'); F.append('.'); }
   function apriMenu(titolo) {
     if (!prologoVisto()) { primaVolta(); return; }
     gioca = false; chiudiAiuto(); lascia(); const M = $('menu'); M.className = 'aperto'; M.textContent = ''; const d = el('div', 'dentro', M), T = el('div', 'tre', el('div', 'logo', d)), P = el('div', 'pannello', d);
-    el('h1', '', T).textContent = 'Nippon Safes Inc.'; const F = leggi('ns_finiti') || [], frase = titolo || 'Scegli un personaggio per cominciare la sua storia.';
+    el('h1', '', T).textContent = 'Nippon Safes Inc.'; const F = leggi('ns_finiti') || [], frase = titolo || tr('Scegli un personaggio per cominciare la sua storia.');
     const r = el('div', 'riga', P), ultime = automatici(), s = ultime[0], B = (t, c, f) => { const b = el('button', c, r); b.textContent = t; b.onclick = f; return b; };
-    const aperta = m && m.stanza && !m.finita && !m.strada; if (aperta) B('Riprendi', 'grosso', riprendi); else if (s) B('Continua: ' + CHI_NOME[s.s.car] + ', ' + s.dove, 'grosso', () => riparti(s));
-    if (['dino', 'donna', 'dough'].every(p => F.includes(p))) B('Il gran finale', 'grosso', () => avvia(q => q.nuova('drki')));
-    B('Carica una partita', 'piano', () => apriCarica()); B('Prologo', 'piano', () => avvia(q => q.nuova('prologo'))).title = 'Prologo e introduzione'; B('Come si gioca', 'piano', () => comeSiGioca());
-    const bg = B('', 'piano', () => { cambiaGrafica(); tg(); }), tg = () => { bg.textContent = 'Grafica: ' + (imp.hd ? 'nuova' : '1992'); }; tg();
-    tastiComuni(B);
+    const aperta = m && m.stanza && !m.finita && !m.strada; if (aperta) B(tr('Riprendi'), 'grosso', riprendi); else if (s) B(tr('Continua: {0}, {1}', CHI_NOME[s.s.car], luogo(s.s.stanza)), 'grosso', () => riparti(s));
+    if (['dino', 'donna', 'dough'].every(p => F.includes(p))) B(tr('Il gran finale'), 'grosso', () => avvia(q => q.nuova('drki')));
+    B(tr('Carica una partita'), 'piano', () => apriCarica()); B(tr('Prologo'), 'piano', () => avvia(q => q.nuova('prologo'))).title = tr('Prologo e introduzione'); B(tr('Come si gioca'), 'piano', () => comeSiGioca());
+    const bg = B('', 'piano', () => { cambiaGrafica(); tg(); }), tg = () => { bg.textContent = imp.hd ? tr('Grafica: nuova') : tr('Grafica: 1992'); }; tg();
+    tastiComuni(B); lingue(P);
     const dice = el('p', 'dice', P); dice.textContent = frase;
     for (const p of ['dough', 'donna', 'dino']) {                 // i tre ritratti del logo sono i pulsanti dei personaggi
-      const b = el('button', 'chi ' + p, T); b.setAttribute('aria-label', CHI[p][0] + '. ' + CHI[p][1]); if (F.includes(p)) el('span', 'fatto', b).textContent = '✓ Finita';
-      b.onpointerenter = b.onfocus = () => { dice.textContent = CHI[p][0] + ': ' + CHI[p][1][0].toLowerCase() + CHI[p][1].slice(1); }; b.onpointerleave = b.onblur = () => { dice.textContent = frase; };
+      const b = el('button', 'chi ' + p, T); b.setAttribute('aria-label', CHI[p][0] + '. ' + CHI[p][1]); if (F.includes(p)) el('span', 'fatto', b).textContent = tr('✓ Finita');
+      b.onpointerenter = b.onfocus = () => { dice.textContent = CHI[p][0] + ': ' + LINGUA.minimo(CHI[p][1]); }; b.onpointerleave = b.onblur = () => { dice.textContent = frase; };
       b.onclick = () => {
         const x = leggi('ns_auto_' + p), da = () => { scrivi('ns_aiuti', {}); avvia(q => q.nuova(p)); }; if (!x || !x.s) { da(); return; }
-        apriFinestra('Hai già una partita con ' + CHI_NOME[p], x.dove + ', ' + quando(x.quando) + '. Se ricominci, il salvataggio automatico si perde; i quattro posti restano.', [['Continua', () => riparti(x), 1], ['Ricomincia da capo', da], ['Annulla']]); };
+        apriFinestra(tr('Hai già una partita con {0}', CHI_NOME[p]), luogo(x.s.stanza) + ', ' + quando(x.quando) + tr('. Se ricominci, il salvataggio automatico si perde; i quattro posti restano.'), [[tr('Continua'), () => riparti(x), 1], [tr('Ricomincia da capo'), da], [tr('Annulla')]]); };
     }
     piede(P);
   }
   function comeSiGioca() {
-    const E = apriFinestra('Come si gioca', '', [['Ho capito', null, 1]]); E.className = 'racconto';
+    const E = apriFinestra(tr('Come si gioca'), '', [[tr('Ho capito'), null, 1]]); E.className = 'racconto';
     const figura = (c, w, h, dis) => { const t = el('canvas', c, E.ultimo || E); t.width = w; t.height = h; const q = t.getContext('2d'); q.imageSmoothingQuality = 'high'; return dis(q); }, foto = (q, f, sx, sy, sw, sh) => { const i = img('hd/' + f), fa = () => q.drawImage(i, sx * i.naturalWidth, sy * i.naturalHeight, sw * i.naturalWidth, sh * i.naturalHeight, 0, 0, q.canvas.width, q.canvas.height); pronta(i) ? fa() : i.addEventListener('load', fa, { once: true }); };
     figura('veduta', 1280, 430, q => foto(q, 'resest.webp', 0, .1, .93, .5));
-    el('p', '', E).textContent = 'Siamo a Tioko, metropoli giapponese piena di luci, sushi bar, monasteri e guai. Tre ladruncoli sfortunati si ritrovano fuori dal carcere quasi nello stesso momento, con pochi spiccioli in tasca e un solo indirizzo che conta: l\'Hot Sushi, il locale dove si trovano gli affari sbagliati.';
+    el('p', '', E).textContent = tr('Siamo a Tioko, metropoli giapponese piena di luci, sushi bar, monasteri e guai. Tre ladruncoli sfortunati si ritrovano fuori dal carcere quasi nello stesso momento, con pochi spiccioli in tasca e un solo indirizzo che conta: l\'Hot Sushi, il locale dove si trovano gli affari sbagliati.');
     const chi = (nome, testo, f, ...r) => { const c = el('div', 'tipo', E); E.ultimo = c; figura('', 300, 340, q => foto(q, f, ...r)); E.ultimo = null; const d = el('div', '', c); el('b', '', d).textContent = nome; el('span', '', d).textContent = testo; };
-    chi('Doug Nuts', 'Lo scassinatore. Occhiali tondi, gran cervello e un arresto dietro l\'altro: per lui il carcere è la casa delle vacanze. Appena uscito gli propongono un colpo da maestro, un Buddha di giada custodito in un monastero.', 'menu.webp', .511, .397, .137, .278);
-    chi('Donna Fatale', 'La ballerina. Sogna i grandi teatri e per ora finisce dentro per il suo numero della bottiglia. Le promettono un provino vero, ma prima serve una katana che appartiene nientemeno che all\'imperatore.', 'menu.webp', .660, .397, .143, .278);
-    chi('Dino Fagioli', 'L\'ex pugile. Buono come il pane, forte come un toro e non proprio una volpe. Vorrebbe solo un lavoro onesto, ma è convinto di aiutare chi in realtà lo mette nei pasticci.', 'menu.webp', .814, .397, .143, .278);
-    chi('Il dottor Ki', 'Occhiali scuri, impermeabile e poche spiegazioni. Che cosa vuole davvero? Lo scopri strada facendo.', 'drki_talk.webp', .02, .0, .86, .96);
-    el('p', '', E).textContent = 'Lo scopo: guida ognuno dei tre fino in fondo alla sua storia. Si svolgono nella stessa città e negli stessi giorni, perciò si incrociano di continuo. Puoi giocarle nell\'ordine che vuoi; quando le hai finite tutte e tre, si apre il gran finale. Parla con tutti, raccogli quello che puoi e prova a combinarlo.';
-    el('h4', '', E).textContent = 'I comandi'; const L = el('div', 'comandi', E);
-    for (const [a, b] of conDito ? [['Tocca', 'cammina o agisci; due tocchi per fare in fretta'], ['Tieni premuto', 'esamina una cosa o un oggetto della borsa'], ['Scorri il dito', 'sulla scena, per leggere i nomi delle cose'], ['Trascina', 'un oggetto dalla borsa sulla scena o su un altro oggetto, per usarlo'], ['Aiuto', 'un indizio'], ['Salva', 'quattro posti a tua scelta; il gioco salva anche da solo']] : [['Clic', 'cammina o agisci; doppio clic per fare in fretta'], ['Clic destro', 'esamina'], ['Trascina', 'un oggetto dalla borsa sulla scena o su un altro oggetto, per usarlo'], ['H', 'un indizio'], ['F1', 'grafica nuova o del 1992'], ['Salva', 'quattro posti a tua scelta; il gioco salva anche da solo']]) { el('b', '', L).textContent = a; el('span', '', L).textContent = b; }
+    chi('Doug Nuts', tr('Lo scassinatore. Occhiali tondi, gran cervello e un arresto dietro l\'altro: per lui il carcere è la casa delle vacanze. Appena uscito gli propongono un colpo da maestro, un Buddha di giada custodito in un monastero.'), 'menu.webp', .511, .397, .137, .278);
+    chi('Donna Fatale', tr('La ballerina. Sogna i grandi teatri e per ora finisce dentro per il suo numero della bottiglia. Le promettono un provino vero, ma prima serve una katana che appartiene nientemeno che all\'imperatore.'), 'menu.webp', .660, .397, .143, .278);
+    chi('Dino Fagioli', tr('L\'ex pugile. Buono come il pane, forte come un toro e non proprio una volpe. Vorrebbe solo un lavoro onesto, ma è convinto di aiutare chi in realtà lo mette nei pasticci.'), 'menu.webp', .814, .397, .143, .278);
+    chi(tr('Il dottor Ki'), tr('Occhiali scuri, impermeabile e poche spiegazioni. Che cosa vuole davvero? Lo scopri strada facendo.'), 'drki_talk.webp', .02, .0, .86, .96);
+    el('p', '', E).textContent = tr('Lo scopo: guida ognuno dei tre fino in fondo alla sua storia. Si svolgono nella stessa città e negli stessi giorni, perciò si incrociano di continuo. Puoi giocarle nell\'ordine che vuoi; quando le hai finite tutte e tre, si apre il gran finale. Parla con tutti, raccogli quello che puoi e prova a combinarlo.');
+    el('h4', '', E).textContent = tr('I comandi'); const L = el('div', 'comandi', E);
+    for (const [a, b] of conDito ? [[tr('Tocca'), tr('cammina o agisci; due tocchi per fare in fretta')], [tr('Tieni premuto'), tr('esamina una cosa o un oggetto della borsa')], [tr('Scorri il dito'), tr('sulla scena, per leggere i nomi delle cose')], [tr('Trascina'), tr('un oggetto dalla borsa sulla scena o su un altro oggetto, per usarlo')], [tr('Aiuto'), tr('un indizio')], [tr('Salva'), tr('quattro posti a tua scelta; il gioco salva anche da solo')]] : [[tr('Clic'), tr('cammina o agisci; doppio clic per fare in fretta')], [tr('Clic destro'), tr('esamina')], [tr('Trascina'), tr('un oggetto dalla borsa sulla scena o su un altro oggetto, per usarlo')], ['H', tr('un indizio')], ['F1', tr('grafica nuova o del 1992')], [tr('Salva'), tr('quattro posti a tua scelta; il gioco salva anche da solo')]]) { el('b', '', L).textContent = a; el('span', '', L).textContent = b; }
   }
   function riprendi() { $('menu').className = ''; gioca = true; ultimo = 0; }
   function ferma() { fermaSuoni(true); ui.fermaMusica(); }
@@ -714,7 +729,7 @@
   // ---------- misure della finestra
   function misura() {
     const c = getComputedStyle($('gioco')), n = q => parseFloat(c[q]) || 0, W = innerWidth - n('paddingLeft') - n('paddingRight'), H = innerHeight - n('paddingTop') - n('paddingBottom'), basso = H < 520, P = basso ? Math.max(124, Math.min(230, W - 1.6 * H)) : Math.max(132, Math.min(210, W * .11)), Q = 92, a = Math.min((W - P) / 320, H / 200), b = Math.min(W / 320, (H - Q) / 200), lato = a >= b * .97; k = lato ? a : b;
-    const w = Math.floor(320 * k), h = Math.floor(200 * k), ritto = !lato && H - h > 190; $('gioco').classList.toggle('sotto', !lato); $('gioco').classList.toggle('ritto', ritto); $('gioco').classList.toggle('basso', lato && basso); palco.style.width = w + 'px'; palco.style.height = h + 'px'; palco.style.setProperty('--k', k);
+    const w = Math.floor(320 * k), h = Math.floor(200 * k), ritto = !lato && H - h > 190; $('gioco').classList.toggle('sotto', !lato); $('gioco').classList.toggle('ritto', ritto); $('gioco').classList.toggle('basso', lato && basso); palco.style.width = w + 'px'; palco.style.height = h + 'px'; palco.style.setProperty('--k', k); palco.style.setProperty('--sotto', H - h + 'px');
     const B = $('borsa'); B.style.width = (lato ? P : w) + 'px'; B.style.height = (lato ? h : ritto ? H - h : Q) + 'px';
     const r = conDito ? Math.min(devicePixelRatio || 1, 2, 1600 / w) : Math.min(devicePixelRatio || 1, 2560 / w); tela.width = appoggio.width = Math.round(w * r); tela.height = appoggio.height = Math.round(h * r); fondo.width = tela.width; fondo.height = tela.height; fondoFatto = null; scaldate = ''; ridotte.clear(); k = tela.width / 320;
   }

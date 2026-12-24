@@ -26,6 +26,8 @@ Rifacimento amatoriale e gratuito per Windows di *Nippon Safes Inc.*, l'avventur
 |---|---|
 | ![Il museo nell'originale](immagini/museo_1992.webp) | ![Il museo ridisegnato](immagini/museo.webp) |
 
+*In English: the game starts in your browser's language (Italian, English, French or German); you can change it from the menu.*
+
 ## Come si gioca
 
 1. Scarica il progetto (Code → Download ZIP) ed estrailo.
@@ -36,6 +38,7 @@ Rifacimento amatoriale e gratuito per Windows di *Nippon Safes Inc.*, l'avventur
 - **Trascina** un oggetto dalla borsa sulla scena o su un altro oggetto per usarlo.
 - **H** o *Aiuto*: un indizio (non svela mai la soluzione). **F1**: grafica nuova o originale.
 - **Sul telefono**: tocca per agire, tieni premuto per esaminare, scorri il dito per leggere i nomi delle cose, trascina gli oggetti dalla borsa.
+- **Lingua**: italiano, inglese, francese o tedesco. Parte con quella del browser e si cambia dal menu, anche a partita iniziata.
 - Il gioco salva da solo; *Salva* e *Carica* gestiscono quattro posti a scelta.
 
 ## Che cosa cambia rispetto all'originale
@@ -45,14 +48,16 @@ Rifacimento amatoriale e gratuito per Windows di *Nippon Safes Inc.*, l'avventur
 - Personaggi animati con uno scheletro: camminata continua, respiro, gesti, luce della stanza sul corpo. Percorsi, tempi della storia ed enigmi restano quelli originali.
 - Acqua, fiamme, insegne ed esplosioni animate dal vivo; Donna balla davvero sul palco dell'Hot Sushi e il barista asciuga i bicchieri.
 - Musiche risuonate dalle note originali con strumenti nuovi, effetti sonori rifatti. Ogni luogo ha il suo ambiente, fatto di registrazioni vere e di suoni sparsi a caso, che non si ripete mai uguale; i passi cambiano con il pavimento e cadono quando il piede tocca terra. Con la grafica originale (**F1**) tornano anche i suoni del 1992.
+- Quattro lingue: i testi della storia in inglese, francese e tedesco sono le traduzioni originali del 1992, dalla versione internazionale; menu, indizi, nomi degli oggetti in borsa e le poche scritte che mancavano sono tradotti per questa versione.
 - Schermata e comandi adatti anche a telefoni e tavolette.
 - Inventario più semplice, indizi, salvataggi; tolta la schermata della password.
 
 ## Cartelle
 
 - `gioco/`: il gioco. `gioco/prove/`: prove automatiche (Node.js), per esempio `node gioco/prove/prova.js`.
+- `gioco/lingue/`: le traduzioni, costruite da `strumenti/lingue.py` e `strumenti/lingue_aiuti.js`. Le prove girano anche nelle altre lingue: `LINGUA=en node -r ./gioco/prove/lingua.js gioco/prove/prova.js`.
 - `strumenti/`: script usati per estrarre i dati e ritagliare le immagini (alcuni richiedono file di lavorazione non inclusi).
-- `game_orig/`: i file originali Amiga, con la loro licenza.
+- `game_orig/`: i file originali Amiga, con la loro licenza; in `internazionale/` le traduzioni originali.
 
 ## Suoni registrati
 
