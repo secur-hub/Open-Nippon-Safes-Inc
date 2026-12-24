@@ -27,6 +27,7 @@ Per giocare basta il [README](README.md). **Attenzione: qui e nelle prove ci son
 6. **Il gioco deve funzionare anche aprendo il file dal disco** (`file://`), senza server: per questo dati e indici sono file `.js` e non `.json`.
 7. **Prima di pubblicare:** cercare nei file nomi privati, indirizzi email, percorsi del computer e chiavi; far passare tutte le prove. `.gitignore` è un elenco di ciò che *si* pubblica: una cartella nuova va aggiunta lì.
 8. Il gioco si distribuisce **gratis**, secondo [LICENZA-ORIGINALE.txt](LICENZA-ORIGINALE.txt).
+9. **Questo quaderno va sempre tenuto sincronizzato**, perché al progetto si lavora da più account: prima di cominciare scaricare `main` e rileggere questo file; a ogni modifica aggiornarlo e inviarlo insieme al codice.
 
 ## Come è fatto il gioco
 
