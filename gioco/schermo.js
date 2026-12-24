@@ -149,7 +149,8 @@
     const v = tipo === 2 || o.fr > 20 ? 'spalle' : o.fr < 9 ? 'dx' : o.fr < 18 ? 'sx' : 'fronte', z = tipo === 2 ? .95 : 1, X = tipo === 2 ? x + 24.8 : x + 16, avanti = Math.max(0, Math.min(1, (y - 28) / 20)), Y = (tipo === 2 ? y + 63 : y + HD.donna.c[18][5] + HD.donna.c[18][7]) - (tipo === 2 ? 10 : 8 * avanti); let W = ballo.W;      // il palco dipinto finisce un po' prima di quello del 1992
     if (!W || W.stanza !== m.nome || orologio - W.t > 700) W = ballo.W = { a: new Scheletro.Ballo(), stanza: m.nome, x: X, y: Y, v, prima: null, cambio: 9, t: orologio, luce: null };
     const s = (orologio - W.t) / 1000, d = Math.abs(X - W.x); W.t = orologio; const q = 1 - Math.exp(-s / .09); W.x += (X - W.x) * q; W.y += (Y - W.y) * q; if (v !== W.v && W.cambio > .1) { W.prima = W.v; W.v = v; W.cambio = 0; } W.cambio += s; const lato = /x/.test(W.v);
-    W.a.muovi(s, d * q / z, { lato, numero: tipo === 2 ? 'finale' : 'palco', sguardo: .3 }); W.luce = { a: [1.06, 1.02, .98], b: [1, .96, .94] };
+    const N0 = imp.hd && N.musiche.action, suona = musica && musica.el && musica.el[musica.el.length - 1]; W.a.battuta = N0 && N0[2] || 1.92;
+    W.a.muovi(s, d * q / z, { lato, numero: tipo === 2 ? 'finale' : 'palco', sguardo: .3, musica: suona && !suona.paused ? suona.currentTime - .03 : 0 }); W.luce = { a: [1.06, 1.02, .98], b: [1, .96, .94] };
     macchia(c, W.x, W.y - .3, 17 * z, 3.4 * z, .55); for (const l of [-1, 1]) macchia(c, W.x + l * 2.8 * z, W.y - .5, 5.4 * z, 1.7 * z, .6); mostra(c, W.a, W.x, W.y, z, W.v, W.prima, W.cambio, W.luce); return true;
   }
   /* il barista asciuga il bicchiere con piccoli giri del polso; ogni tanto lo alza, lo guarda in controluce e ricomincia. Misure in pixel del disegno di riferimento (21 = 1 unita') */

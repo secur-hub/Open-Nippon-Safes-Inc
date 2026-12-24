@@ -158,16 +158,17 @@
   const FIGURE = { giu: [13, 24, 14], fianco: [44, -36, -24], alto: [152, 188, 168], capelli: [128, 216, 222], platea: [78, 98, 82], arco: [112, 160, 132], petto: [30, -88, -100] };
   const NUMERI = { palco: ['fianco fianco', 'platea fianco', 'arco arco', 'fianco alto', 'alto alto', 'capelli fianco', 'platea platea', 'petto petto', 'alto fianco', 'fianco capelli', 'arco giu', 'platea arco'], finale: ['capelli arco', 'alto alto', 'arco capelli', 'platea platea', 'alto capelli', 'capelli alto'] };
   class Ballo {
-    constructor() { this.n = 'ballo'; this.a = new Attore('donna'); this.t = 0; this.e = 0; this.br = [0, 1].map(() => FIGURE.fianco.map(q => q * G)); this.cap = 0; this.vc = 0; this.tx = 0; this.vista = 'fronte'; this.parla = 0; }
+    constructor() { this.n = 'ballo'; this.a = new Attore('donna'); this.t = 0; this.battuta = 1.92; this.e = 0; this.br = [0, 1].map(() => FIGURE.fianco.map(q => q * G)); this.cap = 0; this.vc = 0; this.tx = 0; this.vista = 'fronte'; this.parla = 0; }
     muovi(dt, avanzo, S) {
-      this.t += dt; this.a.muovi(dt, avanzo, S); this.e = verso(this.e, S && S.lato ? .25 : 1, .35, dt); const L = NUMERI[S && S.numero || 'palco'], q = this.t / 1.92 | 0, F = L[(q * 5 + (q / L.length | 0)) % L.length].split(' '); this.figura = F;
+      this.t += dt; if (S && S.musica > 0) { const B = this.battuta, fuori = (((S.musica - this.t) % B) + 1.5 * B) % B - B / 2; this.t = Math.max(0, this.t + fuori * (1 - Math.exp(-dt / .8))); }      // si rimette a tempo con la musica che si sente, piano piano
+      this.a.muovi(dt, avanzo, S); this.e = verso(this.e, S && S.lato ? .25 : 1, .35, dt); const L = NUMERI[S && S.numero || 'palco'], q = this.t / this.battuta | 0, F = L[(q * 5 + (q / L.length | 0)) % L.length].split(' '); this.figura = F;
       [0, 1].forEach(i => { const m = FIGURE[F[i]]; [.24, .32, .4].forEach((T, j) => { this.br[i][j] = verso(this.br[i][j], m[j] * G, T, dt); }); });
       const x = this.testax || 0, v = dt > 0 ? (x - this.tx) / dt : 0; this.tx = x; this.vc += (-this.cap * 70 - this.vc * 6 - (v - (this.vp || 0)) * 2.4) * Math.min(dt, .04); this.vp = v; this.cap = clamp(this.cap + this.vc * Math.min(dt, .04), -3, 3);
     }
     disegna(s, luce, scala, vista) {
       if (vista !== 'fronte' && vista !== 'spalle') return this.a.disegna(s, luce, scala, vista);
       const C = corpo('ballo'); if (!C) return this.a.disegna(s, luce, scala, vista); const V = vista === 'fronte' ? 'F' : 'S', z = scala || 1, W = Math.ceil(88 * s * z), H = Math.ceil(90 * s * z); if (tela.width < W || tela.height < H) { tela.width = Math.max(W, tela.width); tela.height = Math.max(H, tela.height); }
-      const b = this.t * 2 * PI / 1.92, e = this.e, on = o => Math.sin(b - o + .22 * Math.sin(2 * (b - o))), hx = 2.5 * e * on(0), hy = 32.6 - (.35 + .35 * Math.cos(2 * b)) * e, pa = -.115 * e * on(.05), ca = .075 * e * on(.55), cx = .9 * e * on(.9), resp = Math.sin(this.t * 2.1) * .12;
+      const b = this.t * 2 * PI / this.battuta, e = this.e, on = o => Math.sin(b - o + .22 * Math.sin(2 * (b - o))), hx = 2.5 * e * on(0), hy = 32.6 - (.35 + .35 * Math.cos(2 * b)) * e, pa = -.115 * e * on(.05), ca = .075 * e * on(.55), cx = .9 * e * on(.9), resp = Math.sin(this.t * 2.1) * .12;
       vertici.length = 0; const spina = h => { const u = clamp(h / 16.6, 0, 1.15), f = liscio(u); return [misto(hx, cx, f) - Math.sin(PI * Math.min(1, u)) * hx * .22, hy + h + resp * f, misto(pa, ca, f)]; };
       // gambe: il peso passa da un piede all'altro, il ginocchio libero si piega verso l'interno e il tallone si alza
       [0, 1].forEach(i => { const lato = i ? 1 : -1, peso = clamp(on(.1) * lato, -1, 1), libero = Math.max(0, -peso) * e, fx = lato * (2.5 + .35 * e), fy = 5.6 + libero * .9, ax = hx + lato * 3.3 * Math.cos(pa), ay = hy - 2.5 + lato * 3.3 * Math.sin(pa), n = V === 'F' ? 24.55 : 24.6, k = -lato * libero * 1.7 + lato * .15;
