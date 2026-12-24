@@ -39,7 +39,7 @@
 39|I sensori antincendio sono i tre puntini sul soffitto.
 40|Guarda in alto: quei puntini non sono decorazioni.
 41|C'è sempre un posto vuoto, e Dino ci spinge il sarcofago che tocchi. Bisogna rimetterli in ordine.
-42|Con il clic destro leggi i loro nomi. Alla fine il posto vuoto deve essere l'ultimo a destra.
+42|Esaminandoli leggi i loro nomi. Alla fine il posto vuoto deve essere l'ultimo a destra.
 43|Fuori dal museo qualcuno ti sta aspettando.
 44|Un tipo losco davanti al museo ha un lavoretto per te.
 45|Resta nei paraggi e ascolta. Non è obbligatorio capire tutto: nemmeno Dino capisce.

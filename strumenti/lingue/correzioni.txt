@@ -1,0 +1,28 @@
+# Sviste della versione internazionale del 1992: solo la frase sbagliata, il resto resta com'era. Si applicano con  python -I strumenti/correggi.py  (e da sole dentro lingue.py)
+# lingua|stanza|zona|dialogo (- = il primo, senza nome)|0 = domanda, 1.. = risposta; l = etichetta, d = descrizione|testo
+en|dinoit/labo1|qi2|qi2|1|In the year 1789
+en|dinoit/arenasumo|ominosp|sumo2|0|You want to fight the champion? You're crazy! He'll massacre you!
+en|dinoit/arenasumo|ominosp|sumo3|0|Exactly! Your death! Anyway, if you really want to commit suicide, go to the Sento baths in the SUBU district. You will find Mister Y there. He's the one organising the matches.
+fr|dinoit/arenasumo|ominosp|sumo3|0|On peut le dire! Ta mort! Mais, de toute façon, si vraiment tu veux te suicider, va aux bains Sento, dans le quartier de SUBU. Là-bas, tu trouveras Monsieur Y. C'est lui qui organise les combats.
+de|dinoit/arenasumo|ominosp|sumo3|0|Genau! Deinen Tod! Wenn Du aber unbedingt Selbstmord begehen willst, geh in die Sento-Bäder im Viertel SUBU. Dort wirst Du Mister Y antreffen. Er organisiert die Matche.
+de|doughit/guru|quiz5|esatto|0|Richtig. Trotzdem war die Meditationszeremonie damals fröhlicher als sonst...
+de|doughit/plaza1|vasobara2|acc1|1|Mir gefällt der Engländer dort.
+de|doughit/plaza1|vasobara2|grosso|0|Ok! Der Engländer gehört Ihnen!
+en|donnait/parco25|bocciaexapiena||l|examine the bottle
+en|donnait/parco25|bocciaexapiena||d|the bottle is full.
+de|doughit/common|fumettoexa||l|Untersuche das Comic-Heft
+de|doughit/common|fumettoexa||d|Eine alte Ausgabe von "Der Kakerlakenmann".
+de|doughit/punks|fumettoexa||l|Untersuche das Comic-Heft
+de|doughit/punks|fumettoexa||d|Eine alte Ausgabe von "Der Kakerlakenmann".
+# refusi, in qualunque stanza: lingua|*|||l|sbagliato=giusto
+en|*|||l|sweird guy=weird guy
+en|*|||l|barater the=barter the
+en|*|||l|monastry=monastery
+en|*|||l|diplome=diploma
+fr|*|||l|sopue=soupe
+de|*|||l|PrKufe=Prüfe
+de|*|||l|Prufe=Prüfe
+de|*|||l|Flublatt=Flugblatt
+de|*|||l|Tausche den Maus=Tausche die Maus
+de|*|||l|Dunklen Typ=Dunkler Typ
+de|*|||l|Prüfe das Fenchel=Prüfe den Fenchel

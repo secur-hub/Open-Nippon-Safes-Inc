@@ -39,7 +39,7 @@
 39|The fire sensors are the three little dots on the ceiling.
 40|Look up: those dots aren't decorations.
 41|There's always one empty spot, and Dino pushes the sarcophagus you touch into it. They have to be put back in order.
-42|Right-click to read their names. In the end the empty spot must be the last one on the right.
+42|Examine them to read their names. In the end the empty spot must be the last one on the right.
 43|Someone is waiting for you outside the museum.
 44|A shady type in front of the museum has a little job for you.
 45|Stick around and listen. You don't have to understand everything: Dino doesn't either.

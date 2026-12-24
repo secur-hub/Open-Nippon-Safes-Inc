@@ -39,7 +39,7 @@
 39|Die Feuermelder sind die drei kleinen Punkte an der Decke.
 40|Schau nach oben: Diese Punkte sind keine Verzierung.
 41|Es gibt immer einen leeren Platz, und Dino schiebt den Sarkophag dorthin, den Du berührst. Sie müssen wieder in die richtige Reihenfolge.
-42|Mit der rechten Maustaste liest Du ihre Namen. Am Ende muss der leere Platz der letzte rechts sein.
+42|Untersuche sie, um ihre Namen zu lesen. Am Ende muss der leere Platz der letzte rechts sein.
 43|Draußen vor dem Museum wartet jemand auf Dich.
 44|Ein dunkler Typ vor dem Museum hat einen kleinen Job für Dich.
 45|Bleib in der Nähe und hör zu. Du musst nicht alles verstehen: Dino versteht es auch nicht.

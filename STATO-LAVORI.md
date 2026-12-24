@@ -12,14 +12,14 @@ Per giocare basta il [README](README.md). **Attenzione: qui e nelle prove ci son
 | Fondali, personaggi, oggetti, ritratti | ridisegnati; restano del 1992 pochi dettagli |
 | Musiche ed effetti | rifatti |
 | Lingue | italiano, inglese, francese, tedesco |
-| Voci | italiano completo (1.149 file, circa 92 minuti, 30 MB); nelle altre lingue c'è il testo |
+| Voci | italiano completo tranne una battuta da rifare (1.148 file, circa 92 minuti, 30 MB); nelle altre lingue c'è il testo |
 | Labbra che seguono la voce | finite per tutti i personaggi che parlano |
 | Telefono | scena a tutto schermo in verticale, borsa a scomparsa in orizzontale |
 | Pubblicazione | questo deposito (ramo `main`) e un sito di prova che si aggiorna a ogni invio |
 
 ## Regole decise, da rispettare sempre
 
-1. **Enigmi, testi, oggetti, soluzioni e ordine degli eventi restano quelli del 1992.** Cambiano solo il modo di dare i comandi, la grafica, i suoni.
+1. **Enigmi, testi, oggetti, soluzioni e ordine degli eventi restano quelli del 1992.** Cambiano solo il modo di dare i comandi, la grafica, i suoni. Eccezione voluta dal proprietario: si correggono gli errori del 1992 che bloccavano la partita o traducevano male una frase (vedi "Giro di controllo").
 2. **Gli aiuti non svelano mai la soluzione**, nemmeno l'ultimo dei tre gradini: niente mosse, combinazioni o risposte esatte. Niente pulsante che evidenzia i punti attivi (tolto: troppo facile).
 3. **Stile: fumetto dipinto, realistico e dettagliato.** Niente che sembri ritagliato e incollato. Movimenti fluidi e naturali.
 4. **Personaggi inventati:** nessuna somiglianza con persone reali. Un busto che somigliava a qualcuno è stato rifatto.
@@ -89,6 +89,38 @@ JavaScript senza dipendenze e senza passaggi di costruzione: si apre `gioco/inde
 - **Sito di prova** collegato a questo deposito.
 - **Suono su iPhone:** vedi sotto. **Finestre:** tutte hanno una X in alto a destra che resta visibile scorrendo; "Come si gioca" si apre dall'inizio (prima il fuoco andava su "Ho capito", in fondo).
 - **Cassetta degli attrezzi del prologo** e **spettacolo di Donna**: rifatti, vedi sotto.
+
+## Giro di controllo (24 dicembre 2026)
+
+Revisione generale del gioco, poi corretto quasi tutto quello che è emerso.
+
+**Punti in cui si restava bloccati** (in `motore.js`; prova: `prove/blocchi.js`)
+
+- Dino: museo lasciato prima dei sarcofagi, due tocchi sul robot, porta della torre TV. I salvataggi rimasti incastrati si riparano da soli (`ripara`).
+- Donna: residenza chiusa se ci si allontanava dopo l'assunzione, 50 yen pagati due volte al giornalaio, biglietto del metrò usato due volte.
+- Borsa: i doppioni non la riempiono più (`UNO_BASTA`, `TRE_BASTANO`); se è piena davvero, lo dice (`ui.piena`).
+- I suoni continui (allarme, macchine) tornano caricando una partita; nel menu si sentono piano.
+
+**Telefono**
+
+- Se il protagonista è fuori scena, durante uno scoppio e davanti al museo nel prologo si vede tutta la scena (`inquadra`).
+- Menu in orizzontale rifatto: pulsanti a sinistra, disegno a destra, niente si copre.
+- Con un oggetto scelto si può scorrere la scena; la borsa non torna più all'inizio, mostra la cosa appena presa e sfuma dove continua (`bordiBorsa`).
+- Una freccetta sul bordo avvisa che c'è qualcuno con cui parlare fuori vista (`altrove`).
+- Il secondo tocco di un doppio tocco non sceglie più una risposta (`saltata`).
+- Radio di Doug su un lettore già sbloccato. Sfondi vivi, traffico e scoppi ripartono se il telefono spegne la grafica 3D. Le immagini perse per la rete si richiedono da capo; quelle delle stanze lontane si liberano (`sfoltisci`).
+
+**Avvio e salvataggi**
+
+- `hd/ossa.js` e `hd/vivo.js` (8,6 MB su 12) arrivano dopo il menu (`IN_ARRIVO` in `index.html`); la stanza li aspetta al massimo 6 secondi, poi si gioca con i disegni fermi. Intanto c'è una barra; se un file manca dopo tre tentativi compare "Riprova".
+- Accanto all'automatico resta una riserva: il punto prima di entrare nella stanza (`ns_riserva_<personaggio>`). Finita la storia, automatico e riserva si cancellano.
+- "Partita salvata" compare solo se è vero (`scrivi`); a memoria bloccata i dati restano a mente fino alla chiusura (`aMente`). Un salvataggio rovinato viene spiegato, non rompe il gioco.
+
+**Lingue:** le sviste del 1992 stanno in `strumenti/lingue/correzioni.txt` e si applicano con `python -I strumenti/correggi.py` (domande sbagliate, l'indizio di Subu all'arena del sumo, refusi). Il verbo non si ripete più ("Examine examine..."), i nomi propri restano maiuscoli, gli articoli ci sono anche in francese e tedesco.
+
+**Da rifare:** la registrazione `drki_5aeda9` (Dr. Ki, `dinoit/plaza4`) era tagliata dopo un secondo: tolta, al suo posto compare il testo. Va rigenerata dalle registrazioni di partenza.
+
+**Non toccati:** il nome Doug/Dough, che oscilla già nell'originale; i vecchi suoni non usati in `gioco/audio` (`rifatta_action`, `rifatta_donnasing`, `rifatta_karasing`, `nuovo_strada`, `nuovo_passo*`), che i giocatori non scaricano; tre aiuti forse troppo espliciti, da rileggere.
 
 ## Cassetta degli attrezzi (prologo)
 
@@ -201,6 +233,8 @@ node gioco/prove/prova.js 0/3      (anche 1/3 e 2/3: insieme fanno le 36 prove d
 node gioco/prove/salva.js          salvataggi: a ogni mossa si salva, si riprende e si arriva allo stesso punto
 node gioco/prove/aiuti.js          ogni passo delle storie ha i suoi tre aiuti
 node gioco/prove/voci.js           ogni battuta trova il suo file; bocche e ritratti completi
+node gioco/prove/blocchi.js        fuori dalla strada giusta non si resta bloccati
+node gioco/prove/caso.js           mosse a caso con seme fisso: niente errori, sempre qualcosa da fare (parte 0/4, numero di mosse)
 LINGUA=en node -r ./gioco/prove/lingua.js gioco/prove/prova.js      (anche fr e de)
 ```
 
@@ -217,9 +251,9 @@ Da guardare a mano dopo ogni modifica allo schermo: 390 × 664 e 844 × 340 con 
 
 ## Che cosa manca
 
-1. Riascoltare i dubbi sulle voci.
+1. Riascoltare i dubbi sulle voci e rifare `drki_5aeda9`.
 2. Voci in inglese, francese e tedesco (facoltativo: circa 1.100 battute per lingua).
-3. Prova su telefoni veri, soprattutto iPhone: musica ed effetti, ritorno da un'altra app, sincronia, fluidità (anche durante lo spettacolo di Donna), cassetto della borsa, cassetta degli attrezzi.
+3. Prova su telefoni veri, soprattutto iPhone: musica ed effetti, ritorno da un'altra app, sincronia, fluidità (anche durante lo spettacolo di Donna), cassetto della borsa, cassetta degli attrezzi, radio di Doug.
 4. Dominio definitivo.
 5. Idee non decise: controller, versione a schermo intero installabile.
 

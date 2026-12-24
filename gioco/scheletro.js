@@ -272,6 +272,6 @@
       return { tela, sx: 0, sy: tela.height - H, w: W, h: H, piedi: H - 3 * E, centro: W / 2 };
     }
   }
-  setTimeout(() => { for (const n in window.OSSA || {}) corpo(n); }, 50);      // le figure si preparano mentre c'e' il menu
+  const scalda = () => { for (const n in window.OSSA || {}) corpo(n); }; setTimeout(scalda, 50); if (typeof addEventListener === 'function') addEventListener('ossa', () => setTimeout(scalda, 50));      // le figure si preparano mentre c'e' il menu
   window.Scheletro = { Attore, Ballo, corpo, STILI, pronto: n => !!corpo(n) };
 })();

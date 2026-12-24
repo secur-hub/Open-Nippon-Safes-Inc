@@ -13,6 +13,8 @@
   const CARTELLE = { dino: 'dinoit', donna: 'donnait', dough: 'doughit', drki: 'drkiit' };
   /* il prologo si gioca con Doug, Dino e Dr. Ki, ma non e' la loro storia: un salvataggio nato li' ha come prima stanza le fogne, dove nessuna storia comincia */
   const TITOLO = /^(it\/)?(title|intro)/, delPrologo = s => TITOLO.test(s.stanza) || Object.keys(s.locali || {})[0] === 'doughit/fogne';
+  /* cose che si possono riprendere all'infinito: una basta. Con la borsa piena di doppioni non si poteva piu' prendere quello che serviva */
+  const UNO_BASTA = /^(DISK\d|NIPPON|MAX|XXX|CPL|PESCI|COLLA)$/, TRE_BASTANO = /^(PALLINA|PALLINE)$/;
   const INIZI = { dough: 'estcarcere.dough', donna: 'estcarcere.donna', dino: 'ufficio.dino', drki: 'estgrotta.drki', prologo: 'fogne.dough' };
   const POSTI = 26;                       // 30 caselle, 4 erano dei verbi
   const NIENTE = () => {};
@@ -82,7 +84,7 @@
   class Motore {
     constructor(dati, avvisi) {
       this.d = dati;
-      this.ui = Object.assign({ suono: NIENTE, fermaSuoni: NIENTE, ambiente: NIENTE, musica: NIENTE, fermaMusica: NIENTE,
+      this.ui = Object.assign({ suono: NIENTE, piena: NIENTE, fermaSuoni: NIENTE, ambiente: NIENTE, musica: NIENTE, fermaMusica: NIENTE,
         cambioStanza: NIENTE, oggetto: NIENTE, punti: NIENTE, speciale: NIENTE, fine: NIENTE, finita: NIENTE }, avvisi || {});
       this.finiti = new Set();
       this.azzera();
@@ -93,7 +95,7 @@
       this.globali = new Set(); this.locali = {}; this.inv = []; this.punti = 0; this.foglie = 0;
       this.stanza = null; this.nome = null; this.zone = []; this.comuni = [];
       this.pg = { n: 'yourself', k: 'A', yourself: true, f: { ACTIVE: 1, NONAME: 1, CHARACTER: 1 }, x: 0, y: 0, z: 0, fr: 0, w: 48, h: 64, t: 'YOU' };
-      this.tick = 0; this.cammino = null; this.passo = 0; this.evento = null; this.attesa = null; this.cambio = null;
+      this.tick = 0; this.cicli = new Map(); this.cammino = null; this.passo = 0; this.evento = null; this.attesa = null; this.cambio = null;
       this.modale = null; this.bloccato = false; this.trappola = null; this.portaFatta = null; this.finita = false; this.musicaScelta = null; this.musicaOra = null;
       this.finto = null; this.pausa = null; this.buio = false; this.faro = null; this.foglio = null; this.segni = []; this.tratto = 0; this.esito = null; this.mascheraTagliata = false;
     }
@@ -106,10 +108,15 @@
       const l = {}; for (const k in this.locali) l[k] = [...this.locali[k]];
       return { v: 1, car: this.car, mini: this.mini, travestita: this.travestita, stanza: this.nome.split('/')[1], x: this.pg.x, y: this.pg.y, fr: this.pg.fr,
         punti: this.punti, globali: [...this.globali], locali: l, inv: this.inv.slice(), foglie: this.foglie, musica: this.musicaScelta, suona: this.musicaOra, scena: this.fotoScena(),
-        ...(this.sarc && { sarc: { libero: this.sarc.libero, posti: [1, 2, 3, 4, 5].map(n => this.cerca('sarc' + n).r.slice()) } }) };
+        ...(this.cicli.size && { cicli: [...this.cicli] }), ...(this.sarc && { sarc: { libero: this.sarc.libero, posti: [1, 2, 3, 4, 5].map(n => this.cerca('sarc' + n).r.slice()) } }) };
     }
 
-    carica(s) { this.riprendi(s); this.riprendiMusica(s); }
+    carica(s) { this.riprendi(s); this.ripara(); this.riprendiMusica(s); }
+    /* salvataggi rimasti bloccati prima delle correzioni: Dino uscito dal museo senza aver risolto i sarcofagi, fermo fuori dallo schermo */
+    ripara() {
+      const q = this.locali['dinoit/museo'], fuori = this.pg.x >= 320 || this.pg.y >= 200; if (this.car !== 'dino' || !q || q.has('FINITO')) return;
+      if (this.nome === 'dinoit/estmuseo' && fuori) { this.inizio = [180, 120]; this.cambiaStanza('museo.dino'); } if (this.nome === 'dinoit/museo') this.cerca('esterno').f.CLOSED = 1;
+    }
     /* quasi tutte le stanze tengono la musica di quella prima (parchi, spettacolo): dal salvataggio va rimessa quella che si sentiva */
     riprendiMusica(s) {
       let n = s.suona; if (n === undefined) n = this.stanza.bg === 'night' && this.buio ? 'action' : /^parco/.test(this.stanza.bg) && s.musica === 'bosco' ? 'bosco' : this.musicaOra;      // salvataggi di prima: non lo dicevano
@@ -121,7 +128,7 @@
       for (const k in s.locali) this.locali[k] = new Set(s.locali[k]);
       this.inizio = [s.x, s.y, s.fr];
       this.cambiaStanza(s.stanza + '.' + (s.mini ? 'mini' : '') + s.car);
-      if (this.rimettiScena(s.scena, s)) { if (s.sarc) this.sarc = { libero: s.sarc.libero, mossa: null }; return; }
+      if (this.rimettiScena(s.scena, s)) { this.cicli = new Map(s.cicli || []); for (const [c, [n, fr]] of this.cicli) this.ui.suono(n, c, true, fr); if (s.sarc) this.sarc = { libero: s.sarc.libero, mossa: null }; return; }
       if (s.sarc && this.stanza.bg === 'museum' && !this.flagLocali().has('FINITO')) { this.sarc = { libero: s.sarc.libero, mossa: null }; s.sarc.posti.forEach((r, i) => { const a = this.cerca('sarc' + (i + 1)); this.trasla(a.n, r[0] - a.r[0], a.r[1] - r[1]); }); }
     }
 
@@ -216,9 +223,11 @@
       this.misuraPg(); this.pg.z = this.pg.y + this.pg.h;
       /* dove l'originale non dice da che parte guarda, guardava sempre a destra: anche chi arrivava da destra, e non si capiva piu' da dove si era venuti */
       if (i && i[2] === undefined) { const v = this.pg.quanti === 24 ? [0, 9, 18, 21] : [0, 7, 14, 17], x = i[0] + (this.pg.w >> 1); this.pg.fr = x >= 215 ? v[1] : x > 105 && /^parco/.test(S.bg) && this.andava !== undefined ? v[this.andava] : 0; }
-      this.andava = undefined; this.ui.fermaSuoni(true);
+      this.andava = undefined; this.cicli = new Map(); this.ui.fermaSuoni(true);
       this.ui.cambioStanza(k);
-      this.esegui(S.c, null); if (S.bg === 'titledesk') this.buio = false;      // la luce la accendeva chi entrava: vedi calma
+      this.esegui(S.c, null);
+      if (k === 'donnait/resest' && this.flagLocali().has('ASSUNTA') && !this.locali['donnait/resint']) this.cerca('residenza').f.CLOSED = 0;      // assunta ma mai entrata: nel 1992, uscendo dalla piazza, la porta restava chiusa per sempre
+      if (S.bg === 'titledesk') this.buio = false;      // la luce la accendeva chi entrava: vedi calma
       const dopo = () => this.esegui(S.ac, null);
       if (S.suono) this.ui.ambiente(S.suono.toLowerCase());
       if (S.com && !gia) this.modale = { tipo: 'commento', testo: S.com, fatto: dopo };
@@ -281,7 +290,7 @@
         case 'movesarc': this.spostaSarcofago(zona); break;
         case 'startmusic': this.musicaOra = this.musicaScelta; this.ui.musica(this.musicaScelta); break;
         case 'closemusic': this.musicaOra = null; this.ui.fermaMusica(); break;
-        case 'offsound': this.ui.fermaSuoni(false); break;
+        case 'offsound': this.cicli.clear(); this.ui.fermaSuoni(false); break;
         case 'trasformata': this.travestita = !this.travestita; this.misuraPg(); break;
         case 'contafoglie': if (++this.foglie >= 6) this.globali.add('SFOGLIATO'); break;
         case 'zerofoglie': this.foglie = 0; break;
@@ -336,7 +345,9 @@
     prendi(z) {
       if (z.t !== 'GET') { if (z.t === 'DOOR') this.porta(z); return true; }
       if (z.f.FIXED) return true;
-      if (this.inv.length >= POSTI) return false;
+      const quanti = o => this.inv.filter(q => q === o).length, basta = o => quanti(o) >= (UNO_BASTA.test(o) ? 1 : TRE_BASTANO.test(o) ? 3 : 99);
+      if (z.ic && basta(z.ic)) { z.f.REMOVE = 1; return true; }
+      if (this.inv.length >= POSTI) { const doppio = this.inv.find(o => UNO_BASTA.test(o) && quanti(o) > 1 || TRE_BASTANO.test(o) && quanti(o) > 3); if (!doppio) { this.ui.piena(); return false; } this.togli(doppio); }
       if (z.ic) this.metti(z.ic);
       z.f.REMOVE = 1; return true;
     }
@@ -373,7 +384,8 @@
     // ---------- comandi del giocatore (semplificati: stesse zone e stesse condizioni dell'originale)
     pronto() { return !this.modale && !this.pausa && !this.bloccato && !this.cammino && !this.evento && !this.attesa && !this.cambio && !this.finita && !!this.stanza && !this.inScena(); }
     /* una scenetta che nasconde o fa ricomparire il personaggio (pugno del taxista, sarcofagi, tuffi): finche' non finisce i clic aspettano. Nell'originale si poteva uscire a meta' e restare invisibili */
-    inScena() { for (const z of this.zone) if (z.k === 'A' && z.f.ACTING && !z.f.LOOPING && z.prog) { let s = SCENETTE.get(z.prog); if (s === undefined) SCENETTE.set(z.prog, s = z.prog.some(o => (o[0] === 'ON' || o[0] === 'OFF') && o[1] === 'yourself')); if (s) return true; } return false; }
+    inScena() { if (this.stanza.bg === 'metro' && this.zone.some(z => z.k === 'A' && /^metro[rl2]?$/.test(z.n) && z.f.ACTING)) return true;      // treno in moto: un secondo biglietto adesso bloccava il viaggio dopo
+      for (const z of this.zone) if (z.k === 'A' && z.f.ACTING && !z.f.LOOPING && z.prog) { let s = SCENETTE.get(z.prog); if (s === undefined) SCENETTE.set(z.prog, s = z.prog.some(o => (o[0] === 'ON' || o[0] === 'OFF') && o[1] === 'yourself')); if (s) return true; } return false; }
     /* azioni possibili a mani vuote in un punto; non dice mai che serve un oggetto */
     azioni(x, y) {
       const r = [], sopra = this.colpisci(null, x, y);
@@ -385,7 +397,8 @@
     /* azione del clic semplice: quella della zona indicata dall'etichetta. "altre" = azioni che senza menu non si potrebbero mai scegliere,
        perche' la loro zona e' tutta coperta da quella che vince */
     /* zone che non fanno niente: porte bloccate senza effetti (solo disegno) e coperture senza nome che impediscono di prendere cio' che sta sotto */
-    inerte(z) { return !z.c && (z.t === 'DOOR' && !!z.f.LOCKED && !z.loc || z.t === 'GET' && !!z.f.FIXED && (!!z.f.NONAME || !z.l) || z.t === 'COMMAND'); }
+    inerte(z) { if (z.n === 'esterno' && this.nome === 'dinoit/museo' && !this.flagLocali().has('FINITO')) return true;      // l'uscita dopo i sarcofagi: prima portava fuori dallo schermo, senza ritorno
+      return !z.c && (z.t === 'DOOR' && !!z.f.LOCKED && !z.loc || z.t === 'GET' && !!z.f.FIXED && (!!z.f.NONAME || !z.l) || z.t === 'COMMAND'); }
     /* scale: nell'originale scattano solo se i piedi finiscono in una zona spesso minuscola. Qui si puo' cliccare tutta la scala disegnata */
     scale(x, y) {
       const p = this.pg; if (!this.visibile(p)) return null;
@@ -415,7 +428,9 @@
     fai(z, x, y) {
       if (!this.pronto()) return false;
       if (z.n === 'top' && /parco17$/.test(this.nome)) { const d = this.cerca('risto') || this.cerca('mangiata'); if (d && (d.c || !d.f.CLOSED)) { z = d; x = 162; y = 138; } }      // tutto l'edificio porta alla porta del ristorante, se e' aperto
-      if (z.t === 'DOOR' && !z.o && z.k === 'Z' && z.r && (!z.f.CLOSED || z.f.LOCKED) && !z.f.NOWALK) {
+      if (z.n === 'roboint' && this.nome === 'dinoit/labo1' && this.cerca('sposta').f.ACTING) return false;      // il robot si sta gia' muovendo: un secondo tocco toglieva i comandi
+      if (z.n === 'buykinza' && this.nome === 'donnait/via1' && this.flagLocali().has('DATO50')) z = this.cerca('buykinza2');      // i primi 50 yen li ha gia' avuti
+      if (z.t === 'DOOR' && !z.o && z.k === 'Z' && z.r && (!z.f.CLOSED || z.f.LOCKED) && (!z.f.NOWALK || !z.f.CLOSED && z.loc)) {
         const q = this.puntoDentro(z, x, y);
         if (q && this.visibile(this.pg)) {          // porta aperta o passaggio: basta camminarci dentro
           this.portaFatta = null; this.tornello(q[0], q[1]); this.camminaVerso(q[0], q[1]);
@@ -465,7 +480,7 @@
         case 'SPEAK': this.dialogo(z, poi); return;
         case 'DOOR': if (z.f.LOCKED && this.portaFatta === z) { this.portaFatta = null; return; } this.porta(z); break;
         case 'GET': fermo = !!z.f.FIXED && z.n !== 'radio'; if (!this.prendi(z)) return; break;
-        case 'HEAR': this.ui.suono(z.so[0].toLowerCase().replace('.snd', ''), +(z.so[1] || 1), !!z.f.LOOPING, Array.isArray(z.fr) ? z.fr[0] : 0); break;
+        case 'HEAR': { const n = z.so[0].toLowerCase().replace('.snd', ''), c = +(z.so[1] || 1), fr = Array.isArray(z.fr) ? z.fr[0] : 0; if (z.f.LOOPING) this.cicli.set(c, [n, fr]); else this.cicli.delete(c); this.ui.suono(n, c, !!z.f.LOOPING, fr); break; }
       }
       poi(); if (!this.fatti && !z.o && (z.t === 'DOOR' ? z.f.LOCKED && z.f.CLOSED : z.t === 'GET' ? fermo : z.t === 'COMMAND') && !(/parco17$/.test(this.nome) && /^(top|risto)$/.test(z.n)) && this.ui.muto) this.ui.muto(z);      // un clic non resta mai senza risposta
     }

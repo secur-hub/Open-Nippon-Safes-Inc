@@ -22,6 +22,7 @@
     monastero: { letti: [A('monastero', .34), L('ruscello', 73, .025), L('cicale', 17, .02)], eco: [.9, .08], eventi: [{ g: 'ev_bambu', ogni: [22, 60], vol: [.12, .28], ritmo: [.94, 1.05] }, uccello(5, 17, .24)] },
     pietra: { letti: [A('pietra', .42)], eco: [1.8, .20], eventi: [goccia(6, 20, .12)] },
     candele: { letti: [A('candele', .5)], eco: [1.6, .16], eventi: [] },
+    sala: { letti: [L('folla', 47, .13), L('citta', 71, .05)], eco: [.7, .1], eventi: [] },
     interno: { letti: [A('interno', .5)], eco: [.35, .05], eventi: [auto(16, 45, .07), clacson(50, 130, .025)] },
     orologio: { letti: [A('orologio', .5)], eco: [.6, .05], eventi: [uccello(14, 40, .05)] },
     museo: { letti: [A('museo', .5)], eco: [2.6, .30], eventi: [] },

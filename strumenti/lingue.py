@@ -57,9 +57,10 @@ def completa(t, D, C, n):
                 if c in C and (w is None or w == v): x = C[c][n]; t.setdefault(k, {}).setdefault('z', {}).setdefault(i, {})[b] = x.split('/') if isinstance(v, list) else x; fatte += 1
     return fatte
 if __name__ == '__main__':
+    sys.path.insert(0, H); import correggi                 # le sviste del 1992: lingue/correzioni.txt
     L = sys.argv[1]; D = base(); N = analizzatore(); O = os.path.join(H, '..', 'gioco', 'lingue'); os.makedirs(O, exist_ok=True); M, G, C = tabella('menu'), tabella('oggetti'), {r[0]: r[1:] for r in tabella('completa')}
     for n, (sigla, cod) in enumerate((('EN', 'en'), ('FR', 'fr'), ('GE', 'de'))):
-        t, a, c, m = fai(L, sigla, D, N); t = pulisci(t); f = completa(t, D, C, n); u = dict(cod=cod, stanze=t, nomi={r[0]: r[n+1] for r in G}, menu={r[0]: francese(r[n+1]) if cod == 'fr' else r[n+1] for r in M})
+        t, a, c, m = fai(L, sigla, D, N); t = pulisci(t); f = completa(t, D, C, n); correggi.applica(t, D, cod); u = dict(cod=cod, stanze=t, nomi={r[0]: r[n+1] for r in G}, menu={r[0]: francese(r[n+1]) if cod == 'fr' else r[n+1] for r in M})
         with open(f'{O}/{cod}.js', 'w', encoding='utf8', newline='\n') as q: q.write('(typeof window!=="undefined"?window:globalThis).LINGUA_TESTI='+json.dumps(u, ensure_ascii=False, separators=(',', ':'))+';\n')
         print('==', cod, c, 'completate', f, 'senza traduzione', m)
         for x in a: print('  ', *x)

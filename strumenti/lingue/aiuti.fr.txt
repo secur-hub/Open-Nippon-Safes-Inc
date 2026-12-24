@@ -39,7 +39,7 @@
 39|Les détecteurs d'incendie sont les trois petits points au plafond.
 40|Regarde en haut : ces petits points ne sont pas des décorations.
 41|Il y a toujours une place vide, et Dino y pousse le sarcophage que tu touches. Il faut les remettre en ordre.
-42|Avec le clic droit tu lis leurs noms. À la fin, la place vide doit être la dernière à droite.
+42|Examine-les pour lire leurs noms. À la fin, la place vide doit être la dernière à droite.
 43|Quelqu'un t'attend à l'extérieur du musée.
 44|Un louche personnage devant le musée a un petit travail pour toi.
 45|Reste dans les parages et écoute. Pas besoin de tout comprendre : Dino non plus ne comprend pas.

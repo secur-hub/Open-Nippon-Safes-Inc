@@ -1,6 +1,7 @@
 /* Nippon Safes, versione Windows modificata - schermo, comandi, suoni. */
 (function () {
   'use strict';
+  const aMente = {};
   const tr = LINGUA.T;
   const D = window.DATI, HD = window.HD || { stanze: {}, passo: {} }, $ = i => document.getElementById(i);
   const tela = $('tela'), fondo = $('fondo'), gf = fondo.getContext('2d', { alpha: false }), palco = $('palco'), g = tela.getContext('2d'), appoggio = document.createElement('canvas'), ga = appoggio.getContext('2d');
@@ -8,13 +9,18 @@
   const imp = Object.assign({ hd: true, volume: .7 }, leggi('ns_impostazioni') || {});
   let k = 4, m = null, resto = 0, ultimo = 0, svelto = false, mano = null, trascino = null, punta = null, modaleVista = null, modaleFase = null, gioca = false;
 
-  function leggi(c) { try { return JSON.parse(localStorage.getItem(c)); } catch (e) { return null; } }
-  function scrivi(c, v) { try { localStorage.setItem(c, JSON.stringify(v)); } catch (e) { /* senza memoria si gioca lo stesso */ } }
+  /* se la memoria del browser e' bloccata o piena, i dati restano a mente fino alla chiusura: si gioca lo stesso. scrivi dice se ha salvato davvero */
+  function leggi(c) { if (c in aMente) return JSON.parse(aMente[c]); try { return JSON.parse(localStorage.getItem(c)); } catch (e) { return null; } }
+  function scrivi(c, v) { const t = JSON.stringify(v); try { localStorage.setItem(c, t); delete aMente[c]; return true; } catch (e) { aMente[c] = t; return false; } }
+  const finiti = () => { const l = leggi('ns_finiti'); return Array.isArray(l) ? l : []; };
 
   // ---------- immagini
   const cache = {};
   const dalSito = /^https?:$/.test(location.protocol);
-  function img(p) { let i = cache[p]; if (!i) { i = cache[p] = new Image(); let prove = 0; const u = p + (HD.v ? '?' + HD.v : ''); i.onerror = () => { if (prove++ < 4 && dalSito) { setTimeout(() => { i.src = u + (HD.v ? '&' : '?') + 'r=' + prove; }, 400 * prove * prove); return; } i._rotta = true; console.warn('immagine mancante', p); }; i.src = u; } return i; }
+  /* il telefono ha poca memoria: le immagini non piu' usate da otto stanze si lasciano andare. Quelle perse per la rete si richiedono da capo */
+  let stanzeViste = 0; function sfoltisci(tutte) { for (const p in cache) if (cache[p]._rotta || tutte && conDito && cache[p]._uso < stanzeViste - 8) { delete cache[p]; decodificate.delete(p); } }
+  addEventListener('online', () => { sfoltisci(); mostrata = ''; });
+  function img(p) { let i = cache[p]; if (i) i._uso = stanzeViste; if (!i) { i = cache[p] = new Image(); i._uso = stanzeViste; let prove = 0; const u = p + (HD.v ? '?' + HD.v : ''); i.onerror = () => { if (prove++ < 4 && dalSito) { setTimeout(() => { i.src = u + (HD.v ? '&' : '?') + 'r=' + prove; }, 400 * prove * prove); return; } i._rotta = true; console.warn('immagine mancante', p); }; i.src = u; } return i; }
   const pronta = i => i.complete && i.naturalWidth > 0;
   const base = c => c.split('/')[1];
   const hdStanza = () => imp.hd && m && m.stanza && HD.stanze[m.stanza.disk + '/' + m.stanza.bg];
@@ -27,7 +33,7 @@
   // disegno nuovo di un oggetto: prima quello fatto apposta per la stanza, poi quello del disco, poi quello col solo nome
   function nomeHD(o, chiave, nome) { const S = m.stanza, r = m.nome + '/' + o.n, q = S.disk + '/' + S.bg + '/' + o.n; return HD[r] ? r : HD[q] ? q : HD[chiave] ? chiave : nome; }
   /* la stessa persona e' registrata su dischi diversi (chi corre sta nel parco e per strada): il corpo vivo vale per tutte le copie con gli stessi disegni */
-  if (window.OSSA && window.HD) { const noti = new Set(Object.values(OSSA).flatMap(q => Object.keys(q.chi || {}))); for (const n in OSSA) for (const h of Object.keys(OSSA[n].chi || {})) for (const g in HD) if (!noti.has(g) && HD[g] && HD[g].c && HD[h] && g.split('/').pop() === h.split('/').pop() && HD[g].c.length === HD[h].c.length) { noti.add(g); OSSA[n].chi[g] = OSSA[n].chi[h]; } }
+  const corpiArrivati = () => { if (window.OSSA && window.HD) { const noti = new Set(Object.values(OSSA).flatMap(q => Object.keys(q.chi || {}))); for (const n in OSSA) for (const h of Object.keys(OSSA[n].chi || {})) for (const g in HD) if (!noti.has(g) && HD[g] && HD[g].c && HD[h] && g.split('/').pop() === h.split('/').pop() && HD[g].c.length === HD[h].c.length) { noti.add(g); OSSA[n].chi[g] = OSSA[n].chi[h]; } } COMPARSE = null; }; addEventListener('ossa', () => corpiArrivati());      // hd/ossa.js arriva dopo il menu (index.html)
   function hdCella(c, nome, fr, x, y, s) {                // fotogramma nuovo, x,y in unita' originali
     const a = HD[nome], q = a && a.c[fr]; if (q === 0) return true; if (!q) return false;   // 0 = casella vuota di proposito
     const i = img('hd/' + a.f); if (!pronta(i)) return false;
@@ -127,7 +133,7 @@
   /* i comprimari che hanno le parti del corpo: OSSA[n].chi = { nome del disegno: [vista per ogni gruppo di pose] } */
   let COMPARSE = null, orologio = 0; const STRADE = /^(hotsushi|via1|plaza3)$/;      // dove chi passa viene avanti: vicino e' un po' piu' grande, lontano un po' piu' piccolo
   function comparsa(c, o, nome, x, y) {
-    if (!COMPARSE) { COMPARSE = {}; for (const n in window.OSSA || {}) for (const h in OSSA[n].chi || {}) COMPARSE[h] = [n, OSSA[n].chi[h]]; }
+    if (!window.OSSA) return false; if (!COMPARSE) { COMPARSE = {}; for (const n in OSSA) for (const h in OSSA[n].chi || {}) COMPARSE[h] = [n, OSSA[n].chi[h]]; }
     const C = COMPARSE[nome]; if (!C || typeof Scheletro === 'undefined') return false; const [n, viste] = C; let v = viste[o.fr]; if (!v || !Scheletro.pronto(n)) return false;
     const q = HD[nome].c[viste.fermo[v]]; if (!q) return false; const Xv = x + q[4] + q[6] / 2, Yv = y + q[5] + q[7], z = q[7] / OSSA[n].alto * (STRADE.test(m.stanza.bg) ? Math.max(.84, Math.min(1.14, 1 + (Yv - 168) * .0042)) : 1); let W = o._viva;
     if (!W || W.n !== n || W.stanza !== m.nome || Math.hypot(Xv - W.x, Yv - W.y) > 24 || orologio - W.t > 400) W = o._viva = { n, a: W && W.n === n ? W.a : new Scheletro.Attore(n), stanza: m.nome, x: Xv, y: Yv, vx: 0, vy: 0, v, prima: null, cambio: 9, t: orologio, luce: null };
@@ -386,7 +392,7 @@
   function stanzaPronta(ora) {
     const c = m.nome + '|' + imp.hd + '|' + m.pg.img; if (c === mostrata) return true;
     if (c !== chieste) { chieste = c; attesaDa = ora; lista = [...servono(m.stanza, true)]; const h = imp.hd && HD[m.pg.img], o = D.immagini[m.pg.chiave || 'disk0/' + m.pg.img]; if (h) lista.push('hd/' + h.f); else if (o) lista.push('orig/' + o[0]); }
-    const manca = lista.filter(p => !carica(p)).length; if (manca && ora - attesaDa < 15000) { palco.classList.add('carica'); return false; }
+    const manca = lista.filter(p => !carica(p)).length || imp.hd && window.IN_ARRIVO > 0 && ora - attesaDa < 6000; if (manca && ora - attesaDa < 15000) { palco.classList.add('carica'); return false; }
     const altra = !mostrata.startsWith(m.nome + '|'); mostrata = c; palco.classList.remove('carica'); if (altra && !(m.pausa && m.pausa.tipo === 'dissolve')) { palco.classList.remove('entra'); void palco.offsetWidth; palco.classList.add('entra'); }
     const S = m.stanza; setTimeout(() => {              // con calma: ritratti e schede di qui, poi le stanze vicine
       if (!m || m.stanza !== S) return; for (const p of servono(S, false)) carica(p); const v = mioVolto(); if (v) { const h = imp.hd && (HD[v] || HD[base(v)]); carica(h ? 'hd/' + h.f : 'orig/' + D.immagini[v][0]); for (const f of bocche(v)) carica(f); }
@@ -565,9 +571,9 @@
       if (c.state === 'running' && c.currentTime > da) { tornato = false; riprova(); } else if (c.state === 'running' || navigator.userActivation && navigator.userActivation.isActive) rifaiAudio(); }, 350); }, 350);      // ne' fermo ne' attivo: si aspetta un tocco
   }
   function rifaiAudio() {
-    const vecchio = cx, sec = ecoDi, lunghi = [...vive].filter(T => T.lungo && !T.fermo); Voce.zitta(); modaleVista = undefined; spegniRadio();
+    const vecchio = cx, sec = ecoDi, accesa = !!onAir, lunghi = [...vive].filter(T => T.lungo && !T.fermo); Voce.zitta(); modaleVista = undefined; spegniRadio();
     for (const T of [...vive]) if (lunghi.includes(T)) { T.vita++; for (const a of T.el.concat(T.pronti)) if (a._T === T) rendiLettore(a); T.el = []; T.pronti = []; } else spegni(T);
-    lettori.length = 0; cx = null; ecoDi = ''; vecchio.close().catch(() => {}); sveglia(); if (!cx) return; if (sec) eco(sec); sblocca(); for (const T of lunghi) T.riparti();
+    lettori.length = 0; cx = null; ecoDi = ''; vecchio.close().catch(() => {}); sveglia(); if (!cx) return; if (sec) eco(sec); sblocca(); for (const T of lunghi) T.riparti(); if (accesa) radio();
   }
   /* lo stesso guasto puo' capitare anche senza uscire dal gioco: ogni secondo si guarda se l'orologio dell'audio cammina */
   let orologioAudio = [null, -1, 0]; setInterval(() => {
@@ -605,7 +611,7 @@
       const guarda = () => { if (fatto || T.fermo || T.vita !== vita) return; if (a._T !== T || a.ended) return cambio(); if (a.error) { setTimeout(guarda, 300); return; } const manca = (o.giro - a.currentTime) / a.playbackRate; if (manca < .012) return cambio(); setTimeout(guarda, a.paused ? 400 : manca > 1 ? Math.min(1500, manca * 500) : Math.max(4, manca * 600)); }; guarda(); };
     T.riparti = () => parti(crea()); T.riparti(); if (o.entra) anima(); return T;
   }
-  const regola = T => Math.max(0, Math.min(1, T._v * T.livello * (T.piano || 1) * (T.onda || 1) * imp.volume * bassa));
+  const regola = T => Math.max(0, Math.min(1, T._v * T.livello * (T.piano || 1) * (T.onda || 1) * (T.ciclo && !gioca ? .12 : 1) * imp.volume * bassa));
   function anima() { if (sfumatura) return; let prima = performance.now(); sfumatura = setInterval(() => { const ora = performance.now(), dt = Math.min(200, ora - prima); prima = ora; let resta = false; { const p = Voce.chi ? .5 : 1; if (bassa !== p) { bassa = Math.abs(p - bassa) < .01 ? p : bassa + (p - bassa) * Math.min(1, dt / (p < bassa ? 160 : 500)); resta = true; } } const voglio = musica && !musica.fermo ? .42 : 1;
     for (const T of vive) { if (T.livello !== T.meta) { T.livello = T.meta > T.livello ? Math.min(T.meta, T.livello + dt * T.passo) : Math.max(T.meta, T.livello - dt * T.passo); resta = true; } const p = T.amb ? voglio : T.piano || 1; if ((T.piano || 1) !== p) { const q = T.piano || 1; T.piano = Math.abs(p - q) < .02 ? p : q + (p - q) * Math.min(1, dt / 500); resta = true; } for (const a of T.el) metti(a, regola(T)); if (T.meta === 0 && T.livello === 0) spegni(T); }
     if (!resta) { clearInterval(sfumatura); sfumatura = 0; } }, 40); }
@@ -619,11 +625,11 @@
   let onAir = null; const RADIO = N.radio || { f: 'rifatta_jazzsushi.ogg', vol: .9 };
   function regolaRadio() { const R = onAir; if (!R) return; const v = imp.volume * bassa, tenda = m && m.zone.some(z => z.n === 'dispensa' && z.r && z.f.CLOSED && !z.f.REMOVE), u = performance.now() / 1000 - R.t0, s = u < 1.5 ? mezzo((u - .7) / .8) : 1, q = u < 1.5 ? 1 - .9 * s : .10 + .05 * Math.sin(u * .7) * Math.sin(u * .23);
     if (R.canto) { const t = cx.currentTime; R.canto.gain.setTargetAtTime(v * RADIO.vol * s * (tenda ? .45 : .8), t, .06); R.fruscio.gain.setTargetAtTime(v * .16 * q * (tenda ? .4 : 1), t, .04); R.alto.frequency.setTargetAtTime(tenda ? 850 : 3600, t, .08); } else R.a.volume = Math.min(1, v * .45 * s * (tenda ? .5 : 1)); }
-  function spegniRadio() { const R = onAir; if (!R) return; onAir = null; clearInterval(R.giro); R.a.pause(); R.a.src = ''; if (R.n) { try { R.n.stop(); } catch (e) { /* gia' ferma */ } R.canto.disconnect(); R.fruscio.disconnect(); } }
+  function spegniRadio() { const R = onAir; if (!R) return; onAir = null; clearInterval(R.giro); if (R.a._g) { R.a._g.disconnect(); if (cx) R.a._g.connect(uscita); } rendiLettore(R.a); if (R.n) { try { R.n.stop(); } catch (e) { /* gia' ferma */ } R.canto.disconnect(); R.fruscio.disconnect(); } }
   function radio(smontata) {
-    if (onAir) { breve('tocco', .5); spegniRadio(); return; } if (smontata) { nonSuona(); return; } sveglia(); breve('tocco', .5); const a = new Audio('audio/' + RADIO.f), R = onAir = { a, t0: performance.now() / 1000 }; a.loop = true; if (RADIO.giro) a.addEventListener('loadedmetadata', () => { a.currentTime = Math.random() * RADIO.giro; }, { once: true });
-    if (cx) { const B = (t, f, q) => { const b = cx.createBiquadFilter(); b.type = t; b.frequency.value = f; b.Q.value = q; return b; }, basso = B('highpass', 330, .8), naso = B('peaking', 1300, 1); naso.gain.value = 5; R.alto = B('lowpass', 3600, .7); R.canto = cx.createGain(); R.canto.gain.value = 0; R.fruscio = cx.createGain(); R.fruscio.gain.value = 0;
-      cx.createMediaElementSource(a).connect(basso).connect(naso).connect(R.alto).connect(R.canto).connect(uscita); const l = cx.sampleRate * 3, b = cx.createBuffer(1, l, cx.sampleRate), d = b.getChannelData(0); let y = 0; for (let i = 0; i < l; i++) { y += ((Math.random() * 2 - 1) - y) * .35; d[i] = y * (.7 + .3 * Math.sin(i / l * 6.283 * 5)) + (Math.random() < .00025 ? (Math.random() - .5) * 2.2 : 0); }
+    if (onAir) { breve('tocco', .5); spegniRadio(); return; } if (smontata) { nonSuona(); return; } sveglia(); breve('tocco', .5); const a = cx ? prendiLettore() : new Audio(), R = onAir = { a, t0: performance.now() / 1000 }; a._T = R; a.src = 'audio/' + RADIO.f; a.loop = true; /* un lettore gia' sbloccato: iPhone non ne fa partire uno nuovo senza un altro tocco */ if (RADIO.giro) a.addEventListener('loadedmetadata', () => { a.currentTime = Math.random() * RADIO.giro; }, { once: true });
+    if (cx && a._g) { const B = (t, f, q) => { const b = cx.createBiquadFilter(); b.type = t; b.frequency.value = f; b.Q.value = q; return b; }, basso = B('highpass', 330, .8), naso = B('peaking', 1300, 1); naso.gain.value = 5; R.alto = B('lowpass', 3600, .7); R.canto = cx.createGain(); R.canto.gain.value = 0; R.fruscio = cx.createGain(); R.fruscio.gain.value = 0;
+      a._g.disconnect(); a._g.gain.value = 1; a._g.connect(basso).connect(naso).connect(R.alto).connect(R.canto).connect(uscita); const l = cx.sampleRate * 3, b = cx.createBuffer(1, l, cx.sampleRate), d = b.getChannelData(0); let y = 0; for (let i = 0; i < l; i++) { y += ((Math.random() * 2 - 1) - y) * .35; d[i] = y * (.7 + .3 * Math.sin(i / l * 6.283 * 5)) + (Math.random() < .00025 ? (Math.random() - .5) * 2.2 : 0); }
       R.n = cx.createBufferSource(); R.n.buffer = b; R.n.loop = true; R.n.connect(R.fruscio).connect(uscita); R.n.start(); }
     a.play().catch(() => {}); R.giro = setInterval(regolaRadio, 60); regolaRadio();
   }
@@ -682,16 +688,16 @@
         const q = N.vari[n]; let f = variante(q[0]); const pronto = f => colpi[f] && (colpi[f].b || colpi[f].l.length); if (f && cx && !pronto(f)) for (let i = 0; i < N.colpi[q[0]]; i++) if (pronto(q[0] + '_' + i + '.ogg')) { f = q[0] + '_' + i + '.ogg'; break; }
         const io = m.animazioni().filter(z => /^auto|^taxi|^furg/.test(z.n || '') && m.visibile(z)).sort((p, q) => Math.abs(q.x + q.w / 2 - 160) - Math.abs(p.x + p.w / 2 - 160))[0], d = q[3] && io ? io.x + io.w / 2 > 160 ? .85 : -.85 : undefined, o = { ritmo: tra(1 - q[2], 1 + q[2]), lato: d, verso: d === undefined ? undefined : -d, centro: .95, eco: luogoSonoro && luogoSonoro.L.eco ? luogoSonoro.L.eco[1] : 0 }, qui = m.nome, da = performance.now();
         if (f && !colpo(f, q[1], o) && cx) { const t = setInterval(() => { if (!m || m.nome !== qui || performance.now() - da > 500) clearInterval(t); else if (pronto(f)) { clearInterval(t); colpo(f, q[1], o); } }, 40); } return; }
-      const q = imp.hd && n in N.effetti; zitto(canali[c], 60); canali[c] = audio(q ? 'fx_' + n + '.ogg' : s[0], q ? .7 : .55, { loop, giro: loop && q ? N.effetti[n] : 0, ritmo: freq && Math.abs(freq / s[1] - 1) > .01 ? freq / s[1] : 0 }); },
-    fermaSuoni, radio, chiuso() { breve('niente'); avviso(tr('Il ristorante è ancora chiuso.')); }, muto(z) { const g = VIE.gesto(z, z.t, LINGUA.italiano(m.nome, z) || '', false), chiuso = z.t === 'DOOR' || andare({ z, t: z.t }); breve('niente'); avviso(tr(chiuso ? 'Qui è chiuso.' : z.t === 'GET' && g === 'Prendi' ? 'Non si riesce a prendere.' : 'Non succede niente.')); },
+      const q = imp.hd && n in N.effetti; zitto(canali[c], 60); canali[c] = audio(q ? 'fx_' + n + '.ogg' : s[0], q ? .7 : .55, { loop, giro: loop && q ? N.effetti[n] : 0, ritmo: freq && Math.abs(freq / s[1] - 1) > .01 ? freq / s[1] : 0 }); canali[c].ciclo = !!loop; },
+    fermaSuoni, radio, piena() { breve('niente'); avviso(tr('La borsa è piena: usa qualcosa prima di prendere altro.')); }, chiuso() { breve('niente'); avviso(tr('Il ristorante è ancora chiuso.')); }, muto(z) { const g = VIE.gesto(z, z.t, LINGUA.italiano(m.nome, z) || '', false), chiuso = z.t === 'DOOR' || andare({ z, t: z.t }); breve('niente'); avviso(tr(chiuso ? 'Qui è chiuso.' : z.t === 'GET' && g === 'Prendi' ? 'Non si riesce a prendere.' : 'Non succede niente.')); },
     strada(da, a) { return m.stanza.bg === 'plaza2' && Traffico.aspetta(da, a, () => { breve('niente'); avviso(tr('È rosso per i pedoni: aspetta che si fermino le auto.')); }); },
     tornello() { breve('niente'); avviso(tr('Il tornello è chiuso: ci vuole il biglietto.')); },
-    ambiente(n) { const s = D.suoni[n.replace('.snd', '')]; if (s && !sonoro()) ambientazione(s[0], .35, { loop: true }); },
+    ambiente(n) { const s = D.suoni[n.replace('.snd', '')]; if (!s || sonoro()) return; zitto(canali.amb, 60); canali.amb = audio(s[0], .35, { loop: true }); },
     musica(n) { zitto(musica, 700); const q = imp.hd && N.musiche[n]; musica = D.musiche[n] && !(imp.hd && (N.taciute || []).includes(n)) ? audio(q ? q[0] : D.musiche[n], q ? .62 : .5, q ? { giro: q[1] } : { loop: true }) : null; anima(); }, fermaMusica() { zitto(musica, 700); musica = null; anima(); },
-    cambioStanza() { const n = sonoro(); if (n) ambientazione(n); else chiudiAmbiente(); preparaPassi(); preparaVari(); guasti.clear(); chiudiScelte(); lascia(); svelto = false; salvaDopo = 3; const qui = m.nome; setTimeout(() => { if (m && m.nome === qui && conVoci() && cx) for (const z of m.stanza.z.filter(z => z.dg && z.dg[0] && z.dg[0].t !== 'NULL').slice(0, 7)) Voce.prepara(battuta(z.n + '|' + z.dg[0].n + '|d')); }, 1500); },      // le prime parole di chi e' qui si caricano prima: partono anche con la rete lenta
+    cambioStanza() { stanzeViste++; sfoltisci(true); const n = sonoro(); if (n) ambientazione(n); else chiudiAmbiente(); preparaPassi(); preparaVari(); guasti.clear(); chiudiScelte(); lascia(); svelto = false; salvaDopo = 3; const qui = m.nome; setTimeout(() => { if (m && m.nome === qui && conVoci() && cx) for (const z of m.stanza.z.filter(z => z.dg && z.dg[0] && z.dg[0].t !== 'NULL').slice(0, 7)) Voce.prepara(battuta(z.n + '|' + z.dg[0].n + '|d')); }, 1500); },      // le prime parole di chi e' qui si caricano prima: partono anche con la rete lenta
     oggetto(o, preso) { if (preso) { nuovo = o; if (!borsaAperta()) $('b_borsa').classList.add('chiama'); breve(/\dY$/.test(o) ? 'moneta' : /SPORT|DIVA|KINZA|SUBU|TOZAIKU|AUTOGRAFO|PRISON|TIOKO/.test(o) ? 'carta' : 'preso'); } else if (/\dY$/.test(o)) breve('moneta', .4); if (mano === o && m && !m.ha(o)) lascia(); borsaDaRifare = true; },
     speciale(n) { console.info('effetto originale non ancora rifatto:', n); },
-    finita(c) { const l = new Set(leggi('ns_finiti') || []); l.add(c); scrivi('ns_finiti', [...l]); },
+    finita(c) { const l = new Set(finiti()); l.add(c); scrivi('ns_finiti', [...l]); scrivi('ns_auto_' + c, null); scrivi('ns_riserva_' + c, null); },
     fine(c) { ferma(); if (c === 'intro') { scrivi('ns_prologo', 1); scrivi('ns_auto_prologo', null); } apriMenu(c === 'intro' ? tr('Ora scegli con chi giocare.') : c ? tr('Hai concluso la storia di {0}!', CHI[c][0]) : tr('Fine. Grazie per aver giocato!')); }
   };
   let nuovo = null, borsaDaRifare = true, salvaDopo = 0;
@@ -707,17 +713,22 @@
     }; dis(); for (const p of [A ? 'hd/' + HD[A].f : 0, 'orig/' + (D.immagini['disk0/' + m.car + '.objs'] || [])[0]]) { if (!p) continue; const i = img(p); if (!pronta(i)) i.addEventListener('load', dis, { once: true }); }
   }
   function rifaiBorsa() {
-    borsaDaRifare = false; const e = $('oggetti'); e.textContent = '';
+    borsaDaRifare = false; const e = $('oggetti'), sx = e.scrollLeft, su = e.scrollTop; let fresco = null; e.textContent = '';
     for (const o of m.inv) {
       const b = document.createElement('button'); b.className = 'ogg' + (o === mano ? ' scelto' : '') + (o === nuovo ? ' nuovo' : ''); b.dataset.o = o; b.setAttribute('aria-label', nomeOgg(o)); const c = document.createElement('canvas'); b.append(c); icona(c, o, 112);
-      b.onpointerdown = v => { if (v.button === 2) return; v.preventDefault(); if (mano && mano !== o) { unisci(mano, o); return; } trascino = { o, x: v.clientX, y: v.clientY, mosso: false, gia: mano === o }; if (v.pointerType !== 'mouse') { const t = trascino; t.timer = setTimeout(() => { if (trascino !== t || t.mosso) return; t.lungo = 1; if (navigator.vibrate) navigator.vibrate(12); lascia(); if (!m.esaminaOggetto(o)) avviso(nomeOgg(o)); }, 430); } };
+      b.onpointerdown = v => { if (v.button === 2) return; v.preventDefault(); if (mano && mano !== o) { unisci(mano, o); return; } trascino = { o, x: v.clientX, y: v.clientY, mosso: false, gia: mano === o }; if (v.pointerType !== 'mouse') { const t = trascino; t.timer = setTimeout(() => { if (trascino !== t || t.mosso) return; t.lungo = 1; if (navigator.vibrate) navigator.vibrate(12); lascia(); if (!m.esaminaOggetto(o)) avviso(nomeOgg(o)); else apriBorsa(false); }, 430); } };
       b.oncontextmenu = v => { v.preventDefault(); if (conDito) return; lascia(); if (!m.esaminaOggetto(o)) avviso(nomeOgg(o)); };
       b.onclick = v => { if (v.detail === 0) mano === o ? lascia() : mano ? unisci(mano, o) : prendiInMano(o); };
       b.onmouseenter = b.onfocus = () => { $('nomeogg').textContent = mano ? (conDito ? nomeOgg(mano) : '') : nomeOgg(o); }; b.onmouseleave = b.onblur = () => { $('nomeogg').textContent = mano && conDito ? nomeOgg(mano) : ''; };
-      e.append(b);
-    } nuovo = null;
+      e.append(b); if (o === nuovo) fresco = b;
+    } nuovo = null; e.scrollLeft = sx; e.scrollTop = su;
+    if (fresco) { const u = e.firstChild, x = fresco.offsetLeft - u.offsetLeft, y = fresco.offsetTop - u.offsetTop; e.scrollLeft = Math.max(Math.min(e.scrollLeft, x), x + fresco.offsetWidth + 12 - e.clientWidth); e.scrollTop = Math.max(Math.min(e.scrollTop, y), y + fresco.offsetHeight + 12 - e.clientHeight); }      // la cosa appena presa si deve vedere
+    bordiBorsa();
   }
   function prendiInMano(o) { mano = o; const e = $('mano'); e.textContent = ''; const c = document.createElement('canvas'); e.append(c); icona(c, o, 128); e.style.display = 'block'; if (punta) sposta(punta.cx, punta.cy); palco.classList.add('preso'); document.querySelectorAll('.ogg').forEach(b => b.classList.toggle('scelto', b.dataset.o === o)); $('nomeogg').textContent = ''; breve('tocco', .4); }
+  /* la borsa continua oltre il bordo: da quella parte sfuma */
+  function bordiBorsa() { const e = $('oggetti'), x = e.scrollLeft, y = e.scrollTop, X = e.scrollWidth - e.clientWidth, Y = e.scrollHeight - e.clientHeight, largo = X > 4; e.dataset.oltre = largo ? (x > 4 ? 'sx' : '') + (x < X - 4 ? 'dx' : '') : Y > 4 ? (y > 4 ? 'su' : '') + (y < Y - 4 ? 'giu' : '') : ''; }
+  $('oggetti').addEventListener('scroll', bordiBorsa, { passive: true }); addEventListener('resize', () => setTimeout(bordiBorsa, 60));
   function lascia() { mano = null; $('usacon').style.display = 'none'; $('mano').style.display = 'none'; palco.classList.remove('preso'); document.querySelectorAll('.ogg.scelto').forEach(b => b.classList.remove('scelto')); $('nomeogg').textContent = ''; }
   function sposta(x, y) { const e = $('mano'); e.style.left = x + 'px'; e.style.top = y + 'px'; }
   function nonVa(o) { breve('niente'); aVuoto++; const b = document.querySelector('.ogg[data-o="' + CSS.escape(o) + '"]'); if (b) { b.classList.remove('no'); void b.offsetWidth; b.classList.add('no'); } avviso(tr('Non succede niente.')); }
@@ -730,7 +741,8 @@
   /* [verbo, resto]: "Vai" + "in piazza", "Prendi" + "chiave" */
   function frase(a) {
     const u = andare(a); if (u) return [u.v, u.d]; const z = a.z; if (z.n === 'radio' && a.t === 'GET') return [tr(onAir ? 'Spegni' : 'Accendi'), tr('la radio')]; const l = z.l && !z.f.NONAME ? bello(z.l) : '', it = LINGUA.italiano(m.nome, z) || '', g = VIE.gesto(z, a.t, it, a.t === 'DOOR' && !z.f.CLOSED && !z.f.LOCKED && z.k === 'Z' && z.r && !z.f.NOWALK && !!m.puntoDentro(z, 160, 150));
-    return [g && tr(g), !g ? l : g === 'Parla con' ? VIE.persona(LINGUA.minimo(l), it, LINGUA.cod) : LINGUA.minimo(l)];
+    if (!g) return ['', l]; const q = LINGUA.minimo(bello(LINGUA.nudo(l))); if (g !== 'Parla con') return [tr(g), q];      // "Examine" + "examine Jewel": il verbo si dice una volta sola
+    const p = VIE.persona(q, it, LINGUA.cod); return [/^(au|aux|à) /.test(p) || /^à l'/.test(p) ? 'Parle' : tr(g), p];
   }
   function inScena(v) { const r = tela.getBoundingClientRect(); return [(v.clientX - r.left) / r.width * 320, (v.clientY - r.top) / r.height * 200]; }
   const dentro = (x, y) => x >= 0 && x < 320 && y >= 0 && y < 200;
@@ -814,14 +826,14 @@
   });
   document.addEventListener('pointerup', v => {
     const d = dito; if (!d || v.pointerId !== d.id) return; dito = null; clearTimeout(d.timer); senzaPunta(d.mosso ? 1100 : 0); if (d.lungo || !gioca) return; const [x, y] = inScena(v);
-    if (d.mosso) { if (mano) usaQui(mano, ...vicino(x, y)); return; } const ora = performance.now(), doppio = ora - ultimoTocco < 330; ultimoTocco = ora; clic(...vicino(x, y), false, doppio);
+    if (d.mosso) { if (mano && d.px === undefined) usaQui(mano, ...vicino(x, y)); return; } const ora = performance.now(), doppio = ora - ultimoTocco < 330; ultimoTocco = ora; clic(...vicino(x, y), false, doppio);
   });
   document.addEventListener('pointercancel', v => { if (dito && dito.id === v.pointerId) { clearTimeout(dito.timer); dito = null; } if (trascino) { clearTimeout(trascino.timer); const mosso = trascino.mosso; trascino = null; if (mosso) lascia(); } senzaPunta(0); });
   let primo = 0; tela.addEventListener('dblclick', () => { svelto = true; });
   document.addEventListener('contextmenu', v => { if (gioca) v.preventDefault(); });
   document.addEventListener('pointermove', v => {
     if (v.pointerType) conDito = v.pointerType !== 'mouse'; if (dito && v.pointerId === dito.id && !dito.mosso) { if (Math.hypot(v.clientX - dito.cx, v.clientY - dito.cy) < 11) return; dito.mosso = true; clearTimeout(dito.timer); }
-    if (dito && v.pointerId === dito.id && dito.mosso && !mano && scorre()) { trascinaVista(v); punta = null; return; }
+    if (dito && v.pointerId === dito.id && dito.mosso && !trascino && scorre()) { trascinaVista(v); punta = null; if (mano) $('mano').style.display = 'none'; return; }      // anche con un oggetto scelto: si cerca dove usarlo, poi si tocca
     if (trascino && !trascino.mosso && !trascino.lungo && Math.hypot(v.clientX - trascino.x, v.clientY - trascino.y) > 7) { trascino.mosso = true; clearTimeout(trascino.timer); prendiInMano(trascino.o); }
     if (trascino && trascino.mosso && borsaAperta() && v.clientX < $('borsa').getBoundingClientRect().left) apriBorsa(false);
     const w = alDito(v), [x, y] = inScena(w); punta = { x, y, cx: w.clientX, cy: w.clientY, sopra: v.target === tela || !!trascino }; if (mano) sposta(w.clientX, w.clientY);
@@ -836,7 +848,7 @@
   document.addEventListener('keydown', v => {
     if (dentroAperto() && !finestra() && v.key === 'Escape') { v.preventDefault(); chiudiDentro(); return; }
     if (finestra()) { if (v.key === 'Escape') { v.preventDefault(); chiudiFinestra(); } return; }
-    if (!gioca) { if (v.key === 'Escape' && m) riprendi(); return; }
+    if (!gioca) { if (v.key === 'Escape' && m && m.stanza && !m.finita) riprendi(); return; }
     if (aiutoAperto()) { if (v.key === 'Escape' || /^h$/i.test(v.key)) { v.preventDefault(); chiudiAiuto(); } return; }
     if (/^h$/i.test(v.key)) { v.preventDefault(); apriAiuto(); return; }
     if (v.key === 'Escape') { if (mano) lascia(); else if (document.querySelector('.scelte')) chiudiScelte(); else chiediMenu(); }
@@ -876,11 +888,12 @@
   /* menu, finestre, scheda nascosta: la voce si ferma, e al ritorno la battuta ricomincia */
   function taci() { if (!Voce.chi && !pausa) return; clearTimeout(pausa); pausa = 0; Voce.zitta(); modaleVista = undefined; anima(); }
   function detta() { const f = m.modale, i = f.detta; if (i === undefined) return; delete f.detta; m.scegli(i); }
-  function scelta(i) { const f = m.modale; if (!f || f.fase !== 'risposte' || f.detta !== undefined) return; breve('tocco', .4); Voce.zitta(); f.sentita = f.q; if (codiceRisposta(f, i)) f.detta = i; else m.scegli(i); }
+  let saltata = -1e9;      // il secondo tocco di un doppio tocco non deve rispondere al posto di chi gioca
+  function scelta(i) { const f = m.modale; if (!f || f.fase !== 'risposte' || f.detta !== undefined || performance.now() - saltata < 400) return; breve('tocco', .4); Voce.zitta(); f.sentita = f.q; if (codiceRisposta(f, i)) f.detta = i; else m.scegli(i); }
   const nodo = f => f.zona.n + '|' + (f.q.n || '-') + '|', codiceRisposta = (f, i) => battuta(nodo(f) + 'r' + f.q.r.indexOf(f.risposte[i]));
   /* un clic salta la battuta (non quello, doppio per sbaglio, che l'ha appena fatta partire) */
   function salta() {
-    const f = m.modale; if (!f || palco.classList.contains('carica') || performance.now() - iniziata < 180) return; if (f.tipo !== 'dialogo') return avanza(); breve('tocco', .3); clearTimeout(pausa); pausa = 0; Voce.zitta();
+    const f = m.modale; if (!f || palco.classList.contains('carica') || performance.now() - iniziata < 180) return; if (f.tipo !== 'dialogo') return avanza(); saltata = performance.now(); breve('tocco', .3); clearTimeout(pausa); pausa = 0; Voce.zitta();
     if (f.detta !== undefined) detta(); else { f.sentita = f.q; if (f.fase === 'domanda') m.avanti(); else modaleVista = f.risposte.length === 1 ? undefined : modaleVista; }
   }
   function avanza() { const f = m.modale; if (!f || palco.classList.contains('carica')) return; breve('tocco', .3); Voce.zitta(); m.avanti(); }
@@ -943,7 +956,7 @@
       let n = -1; const altra = () => { if (m.modale !== f || !s.isConnected) return; if (++n >= f.pagine.length) return; s.textContent = ''; for (const r of f.pagine[n]) if (r) el('div', '', s).textContent = tr(r); if (f.tempo) setTimeout(altra, f.tempo); }; altra(); v.onclick = avanza;
     } else if (f.tipo === 'slide') {
       const s = el('div', 'slide', v), c = el('canvas', '', s); c.width = 1280; c.height = 800; const q = c.getContext('2d'), nv = imp.hd && f.img && HD.vignette && HD.vignette[base(f.img)], iv = nv && img('hd/' + nv), dis = () => { if (iv && pronta(iv)) { q.imageSmoothingQuality = 'high'; q.drawImage(iv, 0, 0, 1280, 800); } else if (!iv || iv._rotta) pixel(q, f.img, 0, 0, 0, 1280, 800); }; dis(); if (iv) { iv.addEventListener('load', dis, { once: true }); iv.addEventListener('error', () => { iv._rotta = true; dis(); }, { once: true }); } if (f.img) img('orig/' + D.immagini[f.img][0]).addEventListener('load', dis, { once: true });
-      if (f.testo && !(cod && !imp.testi)) el('p', '', s).textContent = [].concat(f.testo).join(' ').replace(/\\n/g, ' '); v.onclick = avanza; if (cod) dice(cod, 'fuori', () => {});
+      if (f.testo && !(cod && !imp.testi)) el('p', '', s).textContent = [].concat(f.testo).join(' ').replace(/\\n/g, ' ').replace(/@@+/g, '…'); v.onclick = avanza; if (cod) dice(cod, 'fuori', () => {});
     } else if (f.tipo === 'esame' && f.zona && f.zona.n === 'cassettaexa' && cassettaAperta()) {
       chiudiDentro(); v.classList.add('scuro', 'guarda'); disegnaDentro(v, avanza); if (!cod || imp.testi) { const n = el('div', 'nuvola lei detta', v); n.textContent = bello(f.testo.map(r => r.trim()).join(' ')); } v.onclick = avanza; if (cod) dice(cod, 'lei', () => {});
     } else {
@@ -955,7 +968,7 @@
   }
 
   // ---------- salvataggi: uno automatico per personaggio e quattro posti a scelta. Ognuno: { s: partita, quando, dove }
-  const LUOGHI = { ufficio: tr('Ufficio del direttore'), museo: tr('Museo'), caveau: tr('Caveau del museo'), estmuseo: tr('Davanti al museo'), endtgz: tr('Davanti al museo'), plaza1: tr('Piazza dell\'Hot Sushi'), intsushi: 'Hot Sushi', hotsushi: 'Hot Sushi', via1: tr('Via dell\'edicola'), via2: tr('Via dei Grandi Magazzini'), vicolo: tr('Vicolo'), market: tr('Grandi Magazzini'), resest: tr('Residenza imperiale'), resint: tr('Dentro la residenza'), salone: tr('Salone della residenza'), stanzaimp: tr('Stanza dell\'imperatore'), metro: tr('Metrò'), metrolab1: tr('Tunnel del metrò'), metrolab2: tr('Tunnel del metrò'), kinza: tr('Stazione di Kinza'), subu: tr('Stazione di Subu'), tozaiku: tr('Stazione di Tozaiku'), plaza2: tr('Piazza di Subu'), plaza4: tr('Piazza di Kinza'), tvtower: tr('Torre TV'), towertop: tr('Cima della torre TV'), arenasumo: tr('Arena del sumo'), sento: tr('Bagni Sento'), sentoantic: tr('Bagni Sento'), ristoint: tr('Ristorante'), punks: tr('Parco, i punk'), pacinko: tr('Sala Pacinko'), pacinkoexa: tr('Sala Pacinko'), salonbeaute: tr('Salone di bellezza'), hotelest: tr('Hotel'), corrihotel: tr('Hotel'), hotel: tr('Hotel'), corpohall: 'Mitsushita', salatest: 'Mitsushita', labo1: tr('Laboratorio'), labo2: tr('Laboratorio'), casadough: tr('Casa di Doug'), estcarcere: tr('Fuori dal carcere'), taxint: 'Taxi', basemon: tr('Ai piedi del monastero'), piazzale1: tr('Monastero'), piazzale2: tr('Giardino del monastero'), guru: tr('Monastero'), cucina: tr('Monastero'), corridoio: tr('Monastero'), salabudda: tr('Monastero'), estgrotta: tr('Grotta'), intgrotta: tr('Grotta'), fornace: tr('Grotta'), night: tr('Notte a Tioko') };
+  const LUOGHI = { ufficio: tr('Ufficio del direttore'), museo: tr('Museo'), caveau: tr('Caveau del museo'), estmuseo: tr('Davanti al museo'), plaza3: tr('Davanti al museo'), endtgz: tr('Davanti al museo'), plaza1: tr('Piazza dell\'Hot Sushi'), intsushi: 'Hot Sushi', hotsushi: 'Hot Sushi', via1: tr('Via dell\'edicola'), via2: tr('Via dei Grandi Magazzini'), vicolo: tr('Vicolo'), market: tr('Grandi Magazzini'), resest: tr('Residenza imperiale'), resint: tr('Dentro la residenza'), salone: tr('Salone della residenza'), stanzaimp: tr('Stanza dell\'imperatore'), metro: tr('Metrò'), metrolab1: tr('Tunnel del metrò'), metrolab2: tr('Tunnel del metrò'), kinza: tr('Stazione di Kinza'), subu: tr('Stazione di Subu'), tozaiku: tr('Stazione di Tozaiku'), plaza2: tr('Piazza di Subu'), plaza4: tr('Piazza di Kinza'), tvtower: tr('Torre TV'), towertop: tr('Cima della torre TV'), arenasumo: tr('Arena del sumo'), sento: tr('Bagni Sento'), sentoantic: tr('Bagni Sento'), ristoint: tr('Ristorante'), punks: tr('Parco, i punk'), pacinko: tr('Sala Pacinko'), pacinkoexa: tr('Sala Pacinko'), salonbeaute: tr('Salone di bellezza'), hotelest: tr('Hotel'), corrihotel: tr('Hotel'), hotel: tr('Hotel'), corpohall: 'Mitsushita', salatest: 'Mitsushita', labo1: tr('Laboratorio'), labo2: tr('Laboratorio'), casadough: tr('Casa di Doug'), estcarcere: tr('Fuori dal carcere'), taxint: 'Taxi', basemon: tr('Ai piedi del monastero'), piazzale1: tr('Monastero'), piazzale2: tr('Giardino del monastero'), guru: tr('Monastero'), cucina: tr('Monastero'), corridoio: tr('Monastero'), salabudda: tr('Monastero'), estgrotta: tr('Grotta'), intgrotta: tr('Grotta'), fornace: tr('Grotta'), night: tr('Notte a Tioko') };
   const luogo = n => LUOGHI[n] || (/^parco/.test(n) ? tr('Parco') : /^fogne/.test(n) ? tr('Fogne') : /^tgz/.test(n) ? tr('Tangenziale') : /^cella/.test(n) ? tr('Monastero') : tr('In viaggio')), POSTI_S = [1, 2, 3, 4];
   const quando = t => { if (!t) return tr('prima di oggi'); const d = new Date(t), o = d.toLocaleTimeString(LINGUA.PAESE, { hour: '2-digit', minute: '2-digit' }); return d.toDateString() === new Date().toDateString() ? tr('oggi alle {0}', o) : tr('{0} alle {1}', d.toLocaleDateString(LINGUA.PAESE, { day: 'numeric', month: 'long' }), o); };
   const incarta = s => ({ s, quando: Date.now(), dove: luogo(s.stanza) }), inCorso = () => m && m.stanza && !m.finita && !m.strada && /^(dino|donna|dough|drki)$/.test(m.car) ? m : null;
@@ -964,29 +977,32 @@
   const chiaveAuto = s => 'ns_auto_' + (Motore.delPrologo(s) ? 'prologo' : s.car);
   for (const c of ['dino', 'donna', 'dough', 'drki']) { const x = leggi('ns_auto_' + c); if (!x || !x.s || !Motore.delPrologo(x.s)) continue; const y = leggi('ns_auto_prologo'); if (!leggi('ns_prologo') && !(y && y.quando > x.quando)) scrivi('ns_auto_prologo', x); scrivi('ns_auto_' + c, null); }
   const automatici = () => ['dino', 'donna', 'dough', 'drki', 'prologo'].map(c => leggi('ns_auto_' + c)).filter(x => x && x.s).sort((a, b) => b.quando - a.quando);
-  let ultimoAuto = ''; function salvaDaSolo() { if (!inCorso()) return; const s = m.salva(); if (!s) return; const t = JSON.stringify([s.suona, s.inv, s.globali, s.locali, s.stanza, s.sarc, Math.round(s.x / 20), s.scena && s.scena.zone.map(z => [z.f.REMOVE, z.f.CLOSED])]); if (t === ultimoAuto) return; ultimoAuto = t; scrivi(chiaveAuto(s), incarta(s)); }
+  let ultimoAuto = ''; function salvaDaSolo() { if (!inCorso()) return; const s = m.salva(); if (!s) return; const t = JSON.stringify([s.suona, s.inv, s.globali, s.locali, s.stanza, s.sarc, Math.round(s.x / 20), s.scena && s.scena.zone.map(z => [z.f.REMOVE, z.f.CLOSED])]); if (t === ultimoAuto) return; ultimoAuto = t; const c = chiaveAuto(s), x = leggi(c); if (x && x.s && x.s.stanza !== s.stanza) scrivi(c.replace('auto', 'riserva'), x); scrivi(c, incarta(s)); /* la riserva e' il punto prima di entrare in questa stanza */ }
   setInterval(() => { if (gioca && !finestra()) salvaDaSolo(); }, 4000);
-  const finestra = () => document.getElementById('finestra'); function chiudiFinestra() { const e = finestra(); if (e) e.remove(); }
+  const finestra = () => document.getElementById('finestra'); function chiudiFinestra() { const e = finestra(); if (e) e.remove(); $('menu').inert = $('gioco').inert = false; }
   /* una finestra con titolo, testo e pulsanti [scritta, funzione, principale] */
   function apriFinestra(titolo, testo, bottoni) {
-    chiudiFinestra(); chiudiAiuto(); lascia(); chiudiScelte(); const v = el('div', '', document.body); v.id = 'finestra'; const f = el('div', 'foglio', v); f.setAttribute('role', 'dialog'); f.setAttribute('aria-label', titolo); const x = el('button', 'chiudi', f); x.textContent = '×'; x.title = tr('Chiudi'); x.setAttribute('aria-label', tr('Chiudi')); x.onclick = chiudiFinestra; el('h3', '', f).textContent = titolo; if (testo) el('p', '', f).textContent = testo; const L = el('div', 'elenco', f), r = el('div', 'bottoni', f); let primo = null;
+    chiudiFinestra(); chiudiAiuto(); lascia(); chiudiScelte(); const v = el('div', '', document.body); v.id = 'finestra'; $('menu').inert = $('gioco').inert = true; const f = el('div', 'foglio', v); f.setAttribute('role', 'dialog'); f.setAttribute('aria-label', titolo); const x = el('button', 'chiudi', f); x.textContent = '×'; x.title = tr('Chiudi'); x.setAttribute('aria-label', tr('Chiudi')); x.onclick = chiudiFinestra; el('h3', '', f).textContent = titolo; if (testo) el('p', '', f).textContent = testo; const L = el('div', 'elenco', f), r = el('div', 'bottoni', f); let primo = null;
     for (const [t, fa, si] of bottoni) { const b = el('button', si ? 'si' : '', r); b.textContent = t; b.onclick = () => { chiudiFinestra(); if (fa) fa(); }; if (si && !primo) primo = b; } (primo || r.lastChild).focus({ focusVisible: false, preventScroll: true }); breve('tocco', .4); return L;
   }
   function conSalvataggio(f) {                             // mentre si cammina aspetta che il personaggio si fermi
     if (!m || !gioca) return; if (!inCorso()) { avviso(tr('Questa è solo una prova: non si salva.')); return; } let n = 0;
     (function prova() { const s = m.salva(); if (s) { f(s); return; } if (m.cammino && n++ < 40) { setTimeout(prova, 150); return; } avviso(tr('Adesso non si può salvare: lascia finire la scena.')); })();
   }
-  const voce = (p, x, sopra) => { const b = el('button', 'posto', p); el('b', '', b).textContent = sopra; el('span', '', b).textContent = x ? diChi(x.s) + ', ' + x.dove : tr('Vuoto'); el('small', '', b).textContent = x ? quando(x.quando) : ''; return b; }, diChi = s => Motore.delPrologo(s) ? tr('Prologo') : CHI_NOME[s.car], CHI_NOME = { dino: 'Dino', donna: 'Donna', dough: 'Doug', drki: 'Dr. Ki' };
+  const voce = (p, x, sopra) => { const b = el('button', 'posto', p); el('b', '', b).textContent = sopra; el('span', '', b).textContent = x ? diChi(x.s) + ', ' + luogo(x.s.stanza) : tr('Vuoto'); el('small', '', b).textContent = x ? quando(x.quando) : ''; return b; }, diChi = s => Motore.delPrologo(s) ? tr('Prologo') : CHI_NOME[s.car], CHI_NOME = { dino: 'Dino', donna: 'Donna', dough: 'Doug', drki: 'Dr. Ki' };
   function apriSalva(s, dopo) {
     const L = apriFinestra(tr('Salva la partita'), tr('Scegli dove salvare.'), [[tr('Annulla')]]);
-    for (const n of POSTI_S) { const x = leggi('ns_posto_' + n), fatto = () => { chiudiFinestra(); scrivi('ns_posto_' + n, incarta(s)); scrivi(chiaveAuto(s), incarta(s)); if (leggi('ns_posto_' + n)) avviso(tr('Partita salvata.')); else avviso(tr('Non riesco a salvare: la memoria del browser è bloccata.')); if (dopo) dopo(); };
+    for (const n of POSTI_S) { const x = leggi('ns_posto_' + n), fatto = () => { chiudiFinestra(); const ok = scrivi('ns_posto_' + n, incarta(s)); scrivi(chiaveAuto(s), incarta(s)); if (ok) avviso(tr('Partita salvata.')); else avviso(tr('Non riesco a salvare: la memoria del browser è bloccata.')); if (dopo) dopo(); };
       voce(L, x && x.s ? x : null, tr('Posto {0}', n)).onclick = () => x && x.s ? apriFinestra(tr('Sovrascrivere?'), tr('Nel posto {0} c\'è già {1}, {2}, {3}.', n, diChi(x.s), luogo(x.s.stanza), quando(x.quando)), [[tr('Scegli un altro posto'), () => apriSalva(s, dopo), 1], [tr('Sovrascrivi'), fatto]]) : fatto(); }
   }
-  function riparti(x) { avvia(q => q.carica(x.s)); }
+  function riparti(x) {
+    try { const q = new Motore(D); q.carica(x.s); if (!q.stanza || q.errore) throw new Error(q.errore || 'senza stanza'); } catch (e) { console.warn('salvataggio', e.message); apriFinestra(tr('Carica una partita'), tr('Questo salvataggio è rovinato e non si può aprire. Provane un altro.'), [[tr('Ho capito'), null, 1]]); return; }
+    avvia(q => q.carica(x.s));
+  }
   function apriCarica() {
-    const A = automatici(), P = POSTI_S.map(n => [n, leggi('ns_posto_' + n)]).filter(([, x]) => x && x.s), L = apriFinestra(tr('Carica una partita'), A.length || P.length ? tr('Scegli da dove riprendere.') : tr('Non c\'è ancora nessuna partita salvata.'), [[tr('Annulla')]]);
+    const A = automatici(), R = ['dino', 'donna', 'dough', 'drki', 'prologo'].filter(c => (leggi('ns_auto_' + c) || {}).s).map(c => leggi('ns_riserva_' + c)).filter(x => x && x.s), P = POSTI_S.map(n => [n, leggi('ns_posto_' + n)]).filter(([, x]) => x && x.s), L = apriFinestra(tr('Carica una partita'), A.length || P.length ? tr('Scegli da dove riprendere.') : tr('Non c\'è ancora nessuna partita salvata.'), [[tr('Annulla')]]);
     const scegli = x => { if (!gioca || !inCorso()) { chiudiFinestra(); riparti(x); return; } apriFinestra(tr('Caricare questa partita?'), tr('Lasci la partita di adesso e riprendi {0}, {1}, {2}.', diChi(x.s), luogo(x.s.stanza), quando(x.quando)), [[tr('Resta nel gioco'), null, 1], [tr('Carica'), () => riparti(x)]]); };
-    for (const [n, x] of P) voce(L, x, tr('Posto {0}', n)).onclick = () => scegli(x); for (const x of A) voce(L, x, tr('Automatico')).onclick = () => scegli(x);
+    for (const [n, x] of P) voce(L, x, tr('Posto {0}', n)).onclick = () => scegli(x); for (const x of A) voce(L, x, tr('Automatico')).onclick = () => scegli(x); for (const x of R) voce(L, x, tr('Automatico, stanza prima')).onclick = () => scegli(x);
   }
   function chiediMenu() {
     if (!m || !gioca) return; if (!inCorso()) { apriMenu(); return; } const s = m.salva(); if (s) scrivi(chiaveAuto(s), incarta(s));
@@ -997,7 +1013,7 @@
   const CHI = { donna: ['Donna Fatale', tr('Intrigante, vanitosa, senza scrupoli: un tipo sexy.')], dough: ['Dough Nuts', tr('Geniale, intraprendente, opportunista: un tipo smart.')], dino: ['Dino Fagioli', tr('Altruista, ingenuo, pasticcione: un tipo sucker.')] };
   /* la prima volta si comincia dal prologo, come nell'originale: niente scelta del personaggio e niente salti finche' non e' finito */
   const posti = () => POSTI_S.map(n => leggi('ns_posto_' + n)).filter(x => x && x.s);
-  const prologoVisto = () => !!leggi('ns_prologo') || (leggi('ns_finiti') || []).length > 0 || automatici().some(x => !Motore.delPrologo(x.s)) || posti().some(x => !Motore.delPrologo(x.s));
+  const prologoVisto = () => !!leggi('ns_prologo') || finiti().length > 0 || automatici().some(x => !Motore.delPrologo(x.s)) || posti().some(x => !Motore.delPrologo(x.s));
   function primaVolta() {
     gioca = false; chiudiAiuto(); lascia(); const M = $('menu'); M.className = 'aperto prima'; M.textContent = ''; const d = el('div', 'dentro', M), T = el('div', 'tre', el('div', 'logo', d)), P = el('div', 'pannello', d); el('h1', '', T).textContent = 'Nippon Safes Inc.';
     const r = el('div', 'riga', P), B = (t, c, f) => { const b = el('button', c, r); b.textContent = t; b.onclick = f; return b; }, aperta = m && m.stanza && !m.finita, x = leggi('ns_auto_prologo'), da = () => avvia(q => q.nuova('prologo')); B(aperta || x ? tr('Riprendi il prologo') : tr('Comincia'), 'grosso', () => { if (aperta) riprendi(); else if (x) riparti(x); else da(); });
@@ -1041,8 +1057,8 @@
   function piede(P) { const F = el('footer', '', P); F.append(tr('VERSIONE MODIFICATA, non ufficiale. Gioco originale e contenuti © 1992 Dynabyte Software, distribuito gratuitamente: ')); const L = el('a', '', F); L.href = 'LICENZA-ORIGINALE.txt'; L.target = '_blank'; L.rel = 'noopener'; L.style.color = 'inherit'; L.textContent = tr('licenza originale'); F.append('.'); }
   function apriMenu(titolo) {
     if (!prologoVisto()) { primaVolta(); return; }
-    gioca = false; chiudiAiuto(); lascia(); const M = $('menu'); M.className = 'aperto'; M.textContent = ''; const d = el('div', 'dentro', M), T = el('div', 'tre', el('div', 'logo', d)), P = el('div', 'pannello', d);
-    el('h1', '', T).textContent = 'Nippon Safes Inc.'; const F = leggi('ns_finiti') || [], frase = titolo || tr('Scegli un personaggio per cominciare la sua storia.');
+    gioca = false; volumi(); chiudiAiuto(); lascia(); const M = $('menu'); M.className = 'aperto'; M.textContent = ''; const d = el('div', 'dentro', M), T = el('div', 'tre', el('div', 'logo', d)), P = el('div', 'pannello', d);
+    el('h1', '', T).textContent = 'Nippon Safes Inc.'; const F = finiti(), frase = titolo || tr('Scegli un personaggio per cominciare la sua storia.');
     const r = el('div', 'riga', P), ultime = automatici(), s = ultime[0], B = (t, c, f) => { const b = el('button', c, r); b.textContent = t; b.onclick = f; return b; };
     const aperta = m && m.stanza && !m.finita && !m.strada; if (aperta) B(tr('Riprendi'), 'grosso', riprendi); else if (s) B(tr('Continua: {0}, {1}', diChi(s.s), luogo(s.s.stanza)), 'grosso', () => riparti(s));
     if (['dino', 'donna', 'dough'].every(p => F.includes(p))) B(tr('Il gran finale'), 'grosso', () => avvia(q => q.nuova('drki')));
@@ -1063,6 +1079,8 @@
     const E = apriFinestra(tr('Come si gioca'), '', [[tr('Ho capito'), null, 1]]), foglio = E.parentNode; E.className = 'racconto'; foglio.querySelector('.chiudi').focus({ focusVisible: false, preventScroll: true });      // il fuoco sta in cima: con "Ho capito" iPhone scorreva fino in fondo
    
     const figura = (c, w, h, dis) => { const t = el('canvas', c, E.ultimo || E); t.width = w; t.height = h; const q = t.getContext('2d'); q.imageSmoothingQuality = 'high'; return dis(q); }, foto = (q, f, sx, sy, sw, sh) => { const i = img('hd/' + f), fa = () => q.drawImage(i, sx * i.naturalWidth, sy * i.naturalHeight, sw * i.naturalWidth, sh * i.naturalHeight, 0, 0, q.canvas.width, q.canvas.height); pronta(i) ? fa() : i.addEventListener('load', fa, { once: true }); };
+    el('h4', '', E).textContent = tr('I comandi'); const L = el('div', 'comandi', E);
+    for (const [a, b] of conDito ? [[tr('Tocca'), tr('cammina o agisci; due tocchi per fare in fretta')], [tr('Tieni premuto'), tr('esamina una cosa o un oggetto della borsa')], [tr('Scorri il dito'), tr('sulla scena: sposti la vista, oppure leggi i nomi delle cose se la vedi intera')], [tr('Trascina'), tr('un oggetto dalla borsa sulla scena o su un altro oggetto, per usarlo')], [tr('Aiuto'), tr('un indizio')], [tr('Salva'), tr('quattro posti a tua scelta; il gioco salva anche da solo')]] : [[tr('Clic'), tr('cammina o agisci; doppio clic per fare in fretta')], [tr('Clic destro'), tr('esamina')], [tr('Trascina'), tr('un oggetto dalla borsa sulla scena o su un altro oggetto, per usarlo')], ['H', tr('un indizio')], ['F1', tr('grafica nuova o del 1992')], [tr('Salva'), tr('quattro posti a tua scelta; il gioco salva anche da solo')]]) { el('b', '', L).textContent = a; el('span', '', L).textContent = b; }
     figura('veduta', 1280, 430, q => foto(q, 'resest.webp', 0, .1, .93, .5));
     el('p', '', E).textContent = tr('Siamo a Tioko, metropoli giapponese piena di luci, sushi bar, monasteri e guai. Tre ladruncoli sfortunati si ritrovano fuori dal carcere quasi nello stesso momento, con pochi spiccioli in tasca e un solo indirizzo che conta: l\'Hot Sushi, il locale dove si trovano gli affari sbagliati.');
     const chi = (nome, testo, f, ...r) => { const c = el('div', 'tipo', E); E.ultimo = c; figura('', 300, 340, q => foto(q, f, ...r)); E.ultimo = null; const d = el('div', '', c); el('b', '', d).textContent = nome; el('span', '', d).textContent = testo; };
@@ -1071,13 +1089,11 @@
     chi('Dino Fagioli', tr('L\'ex pugile. Buono come il pane, forte come un toro e non proprio una volpe. Vorrebbe solo un lavoro onesto, ma è convinto di aiutare chi in realtà lo mette nei pasticci.'), 'menu.webp', .814, .397, .143, .278);
     chi(tr('Il dottor Ki'), tr('Occhiali scuri, impermeabile e poche spiegazioni. Che cosa vuole davvero? Lo scopri strada facendo.'), 'drki_talk.webp', .02, .0, .86, .96);
     el('p', '', E).textContent = tr('Lo scopo: guida ognuno dei tre fino in fondo alla sua storia. Si svolgono nella stessa città e negli stessi giorni, perciò si incrociano di continuo. Puoi giocarle nell\'ordine che vuoi; quando le hai finite tutte e tre, si apre il gran finale. Parla con tutti, raccogli quello che puoi e prova a combinarlo.');
-    el('h4', '', E).textContent = tr('I comandi'); const L = el('div', 'comandi', E);
-    for (const [a, b] of conDito ? [[tr('Tocca'), tr('cammina o agisci; due tocchi per fare in fretta')], [tr('Tieni premuto'), tr('esamina una cosa o un oggetto della borsa')], [tr('Scorri il dito'), tr('sulla scena: sposti la vista, oppure leggi i nomi delle cose se la vedi intera')], [tr('Trascina'), tr('un oggetto dalla borsa sulla scena o su un altro oggetto, per usarlo')], [tr('Aiuto'), tr('un indizio')], [tr('Salva'), tr('quattro posti a tua scelta; il gioco salva anche da solo')]] : [[tr('Clic'), tr('cammina o agisci; doppio clic per fare in fretta')], [tr('Clic destro'), tr('esamina')], [tr('Trascina'), tr('un oggetto dalla borsa sulla scena o su un altro oggetto, per usarlo')], ['H', tr('un indizio')], ['F1', tr('grafica nuova o del 1992')], [tr('Salva'), tr('quattro posti a tua scelta; il gioco salva anche da solo')]]) { el('b', '', L).textContent = a; el('span', '', L).textContent = b; }
     foglio.scrollTop = 0; requestAnimationFrame(() => { foglio.scrollTop = 0; });
   }
-  function riprendi() { $('menu').className = ''; gioca = true; ultimo = 0; }
+  function riprendi() { $('menu').className = ''; gioca = true; ultimo = 0; volumi(); }
   function ferma() { taci(); fermaSuoni(true); ui.fermaMusica(); }
-  function avvia(f) { ferma(); for (const T of [...vive]) spegni(T); m = new Motore(D, ui); m.finiti = new Set(leggi('ns_finiti') || []); modaleVista = undefined; f(m); borsaDaRifare = true; if (conDito && !schermoChiesto && document.fullscreenEnabled && !document.fullscreenElement && Math.min(screen.width, screen.height) < 620) { schermoChiesto = true; aSchermoIntero(); } riprendi(); }
+  function avvia(f) { ferma(); for (const T of [...vive]) spegni(T); m = new Motore(D, ui); m.finiti = new Set(finiti()); modaleVista = undefined; f(m); borsaDaRifare = true; if (conDito && !schermoChiesto && document.fullscreenEnabled && !document.fullscreenElement && Math.min(screen.width, screen.height) < 620) { schermoChiesto = true; aSchermoIntero(); } riprendi(); }
   let schermoChiesto = false;
   function provaStrada() {
     avvia(q => { q.strada = true; q.impostaPg('donna'); for (const f of ['RISTORANTE', 'LETTOLETTERA', 'PICCHIADOPO']) q.globali.add(f); q.inv = ['50Y', '50Y', '100Y', '500Y']; q.cambiaStanza('via1'); });
@@ -1099,10 +1115,16 @@
     const d = dito, z = vista.k * vista.s, x = d.px === undefined ? d.cx : d.px, y = d.px === undefined ? d.cy : d.py, ora = performance.now(), dt = Math.max(4, ora - (d.po || ora - 16)), a = (x - v.clientX) / z, b = (y - v.clientY) / z;
     vista.x += a; vista.y += b; vista.vx = vista.vx * .5 + a / dt * .5; vista.vy = vista.vy * .5 + b / dt * .5; vista.quando = ora; d.px = v.clientX; d.py = v.clientY; d.po = ora; vista.libera = true; applica();
   }
+  /* sul telefono la scena non si vede tutta: se c'e' qualcuno con cui parlare fuori vista, una freccetta sul bordo lo dice */
+  let guardato = 0; for (const d of ['sx', 'dx']) palco.append(Object.assign(document.createElement('i'), { className: 'altri ' + d })); function altrove() {
+    if (performance.now() - guardato < 250) return; guardato = performance.now(); const z = vista.k * vista.s, a = vista.x - vista.W / z / 2, b = vista.x + vista.W / z / 2; let sx = false, dx = false;
+    if (scorre() && conDito && !m.modale && !m.bloccato && vista.s === 1) for (const q of m.zone) { if (q.t !== 'SPEAK' || q.f.REMOVE || q.stanza && q.stanza !== m.nome) continue; const x = q.k === 'A' ? m.visibile(q) ? q.x + q.w / 2 : -1 : q.r ? (q.r[0] + q.r[2]) / 2 : -1, y = q.k === 'A' ? q.y : q.r ? q.r[1] : -1; if (x < 0 || x > 320 || y < -40 || y > 200) continue; if (x < a - 6) sx = true; if (x > b + 6) dx = true; }
+    palco.classList.toggle('altri-sx', sx); palco.classList.toggle('altri-dx', dx);
+  }
   function inquadra(dt) {
-    const p = m.pg, c = m.visibile(p), nuova = vista.nome !== m.nome, piano = calmo ? 1 : 1 - Math.exp(-dt / 240); if (!m.stanza) return;
+    const p = m.pg, c = m.visibile(p) && p.x < 320 && p.y < 200 && p.x + p.w > 0 && p.y + p.h > 0 && m.nome !== 'dinoit/plaza3' && !(window.Vivo && Vivo.attivi), nuova = vista.nome !== m.nome, piano = calmo ? 1 : 1 - Math.exp(-dt / 240); if (!m.stanza) return;
     if (m.cammino && m.cammino !== vista.cammino) vista.libera = false; vista.cammino = m.cammino;
-    /* senza protagonista (primi piani, scene di racconto) si vede tutta la scena */
+    /* senza protagonista (primi piani, scene di racconto; a volte e' solo parcheggiato fuori scena), durante uno scoppio e davanti al museo nel prologo si vede tutta la scena */
     vista.solo = nuova ? (c && !m.bloccato ? 0 : 9e3) : c && !m.bloccato ? 0 : vista.solo + dt; const intera = Math.min(1, vista.W / (320 * vista.k), vista.H / (200 * vista.k)), S = vista.solo > 500 ? intera : 1;
     if (nuova) { vista.nome = m.nome; vista.libera = false; vista.vx = vista.vy = 0; vista.s = S; vista.x = p.x + p.w / 2; vista.y = p.y + p.h / 2; applica(); if (S === 1 && scorre() && conDito && !leggi('ns_vista')) { scrivi('ns_vista', 1); avviso(tr('Scorri il dito sulla scena per guardarti intorno.')); } return; }
     vista.s = Math.abs(S - vista.s) < .002 ? S : vista.s + (S - vista.s) * piano;
@@ -1143,9 +1165,9 @@
       if (m.stanza) avanzaColori();
       if (salvaDopo && m.pronto() && !--salvaDopo) salvaDaSolo();
     }
-    if (borsaDaRifare) rifaiBorsa(); vistaModale(); guardaCassetta(); volti(dt / 1000); { const t = m.modale || vita.attesa > 0 ? 1 : Math.min(1, resto / BATTITO); prossimoDt = dt; oraVivo = ora; animaVita(dt, t); if (m.stanza) passi(); disegna(t); } inquadra(ultimoDt); aggiornaEtichetta(); scalda();
+    if (borsaDaRifare) rifaiBorsa(); vistaModale(); guardaCassetta(); volti(dt / 1000); { const t = m.modale || vita.attesa > 0 ? 1 : Math.min(1, resto / BATTITO); prossimoDt = dt; oraVivo = ora; animaVita(dt, t); if (m.stanza) passi(); disegna(t); } inquadra(ultimoDt); altrove(); aggiornaEtichetta(); scalda();
   }
-  document.addEventListener('visibilitychange', () => { if (document.hidden) taci(); }); requestAnimationFrame(giro); apriMenu();
+  document.addEventListener('visibilitychange', () => { if (document.hidden) taci(); }); requestAnimationFrame(giro); corpiArrivati(); apriMenu();
   if (/[?&]misura/.test(location.search)) {              // prova di fluidita': il risultato finisce nel registro del server
     provaStrada(); let n = 0, a = 0, peggio = 0, t0 = 0; setTimeout(() => { t0 = a = performance.now(); m.vai(60, 180); requestAnimationFrame(function f(t) { n++; peggio = Math.max(peggio, t - a); a = t; if (t - t0 < 6000) requestAnimationFrame(f); else fetch('risultato?fps=' + (n / (t - t0) * 1000).toFixed(1) + '&peggiore_ms=' + peggio.toFixed(0) + '&tela=' + tela.width + 'x' + tela.height); }); }, 2500);
   }

@@ -2,7 +2,7 @@
    Gli sfondi li disegna WebGL su una tela fra il fondo e i personaggi; i dati vengono da hd/vivo.js. */
 (function () {
   'use strict';
-  const D = window.VIVO || {}, tela = document.getElementById('vivo');
+  let D = window.VIVO || {}; const tela = document.getElementById('vivo');
   const RUMORE = `
 float h1(vec2 p){ p=fract(p*vec2(127.1,311.7)); p+=dot(p,p+34.23); return fract(p.x*p.y); }
 float no(vec2 p){ vec2 i=floor(p),f=fract(p); f=f*f*(3.-2.*f); return mix(mix(h1(i),h1(i+vec2(1,0)),f.x),mix(h1(i+vec2(0,1)),h1(i+vec2(1,1)),f.x),f.y); }
@@ -179,10 +179,10 @@ for(int i=0;i<3;i++){ vec2 d=abs(p-lampi[i].xy); if(max(d.x,d.y)<9.) o.rgb+=vec3
     for (let j = 0; j < 3; j++) { const T = t * .43 + j * .37, m = Math.floor(T), u = (T - m) * 2.2, s = u < 1 ? Math.pow(Math.sin(u * Math.PI), 2) : 0; B.push(235.6 + (trito(m * 3 + j) - .5) * 15, 29 + (trito(m * 5 + j + 40) - .5) * 13, s); }
     gl.uniform4fv(U.fari, F); gl.uniform3fv(U.faric, C); gl.uniform2fv(U.pozze, P); gl.uniform3fv(U.lamp, L); gl.uniform3fv(U.lampi, B);
   }
-  let W = null, X = null, rotto = false, qui = null, area = null, ultima = 0, ultimaT = -9, tex = [], pronti = false, vuota = true;
+  let W = null, X = null, rotto = false, perso = false, ascolta = false, qui = null, area = null, ultima = 0, ultimaT = -9, tex = [], pronti = false, vuota = true;
   function prepara() {
-    if (W || rotto) return W; try { const gl = tela.getContext('webgl', { alpha: true, premultipliedAlpha: true, antialias: false, depth: false }); if (!gl) throw new Error('vivo: niente WebGL'); W = { gl, P: {} }; gl.disable(gl.BLEND); } catch (e) { rotto = true; console.warn(e.message); }
-    if (W) { tela.addEventListener('webglcontextlost', e => { e.preventDefault(); W = null; qui = null; tex = []; }); } return W;
+    if (W || rotto || perso) return W; try { const gl = tela.getContext('webgl', { alpha: true, premultipliedAlpha: true, antialias: false, depth: false }); if (!gl) throw new Error('vivo: niente WebGL'); W = { gl, P: {} }; gl.disable(gl.BLEND); } catch (e) { rotto = true; console.warn(e.message); }
+    if (W && !ascolta) { ascolta = true; tela.addEventListener('webglcontextlost', e => { e.preventDefault(); perso = true; W = null; qui = null; tex = []; tela.style.display = 'none'; vuota = true; }); tela.addEventListener('webglcontextrestored', () => { perso = false; }); } return W;      // il telefono spegne la grafica 3D quando si va in un'altra app: si riparte quando la ridà
   }
   function stoffa(gl, u, giro) {                                // immagine -> texture; finche' non arriva la scena resta ferma
     const T = gl.createTexture(), i = new Image(); T.ok = !u; const f = (sorg) => { gl.bindTexture(gl.TEXTURE_2D, T); for (const [a, b] of [[gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE], [gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE], [gl.TEXTURE_MIN_FILTER, gl.LINEAR], [gl.TEXTURE_MAG_FILTER, gl.LINEAR]]) gl.texParameteri(gl.TEXTURE_2D, a, b); if (sorg) gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGB, gl.RGB, gl.UNSIGNED_BYTE, sorg); else gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGB, 1, 1, 0, gl.RGB, gl.UNSIGNED_BYTE, new Uint8Array([0, 128, 128])); if (giro) { gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.REPEAT); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR_MIPMAP_LINEAR); gl.generateMipmap(gl.TEXTURE_2D); const x = gl.getExtension('EXT_texture_filter_anisotropic'); if (x) gl.texParameterf(gl.TEXTURE_2D, x.TEXTURE_MAX_ANISOTROPY_EXT, Math.min(8, gl.getParameter(x.MAX_TEXTURE_MAX_ANISOTROPY_EXT))); } T.ok = true; };
@@ -191,11 +191,11 @@ for(int i=0;i<3;i++){ vec2 d=abs(p-lampi[i].xy); if(max(d.x,d.y)<9.) o.rgb+=vec3
   const riga = (l, n, m) => { const o = new Float32Array(n * m); (l || []).slice(0, n).forEach((q, i) => { for (let j = 0; j < m; j++) o[i * m + j] = q[j] === undefined ? 1 : q[j]; }); return o; };
   /* disegna lo sfondo vivo della stanza "chi" (disco/sfondo), o pulisce se non ce n'e' */
   function sfondo(chi, w, h, t) {
-    const S = chi && D[chi]; if (!S) { if (!vuota) { W && (W.gl.clearColor(0, 0, 0, 0), W.gl.clear(W.gl.COLOR_BUFFER_BIT)); tela.style.display = 'none'; vuota = true; qui = null; } return; }
+    if (window.VIVO) D = VIVO; const S = chi && D[chi]; if (!S) { if (!vuota) { W && (W.gl.clearColor(0, 0, 0, 0), W.gl.clear(W.gl.COLOR_BUFFER_BIT)); tela.style.display = 'none'; vuota = true; qui = null; } return; }
     if (!prepara()) return; const { gl } = W; const s0 = Math.min(1, 1280 / w), a0 = Math.round(w * s0); if (qui === chi && tela.width === a0 && !vuota && t >= ultimaT && t - ultimaT < .024) return; ultimaT = t;
     if (qui !== chi) {                                    // un programma su misura: ogni scena calcola solo quello che ha, e solo dove serve
       const n = { CIELO: S.cielo && window.NUBI ? 1 : 0, ACQUA: S.m && !S.pali ? 1 : 0, GETTI: (S.getti || []).length, PALI: S.pali ? 1 : 0, LUCE: S.l ? 1 : 0, LUCI: Math.min(6, (S.luci || []).length), VAPORE: S.vapore ? 1 : 0, SFERA: S.sfera ? 1 : 0, SEMAFORI: (S.semafori || []).length, VENTO: Math.min(8, (S.vento || []).length), FOGLIE: S.foglie ? 1 : 0, BRUCIA: S.brucia ? 1 : 0, BAR: S.bar ? 1 : 0, CHAN: S.chan ? 1 : 0, LAMPADE: Math.min(20, (S.lampade || []).length), ANELLI: Math.min(4, (S.anelli || []).length + (S.getti || []).length) }, d = Object.keys(n).map(q => '#define ' + q + ' ' + n[q] + '\n').join('');
-      try { X = (W.P[d] || (W.P[d] = programma(gl, d + FS, NOMI, true)))(); if (!X) { if (!vuota) { tela.style.display = 'none'; vuota = true; } qui = null; return; } } catch (e) { rotto = true; console.warn(e.message); W = null; return; }
+      try { X = (W.P[d] || (W.P[d] = programma(gl, d + FS, NOMI, true)))(); if (!X) { if (!vuota) { tela.style.display = 'none'; vuota = true; } qui = null; return; } } catch (e) { if (gl.isContextLost()) { W = null; qui = null; return; } rotto = true; console.warn(e.message); W = null; return; }
       const R = []; if (n.CIELO) R.push([0, 0, 320, S.cielo.y]); if (n.ACQUA || n.PALI || n.LUCE || n.VENTO || n.LAMPADE) R.push([S.b[0], S.b[1], S.b[0] + S.b[2], S.b[1] + S.b[3]]); for (const q of S.getti || []) R.push([q[0] - 12, q[1] - 4, q[0] + 12, q[2] + 8]); for (const q of S.luci || []) R.push([q[0] - q[2], q[1] - q[2], q[0] + q[2], q[1] + q[2]]); if (S.vapore) { const v = S.vapore; R.push([v[0] - v[2] * 1.2, v[1] - v[3], v[0] + v[2] * 1.2, v[1] + v[3] * .2]); } if (S.sfera) R.push([0, 0, 320, 200]); if (S.chan) R.push([0, 31, 84, 145]); for (const q of S.semafori || []) R.push([q[0] - 2.3 * q[2], q[1] - 2.3 * q[2], q[0] + 2.3 * q[2], q[1] + 4.3 * q[2]]);
       area = [Math.max(0, Math.min(...R.map(q => q[0]))), Math.max(0, Math.min(...R.map(q => q[1]))), Math.min(320, Math.max(...R.map(q => q[2]))), Math.min(200, Math.max(...R.map(q => q[3])))]; gl.disable(gl.SCISSOR_TEST); gl.clearColor(0, 0, 0, 0); gl.clear(gl.COLOR_BUFFER_BIT);
       qui = chi; for (const T of tex) { T.via = true; gl.deleteTexture(T); } tex = [stoffa(gl, S.q), stoffa(gl, S.m), stoffa(gl, S.st || S.l, !!S.st)]; if (n.CIELO) tex.push(stoffa(gl, S.cielo.m), stoffa(gl, window.NUBI, true)); }
@@ -233,7 +233,7 @@ void main(){ vec2 u=(gl_FragCoord.xy/dim-.5)*2.; float r0=.80*(1.-exp(-t*7.5))+.
     for (let i = 0; i < 3; i++) P.push({ t: 'cerchio', x, y, da: i * .16, d: 1.3, g: 24 * s }); attivi.push({ x, y, s, P, t: 0, dura: 1.8 });
   }
   function fuoco(E, lato) {
-    if (F === false) return null; if (!F) { try { const c = document.createElement('canvas'); c.width = c.height = 512; const gl = c.getContext('webgl', { alpha: true, premultipliedAlpha: true, depth: false, antialias: false, preserveDrawingBuffer: true }); F = programma(gl, FUOCO, ['t', 'seme', 'dim']); F.c = c; } catch (e) { F = false; console.warn(e.message); return null; } }
+    if (F === false) return null; if (!F) { try { const c = document.createElement('canvas'); c.width = c.height = 512; const gl = c.getContext('webgl', { alpha: true, premultipliedAlpha: true, depth: false, antialias: false, preserveDrawingBuffer: true }); F = programma(gl, FUOCO, ['t', 'seme', 'dim']); F.c = c; c.addEventListener('webglcontextlost', () => { F = null; }); } catch (e) { F = false; console.warn(e.message); return null; } }
     const d = Math.min(512, Math.max(128, Math.round(lato * .6))); if (F.c.width !== d) F.c.width = F.c.height = d; F.gl.viewport(0, 0, d, d); F.gl.uniform1f(F.U.t, E.t); F.gl.uniform1f(F.U.seme, E.seme); F.gl.uniform2f(F.U.dim, d, d); F.gl.drawArrays(F.gl.TRIANGLES, 0, 3); return F.c;
   }
   /* disegna gli effetti sopra la scena; restituisce lo scossone (in unita' della scena) */
@@ -261,5 +261,5 @@ void main(){ vec2 u=(gl_FragCoord.xy/dim-.5)*2.; float r0=.80*(1.-exp(-t*7.5))+.
     }
     g.restore(); attivi = attivi.filter(E => E.t < E.dura); return scossa;
   }
-  window.Vivo = { sfondo, scoppio, spruzzo, effetti, ferma() { attivi = []; }, get attivi() { return attivi.length; }, scene: D };
+  window.Vivo = { sfondo, scoppio, spruzzo, effetti, ferma() { attivi = []; }, get attivi() { return attivi.length; }, get scene() { return window.VIVO || D; } };
 })();

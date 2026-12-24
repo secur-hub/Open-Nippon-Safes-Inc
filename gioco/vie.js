@@ -37,7 +37,9 @@
   /* "Parla con il barman", "Talk to the barman": i nomi propri restano soli */
   function persona(l, it, lingua) {
     if (!l) return '';
-    if (/^[A-ZÀ-Ý]/.test(it) && !/^(Giocatore)$/.test(it)) return l; if (lingua === 'en') return 'the ' + l; if (lingua !== 'it') return l;
+    if (/^[A-ZÀ-Ý]/.test(it) && !/^(Giocatore)$/.test(it)) return l; if (lingua === 'en') return 'the ' + l;
+    if (lingua === 'fr') { const k = l.toLowerCase(); return (k === 'punks' ? 'aux ' : /^(geisha|corneille)/.test(k) ? 'à la ' : /^[aeiouhéèê]/.test(k) ? "à l'" : 'au ') + l; }
+    if (lingua === 'de') return l === 'Punks' ? 'den Punks' : 'dem ' + l.replace(/^(Dunkler|Merkwürdiger) /, t => t.slice(0, -2) + 'en ').replace(/^Polizist$/, 'Polizisten').replace(/Bediensteter$/, 'Bediensteten');
     const k = l.toLowerCase(); return (/^(geisha|gracula)/.test(k) ? 'la ' : k === 'punks' ? 'i ' : /^[aeiou]/.test(k) ? "l'" : /^(s[^aeiou]|z|gn|ps)/.test(k) ? 'lo ' : 'il ') + l;
   }
   const LINGUE = ['it', 'en', 'fr', 'de'];
