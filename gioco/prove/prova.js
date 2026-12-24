@@ -91,6 +91,11 @@ prova('le parole: chi porta altrove dice Vai/Entra/Esci, mai Apri o Prendi', () 
     if (/^(bussa|chiama)/.test(l)) continue; for (const c of ['it', 'en', 'fr', 'de']) { const u = V.uscita(k, z, l, () => null, c); assert(u && u.v && /^(sx|dx|su|giu)$/.test(u.verso), k + ' ' + z.n + ' "' + l + '" ' + c); } n++; } console.log('     uscite con nome', n);
   const u = V.uscita('doughit/resest', { n: 'residenza', t: 'GET', f: { FIXED: 1 }, r: [69, 109, 110, 180] }, 'Residenza', () => null, 'it'); assert.equal(u.v + ' ' + u.d, 'Vai alla residenza');
 });
+prova('ristorante nel parco: chiuso finche\' Dino non ne parla (e lo si dice), poi ogni clic sull\'edificio fa entrare', () => {
+  for (const [pg, aperto] of [['minidough', 0], ['minidough', 1], ['minidino', 0]]) for (const da of [[230, 115], [70, 115]]) for (const [x, y] of [[160, 140], [130, 133], [115, 100], [210, 120], [95, 60], [165, 115]]) {
+    const m = new Motore(D); m.impostaPg(pg); if (aperto) m.globali.add('RISTORANTE'); m.inizio = da; m.cambiaStanza('parco17'); chiudi(m); let detto = 0; m.ui = Object.assign(Object.create(Object.getPrototypeOf(m.ui || {})), m.ui, { chiuso() { detto++; } }); const a = m.naturale(x, y).prima; assert(a, x + ',' + y); m.fai(a.z, x, y);
+    for (let i = 0; i < 500 && /parco17$/.test(m.nome); i++) { if (m.modale) chiudi(m); m.passoGioco(); } const dentro = aperto || pg === 'minidino'; assert.equal(m.nome.split('/')[1], dentro ? 'ristoint' : 'parco17', pg + ' ' + aperto + ' ' + x + ',' + y); assert.equal(detto, dentro ? 0 : 1, 'avviso ' + pg + ' ' + x + ',' + y); }
+});
 prova('scale: un clic sulla scala disegnata fa salire e scendere, a Dino e a Donna', () => {
   const tocca = (m, x, y) => { const a = m.naturale(x, y).prima; assert(a, 'niente in ' + [x, y]); assert(m.indica(x, y), 'senza nome ' + [x, y]); if (a.t === 'SCALE') m.vai(...a.meta); else m.fai(a.z, x, y); let n = 0; do { m.passoGioco(); if (m.modale) chiudi(m); } while ((!m.pronto() || n < 260) && ++n < 900); return m.pg.y + m.pg.h; };
   for (const car of ['dino', 'donna']) {
@@ -169,5 +174,17 @@ prova('VISITED vale solo da quando si rientra; due zone con lo stesso nome: cont
 prova('laboratorio: dopo le risposte sbagliate il test ricomincia, con quelle giuste si va avanti', () => {
   const m = new Motore(D); m.nuova('dino'); const mosse = Soluzioni.dino.righe.flatMap(r => r.slice(r.indexOf(':') + 1).split(';').map(x => x.trim())), i = mosse.findIndex(x => x.startsWith('f corpo/D'));
   Giocatore.gioca(m, mosse.slice(0, i).map(x => 'x: ' + x)); Giocatore.gioca(m, ['x: f corpo/D|0,1,1,2,2,0,0,0,0,3,1,2,1']); assert.equal(m.nome, 'dinoit/salatest');
+});
+prova('metro: all\'arrivo il tornello e\' chiuso e lo si dice, col biglietto si esce; treno e porte finiscono dove finivano nel 1992', () => {
+  for (const car of ['dough', 'dino', 'donna']) {
+    const m = stanzaDi(car, 'metro', q => q.inv.push('KINZA')); let detto = 0; m.ui.tornello = () => detto++; const avanti = n => { for (let i = 0; i < n; i++) { m.passoGioco(); if (m.modale) m.avanti(); } };
+    avanti(60); assert(m.usa('KINZA', 137, 121)); for (let i = 0; i < 4000 && !/kinza/.test(m.nome); i++) avanti(1); avanti(800); assert.equal(m.nome.split('/')[1], 'kinza'); assert(m.pronto());
+    const dove = n => m.animazioni().find(a => a.n === n).x; assert.deepEqual([dove('metror'), m.pg.x, m.pg.y], [-1, 145, 85]); m.vai(160, 190); avanti(60); assert.equal(detto, 1); assert(m.pg.y < 90, 'ha passato la sbarra chiusa');
+    assert(m.usa('KINZA', 137, 121)); avanti(300); detto = 0; m.vai(160, 190); avanti(200); assert.equal(detto, 0); assert(m.pg.y > 100 && !m.errore);
+  }
+});
+prova('"Dai" solo con le persone, "Usa" con le cose', () => {
+  const A = require('../aiuti.js'); const m = stanzaDi('dough', 'via1'), z = m.zone.find(q => q.n === 'giornalaio'); m.ui.muto = () => {};
+  assert(A.persona(m, 'x', z.x + z.w / 2, z.y + z.h / 2)); assert(!A.persona(m, 'x', 319, 1)); const k = stanzaDi('dough', 'metro'); assert(!A.persona(k, 'KINZA', 137, 121));
 });
 console.log(ok, 'prove riuscite');

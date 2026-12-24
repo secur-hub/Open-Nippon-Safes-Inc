@@ -17,6 +17,12 @@ Accendi|Turn on|Allume|Schalte ein:
 Spegni|Turn off|Éteins|Schalte aus:
 la radio|the radio|la radio|das Radio
 Senza quel pezzo non si accende più.|Without that part it won't turn on any more.|Sans cette pièce, elle ne s'allume plus.|Ohne dieses Teil geht es nicht mehr an.
+Il tornello è chiuso: ci vuole il biglietto.|The turnstile is locked: it needs a ticket.|Le tourniquet est fermé : il faut un ticket.|Das Drehkreuz ist zu: Du brauchst eine Fahrkarte.
+Qui è chiuso.|It's closed.|C'est fermé.|Hier ist geschlossen.
+Non si riesce a prendere.|You can't take it.|Impossible de le prendre.|Das lässt sich nicht mitnehmen.
+Dai |Give |Donne |Gib 
+ a | to | à | an 
+Il ristorante è ancora chiuso.|The restaurant is still closed.|Le restaurant est encore fermé.|Das Restaurant ist noch geschlossen.
 Apri|Open|Ouvre|Öffne
 Chiudi|Close|Ferme|Schließe
 Arena del sumo|Sumo arena|Arène de sumo|Sumo-Arena

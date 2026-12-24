@@ -26,6 +26,8 @@
   }
   // disegno nuovo di un oggetto: prima quello fatto apposta per la stanza, poi quello del disco, poi quello col solo nome
   function nomeHD(o, chiave, nome) { const S = m.stanza, r = m.nome + '/' + o.n, q = S.disk + '/' + S.bg + '/' + o.n; return HD[r] ? r : HD[q] ? q : HD[chiave] ? chiave : nome; }
+  /* la stessa persona e' registrata su dischi diversi (chi corre sta nel parco e per strada): il corpo vivo vale per tutte le copie con gli stessi disegni */
+  if (window.OSSA && window.HD) { const noti = new Set(Object.values(OSSA).flatMap(q => Object.keys(q.chi || {}))); for (const n in OSSA) for (const h of Object.keys(OSSA[n].chi || {})) for (const g in HD) if (!noti.has(g) && HD[g] && HD[g].c && HD[h] && g.split('/').pop() === h.split('/').pop() && HD[g].c.length === HD[h].c.length) { noti.add(g); OSSA[n].chi[g] = OSSA[n].chi[h]; } }
   function hdCella(c, nome, fr, x, y, s) {                // fotogramma nuovo, x,y in unita' originali
     const a = HD[nome], q = a && a.c[fr]; if (q === 0) return true; if (!q) return false;   // 0 = casella vuota di proposito
     const i = img('hd/' + a.f); if (!pronta(i)) return false;
@@ -80,7 +82,7 @@
     }
     vita.cambio += s * (svelto ? 2 : 1);
     let su = 0; if (punta && punta.sopra && !m.cammino && !f) { const cx = vita.x + p.w / 2, cy = vita.y + p.h * .2, a = Math.abs(punta.x - cx); su = Math.max(-1, Math.min(1, (cy - punta.y) / Math.max(30, a))); if ((vita.v === 'dx') !== (punta.x > cx)) su *= .4; }
-    vita.a.muovi(s, Math.hypot(dx, dy) / z, { parla: f && f.tipo === 'dialogo' && (f.fase === 'risposte' || f.zona && f.zona.img === 'yourself'), sguardo: su });
+    vita.a.muovi(s, Math.hypot(dx, dy * (/x/.test(vita.v) ? 1 : 1.35)) / z, { parla: f && f.tipo === 'dialogo' && (f.fase === 'risposte' || f.zona && f.zona.img === 'yourself'), sguardo: su });
   }
   /* il protagonista che va verso il fondo o ne torna: nel 1992 erano otto disegni sempre piu' piccoli. Qui e' la stessa figura viva di sempre, che si allontana senza scatti */
   const LONTANI = { dinop: ['dino', 'spalle'], dinopa: ['dino', 'fronte'], 'disk3/doughp': ['dough', 'spalle'], 'disk3/doughpa': ['dough', 'fronte'], donnap: ['donna', 'spalle'], donnapa: ['donna', 'fronte'] };
@@ -93,7 +95,7 @@
     const u = Math.min(1, W.da / W.passo), meta = alto(o.fr) * (1 - u) + alto(o.fr + 1) * u, e = 1 - Math.exp(-s / .09), va = Math.hypot(X - W.x, Y - W.y) > .25; W.x += (X - W.x) * e; W.y += (Y - W.y) * e; W.z += (meta - W.z) * e;
     W.a.muovi(s, va ? 54 * s : 0, { sguardo: 0 });      // cammina a passo normale: e' la distanza a farlo sembrare piu' lento
     W.luce = accosta(W.luce, W.x, W.y, W.z); const z = W.z; macchia(c, W.x + 1.5 * z, W.y - .4 * z, 18 * z, 3.8 * z, .5); for (const l of [-1, 1]) macchia(c, W.x + l * 3.4 * z, W.y - .6 * z, 7 * z, 1.8 * z, .6); mostra(c, W.a, W.x, W.y, z, v, W.prima, W.cambio, W.luce);
-    rientro = { a: W.a, X: W.x, Y: W.y, t: orologio }; return true;
+    rientro = { a: W.a, X: W.x, Y: W.y, z, t: orologio }; return true;
   }
   function giraVerso(z) { const p = m.pg, r = z && (z.r || z.w && [z.x, z.y, z.x + z.w, z.y + z.h]); if (!r || z.o || r[2] - r[0] > 200) return; const d = (r[0] + r[2]) / 2 - (p.x + p.w / 2); if (Math.abs(d) > 5) vita.guarda = d > 0 ? 'dx' : 'sx'; }
   /* prima di prendere, aprire o usare: si gira, allunga la mano, e solo quando la mano arriva succede la cosa */
@@ -123,11 +125,17 @@
   let COMPARSE = null, orologio = 0; const STRADE = /^(hotsushi|via1|plaza3)$/;      // dove chi passa viene avanti: vicino e' un po' piu' grande, lontano un po' piu' piccolo
   function comparsa(c, o, nome, x, y) {
     if (!COMPARSE) { COMPARSE = {}; for (const n in window.OSSA || {}) for (const h in OSSA[n].chi || {}) COMPARSE[h] = [n, OSSA[n].chi[h]]; }
-    const C = COMPARSE[nome]; if (!C || typeof Scheletro === 'undefined') return false; const [n, viste] = C, v = viste[o.fr]; if (!v || !Scheletro.pronto(n)) return false;
-    const q = HD[nome].c[viste.fermo[v]]; if (!q) return false; const X = x + q[4] + q[6] / 2, Y = y + q[5] + q[7], z = q[7] / OSSA[n].alto * (STRADE.test(m.stanza.bg) ? Math.max(.84, Math.min(1.14, 1 + (Y - 168) * .0042)) : 1); let W = o._viva;
-    if (!W || W.n !== n || W.stanza !== m.nome || Math.hypot(X - W.x, Y - W.y) > 20 || orologio - W.t > 400) W = o._viva = { n, a: W && W.n === n ? W.a : new Scheletro.Attore(n), stanza: m.nome, x: X, y: Y, v, prima: null, cambio: 9, t: orologio, luce: null };
-    const s = (orologio - W.t) / 1000, d = Math.hypot(X - W.x, Y - W.y), f = m.modale; W.t = orologio; W.x0 = W.x; W.y0 = W.y; W.x = X; W.y = Y; if (v !== W.v && W.cambio > .085) { W.prima = W.v; W.v = v; W.cambio = 0; } W.cambio += s;
-    W.a.muovi(s, (/x/.test(v) || n === 'passa2' ? d : Math.hypot(X - W.x0, (Y - W.y0) * 1.7)) / z, { parla: f && f.tipo === 'dialogo' && f.zona && (f.zona === o || f.zona.n === o.n) && f.fase === 'domanda', sguardo: 0 }); W.luce = accosta(W.luce, X, Y, z);
+    const C = COMPARSE[nome]; if (!C || typeof Scheletro === 'undefined') return false; const [n, viste] = C; let v = viste[o.fr]; if (!v || !Scheletro.pronto(n)) return false;
+    const q = HD[nome].c[viste.fermo[v]]; if (!q) return false; const Xv = x + q[4] + q[6] / 2, Yv = y + q[5] + q[7], z = q[7] / OSSA[n].alto * (STRADE.test(m.stanza.bg) ? Math.max(.84, Math.min(1.14, 1 + (Yv - 168) * .0042)) : 1); let W = o._viva;
+    if (!W || W.n !== n || W.stanza !== m.nome || Math.hypot(Xv - W.x, Yv - W.y) > 24 || orologio - W.t > 400) W = o._viva = { n, a: W && W.n === n ? W.a : new Scheletro.Attore(n), stanza: m.nome, x: Xv, y: Yv, vx: 0, vy: 0, v, prima: null, cambio: 9, t: orologio, luce: null };
+    // nel 1992 si spostavano a scatti di quattro punti: qui il corpo avanza senza strappi, e si gira dalla parte in cui va davvero
+    const s = (orologio - W.t) / 1000, f = m.modale, e0 = viste.moto ? 1 - Math.exp(-s / .13) : 1, gx = (Xv - W.x) * e0, gy = (Yv - W.y) * e0; W.t = orologio; W.x += gx; W.y += gy; const X = W.x, Y = W.y;
+    if (viste.moto && s > 0) { const c = 1 - Math.exp(-s / .16), P = OSSA[n].parti; W.vx += (gx / s - W.vx) * c; W.vy += (gy / s - W.vy) * c; const ax = Math.abs(W.vx), ay = Math.abs(W.vy); if (ax + ay < 5) v = W.v; else { v = ax > ay * (/x/.test(W.v) ? .7 : 1.05) ? '' : W.vy > 0 ? 'fronte' : 'spalle'; if (!v || !P[v]) v = ax < 1 && /x/.test(W.v) ? W.v : W.vx < 0 ? 'sx' : 'dx'; } }
+    if (v !== W.v && W.cambio > .085) { W.prima = W.v; W.v = v; W.cambio = 0; } W.cambio += s;
+    const parla = f && f.tipo === 'dialogo' && f.zona && (f.zona === o || f.zona.n === o.n); W.a.muovi(s, (/x/.test(v) || n === 'passa2' ? Math.hypot(gx, gy) : Math.hypot(gx, gy * 1.7)) / z, { parla: parla && f.fase === 'domanda', sguardo: 0 });
+    if ((OSSA[n].stile || {}).volantini && !parla) { if (!W.offre) W.offre = orologio + 900; if (orologio > W.offre) { W.a.fai('dai', [20 + Math.random() * 4, 34 + Math.random() * 12]); W.offre = orologio + 2300 + Math.random() * 4200; } }
+    const orma = Math.floor(W.a.fase * 2 + .06); if (W.orma !== undefined && orma > W.orma && W.a.w > .4) passoDiAltri(n, X, Y, z); W.orma = orma;
+    W.luce = accosta(W.luce, X, Y, z);
     macchia(c, X + 1.5 * z, Y - .2 * z, 18 * z, 3.8 * z, .5); if (/x/.test(v) && OSSA[n].parti.gamba) W.a.ossa().gambe.forEach(g => { const su = Math.max(0, g.py - OSSA[n].misure.caviglia); macchia(c, X + (v === 'sx' ? -1 : 1) * (g.px + 2) * z, Y - .6 * z, (7.5 + su * .4) * z, 1.9 * z, .75 * Math.max(.12, 1 - su / 5)); });
     // la posizione cambia a ogni fotogramma, la posa dei comprimari uno si' e uno no: in una strada piena il lavoro si dimezza
     const w = Math.ceil(92 * z * k), h = Math.ceil(84 * z * k); if (!W.c) { W.c = document.createElement('canvas'); W.pari = COMPARSE.n = (COMPARSE.n || 0) + 1; } const nuova = W.c.width !== w || W.c.height !== h;
@@ -234,7 +242,41 @@
     c.restore(); return true;
   }
   function sotto(nome, fr, x, y, c) { const q = HD.ombre.includes(nome) && HD[nome].c[fr]; if (q) ombra(x + q[4] + q[6] / 2, y + q[5] + q[7] - 1, q[6] * .62, c || g); }
-  function figura(o, chiave, nome, t, H) {              // H = stanza ridisegnata; Q = figura ridisegnata, anche in una stanza del 1992
+  /* gli agenti che circondano il ladro: nel 1992 comparivano tutti insieme, a coppie identiche, e muovevano il manganello all'unisono. Qui nelle fogne sbucano uno alla volta dal foro (nel locale li scopre il sipario), e poi ognuno ha il suo tempo */
+  const AGENTE = /(^|\/)police$/, DALFONDO = /^fogne$/; let squadra = null;
+  function pattuglia() {
+    const P = (m.timbri || []).filter(p => p.stanza === m.nome && AGENTE.test(p.img)); if (!P.length) { squadra = null; return; }
+    if (!squadra || squadra.stanza !== m.nome || orologio - squadra.t > 800) squadra = { stanza: m.nome, l: [], t: orologio }; const Q = squadra, s = Math.min(.08, (orologio - Q.t) / 1000); Q.t = orologio;
+    for (const p of P) if (!Q.l.some(a => a.x === p.x && a.y === p.y)) Q.l.push({ x: p.x, y: p.y, n: HD[p.img] ? p.img : base(p.img), i: Q.l.length, da: 0, pugno: 0, fino: .5 + Math.random() * .7, mescola: 1, seme: Math.random() * 9, orma: 0 });
+    const medio = Q.l.reduce((q, a) => q + a.x, 0) / Q.l.length, fondo = DALFONDO.test(m.stanza.bg);
+    for (const a of Q.l) {
+      const q = HD[a.n] && HD[a.n].c[0]; if (!q || !pronta(img('hd/' + HD[a.n].f))) continue; a.da += s; const dura = 1.05, u0 = fondo ? Math.max(0, Math.min(1, (a.da - a.i * .3) / dura)) : 1; if (u0 <= 0) continue; const u = 1 - Math.pow(1 - u0, 1.7), passi = u0 * 3.5;
+      a.fino -= s; if (a.fino <= 0 && u0 >= 1) { a.pugno = 1 - a.pugno; a.mescola = 0; a.fino = a.pugno ? .22 + Math.random() * .3 : Math.random() < .3 ? 1.1 + Math.random() * 1.3 : .3 + Math.random() * .25; } a.mescola = Math.min(1, a.mescola + s / .11);
+      const n = Math.floor(passi); if (n > a.orma && u0 < 1) { a.orma = n; passoDiAltri('polizia', a.x + 24, a.y + 62, .9); }
+      const t = orologio / 1000 + a.seme, z = .74 + .26 * u, X = a.x + q[4] + q[6] / 2 + (medio - a.x) * .55 * (1 - u), Y = a.y + q[5] + q[7] - 5 * (1 - u) - Math.abs(Math.sin(passi * Math.PI)) * 1.1 * (1 - u0 * .4), piega = u0 < 1 ? Math.sin(passi * Math.PI) * .022 : Math.sin(t * .9) * .006 + Math.sin(t * .37) * .005;
+      if (u0 >= .2) macchia(g, X + 1, a.y + q[5] + q[7] - 5 * (1 - u) - .4, 21 * z, 3.6 * z, .5 * u);
+      g.save(); g.globalAlpha = Math.min(1, u0 / .22); g.translate(X * k, Y * k); g.rotate(piega); g.scale(z, z * (1 + .004 * Math.sin(t * 1.7))); g.translate(-(a.x + q[4] + q[6] / 2) * k, -(a.y + q[5] + q[7]) * k);
+      hdCella(g, a.n, a.pugno, a.x, a.y, k); if (a.mescola < 1) { g.globalAlpha = 1 - a.mescola; hdCella(g, a.n, 1 - a.pugno, a.x, a.y, k); } g.restore();
+    }
+  }
+  /* Chan che apre: nel 1992 la saracinesca spariva in tre pezzi e il cartello di colpo. Qui si arrotola, il cartello scende sotto il banco e lui si tira su da dietro */
+  let bottega = null;
+  function apertura(L, H) {
+    if (!H || S0() !== 'hotsushi') { bottega = null; return L; } const c = n => m.zone.find(z => z.n === n && z.k === 'A'), vede = n => { const z = c(n); return !!(z && m.visibile(z)); };
+    if (!bottega || bottega.stanza !== m.nome || orologio - bottega.t > 600) bottega = { stanza: m.nome, visti: {}, su: null, giu: null, alza: null }; const B = bottega, s0 = B.t === undefined; B.t = orologio;
+    for (const [n, k] of [['sara1', 'su'], ['cartello', 'giu'], ['mette', 'alza']]) { const v = vede(n); if (!s0 && B[k] === null && (n === 'mette' ? v && !B.visti[n] : !v && B.visti[n])) B[k] = orologio; B.visti[n] = v; }
+    const parte = (q, dura) => q === null ? 1 : Math.min(1, (orologio - q) / dura), q = parte(B.su, 1250), u = q * q * (3 - 2 * q) + .012 * Math.sin(q * 40) * (1 - q), g0 = parte(B.giu, 520), scende = g0 * g0;
+    const pezzo = (n, dy, y0, y1) => { const z = c(n), nome = z && nomeHD(z, z.chiave, z.img); if (!z || !HD[nome]) return; g.save(); g.beginPath(); g.rect(0, y0 * k, 80 * k, (y1 - y0) * k); g.clip(); if (/^sara/.test(n)) { g.beginPath(); [[13, 50], [52.4, 50], [52.4, 117], [13, 119.4]].forEach(([a, b]) => g.lineTo(a * k, (b + dy) * k)); g.clip(); } hdCella(g, nome, 0, z.x, z.y + dy, k); g.restore(); };
+    if (B.giu !== null && g0 < 1) pezzo('cartello', scende * 28, 100, 142.3);
+    if (B.su !== null && q < 1) for (const n of ['sara2', 'sara3']) pezzo(n, -64 * u, 64.5, 127);
+    return B.su === null || q >= 1 ? L : L.filter(a => !/^sara\d$/.test(a.n));
+  }
+  const S0 = () => m.stanza.bg;
+  function figura(o, chiave, nome, t, H) {
+    const da = bottega && o.n === 'mette' && bottega.alza !== null ? (orologio - bottega.alza) / 620 : 1; if (da >= 1) return figuraIntera(o, chiave, nome, t, H);
+    const u = 1 - Math.pow(1 - da, 3), q = HD[nomeHD(o, chiave, nome)], b = q && q.c[0] ? o.y + q.c[0][5] + q.c[0][7] : o.y + o.h; g.save(); g.beginPath(); g.rect(0, 0, 320 * k, b * k); g.clip(); g.translate(0, (1 - u) * 34 * k); figuraIntera(o, chiave, nome, t, H); g.restore();
+  }
+  function figuraIntera(o, chiave, nome, t, H) {              // H = stanza ridisegnata; Q = figura ridisegnata, anche in una stanza del 1992
     nome = nomeHD(o, chiave, nome); const Q = H || (imp.hd && !!HD[nome]);
     const io = o.yourself && vita.chi === o.img && Q; const [x, y] = io ? [vita.x, vita.y] : Q ? posto(o, t) : [o.x, o.y], w = o.w, h = o.h; if (x > 330 || x + w < -10) return;
     const liv = o.f.NOMASKED ? 3 : livello(o.y + h), M = maschera(), copre = liv < 3 && M && M.livelli[liv], c = copre ? ga : g, fr = Q ? fotogrammaHD(o, nome) : o.fr;
@@ -306,7 +348,7 @@
   function stanzaPronta(ora) {
     const c = m.nome + '|' + imp.hd + '|' + m.pg.img; if (c === mostrata) return true;
     if (c !== chieste) { chieste = c; attesaDa = ora; lista = [...servono(m.stanza, true)]; const h = imp.hd && HD[m.pg.img], o = D.immagini[m.pg.chiave || 'disk0/' + m.pg.img]; if (h) lista.push('hd/' + h.f); else if (o) lista.push('orig/' + o[0]); }
-    const manca = lista.filter(p => !carica(p)).length; if (manca && ora - attesaDa < 6000) { palco.classList.add('carica'); return false; }
+    const manca = lista.filter(p => !carica(p)).length; if (manca && ora - attesaDa < 15000) { palco.classList.add('carica'); return false; }
     const altra = !mostrata.startsWith(m.nome + '|'); mostrata = c; palco.classList.remove('carica'); if (altra && !(m.pausa && m.pausa.tipo === 'dissolve')) { palco.classList.remove('entra'); void palco.offsetWidth; palco.classList.add('entra'); }
     const S = m.stanza; setTimeout(() => {              // con calma: ritratti e schede di qui, poi le stanze vicine
       if (!m || m.stanza !== S) return; for (const p of servono(S, false)) carica(p); const v = mioVolto(); if (v) { const h = imp.hd && (HD[v] || HD[base(v)]); carica(h ? 'hd/' + h.f : 'orig/' + D.immagini[v][0]); }
@@ -318,7 +360,7 @@
     if (!m || !m.stanza) return; const H = hdStanza(), S = m.stanza, W = tela.width, A = tela.height;
     const b = m.trova(S.bg + '.bkgnd'), i = H ? img('hd/' + H.bg) : b && img('orig/' + D.immagini[b][0]);
     const vasca = H && m.zone.find(z => z.img === 'fontana' && z.stanza === m.nome && z.r && !z.f.REMOVE), nVasca = vasca && nomeHD(vasca, vasca.chiave, vasca.img), qVasca = nVasca && HD[nVasca] && img('hd/' + HD[nVasca].f);      // la fontana fa parte dello sfondo: cosi' la sua acqua puo' muoversi
-    const nuovo = p => HD[p.img] ? p.img : HD[base(p.img)] ? base(p.img) : null, T = (m.timbri || []).filter(p => p.stanza === m.nome), si = i && pronta(i), firma = [i && i.src, si, W, A, m.foglio, T.length + '/' + (T.length ? T[T.length - 1].x + ':' + T[T.length - 1].fr : ''), m.stanza === cicloDi && cicloFase, vasca ? pronta(qVasca) : '', T.every(p => pronta(img(H && nuovo(p) ? 'hd/' + HD[nuovo(p)].f : 'orig/' + D.immagini[p.img][0])))].join();
+    const nuovo = p => HD[p.img] ? p.img : HD[base(p.img)] ? base(p.img) : null, T = (m.timbri || []).filter(p => p.stanza === m.nome && !(H && AGENTE.test(p.img))), si = i && pronta(i), firma = [i && i.src, si, W, A, m.foglio, T.length + '/' + (T.length ? T[T.length - 1].x + ':' + T[T.length - 1].fr : ''), m.stanza === cicloDi && cicloFase, vasca ? pronta(qVasca) : '', T.every(p => pronta(img(H && nuovo(p) ? 'hd/' + HD[nuovo(p)].f : 'orig/' + D.immagini[p.img][0])))].join();
     if (firma !== fondoFatto) {                          // lo sfondo si ridisegna solo quando cambia
       fondoFatto = firma; if (si) { gf.imageSmoothingEnabled = !!H; gf.imageSmoothingQuality = 'high'; gf.drawImage(i, 0, 0, W, A); } else { gf.fillStyle = '#17121c'; gf.fillRect(0, 0, W, A); }
       if (!H) coloriVivi(); if (m.foglio !== null) foglio(H);
@@ -328,6 +370,7 @@
     if (window.Vivo) Vivo.sfondo(H && S.disk + '/' + (vasca ? S.bg === 'parco2' ? 'fontana2' : 'fontana' : S.bg), W, A, oraVivo / 1000);
     if (m.segni.length) matita(H, T.find(p => p.maschera), nuovo);
     g.clearRect(0, 0, W, A);
+    if (H) pattuglia();
     // prima porte e contenitori, poi gli oggetti da prendere, che cosi' non restano nascosti (accendino nel cubo)
     const chiuse = m.zone.filter(z => z.t === 'DOOR' && z.f.CLOSED && !z.f.REMOVE && z.k === 'Z' && z.stanza === m.nome && z.r && z.chiave), coperto = z => z.t === 'GET' && chiuse.some(p => { const a = Math.min(z.r[2], p.r[2]) - Math.max(z.r[0], p.r[0]), b = Math.min(z.r[3], p.r[3]) - Math.max(z.r[1], p.r[1]); return a > 0 && b > 0 && a * b > .7 * (z.r[2] - z.r[0]) * (z.r[3] - z.r[1]) && m.zone.indexOf(p) > m.zone.indexOf(z); });      // dietro una tenda o porta chiusa: nell'originale la porta era disegnata dopo
     for (const tipo of ['DOOR', 'GET']) for (const z of m.zone) if (z.t === tipo && z !== vasca && z.k === 'Z' && z.stanza === m.nome && (z.chiave || H && HD[nomeHD(z)]) && z.r && !z.f.REMOVE && (z.t === 'DOOR' || z.t === 'GET') && !coperto(z)) {
@@ -337,7 +380,8 @@
     }
     plastico(H, t); if (onAir) spiaRadio();
     const L = m.animazioni().filter(a => m.visibile(a) && a.chiave && !sostituita(a) && !(H && H.nascondi && H.nascondi[a.n] && m.animazioni().some(b => b.n === H.nascondi[a.n] && m.visibile(b)))); if (m.visibile(m.pg)) L.push(m.pg);
-    for (const a of L.sort((p, q) => p.z - q.z)) figura(a, a.yourself ? a.chiave || 'disk0/' + a.img : a.chiave, a.img, t, H);
+    const prof = S.bg !== 'metro' ? a => a.z : a => a.n === 'barra' ? 159 : a.yourself && a.z > 100 ? a.y + a.h : a.z;      // tornello: chi e' sulla banchina sta dietro la sbarra, chi e' uscito le passa davanti
+    for (const a of apertura(L, H).sort((p, q) => prof(p) - prof(q))) figura(a, a.yourself ? a.chiave || 'disk0/' + a.img : a.chiave, a.img, t, H);
     grandi(L); effetti(W, A);
   }
   /* la luce calda della scala parlante, che batte appena a tempo */
@@ -493,20 +537,27 @@
   /* passi: il suono parte quando il tallone tocca terra (fase intera o mezza della camminata), con un anticipo pari al tempo che il computer impiega a farlo sentire */
   let passoFatto = null, camminava = false; const SUOLO = { interno: 'legno', museo: 'tappeto', candele: 'legno', parco: 'ghiaia', fontana: 'ghiaia', montagna: 'pietra' };
   function suolo() { const S = m.stanza, k = S.disk + '/' + S.bg; return N.suolo && N.suolo[k] || SUOLO[sonoro()] || 'pietra'; }
-  function unPasso(p, forza) {
-    let g = suolo(); const chi = (CORPO[p.img] || [''])[0], donna = /donna/.test(chi); if (donna) g = g === 'pietra' ? 'tacchi' : g === 'legno' ? 'tacchilegno' : g; const f = variante('passo_' + g), L = luogoSonoro && luogoSonoro.L; if (!f) return;
-    const x = ((vita.chi === p.img ? vita.x : p.x) + p.w / 2 - 160) / 160, lontano = CORPO[p.img] ? CORPO[p.img][1] : 1, v = (g === 'ghiaia' ? .5 : g === 'tappeto' ? .75 : .62) * forza * (.55 + .45 * lontano) * (chi === 'dino' ? 1.15 : 1) * tra(.82, 1.05);
+  function unPasso(chi, X, lontano, forza) {
+    let g = suolo(); const donna = /donna/.test(chi); if (donna) g = g === 'pietra' ? 'tacchi' : g === 'legno' ? 'tacchilegno' : g; const f = variante('passo_' + g), L = luogoSonoro && luogoSonoro.L; if (!f) return;
+    const x = (X - 160) / 160, v = (g === 'ghiaia' ? .5 : g === 'tappeto' ? .75 : .62) * forza * (.55 + .45 * lontano) * (chi === 'dino' ? 1.15 : 1) * tra(.82, 1.05);
     colpo(f, v, { ritmo: (chi === 'dino' ? .87 : chi === 'drki' ? .95 : 1) * tra(.95, 1.05), lato: Math.max(-.7, Math.min(.7, x * .7)), eco: L && L.eco ? L.eco[1] : .04 });
+  }
+  /* i passi di chi passa: piu' piano dei tuoi, secondo quanto e' vicino; mai due nello stesso istante, e chi corre in gruppo non diventa un crepitio */
+  let ultimoAltri = 0;
+  function passoDiAltri(n, X, Y, z) {
+    if (!gioca || document.hidden || !N.colpi || orologio - ultimoAltri < (/^pazza/.test(n) ? 260 : 130) || X < -14 || X > 334) return; const f = variante('passo_' + suolo()), L = luogoSonoro && luogoSonoro.L; if (!f) return; ultimoAltri = orologio;
+    const leggero = /^(passa2|pazza|monaco)/.test(n); colpo(f, .32 * daQui([X, Y, 230]) * (.5 + .5 * Math.min(1, z)) * (leggero ? .7 : 1) * tra(.8, 1.1), { ritmo: (leggero ? 1.14 : 1) * tra(.92, 1.08), lato: Math.max(-.8, Math.min(.8, (X - 160) / 180)), eco: L && L.eco ? L.eco[1] * 1.2 : .06 });
   }
   function preparaVari() { for (const n in N.vari || {}) if (m.stanza.z.some(z => z.so && z.so[0] === n)) for (let i = 0; i < (N.colpi && N.colpi[N.vari[n][0]] || 0); i++) prepara(N.vari[n][0] + '_' + i + '.ogg'); }
   function preparaPassi() { const g = suolo(); for (const q of [g, 'tacchi', 'tacchilegno']) if (q === g || /^(pietra|legno)$/.test(g) && /donna/.test(m.pg.img || '')) for (let i = 0; i < (N.colpi && N.colpi['passo_' + q] || 0); i++) prepara('passo_' + q + '_' + i + '.ogg'); }
   function passi() {
-    const p = m.pg; if (!p || !N.colpi) return; const anda = !!m.cammino; let ritmo, fase;
-    if (vita.chi === p.img && vita.a) { fase = vita.a.fase * 2; ritmo = 2 * vita.a.v / vita.a.lungo; if (!vita.a.w) { passoFatto = null; camminava = false; return; } }
-    else { if (!anda || !p._mov) { passoFatto = null; return; } const C = imp.hd && HD.cammina && HD.cammina[p.img], q = (C ? C.lungo : 52.8) / 2; fase = p._d / q + .5; ritmo = 0; }
+    const p = m.pg; if (!p || !N.colpi) return; const via = rientro && orologio - rientro.t < 60 ? rientro : null, A = via ? via.a : vita.chi === p.img ? vita.a : null; let anda, ritmo, fase;
+    const chi = via ? via.a.n : (CORPO[p.img] || [''])[0], X = via ? via.X : (vita.chi === p.img ? vita.x : p.x) + p.w / 2, z = via ? via.z : (CORPO[p.img] || [0, 1])[1];
+    if (A) { fase = A.fase * 2; ritmo = 2 * A.v / A.lungo; anda = A.v > 7; if (!A.w) { passoFatto = null; camminava = false; return; } if (passi.di !== A) { passi.di = A; passoFatto = null; } }
+    else { if (!m.cammino || !p._mov) { passoFatto = null; return; } const C = imp.hd && HD.cammina && HD.cammina[p.img], q = (C ? C.lungo : 52.8) / 2; fase = p._d / q + .5; ritmo = 0; anda = true; }
     const anticipo = cx && cx.state === 'running' ? Math.min(.09, (cx.outputLatency || 0) + (cx.baseLatency || .01)) : .045, n = Math.floor(fase + ritmo * anticipo + .02);
-    if (passoFatto === null) passoFatto = n; else if (n > passoFatto) { passoFatto = n; if (anda) unPasso(p, svelto ? 1.05 : 1); } else if (n < passoFatto) passoFatto = n;
-    if (camminava && !anda && vita.chi === p.img) { const v = m.nome; setTimeout(() => { if (m && m.nome === v && !m.cammino && m.visibile(p)) unPasso(p, .55); }, 110); } camminava = anda;      // chi si ferma accosta l'altro piede
+    if (passoFatto === null) passoFatto = n; else if (n > passoFatto) { passoFatto = n; if (anda) unPasso(chi, X, z, svelto ? 1.05 : 1); } else if (n < passoFatto) passoFatto = n;
+    if (camminava && !anda && A && !via) { const v = m.nome; setTimeout(() => { if (m && m.nome === v && !m.cammino && m.visibile(p)) unPasso(chi, X, z, .55); }, 110); } camminava = anda;      // chi si ferma accosta l'altro piede
   }
 
   // ---------- collegamento con la logica
@@ -518,7 +569,9 @@
         const io = m.animazioni().filter(z => /^auto|^taxi|^furg/.test(z.n || '') && m.visibile(z)).sort((p, q) => Math.abs(q.x + q.w / 2 - 160) - Math.abs(p.x + p.w / 2 - 160))[0], d = q[3] && io ? io.x + io.w / 2 > 160 ? .85 : -.85 : undefined, o = { ritmo: tra(1 - q[2], 1 + q[2]), lato: d, verso: d === undefined ? undefined : -d, centro: .95, eco: luogoSonoro && luogoSonoro.L.eco ? luogoSonoro.L.eco[1] : 0 }, qui = m.nome, da = performance.now();
         if (f && !colpo(f, q[1], o) && cx) { const t = setInterval(() => { if (!m || m.nome !== qui || performance.now() - da > 500) clearInterval(t); else if (pronto(f)) { clearInterval(t); colpo(f, q[1], o); } }, 40); } return; }
       const q = imp.hd && n in N.effetti; zitto(canali[c], 60); canali[c] = audio(q ? 'fx_' + n + '.ogg' : s[0], q ? .7 : .55, { loop, giro: loop && q ? N.effetti[n] : 0, ritmo: freq && Math.abs(freq / s[1] - 1) > .01 ? freq / s[1] : 0 }); },
-    fermaSuoni, radio, ambiente(n) { const s = D.suoni[n.replace('.snd', '')]; if (s && !sonoro()) ambientazione(s[0], .35, { loop: true }); },
+    fermaSuoni, radio, chiuso() { breve('niente'); avviso(tr('Il ristorante è ancora chiuso.')); }, muto(z) { const g = VIE.gesto(z, z.t, LINGUA.italiano(m.nome, z) || '', false), chiuso = z.t === 'DOOR' || andare({ z, t: z.t }); breve('niente'); avviso(tr(chiuso ? 'Qui è chiuso.' : z.t === 'GET' && g === 'Prendi' ? 'Non si riesce a prendere.' : 'Non succede niente.')); },
+    tornello() { breve('niente'); avviso(tr('Il tornello è chiuso: ci vuole il biglietto.')); },
+    ambiente(n) { const s = D.suoni[n.replace('.snd', '')]; if (s && !sonoro()) ambientazione(s[0], .35, { loop: true }); },
     musica(n) { zitto(musica, 700); const q = imp.hd && N.musiche[n]; musica = D.musiche[n] && !(imp.hd && (N.taciute || []).includes(n)) ? audio(q ? q[0] : D.musiche[n], q ? .62 : .5, q ? { giro: q[1] } : { loop: true }) : null; anima(); }, fermaMusica() { zitto(musica, 700); musica = null; anima(); },
     cambioStanza() { const n = sonoro(); if (n) ambientazione(n); else chiudiAmbiente(); preparaPassi(); preparaVari(); chiudiScelte(); lascia(); svelto = false; salvaDopo = 3; },
     oggetto(o, preso) { if (preso) { nuovo = o; breve(/\dY$/.test(o) ? 'moneta' : /SPORT|DIVA|KINZA|SUBU|TOZAIKU|AUTOGRAFO|PRISON|TIOKO/.test(o) ? 'carta' : 'preso'); } else if (/\dY$/.test(o)) breve('moneta', .4); if (mano === o && m && !m.ha(o)) lascia(); borsaDaRifare = true; },
@@ -553,7 +606,7 @@
   function nonVa(o) { breve('niente'); aVuoto++; const b = document.querySelector('.ogg[data-o="' + CSS.escape(o) + '"]'); if (b) { b.classList.remove('no'); void b.offsetWidth; b.classList.add('no'); } avviso(tr('Non succede niente.')); }
   function unisci(a, b) { if (!m.pronto()) return; if (!m.unisci(a, b)) nonVa(a); lascia(); }
   function usaQui(o, x, y) { if (!m.pronto()) return; if (!m.usa(o, x, y)) nonVa(o); lascia(); }
-  let tAvviso; function avviso(t) { const e = $('avviso'); e.textContent = t; e.classList.add('si'); clearTimeout(tAvviso); tAvviso = setTimeout(() => e.classList.remove('si'), 1500); }
+  let tAvviso; function avviso(t) { const e = $('avviso'); e.textContent = t; e.classList.add('si'); clearTimeout(tAvviso); tAvviso = setTimeout(() => e.classList.remove('si'), Math.max(1700, t.length * 75)); }
 
   // ---------- clic sulla scena
   const andare = a => a && a.z ? VIE.uscita(m.nome, a.z, LINGUA.italiano(m.nome, a.z), n => m.cerca(n), LINGUA.cod) : null;
@@ -587,7 +640,7 @@
     const e = $('usacon'); if (!mano || !punta || !gioca || !m || m.modale || aiutoAperto()) { e.style.display = 'none'; return; }
     const s = document.elementFromPoint(punta.cx, punta.cy), b = s && s.closest && s.closest('.ogg'); let t = null;
     if (b) { if (b.dataset.o !== mano) t = nomeOgg(b.dataset.o); } else if (s === tela && dentro(punta.x, punta.y) && !m.bloccato) t = AIUTI.bersaglio(m, mano, punta.x, punta.y);
-    const testo = mano + '|' + t; if (e._t !== testo) { e._t = testo; e.textContent = ''; e.append(tr('Usa ')); el('b', '', e).textContent = minimo(nomeOgg(mano)); e.append(tr(' con ')); if (t) el('b', '', e).textContent = minimo(bello(t)); else e.append('…'); e.classList.toggle('pronto', !!t); }
+    const dai = !!t && !b && AIUTI.persona(m, mano, punta.x, punta.y), testo = mano + '|' + t + dai; if (e._t !== testo) { e._t = testo; e.textContent = ''; e.append(tr(dai ? 'Dai ' : 'Usa ')); el('b', '', e).textContent = minimo(nomeOgg(mano)); e.append(tr(dai ? ' a ' : ' con ')); if (t) el('b', '', e).textContent = minimo(bello(t)); else e.append('…'); e.classList.toggle('pronto', !!t); }
     e.style.display = 'block'; const w = e.offsetWidth / 2 + 6; e.style.left = Math.max(w, Math.min(innerWidth - w, punta.cx)) + 'px'; e.style.top = Math.max(e.offsetHeight + 4, punta.cy - 36) + 'px';
   }
   // ---------- aiuti graduali (i testi e i passi sono in aiuti.js)
@@ -610,9 +663,9 @@
   }, 1000);
   /* la freccia che indica da che parte si va: sta sul bordo dell'uscita e spinge in quella direzione */
   function puntaFreccia(F, u, z) {
-    const r = u && z && z.r; if (!r) { if (F._v) { F._v = ''; F.className = ''; } return; } const [x1, y1, x2, y2] = r, d = u.verso, h = Math.min(y2, 200) - Math.max(0, y1);
+    const r = u && z && z.r; if (!r) { if (F._v) { F._v = ''; F.className = F._d || ''; } return; } const [x1, y1, x2, y2] = r, d = u.verso, h = Math.min(y2, 200) - Math.max(0, y1);
     const x = d === 'sx' ? Math.max(12, x1 + 2) : d === 'dx' ? Math.min(308, x2 - 2) : Math.max(14, Math.min(306, (x1 + x2) / 2)), y = d === 'giu' ? Math.min(184, y2 - 12) : d === 'su' ? Math.max(24, Math.min(170, y1 + h * .5)) : Math.max(24, Math.min(176, (y1 + y2) / 2)), v = d + x + y;
-    if (F._v !== v) { F._v = v; F.style.left = x / 3.2 + '%'; F.style.top = y / 2 + '%'; F.className = 'si ' + d; }
+    if (F._v !== v) { F._v = v; F.style.left = x / 3.2 + '%'; F.style.top = y / 2 + '%'; F._d = d; F.className = 'si ' + d; }
   }
   function aggiornaEtichetta() {
     aggiornaUsa();

@@ -28,6 +28,6 @@
 </div>
 <div id="menu" class="aperto"></div>
 <div id="mano"></div><div id="usacon"></div>
-<script>['dati','nomi'].concat(LINGUA_SCELTA==='it'?[]:['lingue/'+LINGUA_SCELTA],['lingua','audio/nuovi','audio/colpi','audio/luoghi','hd/hd','hd/hd_1','hd/hd_2','hd/hd_3','hd/hd_4','hd/hd_5','hd/hd_6','hd/hd_7','hd/dialogo','hd/ossa','hd/luci','hd/vivo','scheletro','vie','motore',LINGUA_SCELTA==='it'?'aiuti':'lingue/aiuti_'+LINGUA_SCELTA,'vivo','schermo']).forEach(function(n){document.write('<script src="'+n+'.js'+FRESCO+'" onerror="MANCA=1"><\/script>')})</script>
+<script>['dati','nomi'].concat(LINGUA_SCELTA==='it'?[]:['lingue/'+LINGUA_SCELTA],['lingua','audio/nuovi','audio/colpi','audio/luoghi','hd/hd','hd/hd_1','hd/hd_2','hd/hd_3','hd/hd_4','hd/hd_5','hd/hd_6','hd/hd_7','hd/dialogo','hd/ossa','hd/luci','hd/vivo','hd/nubi','scheletro','vie','motore',LINGUA_SCELTA==='it'?'aiuti':'lingue/aiuti_'+LINGUA_SCELTA,'vivo','schermo']).forEach(function(n){document.write('<script src="'+n+'.js'+FRESCO+'" onerror="MANCA=1"><\/script>')})</script>
 <script>/* un file non e' arrivato (rete lenta o server occupato): si riprova da soli, tre volte al massimo */(function(){var n=0;try{n=+sessionStorage.getItem('ns_riprova')||0;if(!window.MANCA)sessionStorage.removeItem('ns_riprova');else if(n<3){sessionStorage.setItem('ns_riprova',n+1);setTimeout(function(){location.reload()},400+n*900)}}catch(e){}})()</script>
 </body></html>

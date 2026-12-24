@@ -45,7 +45,7 @@
   /* stanza = "doughit/plaza1"; z = zona; it = etichetta italiana; cerca(nome) = animazione della stanza. Dice se da li' si va altrove */
   function uscita(stanza, z, it, cerca, lingua) {
     const fisso = POSTI[(it || '').trim().toLowerCase()]; if (z.t !== 'DOOR' && z.t !== 'COMMAND' && !(fisso && z.t === 'GET') || z.o) return null; const s = stanza.split('/')[1], porta = !!z.loc || haLuogo(z.c) || (z.c || []).some(q => { const a = q.c === 'START' && cerca(q.a[0]); return !!a && haLuogo(a.c); }); if (!porta && (!fisso || z.t === 'COMMAND')) return null;
-    const k = GIRA.test(s + '.' + z.n) ? '>gira' : !porta ? fisso : it && !z.f.NONAME ? it.trim().toLowerCase() : /^tgz\d/.test(s) && z.r ? '>avanti' : null, t = k && (T[s + '.' + k] || T[k]); if (!t) return null;
+    const k = GIRA.test(s + '.' + z.n) ? '>gira' : !porta ? fisso : it && !z.f.NONAME ? it.trim().toLowerCase() : /^tgz\d/.test(s) && z.r ? '>avanti' : s === 'punks' && z.n === 'parco' ? 'parco' : null, t = k && (T[s + '.' + k] || T[k]); if (!t) return null;
     const [v, d] = t[Math.max(0, LINGUE.indexOf(lingua))].split('|'); const g = verso(s, z); return { v, d, verso: g === 'giu' && /^(entra|bagni|hotel|lucky|arena)/.test(k) ? 'su' : g };
   }
   function verso(s, z) {

@@ -202,5 +202,12 @@
     const p = m.pg, su = m.visibile(p) && x > p.x && x < p.x + p.w && y > p.y && y < p.y + p.h; if (z || su) return { dino: "Dino", donna: "Donna", dough: "Doug", drki: 'Dr. Ki' }[m.car];
     const i = m.indica(x, y); return i ? nudo(i.l) : null;
   }
-  return { passo, bersaglio, STORIE };
+  /* vero se sotto il puntatore c'e' una persona: a lei le cose si danno, non si usano */
+  const GENTE = /^(accendino|cuoco|passa4|buykinza2?|buysubu|buytozaiku|falsa|baratta|panini(senza)?|info(sigari|birra)|show|buybirra|cassiera|cambia|senzamost|corso2|biglietto|chiaveing|vasobara[23]?|mostra[12456]?|degusta|scambiatopo|chiavecrava|topocrava)$/, COSE = /^(citofono|karaoke|chiama|telefona|canta|gracula)/i;
+  function persona(m, o, x, y) {
+    const z = m.colpisci({ o }, x, y); if (z && !(z.r && z.r[0] === -1)) { if (/^usa(disk|cpl|max|nippon)/.test(z.n)) return false; if (CON[z.n]) return GENTE.test(z.n) && !DOVE[m.stanza.bg + '/' + z.n]; }
+    const p = m.pg; if (z || m.visibile(p) && x > p.x && x < p.x + p.w && y > p.y && y < p.y + p.h) return false;
+    const i = m.indica(x, y), q = i && i.a && i.a.z; if (!q || q.t !== 'SPEAK') return false; const it = typeof LINGUA !== 'undefined' ? LINGUA.italiano(m.nome, q) || '' : q.l || ''; return !COSE.test(it);
+  }
+  return { passo, bersaglio, persona, STORIE };
 });

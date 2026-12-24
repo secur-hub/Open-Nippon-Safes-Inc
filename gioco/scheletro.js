@@ -48,15 +48,15 @@
 
   /* il passo: posizione della caviglia e inclinazione del piede a ogni fase del ciclo (0 = tallone a terra davanti).
      In appoggio il piede resta fermo sul terreno: si sposta all'indietro esattamente quanto avanza il corpo. */
-  const APP = .59;
+  const APPOGGIO = .59;
   function piede(f, lungo, M, S) {
-    f -= Math.floor(f); const tr = lungo * APP, av = tr * (S.avanti || .52), punta = M.punta, tacco = M.tacco, hc = M.caviglia; let x, y, a;
+    f -= Math.floor(f); const APP = S.app || APPOGGIO, tr = lungo * APP, av = tr * (S.avanti || .52), punta = M.punta, tacco = M.tacco, hc = M.caviglia; let x, y, a;
     if (f < APP) {
       const g = f / APP; a = g < .14 ? misto(S.tallone || 17, 0, liscio(g / .14)) : g > .62 ? -misto(0, S.spinta || 30, Math.pow((g - .62) / .38, 1.6)) : 0; a *= G; const suolo = av - tr * g;
       if (a > 0) { x = suolo - tacco + Math.cos(a) * tacco - Math.sin(a) * hc; y = Math.cos(a) * hc + Math.sin(a) * tacco; } else if (a < 0) { const b = -a; x = suolo + punta - Math.cos(b) * punta + Math.sin(b) * hc; y = Math.cos(b) * hc + Math.sin(b) * punta; } else { x = suolo; y = hc; }
     } else {
       const g = (f - APP) / (1 - APP), A = piede(APP - .0001, lungo, M, S), B = piede(0, lungo, M, S), e = g * g * (3 - 2 * g) * .72 + g * .28; x = misto(A.x, B.x, e); y = misto(A.y, B.y, liscio(g)) + Math.sin(PI * Math.pow(g, .8)) * M.anca * (S.alza || .055);
-      a = g < .7 ? misto(A.a, 6 * G, liscio(g / .7)) : misto(6 * G, B.a, liscio((g - .7) / .3));
+      a = g < .7 ? misto(A.a, 6 * G, liscio(g / .7)) : misto(6 * G, B.a, liscio((g - .7) / .3)); if (S.corsa) { a -= Math.sin(PI * g) * (1 - g) * 62 * G; x -= Math.sin(PI * g) * (1 - g) * 4; }
     }
     return { x, y, a };
   }
@@ -91,8 +91,8 @@
       if (q && q.punto) { const [px, py] = q.punto, sp = M.anca + M.spalla; giu = clamp((sp - (M.omero + M.avambraccio) * .95 - py) / L, 0, M.gonna ? .3 : .42) * forza; pende = clamp((px - (M.omero + M.avambraccio) * .9) / 34 + giu * 1.25, -.05, .75) * forza; mira = q.punto; }
       const orme = [0, .5].map(o => piede(f + o, this.lungo, M, S)), LL = (M.coscia + M.stinco) * .998, ax = this.peso * .35 * fermo;
       // l'anca sta dove le gambe la portano: alta quando il corpo passa sopra il piede, bassa a gambe aperte
-      const alto = (o, x) => { const q = o - Math.floor(o); return q < APP ? x.y + Math.sqrt(Math.max(1, LL * LL - x.x * x.x)) : 1e3; }, bassa = M.caviglia + Math.sqrt(Math.max(1, LL * LL - Math.pow(this.lungo * APP * .5, 2))), su = Math.min(alto(f, orme[0]), alto(f + .5, orme[1]));
-      const anca = misto(M.anca - .12 + resp * .05, bassa + (su - bassa) * S.molla - .1, w) - giu * L * .9;
+      const APP = S.app || APPOGGIO, alto = (o, x) => { const q = o - Math.floor(o); return q < APP ? x.y + Math.sqrt(Math.max(1, LL * LL - x.x * x.x)) : 1e3; }, bassa = M.caviglia + Math.sqrt(Math.max(1, LL * LL - Math.pow(this.lungo * APP * .5, 2))), su = Math.min(alto(f, orme[0]), alto(f + .5, orme[1]));
+      const inCorsa = M.anca * .955 - Math.cos((f - APP / 2) * 4 * PI) * 1.05, anca = misto(M.anca - .12 + resp * .05, S.corsa ? inCorsa : bassa + (su - bassa) * S.molla - .1, w) - giu * L * .9;
       const piedi = orme.map((a, i) => { const b = { x: (i ? 1 : -1) * S.largo * .5 + (i ? -.5 : .3), y: M.caviglia, a: 0 }; return { x: misto(b.x, a.x, w), y: misto(b.y, a.y, w), a: misto(b.a, a.a, w) }; });     // 0 vicino, 1 lontano
       const gambe = piedi.map((p, i) => { const x = ax + (i ? .5 : -.5) * S.fianchi + Math.sin(f * 2 * PI + (i ? PI : 0)) * .25 * w, [a, b] = raggiungi(x, anca, p.x, p.y, M.coscia, M.stinco, -1); return { x, a, b, c: p.a, px: p.x, py: p.y }; });
       const rolla = Math.sin(f * 4 * PI + .6) * S.rolla * .35 * G * w, busto = (S.busto * w + S.busto * .15 * fermo) * G * (.6 + .4 * clamp(this.v / 60, 0, 1.4)) + (S.curvo || 0) * G + rolla + pende + (this.peso * .55 * G - resp * .35 * G) * fermo + Math.sin(t * 2.3) * .6 * G * this.parla, sp = M.busto;
@@ -134,8 +134,8 @@
       const C = corpo(this.n); if (!C) return null; const M = C.misure, z = scala || 1, W = Math.ceil(M.ingombro[0] * 2 * s * z), H = Math.ceil((M.ingombro[1] + 4) * s * z); if (tela.width < W || tela.height < H) { tela.width = Math.max(W, tela.width); tela.height = Math.max(H, tela.height); }
       const O = this.ossa(), S = stile(this.n); vertici.length = 0; const pezzi = [], fine = () => pezzi.push(vertici.length / 4);
       const gamba = i => { const g = O.gambe[i], q = arto(g.x, O.anca, [g.a, g.b, g.c], [M.coscia, M.stinco], [M.coscia * .2, M.stinco * .1]), N = M.coscia + M.stinco, e = q(N), dx = g.px - e[0], dy = g.py - e[1]; pelle(C, i ? 'gamba2' : 'gamba', t => { const v = q(t), z = clamp(t / N, 0, 1); return [v[0] + dx * z, v[1] + dy * z, v[2]]; }, null, 34, 6); }, braccio = i => { const b = O.braccia[i]; pelle(C, i ? 'braccio2' : 'braccio', arto(b.x, b.y, [b.a, b.g, b.m], [M.omero, M.avambraccio], [M.omero * .26, M.avambraccio * .16]), null, 30, 4); };
-      if (vista !== 'fronte' && vista !== 'spalle') vista = 'lato'; if (!C.parti.gamba && !C.parti[vista]) vista = Object.keys(C.parti)[0]; if (C.parti[vista]) { this.intera(C, vista); this.pm = [this.pm ? this.pm[0] : 0, M.anca]; } else {
-        braccio(1); gamba(1); gamba(0);
+      if (vista !== 'fronte' && vista !== 'spalle' || C.parti.gamba && !C.parti[vista]) vista = 'lato'; if (!C.parti.gamba && !C.parti[vista]) vista = Object.keys(C.parti)[0]; if (C.parti[vista]) { this.intera(C, vista); this.pm = [this.pm ? this.pm[0] : 0, M.anca]; } else {
+        if (C.parti.braccio2) braccio(1); gamba(1); gamba(0);
         const gonna = M.gonna || 0, ginocchia = O.gambe.map(g => [Math.sin(g.a), g.x]);
         const busto = () => {
         pelle(C, 'busto', t => { if (t <= 0) { const c = O.col(-t); return [c[0], c[1] + O.alzata * liscio(-t / M.busto), -c[2]]; } return [O.ax, O.anca - t, 0]; }, (o, t) => {
@@ -146,7 +146,7 @@
         const te = O.testa, cx = O.collo[0], cy = O.collo[1] + O.alzata, cap = this.capelli; pelle(C, 'testa', t => [cx - Math.sin(te) * t, cy - Math.cos(te) * t, -te], M.chioma ? (o, t) => o + (o < 1 ? cap * clamp((t + M.testa * .5) / M.testa, 0, 1.6) * 9 : 0) : null, 18, 8);
         }; if (S.capodietro) { capo(); busto(); } else { busto(); capo(); } fine();
         if (C.parti.bastone && this.appoggio) { const [X, Y, u, v] = this.appoggio, a = Math.atan2(u - X, Y - v), q = Math.hypot(u - X, Y - v) / (C.parti.bastone[3] / C.u); pelle(C, 'bastone', t => [X + Math.sin(a) * t * q, Y - Math.cos(a) * t * q, a], null, 4, 1); }
-        braccio(0); const b = O.braccia[0], l = M.omero, l2 = M.avambraccio * 1.12; this.pm = [b.x + Math.sin(b.a) * l + Math.sin(b.g) * l2, b.y - Math.cos(b.a) * l - Math.cos(b.g) * l2];
+        if (C.parti.braccio) braccio(0); const b = O.braccia[0], l = M.omero, l2 = M.avambraccio * 1.12; this.pm = [b.x + Math.sin(b.a) * l + Math.sin(b.g) * l2, b.y - Math.cos(b.a) * l - Math.cos(b.g) * l2];
       }
       const l0 = luce || { a: [1, 1, 1], b: [1, 1, 1], piedi: 1, forza: 1 }; gl.viewport(0, 0, W, H); gl.disable(gl.SCISSOR_TEST); gl.clearColor(0, 0, 0, 0); gl.clear(gl.COLOR_BUFFER_BIT); gl.useProgram(prog); gl.bindTexture(gl.TEXTURE_2D, C.tex); gl.bindBuffer(gl.ARRAY_BUFFER, buf); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array(vertici), gl.DYNAMIC_DRAW);
       const e = s * z; gl.uniform4f(dove.v, 2 * e / W, 2 * e / H, 0, -1 + 2 * 3 * e / H); gl.uniform3fv(dove.a, l0.a); gl.uniform3fv(dove.b, l0.b); gl.uniform4f(dove.l, M.tot || M.anca + M.busto + M.testa, l0.piedi, l0.forza, 0); gl.drawArrays(gl.TRIANGLES, 0, vertici.length / 4);
