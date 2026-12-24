@@ -25,7 +25,7 @@ Per giocare basta il [README](README.md). **Attenzione: qui e nelle prove ci son
 4. **Personaggi inventati:** nessuna somiglianza con persone reali. Un busto che somigliava a qualcuno è stato rifatto.
 5. **Voci recitate, non lette**, con molto carattere: Donna sensuale, Doug preciso e professionale, Dino lento e tonto.
 6. **Il gioco deve funzionare anche aprendo il file dal disco** (`file://`), senza server: per questo dati e indici sono file `.js` e non `.json`.
-7. **Prima di pubblicare:** cercare nei file nomi privati, indirizzi email, percorsi del computer e chiavi; far passare tutte le prove. Unica eccezione voluta dal proprietario: l'indirizzo PayPal delle donazioni in `schermo.js`. `.gitignore` è un elenco di ciò che *si* pubblica: una cartella nuova va aggiunta lì.
+7. **Prima di pubblicare:** cercare nei file nomi privati, indirizzi email, percorsi del computer e chiavi; far passare tutte le prove. Unica eccezione voluta dal proprietario: il collegamento PayPal.Me delle donazioni in `schermo.js` (senza email). `.gitignore` è un elenco di ciò che *si* pubblica: una cartella nuova va aggiunta lì.
 8. Il gioco si distribuisce **gratis**, secondo [LICENZA-ORIGINALE.txt](LICENZA-ORIGINALE.txt).
 9. **Questo quaderno va sempre tenuto sincronizzato**, perché al progetto si lavora da più account: prima di cominciare scaricare `main` e rileggere questo file; a ogni modifica aggiornarlo e inviarlo insieme al codice.
 
@@ -109,7 +109,7 @@ Sul telefono si finiva per aprirla e chiuderla senza riuscire a prendere niente.
 
 ## Donazioni
 
-- Pulsante "Sostieni il progetto" nei due menu (`sostieni` e `DONA` in `schermo.js`), in quattro lingue: spiega a che cosa serve e apre PayPal in euro, nella lingua del gioco, oppure la pagina GitHub.
+- Pulsante "Sostieni il progetto" nei due menu (`sostieni` e `DONA` in `schermo.js`), in quattro lingue: spiega a che cosa serve e apre la pagina PayPal.Me del proprietario, nella lingua del gioco, oppure la pagina GitHub. La pagina PayPal "donate" non va usata: il conto non la accetta.
 - La licenza vieta di far pagare il gioco: la donazione deve restare libera, senza niente in cambio, con i diritti di Dynabyte scritti in chiaro.
 
 ## Salvataggio del prologo
