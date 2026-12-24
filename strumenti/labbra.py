@@ -28,9 +28,9 @@ def macchia(d, dove, soglia, cresci, sfuma):
     c, _ = cv2.findContours(k, cv2.RETR_EXTERNAL, cv2.CHAIN_APPROX_NONE); k[:] = 0; cv2.drawContours(k, c, -1, 1, -1); k &= dove.astype(np.uint8)
     return cv2.GaussianBlur(cv2.erode(k, np.ones((3, 3), np.uint8)).astype(np.float32), (0, 0), sfuma)
 GRIGIO = np.array([92, 96, 108], dtype=np.float32); CORNICE = np.array([226, 190, 128])
-def scontorna(t, al):
+def scontorna(t, al, grezzo):
     """toglie lo sfondo grigio del foglio: parte da dove il ritratto e' trasparente e si ferma alla linea d'inchiostro del viso. Sul bordo l'opacita' si ricava da quanto l'inchiostro copre il grigio"""
-    l = t.shape[0]; vicino = (np.abs(t-GRIGIO).max(2) < 17).astype(np.uint8); n, z = cv2.connectedComponents(vicino, connectivity=4); semi = np.unique(z[(al < .02) & (vicino > 0)]); fuori = np.isin(z, semi[semi > 0])
+    l = t.shape[0]; vicino = (np.minimum(np.abs(t-GRIGIO).max(2), np.abs(grezzo-GRIGIO).max(2)) < 17).astype(np.uint8); n, z = cv2.connectedComponents(vicino, connectivity=4); semi = np.unique(z[(al < .02) & (vicino > 0)]); fuori = np.isin(z, semi[semi > 0])
     fuori = cv2.morphologyEx(fuori.astype(np.uint8), cv2.MORPH_CLOSE, np.ones((3, 3), np.uint8)); orlo = (cv2.dilate(fuori, np.ones((7, 7), np.uint8)) > 0) & (fuori == 0)
     lum = t.mean(2); inchiostro = cv2.erode(lum, np.ones((9, 9), np.uint8)); k = np.clip((GRIGIO.mean()-lum)/np.maximum(GRIGIO.mean()-inchiostro, 12), 0, 1); a = np.where(fuori > 0, 0, 1.0)
     bordo = orlo & (lum < GRIGIO.mean()+4) ; a[bordo] = k[bordo]; c = t.copy(); m = bordo & (a > .05); c[m] = np.clip((t[m]-(1-a[m][:, None])*GRIGIO)/a[m][:, None], 0, 255); return c, a.astype(np.float32)
@@ -48,8 +48,8 @@ def fai(nome):
         for j, t in enumerate(T):
             occhi = j == 8
             if occhi and zo is False: continue
-            fermo = (fermi if not occhi else fermo8) & (A2 > .5); t, M = allinea(t, R2, fermo.astype(np.uint8)*255); t = tinta(t, R2, fermo & (np.abs(t-R2).mean(2) < 26))
-            d = cv2.GaussianBlur(np.abs(t-R2).mean(2), (0, 0), 2.2); a = macchia(d, (palp if occhi else posa) & orlo, 15 if not occhi else 17, 12 if not occhi else 6, 4 if not occhi else 3); t, ta = scontorna(t, A2)
+            fermo = (fermi if not occhi else fermo8) & (A2 > .5); t, M = allinea(t, R2, fermo.astype(np.uint8)*255); grezzo = t; t = tinta(t, R2, fermo & (np.abs(t-R2).mean(2) < 26))
+            d = cv2.GaussianBlur(np.abs(t-R2).mean(2), (0, 0), 2.2); a = macchia(d, (palp if occhi else posa) & orlo, 15 if not occhi else 17, 12 if not occhi else 6, 4 if not occhi else 3); t, ta = scontorna(t, A2, grezzo)
             t, ta, a = [cv2.resize(q.astype(np.float32), (l, l), interpolation=cv2.INTER_AREA) for q in (t*(ta*a)[..., None], ta*a, a)]
             fatti['c' if occhi else POSE[j]] = (a, pm*(1-a[..., None])+t, al*(1-a)+ta)
             if abs(M-np.eye(2, 3)).max() > 6: print('  ', nome, i, j, 'spostato', M.round(3).tolist())

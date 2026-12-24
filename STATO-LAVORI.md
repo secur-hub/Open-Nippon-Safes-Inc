@@ -13,7 +13,7 @@ Per giocare basta il [README](README.md). **Attenzione: qui e nelle prove ci son
 | Musiche ed effetti | rifatti |
 | Lingue | italiano, inglese, francese, tedesco |
 | Voci | italiano completo (1.149 file, circa 92 minuti, 30 MB); nelle altre lingue c'è il testo |
-| Labbra che seguono la voce | motore finito; **mancano i disegni di alcuni personaggi secondari** (elenco sotto) |
+| Labbra che seguono la voce | finite per tutti i personaggi che parlano |
 | Telefono | scena a tutto schermo in verticale, borsa a scomparsa in orizzontale |
 | Pubblicazione | questo deposito (ramo `main`) e un sito di prova che si aggiorna a ogni invio |
 
@@ -120,11 +120,12 @@ JavaScript senza dipendenze e senza passaggi di costruzione: si apre `gioco/inde
 5. `python strumenti/labiale/tabella.py tavola.png 160 <nome> …` monta una tavola da guardare in `prova-hd/labiale/fogli/`. Controllare mento, baffi e bordi.
 6. Se un taglio è brutto: zone precise con `bocca=` e `occhi=` in `altri.py`; se il disegno è sbagliato, rifare il foglio.
 
-### Bocche che mancano o vanno rifatte
-La sigla è `ritratto` + numero dell'espressione.
-
-- **Da rifare:** `disk2_karaoke1` e `2` (resti del sorriso, lingua staccata), `disk2_segretario0` (mento tagliato), `disk3_passa10`, `disk3_pazza20`, `disk3_pazza30` (mento fuori dal riquadro a bocca spalancata). Intanto nel gioco il karaoke parla senza muovere la bocca, gli altri usano la prima versione.
-- **Mai disegnate:** `disk3_taxista0-2`, `disk3_tele0`, `disk4_cameriera0`, `disk4_cassiera0`, `disk4_cuoco0`, `disk4_figaro0-1`, `disk4_hotdog0`, `disk4_ominos0`, `disk4_portiere0-1`, `disk4_punks0-1`, `disk4_rice1` espressioni 0-1, `disk4_robot0-1`, `disk4_segretaria0`, `drki0`, `giornalaio0`, `guardiano0-1`, `passa20`.
+### A che punto è
+- Disegnate, ritagliate e provate nel gioco tutte le espressioni che parlano: 91 visi. Altri 5 apparecchi (radio, citofoni, spioncini) hanno solo luci e vibrazioni.
+- Restano a `0` quattro espressioni che nel gioco non parlano mai: `disk1_police` 1 e 2, `disk2_imperatore` 4, `disk3_police` 2.
+- I fogli delle bocche si caricano insieme ai ritratti della stanza (`bocche` in `schermo.js`), così la prima battuta non parte a viso fermo.
+- `labbra.js` e i `.webp` vanno sempre pubblicati insieme: se uno dei due è vecchio, le pezze finiscono fuori posto. Dopo un ritaglio ricaricare la pagina.
+- Per controllare un ritratto nel gioco guardare le battute dell'altro (`Voce.chi === 'lui'`): molti dialoghi cominciano dal protagonista.
 
 ## Telefono e finestra
 
@@ -164,12 +165,11 @@ Da guardare a mano dopo ogni modifica allo schermo: 390 × 664 e 844 × 340 con 
 
 ## Che cosa manca
 
-1. Le bocche elencate sopra, poi il controllo a vista di ogni ritratto nel gioco.
-2. Riascoltare i dubbi sulle voci.
-3. Voci in inglese, francese e tedesco (facoltativo: circa 1.100 battute per lingua).
-4. Prova su telefoni veri, soprattutto iPhone: sincronia, fluidità, cassetto della borsa.
-5. Dominio definitivo.
-6. Idee non decise: controller, versione a schermo intero installabile.
+1. Riascoltare i dubbi sulle voci.
+2. Voci in inglese, francese e tedesco (facoltativo: circa 1.100 battute per lingua).
+3. Prova su telefoni veri, soprattutto iPhone: sincronia, fluidità, cassetto della borsa.
+4. Dominio definitivo.
+5. Idee non decise: controller, versione a schermo intero installabile.
 
 ## Materiale che non è qui
 

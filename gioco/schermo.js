@@ -344,9 +344,10 @@
     }
     const C = HD.cicli && HD.cicli[S.disk + '/' + S.bg]; if (scena && !H && C) l.add('hd/' + C.f);
     if (!scena) for (const z of S.z) for (const d of [z.loc, ...(z.c || []).map(q => q.c === 'LOCATION' && q.a[0])]) if (d && /\.slide\./i.test(d)) { const n = d.toLowerCase().split('.')[0], v = imp.hd && HD.vignette && HD.vignette[n]; if (v) l.add('hd/' + v); else metti(trova(n), '', ''); }
-    for (const z of S.z) { const vicino = z.k !== 'A' && (z.t === 'EXAMINE' || z.t === 'SPEAK'); if (!z.img && scena) metti(null, '', z.n); if (z.img && z.img !== 'yourself' && vicino !== !!scena) metti(trova(z.img), z.img, z.n); if (!scena) for (const n of [z.tf, z.t === 'SPEAK' && z.img + '.talk']) if (n && trova(n)) metti(trova(n), n, ''); }
+    for (const z of S.z) { const vicino = z.k !== 'A' && (z.t === 'EXAMINE' || z.t === 'SPEAK'); if (!z.img && scena) metti(null, '', z.n); if (z.img && z.img !== 'yourself' && vicino !== !!scena) metti(trova(z.img), z.img, z.n); if (!scena) for (const n of [z.tf, z.t === 'SPEAK' && z.img + '.talk']) if (n && trova(n)) { metti(trova(n), n, ''); for (const f of bocche(trova(n))) l.add(f); } }
     return l;
   }
+  function bocche(v) { const L = imp.hd && Voce.lingua && HD.labbra, B = L && L[v]; return !B ? [] : B.come ? [...new Set(B.come.flatMap(q => bocche(q[0])))] : B.f ? ['hd/' + B.f] : []; }      // i fogli delle labbra: pronti prima che il ritratto parli
   function carica(p) {                                  // vero quando l'immagine si puo' disegnare senza attese (o manca del tutto)
     if (decodificate.has(p)) return true; const i = img(p); if (!i._chiesta) { i._chiesta = true; const f = () => decodificate.add(p), poi = () => setTimeout(f, 300); if (pronta(i)) poi(); else i.addEventListener('load', poi, { once: true });   // a finestra nascosta decode() resta in sospeso: basta che sia arrivata
       const prova = n => i.decode().then(f, () => { if (pronta(i) || n > 2) f(); else setTimeout(() => { i.src = i.src; prova(n + 1); }, 150 * n); }); prova(1); } return false;
@@ -357,7 +358,7 @@
     const manca = lista.filter(p => !carica(p)).length; if (manca && ora - attesaDa < 15000) { palco.classList.add('carica'); return false; }
     const altra = !mostrata.startsWith(m.nome + '|'); mostrata = c; palco.classList.remove('carica'); if (altra && !(m.pausa && m.pausa.tipo === 'dissolve')) { palco.classList.remove('entra'); void palco.offsetWidth; palco.classList.add('entra'); }
     const S = m.stanza; setTimeout(() => {              // con calma: ritratti e schede di qui, poi le stanze vicine
-      if (!m || m.stanza !== S) return; for (const p of servono(S, false)) carica(p); const v = mioVolto(); if (v) { const h = imp.hd && (HD[v] || HD[base(v)]); carica(h ? 'hd/' + h.f : 'orig/' + D.immagini[v][0]); }
+      if (!m || m.stanza !== S) return; for (const p of servono(S, false)) carica(p); const v = mioVolto(); if (v) { const h = imp.hd && (HD[v] || HD[base(v)]); carica(h ? 'hd/' + h.f : 'orig/' + D.immagini[v][0]); for (const f of bocche(v)) carica(f); }
       for (const z of S.z) if (z.loc) { const q = D.stanze[m.chiaveStanza(z.loc.toLowerCase().split('.')[0])]; if (q && q.bg) for (const p of servono(q, true)) carica(p); }
     }, 250);
     return true;
