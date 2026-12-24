@@ -48,7 +48,7 @@ Rifacimento amatoriale e gratuito per Windows di *Nippon Safes Inc.*, l'avventur
 - Fondali, personaggi e oggetti ridisegnati con l'aiuto di un'intelligenza artificiale, a partire dalla grafica originale.
 - Personaggi animati con uno scheletro: camminata continua, respiro, gesti, luce della stanza sul corpo. Percorsi, tempi della storia ed enigmi restano quelli originali.
 - Acqua, fiamme, insegne ed esplosioni animate dal vivo; Donna balla davvero sul palco dell'Hot Sushi e il barista asciuga i bicchieri; Max e Kos chiacchierano davvero al loro tavolo. Lampadine e semafori si accendono uno per uno, la fontana del parco e il tubo davanti a casa di Doug scorrono (e si sentono di più da vicino), le chiome si muovono al vento.
-- La radio in casa di Doug si può accendere.
+- La radio in casa di Doug si può accendere: trasmette una canzone giapponese da un disco del 1925.
 - Musiche risuonate dalle note originali con strumenti nuovi, effetti sonori rifatti. Ogni luogo ha il suo ambiente, fatto di registrazioni vere e di suoni sparsi a caso, che non si ripete mai uguale; i passi cambiano con il pavimento e cadono quando il piede tocca terra. Con la grafica originale (**F1**) tornano anche i suoni del 1992.
 - Quattro lingue: i testi della storia in inglese, francese e tedesco sono le traduzioni originali del 1992, dalla versione internazionale; menu, indizi, nomi degli oggetti in borsa e le poche scritte che mancavano sono tradotti per questa versione.
 - Schermata e comandi adatti anche a telefoni e tavolette.
@@ -63,9 +63,11 @@ Rifacimento amatoriale e gratuito per Windows di *Nippon Safes Inc.*, l'avventur
 
 ## Suoni registrati
 
-Pezzi brevi, tagliati e ripuliti con `strumenti/suoni_veri.py`, da registrazioni di pubblico dominio o CC0. Grazie a chi le ha condivise.
+Pezzi brevi, tagliati e ripuliti con `strumenti/suoni_veri.py`, da registrazioni di pubblico dominio o CC0, salvo dove è scritto altro. Grazie a chi le ha condivise.
 
 - Da Wikimedia Commons: [Forest lawn creek](https://commons.wikimedia.org/wiki/File:Forest_lawn_creek.ogg), [Water flowing pouring trickling](https://commons.wikimedia.org/wiki/File:Water_flowing_pouring_trickling.ogg), [Gutter](https://commons.wikimedia.org/wiki/File:Gutter.ogg), [Fountain in toulouse](https://commons.wikimedia.org/wiki/File:Fountain_in_toulouse.ogg), [Water bubbles chortling](https://commons.wikimedia.org/wiki/File:Water_bubbles_chortling.ogg), [Kitchen sink draining water](https://commons.wikimedia.org/wiki/File:Kitchen_sink_draining_water.ogg), [Shishiodoshi-LS100103](https://commons.wikimedia.org/wiki/File:Shishiodoshi-LS100103.ogg), [Two Lane Road in Kelowna at Midnight](https://commons.wikimedia.org/wiki/File:Two_Lane_Road_in_Kelowna_at_Midnight.flac), [citystreet3 di Sagetyrtle](https://commons.wikimedia.org/wiki/File:Sagetyrtle_-_citystreet3_%28cc0%29_%28freesound%29.mp3), [Car Horn](https://commons.wikimedia.org/wiki/File:Car_Horn.wav), [Cafe ambiance](https://commons.wikimedia.org/wiki/File:Cafe_ambiance.ogg), [211146 unfa another-crowd](https://commons.wikimedia.org/wiki/File:211146_unfa_another-crowd.flac), [Garden at Pioneer Works](https://commons.wikimedia.org/wiki/File:Garden_at_Pioneer_Works.wav), [蝉鸣](https://commons.wikimedia.org/wiki/File:%E8%9D%89%E9%B8%A3.ogg).
+- Parco (foglie, uccelli e corvi): [20090610 0 ambience](https://commons.wikimedia.org/wiki/File:20090610_0_ambience.ogg) di nille (pubblico dominio), Wikimedia Commons.
+- Radio di Doug: [Kōjō no Tsuki (Moon on Ruined Castles)](https://archive.org/details/78_koj-no-tsuki-moon-on-ruined-castles_yoshie-fujiwara_gbia0187330b), canta Yoshie Fujiwara, disco Victrola del 1925, da archive.org. La pagina non indica una licenza; per l'età il disco è considerato di pubblico dominio negli Stati Uniti, altrove le regole possono cambiare.
 - Passi: [Red Library: Footsteps 1](https://archive.org/details/Red_Library_Footsteps_1) (CC0), archive.org.
 
 ## Licenza

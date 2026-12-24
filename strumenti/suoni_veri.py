@@ -1,5 +1,5 @@
 """Suoni ricavati da registrazioni vere di pubblico dominio o CC0 (elenco e fonti nel README).
-python -I strumenti/suoni_veri.py <registrazioni> <passi> <uscita> [gruppi ...]      gruppi: passi acqua citta natura auto
+python -I strumenti/suoni_veri.py <registrazioni> <passi> <uscita> [gruppi ...]      gruppi: passi acqua citta natura auto bosco radio
 Letti lunghi (durate diverse tra loro, cosi' insieme non si ripetono mai uguali) e colpi singoli, che il gioco sparge a caso."""
 import sys, os, glob, subprocess, json
 import numpy as np
@@ -130,6 +130,24 @@ def auto(R, P, O):
     for i in sorted(C[9:19] or C[:8]):                     # lontana: lunga e scura
         y = pezzo(F, i/10-3.6, 8.6); y = curva(y, ((35, -40), (80, 0), (500, 0), (1600, -8), (5000, -26), (12000, -50))); f = int(2.8*SR); u = np.linspace(0, 1, f)[:, None]**1.5; y[:f] *= u; y[-f:] *= u[::-1]; scrivi(f'{O}/ev_autolontana_{l}.ogg', y/np.abs(y).max()*.6, '3'); l += 1
     return {'auto': n, 'autolontana': l}
+def bosco(R, P, O):
+    """i primi 50 secondi sono quieti (foglie, uccelli piccoli): sono il letto. Dopo arrivano i corvi: diventano richiami sparsi"""
+    x = leggi(f'{R}/bosco.ogg'); scrivi(f'{O}/letto_bosco.ogg', letto(x[int(.5*SR):int(51*SR)], 46, ((40, -40), (110, -14), (300, -5), (900, 0), (9000, 0), (15000, -8))), '3')
+    m = x.mean(1); h = curva(m, ((450, -60), (800, 0), (5000, 0), (8000, -20))); l, k = livelli(h, .02); fondo = np.percentile(l[:int(50/.02)], 50); su = np.convolve(l > fondo+9, np.ones(41), 'same') > 0; q = np.flatnonzero(np.diff(np.r_[0, su.astype(int), 0])); C = []
+    for i, j in zip(q[::2], q[1::2]):                      # una frase: piu' versi di seguito, al massimo sei secondi
+        while j-i > 300:
+            t = i+100+np.argmin(np.convolve(l[i+100:min(i+300, j)], np.ones(9)/9, 'same')); C.append((i, t)); i = t
+        C.append((i, j))
+    rum = h[int(35*SR):int(41*SR)]; n = 0
+    for i, j in C:
+        if i*.02 < 50 or not 30 < j-i or l[i:j].max() < fondo+16: continue
+        y = pulisci(h[i*k:j*k], rum, 1.7, .04); f = int(.12*SR); y[:f] *= np.linspace(0, 1, f); y[-f:] *= np.linspace(1, 0, f); scrivi(f'{O}/ev_corvo_{n}.ogg', y/np.abs(y).max()*.6, '3'); print('corvo', n, '%.1f-%.1f s' % (i*.02, j*.02)); n += 1
+    return {'corvo': n}
+def radio(R, P, O):
+    """disco a 78 giri: via il silenzio in fondo, voce e strumenti a volume piu' regolare, come da una stazione"""
+    x = curva(leggi(f'{R}/radio.mp3', 1)[int(3.4*SR):int(187*SR)], ((60, -40), (140, 0), (5500, 0), (9000, -24))); p = int(.05*SR); c = np.r_[0, np.cumsum(x**2)]; i = np.arange(0, len(x), p); a, b = np.maximum(i-4*p, 0), np.minimum(i+4*p, len(x)); e = np.sqrt((c[b]-c[a])/(b-a)+1e-9); e = np.maximum.reduce([np.roll(e, d) for d in range(-3, 9)]); e = np.convolve(np.pad(e, 10, 'edge'), np.hanning(21)/np.hanning(21).sum(), 'valid')
+    g = np.maximum(e, np.percentile(e, 30))**-.45; x = x*np.interp(np.arange(len(x)), np.arange(len(g))*p, g); x = x/rms(x)*.11; x = np.tanh(x*1.1)/1.1; f = SR; x[:f] *= np.linspace(0, 1, f); x[-2*f:] *= np.linspace(1, 0, 2*f)
+    scrivi(f'{O}/radio_kojo.ogg', x, '2'); print('radio %.1f s' % (len(x)/SR), 'picco %.2f' % np.abs(x).max()); return {'radio': 1}
 if __name__ == '__main__':
     R, P, O = sys.argv[1:4]; G = sys.argv[4:] or ['passi', 'acqua', 'citta', 'natura', 'auto']
     for g in G:
