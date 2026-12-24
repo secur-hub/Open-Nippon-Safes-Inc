@@ -164,9 +164,12 @@ Tutto in fondo a `schermo.js` ("misure della finestra e telecamera") e nelle ult
 
 In `schermo.js`, sezione "suoni" (vale quando il gioco arriva dal sito; aprendo dal disco restano i lettori normali).
 
-- Safari lascia partire da solo un lettore solo se è già stato avviato con un tocco. Perciò `lettori` ne tiene 12, avviati in silenzio al primo tocco (`sblocca`) e poi riusati cambiando file (`prendiLettore`, `rendiLettore`). Non creare `new Audio()` sparsi.
+- Safari lascia partire da solo un lettore solo se è già stato avviato con un tocco. Perciò `lettori` ne tiene 16, avviati in silenzio al primo tocco (`sblocca`) e poi riusati cambiando file (`prendiLettore`, `rendiLettore`). Non creare `new Audio()` sparsi.
 - `riprova` fa ripartire a ogni tocco e a ogni ritorno ciò che dovrebbe suonare ed è fermo. Un file non arrivato si richiede di nuovo.
 - Uscendo dal gioco (altra scheda, notifica, chiamata) sul telefono va tutto in pausa (`esci`); al ritorno riparte (`rientra`). Se il mescolatore si dice attivo ma il suo orologio è fermo, `rifaiAudio` lo ricostruisce.
+- **Audio bloccato di nascosto:** a volte il telefono dice che il mescolatore va, ma l'orologio è fermo e non si sente niente. Si controlla ogni secondo e all'inizio di ogni battuta (`o.prova` in `voce.js`): se è fermo compare il testo e `rifaiAudio` rimette tutto in moto, al più tardi al primo tocco.
+- **Musica e salvataggi:** quasi tutte le stanze tengono la musica di quella prima, quindi il motore ricorda quale si sente (`musicaOra`), la salva (`suona`) e la rimette (`riprendiMusica`), anche con i salvataggi vecchi. Caricando si liberano subito tutti i lettori.
+- Le prime parole di chi è nella stanza si caricano in anticipo, così partono anche con la rete lenta.
 - `navigator.audioSession` = `playback`: il gioco si sente anche con la levetta del silenzioso, e ferma la musica di altre app.
 - I file sono Ogg: Safari li legge da iOS 18.4 in poi.
 - Provato solo simulando le regole di iPhone in Chromium: **da confermare su un iPhone vero.**

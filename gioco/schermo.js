@@ -545,7 +545,7 @@
   try { if (navigator.audioSession) navigator.audioSession.type = 'playback'; } catch (e) { /* non si puo' scegliere */ }
   /* iPhone fa partire da solo soltanto un lettore gia' avviato con un tocco. Percio' musiche, ambienti ed effetti usano sempre gli stessi lettori: il primo tocco li avvia in silenzio, poi si cambia solo il file.
      Ognuno resta collegato al mescolatore una volta per tutte */
-  const LETTORI = 12, lettori = [], SILENZIO = 'data:audio/wav;base64,UklGRkQAAABXQVZFZm10IBAAAAABAAEAQB8AAIA+AAACABAAZGF0YSAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA';
+  const LETTORI = 16, lettori = [], SILENZIO = 'data:audio/wav;base64,UklGRkQAAABXQVZFZm10IBAAAAABAAEAQB8AAIA+AAACABAAZGF0YSAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA';
   function lettoreNuovo() { const a = new Audio(); a.src = SILENZIO; collega(a); if (a._g) lettori.push(a); return a; }
   function sblocca() { if (!cx) return; while (lettori.length < LETTORI) if (!lettoreNuovo()._g) return; for (const a of lettori) if (!a._pronto && !a._T && !a._prova) { a._prova = true; const p = a.play(); if (p) p.then(() => { a._pronto = true; }, () => {}).then(() => { a._prova = false; }); } }
   const prendiLettore = () => cx && (lettori.find(a => !a._T && a._pronto) || lettori.find(a => !a._T)) || lettoreNuovo();
@@ -569,6 +569,11 @@
     for (const T of [...vive]) if (lunghi.includes(T)) { T.vita++; for (const a of T.el.concat(T.pronti)) if (a._T === T) rendiLettore(a); T.el = []; T.pronti = []; } else spegni(T);
     lettori.length = 0; cx = null; ecoDi = ''; vecchio.close().catch(() => {}); sveglia(); if (!cx) return; if (sec) eco(sec); sblocca(); for (const T of lunghi) T.riparti();
   }
+  /* lo stesso guasto puo' capitare anche senza uscire dal gioco: ogni secondo si guarda se l'orologio dell'audio cammina */
+  let orologioAudio = [null, -1, 0]; setInterval(() => {
+    if (!cx || !gioca || document.hidden) { orologioAudio = [null, -1, 0]; return; } if (cx.state !== 'running') { cx.resume().catch(() => {}); riprova(); orologioAudio = [null, -1, 0]; return; }
+    const [c, t, n] = orologioAudio, muto = c === cx && cx.currentTime === t; orologioAudio = [cx, cx.currentTime, muto ? n + 1 : 0]; if (muto && n >= 1) { orologioAudio = [null, -1, 0]; tornato = true; controlla(); }
+  }, 1000);
   document.addEventListener('visibilitychange', () => { if (document.hidden) esci(); else rientra(); }); window.addEventListener('pagehide', esci); window.addEventListener('pageshow', rientra); window.addEventListener('focus', rientra);
   function metti(a, v) { if (a._g) a._g.gain.value = v; else a.volume = Math.min(1, v); }
   function collega(a) { if (!cx) return; try { a._g = cx.createGain(); a._g.gain.value = 0; cx.createMediaElementSource(a).connect(a._g).connect(uscita); a.volume = 1; } catch (e) { a._g = null; } }
@@ -627,7 +632,7 @@
   function volumi() { regolaRadio(); Voce.volume(volumeVoce()); for (const T of vive) for (const a of T.el) metti(a, regola(T)); }
   /* le voci passano dallo stesso mescolatore, con meta' dell'eco dei passi: di piu' e non si capiscono le parole. Con la grafica del 1992 tacciono */
   const volumeVoce = () => 1.35 * imp.volume * (imp.voci === undefined ? 1 : imp.voci), conVoci = () => Voce.lingua && imp.hd && volumeVoce() > 0;
-  Voce.banco({ cx: () => { sveglia(); return cx; }, uscita: () => uscita, eco: () => cx && stanzaEco.buffer && luogoSonoro && luogoSonoro.L.eco ? [stanzaEco, luogoSonoro.L.eco[1] * .5] : null, volume: volumeVoce });
+  Voce.banco({ cx: () => { sveglia(); return cx; }, uscita: () => uscita, eco: () => cx && stanzaEco.buffer && luogoSonoro && luogoSonoro.L.eco ? [stanzaEco, luogoSonoro.L.eco[1] * .5] : null, volume: volumeVoce, fermo: () => { tornato = true; controlla(); } });
   /* l'ambiente del luogo: uno o piu' letti lunghi, di durate diverse e con un respiro lento, piu' colpi singoli sparsi a caso. Non si ripete mai uguale.
      Se il luogo e' lo stesso di prima continua, altrimenti i due si danno il cambio */
   const sonoro = () => { const S = m && m.stanza; return S && imp.hd && (N.luoghi && N.luoghi.fontana && S.z.some(z => z.img === 'fontana') ? 'fontana' : N.stanze[S.disk + '/' + S.bg]); };
@@ -683,7 +688,7 @@
     tornello() { breve('niente'); avviso(tr('Il tornello è chiuso: ci vuole il biglietto.')); },
     ambiente(n) { const s = D.suoni[n.replace('.snd', '')]; if (s && !sonoro()) ambientazione(s[0], .35, { loop: true }); },
     musica(n) { zitto(musica, 700); const q = imp.hd && N.musiche[n]; musica = D.musiche[n] && !(imp.hd && (N.taciute || []).includes(n)) ? audio(q ? q[0] : D.musiche[n], q ? .62 : .5, q ? { giro: q[1] } : { loop: true }) : null; anima(); }, fermaMusica() { zitto(musica, 700); musica = null; anima(); },
-    cambioStanza() { const n = sonoro(); if (n) ambientazione(n); else chiudiAmbiente(); preparaPassi(); preparaVari(); guasti.clear(); chiudiScelte(); lascia(); svelto = false; salvaDopo = 3; },
+    cambioStanza() { const n = sonoro(); if (n) ambientazione(n); else chiudiAmbiente(); preparaPassi(); preparaVari(); guasti.clear(); chiudiScelte(); lascia(); svelto = false; salvaDopo = 3; const qui = m.nome; setTimeout(() => { if (m && m.nome === qui && conVoci() && cx) for (const z of m.stanza.z.filter(z => z.dg && z.dg[0] && z.dg[0].t !== 'NULL').slice(0, 7)) Voce.prepara(battuta(z.n + '|' + z.dg[0].n + '|d')); }, 1500); },      // le prime parole di chi e' qui si caricano prima: partono anche con la rete lenta
     oggetto(o, preso) { if (preso) { nuovo = o; if (!borsaAperta()) $('b_borsa').classList.add('chiama'); breve(/\dY$/.test(o) ? 'moneta' : /SPORT|DIVA|KINZA|SUBU|TOZAIKU|AUTOGRAFO|PRISON|TIOKO/.test(o) ? 'carta' : 'preso'); } else if (/\dY$/.test(o)) breve('moneta', .4); if (mano === o && m && !m.ha(o)) lascia(); borsaDaRifare = true; },
     speciale(n) { console.info('effetto originale non ancora rifatto:', n); },
     finita(c) { const l = new Set(leggi('ns_finiti') || []); l.add(c); scrivi('ns_finiti', [...l]); },
@@ -954,7 +959,7 @@
   const incarta = s => ({ s, quando: Date.now(), dove: luogo(s.stanza) }), inCorso = () => m && m.stanza && !m.finita && !m.strada && /^(dino|donna|dough|drki)$/.test(m.car) ? m : null;
   { const v = leggi('ns_partita'); if (v && v.car && !leggi('ns_auto_' + v.car)) scrivi('ns_auto_' + v.car, { s: v, quando: 0, dove: luogo(v.stanza) }); }     // la partita salvata dalle versioni precedenti
   const automatici = () => ['dino', 'donna', 'dough', 'drki'].map(c => leggi('ns_auto_' + c)).filter(x => x && x.s).sort((a, b) => b.quando - a.quando);
-  let ultimoAuto = ''; function salvaDaSolo() { if (!inCorso()) return; const s = m.salva(); if (!s) return; const t = JSON.stringify([s.inv, s.globali, s.locali, s.stanza, s.sarc, Math.round(s.x / 20), s.scena && s.scena.zone.map(z => [z.f.REMOVE, z.f.CLOSED])]); if (t === ultimoAuto) return; ultimoAuto = t; scrivi('ns_auto_' + m.car, incarta(s)); }
+  let ultimoAuto = ''; function salvaDaSolo() { if (!inCorso()) return; const s = m.salva(); if (!s) return; const t = JSON.stringify([s.suona, s.inv, s.globali, s.locali, s.stanza, s.sarc, Math.round(s.x / 20), s.scena && s.scena.zone.map(z => [z.f.REMOVE, z.f.CLOSED])]); if (t === ultimoAuto) return; ultimoAuto = t; scrivi('ns_auto_' + m.car, incarta(s)); }
   setInterval(() => { if (gioca && !finestra()) salvaDaSolo(); }, 4000);
   const finestra = () => document.getElementById('finestra'); function chiudiFinestra() { const e = finestra(); if (e) e.remove(); }
   /* una finestra con titolo, testo e pulsanti [scritta, funzione, principale] */
@@ -1055,7 +1060,7 @@
   }
   function riprendi() { $('menu').className = ''; gioca = true; ultimo = 0; }
   function ferma() { taci(); fermaSuoni(true); ui.fermaMusica(); }
-  function avvia(f) { ferma(); m = new Motore(D, ui); m.finiti = new Set(leggi('ns_finiti') || []); modaleVista = undefined; f(m); borsaDaRifare = true; if (conDito && !schermoChiesto && document.fullscreenEnabled && !document.fullscreenElement && Math.min(screen.width, screen.height) < 620) { schermoChiesto = true; aSchermoIntero(); } riprendi(); }
+  function avvia(f) { ferma(); for (const T of [...vive]) spegni(T); m = new Motore(D, ui); m.finiti = new Set(leggi('ns_finiti') || []); modaleVista = undefined; f(m); borsaDaRifare = true; if (conDito && !schermoChiesto && document.fullscreenEnabled && !document.fullscreenElement && Math.min(screen.width, screen.height) < 620) { schermoChiesto = true; aSchermoIntero(); } riprendi(); }
   let schermoChiesto = false;
   function provaStrada() {
     avvia(q => { q.strada = true; q.impostaPg('donna'); for (const f of ['RISTORANTE', 'LETTOLETTERA', 'PICCHIADOPO']) q.globali.add(f); q.inv = ['50Y', '50Y', '100Y', '500Y']; q.cambiaStanza('via1'); });

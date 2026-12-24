@@ -9,6 +9,12 @@ prova('caveau: si salva e si riprende a ogni passo, fino all\'allarme', () => {
   fa('SUPERFAGIOLI', 'cubo'); fa(null, 'accendino'); assert(m.ha('ACCENDINO')); m.unisci('ACCENDINO', 'TERMOMETRO'); m.unisci('ACCENDINOACCESO', 'QUADRO1'); m = giro(m)[0]; assert(m.ha('QUADROBRUCIA')); assert(m.usa('QUADROBRUCIA', 154, 53)); G.avanti(m, () => 0); assert.equal(m.nome, 'dinoit/museo');
 });
 prova('ogni stanza delle tre storie: salvata e ripresa e\' identica', () => { let n = 0, no = []; for (const k in D.stanze) { const [c, st] = k.split('/'), car = { dinoit: 'dino', donnait: 'donna', doughit: 'dough' }[c]; if (!car || st === 'common') continue; const m = new Motore(D); m.impostaPg(car); m.cambiaStanza(st); G.avanti(m, () => 0, 3000); const r = giro(m); if (!r) { no.push(k); continue; } assert.deepEqual(r[0].salva(), r[1], k); n++; } console.log('     stanze', n, 'non salvabili ferme cosi\':', no.join(' ')); });
+prova('la musica che si sentiva riparte dal salvataggio, anche da quelli vecchi', () => {
+  const nuovo = () => { const l = [], m = new Motore(D, { musica: n => l.push(n), fermaMusica: () => l.push(null) }); return [m, l]; }, riprende = (s, atteso, che) => { const [n, l] = nuovo(); n.carica(JSON.parse(JSON.stringify(s))); assert.equal(l.length ? l[l.length - 1] : null, atteso, che); };
+  const [m] = nuovo(); m.impostaPg('donna'); m.cambiaStanza('parco1'); G.avanti(m, () => 0); m.cambiaStanza('parco5'); G.avanti(m, () => 0); let s = m.salva(); assert(s); riprende(s, 'bosco', 'parco'); delete s.suona; riprende(s, 'bosco', 'parco, salvataggio vecchio');
+  m.cambiaStanza('plaza1'); G.avanti(m, () => 0); s = m.salva(); if (s) riprende(s, null, 'piazza: silenzio');
+  const [q] = nuovo(); q.impostaPg('drki'); q.cambiaStanza('night'); q.modale = null; q.esegui([{ c: 'START', a: ['donna'] }], null); for (let i = 0; i < 260 && !(s = q.buio && q.salva()); i++) q.passoGioco(); assert(s, 'spettacolo non salvato'); riprende(s, 'action', 'spettacolo'); delete s.suona; riprende(s, 'action', 'spettacolo, salvataggio vecchio');
+});
 let S = {}; try { S = require('./soluzioni.js'); } catch (e) { /* non ancora */ }
 for (const car in S) prova('partita di ' + car + ' salvata e ripresa a ogni mossa: si arriva allo stesso punto', () => {
   const a = new Motore(D); a.nuova(car); G.gioca(a, S[car].righe); let m = new Motore(D), salvate = 0; m.nuova(car); G.avanti(m, () => 0);

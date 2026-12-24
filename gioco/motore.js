@@ -90,7 +90,7 @@
       this.stanza = null; this.nome = null; this.zone = []; this.comuni = [];
       this.pg = { n: 'yourself', k: 'A', yourself: true, f: { ACTIVE: 1, NONAME: 1, CHARACTER: 1 }, x: 0, y: 0, z: 0, fr: 0, w: 48, h: 64, t: 'YOU' };
       this.tick = 0; this.cammino = null; this.passo = 0; this.evento = null; this.attesa = null; this.cambio = null;
-      this.modale = null; this.bloccato = false; this.trappola = null; this.portaFatta = null; this.finita = false; this.musicaScelta = null;
+      this.modale = null; this.bloccato = false; this.trappola = null; this.portaFatta = null; this.finita = false; this.musicaScelta = null; this.musicaOra = null;
       this.finto = null; this.pausa = null; this.buio = false; this.faro = null; this.foglio = null; this.segni = []; this.tratto = 0; this.esito = null; this.mascheraTagliata = false;
     }
 
@@ -101,11 +101,17 @@
       if (!this.nome || !this.pronto() || this.finto) return null;
       const l = {}; for (const k in this.locali) l[k] = [...this.locali[k]];
       return { v: 1, car: this.car, mini: this.mini, travestita: this.travestita, stanza: this.nome.split('/')[1], x: this.pg.x, y: this.pg.y, fr: this.pg.fr,
-        punti: this.punti, globali: [...this.globali], locali: l, inv: this.inv.slice(), foglie: this.foglie, musica: this.musicaScelta, scena: this.fotoScena(),
+        punti: this.punti, globali: [...this.globali], locali: l, inv: this.inv.slice(), foglie: this.foglie, musica: this.musicaScelta, suona: this.musicaOra, scena: this.fotoScena(),
         ...(this.sarc && { sarc: { libero: this.sarc.libero, posti: [1, 2, 3, 4, 5].map(n => this.cerca('sarc' + n).r.slice()) } }) };
     }
 
-    carica(s) {
+    carica(s) { this.riprendi(s); this.riprendiMusica(s); }
+    /* quasi tutte le stanze tengono la musica di quella prima (parchi, spettacolo): dal salvataggio va rimessa quella che si sentiva */
+    riprendiMusica(s) {
+      let n = s.suona; if (n === undefined) n = this.stanza.bg === 'night' && this.buio ? 'action' : /^parco/.test(this.stanza.bg) && s.musica === 'bosco' ? 'bosco' : this.musicaOra;      // salvataggi di prima: non lo dicevano
+      if (n === this.musicaOra) return; this.musicaOra = n; if (n) this.ui.musica(n); else this.ui.fermaMusica();
+    }
+    riprendi(s) {
       this.azzera();
       this.punti = s.punti; this.globali = new Set(s.globali); this.inv = s.inv.slice(); this.foglie = s.foglie || 0; this.travestita = !!s.travestita; this.musicaScelta = s.musica || null;
       for (const k in s.locali) this.locali[k] = new Set(s.locali[k]);
@@ -269,8 +275,8 @@
         case 'offmouse': this.bloccato = true; break;
         case 'onmouse': { const f = this.cerca('finito'); this.bloccato = this.stanza.bg === 'museum' && !!(f && f.f.ACTING); break; }   // durante il crollo dei sarcofagi i clic restano fermi
         case 'movesarc': this.spostaSarcofago(zona); break;
-        case 'startmusic': this.ui.musica(this.musicaScelta); break;
-        case 'closemusic': this.ui.fermaMusica(); break;
+        case 'startmusic': this.musicaOra = this.musicaScelta; this.ui.musica(this.musicaScelta); break;
+        case 'closemusic': this.musicaOra = null; this.ui.fermaMusica(); break;
         case 'offsound': this.ui.fermaSuoni(false); break;
         case 'trasformata': this.travestita = !this.travestita; this.misuraPg(); break;
         case 'contafoglie': if (++this.foglie >= 6) this.globali.add('SFOGLIATO'); break;

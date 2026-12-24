@@ -4,7 +4,7 @@
   'use strict';
   const I = r.VOCI || {}, cod = r.LINGUA ? r.LINGUA.cod : 'it', E = I[cod] || null, P = I.posti || {}, W = (I.varianti || {})[cod] || {};
   const STORIA = { dino: 'dinoit', donna: 'donnait', dough: 'doughit', drki: 'drkiit' }, EROE = { dough: 'doug' };
-  const CIFRE = '0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz', PASSO = .02, ATTESA = 1500;
+  const CIFRE = '0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz', PASSO = .02, ATTESA = 3000;
 
   // ---------- quale battuta: "stanza|zona|nodo|parte"; gli oggetti della borsa stanno nella stanza "common" della storia
   function codice(m, resto) {
@@ -27,11 +27,12 @@
   /* fine(true) = la battuta e' arrivata in fondo; manca() = non e' partita in tempo: chi chiama mostra il testo */
   function parla(c, chi, fine, manca) {
     zitta(); const o = ora = { c, chi, b: bocca(c), i: 0, dura: E[c][0], via: false, chiusa: false, t0: 0 }, cx = banco.cx(), q = carica(c);
-    const chiudi = f => { if (o.chiusa) return; o.chiusa = true; clearTimeout(o.sveglia); if (ora === o) ora = null; if (o.ferma) o.ferma(); f(); }, no = () => chiudi(manca), ok = () => chiudi(() => fine(true));
+    const chiudi = f => { if (o.chiusa) return; o.chiusa = true; clearTimeout(o.sveglia); clearTimeout(o.prova); if (ora === o) ora = null; if (o.ferma) o.ferma(); f(); }, no = () => chiudi(manca), ok = () => chiudi(() => fine(true));
     o.chiudi = chiudi; o.sveglia = setTimeout(no, scaldato ? ATTESA : 3500); const parte = () => { o.via = scaldato = true; clearTimeout(o.sveglia); o.sveglia = setTimeout(ok, (o.dura + 2.5) * 1000); };      // se il suono si inceppa si va avanti lo stesso
     if (q.p) q.p.then(b => {
       if (o.chiusa) return; const suona = () => { if (o.chiusa) return; const s = cx.createBufferSource(), g = cx.createGain(), e = banco.eco(); s.buffer = b; g.gain.value = banco.volume(); s.connect(g).connect(banco.uscita()); let u = null; if (e) { u = cx.createGain(); u.gain.value = e[1]; g.connect(u).connect(e[0]); }
-        o.dura = b.duration; o.t0 = cx.currentTime + .02; s.start(o.t0); o.volume = v => g.gain.setTargetAtTime(v, cx.currentTime, .05); s.onended = ok; o.ferma = () => { s.onended = null; const t = cx.currentTime; g.gain.setTargetAtTime(0, t, .02); try { s.stop(t + .12); } catch (x) { /* gia' finita */ } setTimeout(() => { g.disconnect(); if (u) u.disconnect(); }, 400); };
+        o.dura = b.duration; o.t0 = cx.currentTime + .02; s.start(o.t0); const da = cx.currentTime; o.prova = setTimeout(() => { if (o.chiusa || cx.currentTime > da) return; if (banco.fermo) banco.fermo(); no(); }, 700);      // iPhone a volte dice che l'audio va, ma l'orologio e' fermo e non si sente niente: si mostra il testo e si rimette in moto
+        o.volume = v => g.gain.setTargetAtTime(v, cx.currentTime, .05); s.onended = ok; o.ferma = () => { s.onended = null; const t = cx.currentTime; g.gain.setTargetAtTime(0, t, .02); try { s.stop(t + .12); } catch (x) { /* gia' finita */ } setTimeout(() => { g.disconnect(); if (u) u.disconnect(); }, 400); };
         o.tempo = () => cx.currentTime - o.t0 - (cx.outputLatency || cx.baseLatency || 0); parte(); };
       if (cx.state === 'running') suona(); else cx.resume().then(suona).catch(() => {});
     }).catch(no);
