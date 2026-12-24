@@ -11,6 +11,8 @@
   'use strict';
 
   const CARTELLE = { dino: 'dinoit', donna: 'donnait', dough: 'doughit', drki: 'drkiit' };
+  /* il prologo si gioca con Doug, Dino e Dr. Ki, ma non e' la loro storia: un salvataggio nato li' ha come prima stanza le fogne, dove nessuna storia comincia */
+  const TITOLO = /^(it\/)?(title|intro)/, delPrologo = s => TITOLO.test(s.stanza) || Object.keys(s.locali || {})[0] === 'doughit/fogne';
   const INIZI = { dough: 'estcarcere.dough', donna: 'estcarcere.donna', dino: 'ufficio.dino', drki: 'estgrotta.drki', prologo: 'fogne.dough' };
   const POSTI = 26;                       // 30 caselle, 4 erano dei verbi
   const NIENTE = () => {};
@@ -100,7 +102,7 @@
     nuova(car) { this.azzera(); this.cambiaStanza(INIZI[car]); }
 
     salva() {
-      if (!this.nome || !this.pronto() || this.finto) return null;
+      if (!this.nome || !this.pronto() || this.finto || TITOLO.test(this.nome)) return null;
       const l = {}; for (const k in this.locali) l[k] = [...this.locali[k]];
       return { v: 1, car: this.car, mini: this.mini, travestita: this.travestita, stanza: this.nome.split('/')[1], x: this.pg.x, y: this.pg.y, fr: this.pg.fr,
         punti: this.punti, globali: [...this.globali], locali: l, inv: this.inv.slice(), foglie: this.foglie, musica: this.musicaScelta, suona: this.musicaOra, scena: this.fotoScena(),
@@ -651,6 +653,6 @@
       for (const z of this.zone) if (z.k === 'A' && z.f.REMOVE) z.f.ACTIVE = 0;
     }
   }
-  Motore.TRATTO = TRATTO; Motore.SCALE = SCALE; Motore.CARTELLE = CARTELLE; Motore.INIZI = INIZI;
+  Motore.TRATTO = TRATTO; Motore.SCALE = SCALE; Motore.CARTELLE = CARTELLE; Motore.INIZI = INIZI; Motore.delPrologo = delPrologo;
   return Motore;
 });

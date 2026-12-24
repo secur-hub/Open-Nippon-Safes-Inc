@@ -107,6 +107,12 @@ Sul telefono si finiva per aprirla e chiuderla senza riuscire a prendere niente.
 - **Luci** in `schermo.js`: `ballo` (fasci e luce a terra), `figuraBallo` (contorno acceso e riflesso), `luciPalco` (ribalta, foschia, pulviscolo), `effetti` (buio in sala e riflettore che la segue). I colori cambiano ogni due battute. Niente lampeggi; con "meno movimento" nel sistema i fasci stanno fermi.
 - In verticale la telecamera (`inquadra`) segue il palco durante il numero.
 
+## Salvataggio del prologo
+
+- Il prologo ha il suo salvataggio automatico (`ns_auto_prologo`), cancellato quando finisce. Prima finiva in quello di Doug, Dino e Dr. Ki: scegliendo il personaggio compariva "Hai già una partita", e rifare il prologo cancellava le partite vere.
+- Un salvataggio è del prologo se la prima stanza visitata sono le fogne (`Motore.delPrologo`): vale anche per quelli vecchi, che all'avvio vengono spostati o tolti.
+- Chi lascia il prologo a metà ritrova "Riprendi il prologo" e "Ricomincia da capo".
+
 ## Titoli dopo il prologo
 
 La scena originale (la mano che disegna i tre protagonisti, poi loro che passeggiano fra i nomi degli autori) c'è tutta: `titledesk`, `title1`-`title4`, `intro`.
