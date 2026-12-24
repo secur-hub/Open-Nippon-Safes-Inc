@@ -107,6 +107,13 @@ Sul telefono si finiva per aprirla e chiuderla senza riuscire a prendere niente.
 - **Luci** in `schermo.js`: `ballo` (fasci e luce a terra), `figuraBallo` (contorno acceso e riflesso), `luciPalco` (ribalta, foschia, pulviscolo), `effetti` (buio in sala e riflettore che la segue). I colori cambiano ogni due battute. Niente lampeggi; con "meno movimento" nel sistema i fasci stanno fermi.
 - In verticale la telecamera (`inquadra`) segue il palco durante il numero.
 
+## Titoli dopo il prologo
+
+La scena originale (la mano che disegna i tre protagonisti, poi loro che passeggiano fra i nomi degli autori) c'è tutta: `titledesk`, `title1`-`title4`, `intro`.
+
+- Tolti i 17 secondi iniziali di scrivania vuota e buia: si parte dal foglio che arriva (`calma` in `motore.js`, programma `disk1/lhand`).
+- Per saltarla servono due tocchi vicini (`saltaTitoli` in `schermo.js`); al primo compare un avviso. Chi non ha mai visto il prologo non può saltarla, come prima.
+
 ## Voci
 
 - 1.088 battute diverse in italiano, più 64 frasi intere per il punteggio che dice Kos: in tutto 1.149 file. Voci sintetiche inventate per il gioco con ElevenLabs. Registrazioni di partenza, copione e regia restano fuori da questo deposito.

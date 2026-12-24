@@ -15,6 +15,11 @@ prova('la musica che si sentiva riparte dal salvataggio, anche da quelli vecchi'
   m.cambiaStanza('plaza1'); G.avanti(m, () => 0); s = m.salva(); if (s) riprende(s, null, 'piazza: silenzio');
   const [q] = nuovo(); q.impostaPg('drki'); q.cambiaStanza('night'); q.modale = null; q.esegui([{ c: 'START', a: ['donna'] }], null); for (let i = 0; i < 260 && !(s = q.buio && q.salva()); i++) q.passoGioco(); assert(s, 'spettacolo non salvato'); riprende(s, 'action', 'spettacolo'); delete s.suona; riprende(s, 'action', 'spettacolo, salvataggio vecchio');
 });
+prova('titoli dopo il prologo: il foglio arriva subito e la scena va fino in fondo', () => {
+  const m = new Motore(D), viste = []; m.impostaPg('drki'); m.cambiaStanza('titledesk.doughr'); assert(!m.buio, 'scrivania al buio'); let foglio = 0;
+  for (let i = 1; i < 20000 && !m.finita; i++) { if (viste[viste.length - 1] !== m.nome) viste.push(m.nome); m.passoGioco(); if (!foglio && m.foglio !== null) foglio = i; if (m.modale) m.avanti(); }
+  assert(foglio && foglio < 60, 'foglio dopo ' + foglio + ' passi'); assert(m.finita, 'non finisce: ' + viste); assert.deepEqual(viste.map(n => n.split('/')[1]), ['titledesk', 'title1', 'title2', 'title3', 'title4', 'intro']);
+});
 let S = {}; try { S = require('./soluzioni.js'); } catch (e) { /* non ancora */ }
 for (const car in S) prova('partita di ' + car + ' salvata e ripresa a ogni mossa: si arriva allo stesso punto', () => {
   const a = new Motore(D); a.nuova(car); G.gioca(a, S[car].righe); let m = new Motore(D), salvate = 0; m.nuova(car); G.avanti(m, () => 0);

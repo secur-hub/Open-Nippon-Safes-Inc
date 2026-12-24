@@ -177,3 +177,4 @@ Scorri il dito sulla scena per guardarti intorno.|Swipe across the scene to look
 sulla scena: sposti la vista, oppure leggi i nomi delle cose se la vedi intera|across the scene: it moves the view, or shows the names of things when you see the whole scene|sur la scène : tu déplaces la vue, ou tu lis les noms des choses si tu la vois en entier|über die Szene: Das verschiebt die Ansicht oder zeigt die Namen der Dinge, wenn Du die ganze Szene siehst
 Borsa e comandi|Bag and controls|Sac et commandes|Tasche und Befehle
 Scena intera o ingrandita|Whole or enlarged scene|Scène entière ou agrandie|Ganze oder vergrößerte Szene
+Tocca ancora per saltare la scena.|Tap again to skip the scene.|Touche encore pour passer la scène.|Tippe noch einmal, um die Szene zu überspringen.

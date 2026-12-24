@@ -61,6 +61,8 @@
     if (n === 'disk3/cartello') {
       const i = p.o.findIndex((o, k) => o[0] === 'LOOP' && p.o[k + 1] && p.o[k + 1][0] === 'INC' && p.o[k + 1][1] === 'f.mette'), posa = (f, n) => [['=', 'f.mette', String(f)], ['LOOP', String(n)], ['SHOW'], ['ENDLOOP']];
       if (i >= 0) q = Object.assign({}, p, { o: [...p.o.slice(0, i), ...posa(1, 16), ...posa(2, 14), ...posa(3, 14), ...p.o.slice(i + 4)] });
+    } else if (n === 'disk1/lhand') {                      // dopo il prologo: diciassette secondi di scrivania vuota e buia (porta, passi, luce) sembravano un blocco. Si parte dal foglio che arriva
+      const i = p.o.findIndex(o => o[0] === 'LOOP'), j = p.o.findIndex((o, k) => o[0] === 'LOOP' && p.o[k + 1][0] === 'INC'); if (i > 0 && j > i) q = Object.assign({}, p, { o: [...p.o.slice(0, i), ...p.o.slice(j)] });
     } else if (/^disk3\/d?metro(arr|va)?$/.test(n)) q = Object.assign({}, p, { o: treno(p.o) });
     CALMI.set(p, q); return q;
   }
@@ -214,7 +216,7 @@
       if (i && i[2] === undefined) { const v = this.pg.quanti === 24 ? [0, 9, 18, 21] : [0, 7, 14, 17], x = i[0] + (this.pg.w >> 1); this.pg.fr = x >= 215 ? v[1] : x > 105 && /^parco/.test(S.bg) && this.andava !== undefined ? v[this.andava] : 0; }
       this.andava = undefined; this.ui.fermaSuoni(true);
       this.ui.cambioStanza(k);
-      this.esegui(S.c, null);
+      this.esegui(S.c, null); if (S.bg === 'titledesk') this.buio = false;      // la luce la accendeva chi entrava: vedi calma
       const dopo = () => this.esegui(S.ac, null);
       if (S.suono) this.ui.ambiente(S.suono.toLowerCase());
       if (S.com && !gia) this.modale = { tipo: 'commento', testo: S.com, fatto: dopo };

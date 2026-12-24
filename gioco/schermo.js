@@ -736,9 +736,11 @@
   const dentro = (x, y) => x >= 0 && x < 320 && y >= 0 && y < 200;
   function chiudiScelte() { document.querySelectorAll('.scelte').forEach(e => e.remove()); }
   function agisci(a, x, y) { chiudiScelte(); if (a.t === 'SCALE') { m.vai(a.meta[0], a.meta[1]); return; } if (m.fai(a.z, x, y)) breve('tocco', .25); }
+  /* la scena dei titoli si salta con due tocchi: uno solo, per sbaglio, la faceva perdere tutta */
+  let chiestoSalto = -1e9; function saltaTitoli() { if (!prologoVisto()) return; const ora = performance.now(); if (ora - chiestoSalto < 4000) { if (ora - chiestoSalto > 250) { chiestoSalto = -1e9; m.salta(); } return; } chiestoSalto = ora; avviso(tr('Tocca ancora per saltare la scena.')); }
   function clic(x, y, destro, doppio) {
     if (document.querySelector('.scelte')) { chiudiScelte(); return; }
-    if (m.saltabile()) { if (prologoVisto()) m.salta(); return; }
+    if (m.saltabile()) { saltaTitoli(); return; }
     if (m.cammino) { if (doppio) svelto = true; return; }
     if (!m.pronto() || palco.classList.contains('carica')) return; svelto = doppio;
     if (mano) { if (destro) lascia(); else usaQui(mano, x, y); return; }
@@ -838,7 +840,7 @@
     if (aiutoAperto()) { if (v.key === 'Escape' || /^h$/i.test(v.key)) { v.preventDefault(); chiudiAiuto(); } return; }
     if (/^h$/i.test(v.key)) { v.preventDefault(); apriAiuto(); return; }
     if (v.key === 'Escape') { if (mano) lascia(); else if (document.querySelector('.scelte')) chiudiScelte(); else chiediMenu(); }
-    else if ((v.key === ' ' || v.key === 'Enter') && m.saltabile()) { v.preventDefault(); if (prologoVisto()) m.salta(); }
+    else if ((v.key === ' ' || v.key === 'Enter') && m.saltabile()) { v.preventDefault(); if (!v.repeat) saltaTitoli(); }
     else if ((v.key === ' ' || v.key === 'Enter') && m.modale && Voce.chi) { v.preventDefault(); if (!v.repeat) salta(); }
     else if (v.key === ' ' && !(m.modale && m.modale.fase === 'risposte')) { v.preventDefault(); if (m.modale) avanza(); }
     else if (v.key === 'Enter' && m.modale && m.modale.fase !== 'risposte') { v.preventDefault(); avanza(); }
