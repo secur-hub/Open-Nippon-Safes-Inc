@@ -1,0 +1,176 @@
+# Stato dei lavori
+
+Quaderno di lavoro del rifacimento: che cosa è stato fatto, come funziona ogni parte, con quali strumenti, come si prova e che cosa manca. Serve a chi riprende il lavoro. Aggiornato al **24 dicembre 2026**.
+
+Per giocare basta il [README](README.md). **Attenzione: qui e nelle prove ci sono anticipazioni sugli enigmi.**
+
+## In breve
+
+| Parte | Stato |
+|---|---|
+| Tre storie (Doug, Donna, Dino) e finale comune (Dr. Ki) | si completano, verificate da prove automatiche |
+| Fondali, personaggi, oggetti, ritratti | ridisegnati; restano del 1992 pochi dettagli |
+| Musiche ed effetti | rifatti |
+| Lingue | italiano, inglese, francese, tedesco |
+| Voci | italiano completo (1.149 file, circa 92 minuti, 30 MB); nelle altre lingue c'è il testo |
+| Labbra che seguono la voce | motore finito; **mancano i disegni di alcuni personaggi secondari** (elenco sotto) |
+| Telefono | scena a tutto schermo in verticale, borsa a scomparsa in orizzontale |
+| Pubblicazione | questo deposito (ramo `main`) e un sito di prova che si aggiorna a ogni invio |
+
+## Regole decise, da rispettare sempre
+
+1. **Enigmi, testi, oggetti, soluzioni e ordine degli eventi restano quelli del 1992.** Cambiano solo il modo di dare i comandi, la grafica, i suoni.
+2. **Gli aiuti non svelano mai la soluzione**, nemmeno l'ultimo dei tre gradini: niente mosse, combinazioni o risposte esatte. Niente pulsante che evidenzia i punti attivi (tolto: troppo facile).
+3. **Stile: fumetto dipinto, realistico e dettagliato.** Niente che sembri ritagliato e incollato. Movimenti fluidi e naturali.
+4. **Personaggi inventati:** nessuna somiglianza con persone reali. Un busto che somigliava a qualcuno è stato rifatto.
+5. **Voci recitate, non lette**, con molto carattere: Donna sensuale, Doug preciso e professionale, Dino lento e tonto.
+6. **Il gioco deve funzionare anche aprendo il file dal disco** (`file://`), senza server: per questo dati e indici sono file `.js` e non `.json`.
+7. **Prima di pubblicare:** cercare nei file nomi privati, indirizzi email, percorsi del computer e chiavi; far passare tutte le prove. `.gitignore` è un elenco di ciò che *si* pubblica: una cartella nuova va aggiunta lì.
+8. Il gioco si distribuisce **gratis**, secondo [LICENZA-ORIGINALE.txt](LICENZA-ORIGINALE.txt).
+
+## Come è fatto il gioco
+
+JavaScript senza dipendenze e senza passaggi di costruzione: si apre `gioco/index.html`.
+
+| File in `gioco/` | Che cosa fa |
+|---|---|
+| `index.html` | pagina, scelta della lingua, caricamento degli script in ordine; riprova da sola se un file non arriva |
+| `dati.js` | stanze, zone, dialoghi, animazioni e comandi originali (lo costruisce `strumenti/prepara_dati.py`) |
+| `nomi.js` | nomi leggibili degli oggetti |
+| `motore.js` | **la logica**: zone, comandi, dialoghi, cammino, enigmi, salvataggi. Non sa nulla dello schermo, quindi si prova da solo |
+| `schermo.js` | disegno, comandi, suoni, menu, finestre, dialoghi, telecamera |
+| `stile.css` | aspetto di pagina, borsa, dialoghi, menu e telefono |
+| `scheletro.js` | personaggi con lo scheletro (WebGL): camminata, gesti, ballo di Donna |
+| `vivo.js` | ciò che si muove negli sfondi (acqua, fiamme, insegne, lava, nuvole) ed esplosioni |
+| `traffico.js` | auto, semafori e pedoni all'incrocio di Subo |
+| `palline.js` | fisica del pacinko e giocatore che ci sta davanti |
+| `vie.js` | parole e direzione della freccia per ogni uscita |
+| `aiuti.js` | aiuti graduali |
+| `lingua.js`, `lingue/` | traduzioni |
+| `voce.js`, `voci/` | voci, bocche, palpebre, apparecchi che parlano |
+| `hd/` | disegni nuovi e loro tabelle; `orig/` disegni del 1992 (si rivedono con F1) |
+| `audio/` | musiche, effetti, ambienti |
+| `prove/` | prove automatiche |
+
+### Regole del motore prese dal programma Amiga
+
+- Gli elenchi di comandi si eseguono dall'ultima riga alla prima.
+- Fra zone sovrapposte vince l'ultima definita; una zona che richiede un oggetto reagisce solo se il giocatore ha scelto quell'oggetto.
+- Differenze volute: tolta la schermata della password; il personaggio gira attorno agli ostacoli invece di fermarsi; si salva ovunque; una spiegazione compare quando qualcosa non si può ancora fare.
+- Tempo del motore: 33 ms a passo (scelta nostra, quello vero dell'Amiga non è misurato).
+
+### Schermo
+
+- Coordinate del gioco: 320 × 200. `k` è la scala della tela; `--k`, in CSS, la scala dei riquadri.
+- Una stanza nuova appare solo quando sfondo, maschere e figure sono pronti (`stanzaPronta`); intanto resta la scena di prima, sotto un velo unico.
+- **Prima il gesto, poi l'effetto:** il personaggio si gira e allunga la mano, l'effetto parte circa mezzo secondo dopo.
+- Le figure prendono la luce della stanza da `hd/luci.js` (da rifare con `strumenti/luci.py` se cambia uno sfondo).
+
+## Che cosa è stato fatto, in ordine
+
+### 23 dicembre 2026
+- Estratti gli archivi Amiga (`strumenti/estrai.py`) e ricostruita la logica, studiando il programma originale.
+- Scelta diretta del personaggio al posto della password. Clic sinistro = azione naturale, clic destro = esamina, trascinamento per usare e unire gli oggetti; un piccolo menu solo quando ci sono più azioni nello stesso punto.
+- Ridisegnati sfondi, personaggi, oggetti e ritratti; ognuno riappoggiato sulle posizioni originali, così le zone da cliccare restano le stesse.
+- Rifatti tutti gli effetti di scena dell'originale (buio, riflettore, foglio, matita, dissolvenze, sarcofagi, scossa).
+- Aiuti in tre gradini, un salvataggio automatico per personaggio e quattro posti a scelta.
+- Personaggi con lo scheletro: camminata continua, piede fermo a terra, respiro, gesti.
+- Soluzioni complete delle storie, rigiocate dalle prove con le sole mosse di un giocatore.
+- Logo, menu, schermate, prima pubblicazione.
+
+### 24 dicembre 2026
+- **Suoni:** musiche risuonate dalle note originali, alcune rielaborate; effetti nuovi; un ambiente diverso per ogni luogo che non si ripete; passi secondo il pavimento e a tempo con il piede; radio di Doug con un disco del 1925. Fonti nel README.
+- **Lingue:** testi della storia dalle traduzioni originali del 1992, il resto tradotto a mano (`strumenti/lingue/*.txt`).
+- **Scene vive:** traffico di Subo, pacinko con palline vere, Donna che balla a tempo, barista, Max e Kos che conversano, fontana, alberi, nuvole, uccelli, metro, lampade di Chan.
+- **Uscite:** frecce e parole giuste ("Vai in piazza", "Entra al ristorante").
+- **Voci e labbra:** vedi sotto.
+- **Telefono:** vedi sotto.
+- **Sito di prova** collegato a questo deposito.
+
+## Voci
+
+- 1.088 battute diverse in italiano, più 64 frasi intere per il punteggio che dice Kos: in tutto 1.149 file. Voci sintetiche inventate per il gioco con ElevenLabs. Registrazioni di partenza, copione e regia restano fuori da questo deposito.
+- Ogni battuta ha un codice `personaggio_impronta` che nasce dal testo italiano: cambia solo se cambia la battuta.
+- `voci/posti.js` collega ogni punto del gioco al codice. Chiave: `stanza|zona|nodo|parte`. Parti: `d` domanda, `r0` `r1`… risposte, `esame`, e per la stanza `|com` e `|fine`.
+- `voci/it.js` contiene, per codice, durata e bocche: coppie lettera + durata (cifre in base 62, unità di 20 ms).
+- `strumenti/voci.py` fa tutto sul computer: toglie i silenzi, porta il volume a -18 LUFS, applica gli effetti già pronti (citofoni, radio, robot…), converte in Ogg Opus mono, allinea testo e suono e ricava le bocche. Scarto misurato: mediana 6 ms, 86% entro 20 ms.
+- **Nel gioco:** l'altro parla, le risposte sono già cliccabili; il protagonista dice solo la risposta scelta. Un clic salta la battuta. Se c'è una sola risposta, prosegue da solo. Menu, finestre e scheda nascosta fermano la voce. Il volume di musica e ambiente si abbassa mentre qualcuno parla.
+- I file si scaricano solo quando servono (i successivi, in anticipo). Se un file manca o non parte in tempo, compare il testo.
+- Dal menu: *Voci: alte / basse / spente* e *Testo dei dialoghi: sì / no*. Il menu appare solo nelle lingue registrate.
+- Restano solo testo tre punti: le battute col punteggio di Kos in versione generica, sostituite dalle 64 frasi.
+
+### Dubbi da riascoltare
+- "Doug" suona "Dag" quasi sempre: per ora lasciato così.
+- Una battuta di Kos ("NO! MIA!") contiene tre grida.
+- Nei dati originali di `donnait/casadough` l'ultima risposta di Donna porta a un nodo inesistente (`donna13`): una frase di Doug non compare mai. Non corretto.
+
+## Labbra
+
+- Bocche: `M` chiusa, `A`, `E`, `O`, `U`, `F` (f v), `L` (l n t d r), `S` (s z c g k), `X` riposo, `c` occhi chiusi.
+- Per ogni espressione di un ritratto si prepara un **foglio 3 × 3** (1254 × 1254 punti): nove copie dello stesso viso. Il programma di disegno ridipinge solo la bocca nelle prime otto e chiude gli occhi nella nona.
+- `strumenti/labbra.py` riallinea ogni casella al ritratto, ne pareggia i colori, taglia solo la zona cambiata con il bordo sfumato e scrive `gioco/hd/labbra_<nome>.webp` e `gioco/hd/labbra.js`.
+- In `labbra.js` ogni ritratto ha una casella per espressione: `0` = non ancora disegnata (o mai usata), quindi il ritratto resta fermo ma la voce si sente lo stesso. `s` = apparecchi (griglia che vibra, spia, barre, scritta che ondeggia). `come` = ritratto di gruppo che usa le bocche di altri. `sotto` = testa in giù (il guru).
+- `voce.js` muove anche testa e palpebre; con "riduci movimento" attivo nel sistema le figure stanno ferme.
+
+### Come aggiungere un ritratto
+1. Descriverlo in `strumenti/labiale/altri.py`: riquadro del viso (x, y, lato, nella casella da 400) per ogni espressione, chi è, che umore ha. Lasciare aria sotto il mento: a bocca aperta scende.
+2. `python -I strumenti/labiale/fogli.py` scrive in `prova-hd/labiale/` il riferimento `rif_<nomeN>.png` e la richiesta `<nomeN>.txt` per i soli fogli mancanti.
+3. Far disegnare il foglio e salvarlo come `prova-hd/labiale/<nomeN>.png` (circa 40 disegni per volta con il limite attuale).
+4. `python -I strumenti/labbra.py <nome>` (circa 9 secondi a ritratto).
+5. `python strumenti/labiale/tabella.py tavola.png 160 <nome> …` monta una tavola da guardare in `prova-hd/labiale/fogli/`. Controllare mento, baffi e bordi.
+6. Se un taglio è brutto: zone precise con `bocca=` e `occhi=` in `altri.py`; se il disegno è sbagliato, rifare il foglio.
+
+### Bocche che mancano o vanno rifatte
+La sigla è `ritratto` + numero dell'espressione.
+
+- **Da rifare:** `disk2_karaoke1` e `2` (resti del sorriso, lingua staccata), `disk2_segretario0` (mento tagliato), `disk3_passa10`, `disk3_pazza20`, `disk3_pazza30` (mento fuori dal riquadro a bocca spalancata). Intanto nel gioco il karaoke parla senza muovere la bocca, gli altri usano la prima versione.
+- **Mai disegnate:** `disk3_taxista0-2`, `disk3_tele0`, `disk4_cameriera0`, `disk4_cassiera0`, `disk4_cuoco0`, `disk4_figaro0-1`, `disk4_hotdog0`, `disk4_ominos0`, `disk4_portiere0-1`, `disk4_punks0-1`, `disk4_rice1` espressioni 0-1, `disk4_robot0-1`, `disk4_segretaria0`, `drki0`, `giornalaio0`, `guardiano0-1`, `passa20`.
+
+## Telefono e finestra
+
+Tutto in fondo a `schermo.js` ("misure della finestra e telecamera") e nelle ultime sezioni di `stile.css`.
+
+- `#palco` è la finestra che si vede, `#mondo` contiene le tele e può essere più grande. L'oggetto `vista` è la telecamera: `W H` palco, `k` scala, `s` ingrandimento del momento, `x y` punto del gioco al centro.
+- **Verticale** (classe `ritto`): la scena riempie lo spazio, segue il protagonista e si sposta scorrendo il dito. Sotto restano una riga di oggetti e i quattro comandi. Nei dialoghi chi parla sta in alto a destra, il protagonista in basso a sinistra, le risposte in fondo a tutta larghezza.
+- **Orizzontale** (classe `largo`, solo con il tocco): scena intera; borsa e comandi in un cassetto che si apre con il pulsante a forma di borsa. Si chiude da solo quando si sceglie o si trascina fuori un oggetto. Il pulsante si accende quando arriva un oggetto nuovo.
+- Il pulsante con gli angoli passa da scena intera a ingrandita; la scelta resta salvata (`intera`, `grande` in `ns_impostazioni`), una per orientamento.
+- Con un oggetto in mano, vicino al bordo la vista scorre da sola.
+- Primi piani e scene di racconto, dove il protagonista non c'è, si vedono interi.
+- Gesti: tocco = agisci, due tocchi = svelto, tieni premuto = esamina, scorri = sposta la vista (o leggi i nomi, se la scena è intera).
+- Computer e tavolette in orizzontale: come prima, borsa a destra.
+
+## Prove
+
+Serve Node.js. Dalla cartella principale:
+
+```
+node gioco/prove/prova.js 0/3      (anche 1/3 e 2/3: insieme fanno le 36 prove degli enigmi)
+node gioco/prove/salva.js          salvataggi: a ogni mossa si salva, si riprende e si arriva allo stesso punto
+node gioco/prove/aiuti.js          ogni passo delle storie ha i suoi tre aiuti
+node gioco/prove/voci.js           ogni battuta trova il suo file; bocche e ritratti completi
+LINGUA=en node -r ./gioco/prove/lingua.js gioco/prove/prova.js      (anche fr e de)
+```
+
+Per giocare dal computer: `python -I strumenti/servi.py 8765`, poi `http://localhost:8765/`. Provare anche l'apertura dal disco: lì suoni e WebGL seguono un'altra strada.
+
+Da guardare a mano dopo ogni modifica allo schermo: 390 × 664 e 844 × 340 con il tocco, 768 × 1024, 1280 × 760; un dialogo con quattro risposte (`doughit/guru`), un primo piano, il prologo.
+
+## Pubblicazione
+
+- **Deposito:** ramo `main`. Nei messaggi e nei file niente nomi degli strumenti automatici usati per lavorare.
+- **Sito di prova:** progetto Cloudflare `nippon-safes`, collegato a `main`; a ogni invio ripubblica la sola cartella `gioco/` (nessuna costruzione). Comando: `npx wrangler deploy --name nippon-safes --assets gioco --compatibility-date 2026-12-01`. L'indirizzo gratuito si legge nel pannello Cloudflare.
+- **Dominio definitivo:** da comprare e collegare allo stesso progetto.
+- Limiti da ricordare: massimo 25 MB per file e 20.000 file per versione sul piano gratuito. Oggi circa 3.000 file, 198 MB.
+
+## Che cosa manca
+
+1. Le bocche elencate sopra, poi il controllo a vista di ogni ritratto nel gioco.
+2. Riascoltare i dubbi sulle voci.
+3. Voci in inglese, francese e tedesco (facoltativo: circa 1.100 battute per lingua).
+4. Prova su telefoni veri, soprattutto iPhone: sincronia, fluidità, cassetto della borsa.
+5. Dominio definitivo.
+6. Idee non decise: controller, versione a schermo intero installabile.
+
+## Materiale che non è qui
+
+Per peso o per diritti restano solo sul computer di chi lavora: `prova-hd/` (fogli disegnati e prove), `voci/` (registrazioni, copione, regia, effetti), `indagine/` e `estratti/` (studio dei file originali), `musiche-suno/`. Alcuni script in `strumenti/` ne hanno bisogno; il gioco no.

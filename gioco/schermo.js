@@ -62,6 +62,9 @@
     const l = p.g ? p.g[Math.floor(f / p.n)] : p.s && f >= 3 ? p.s : p.d; return l[Math.floor(o._d / p.c * 4) % 4];
   }
 
+  /* chi sta parlando in un dialogo: con le voci decide chi si sente davvero, senza voci la fase del dialogo */
+  const parlaLei = f => !!f && (f.tipo === 'dialogo' ? f.voce ? Voce.chi === 'lei' || Voce.chi === 'lui' && f.zona && f.zona.img === 'yourself' : f.fase === 'risposte' || f.zona && f.zona.img === 'yourself' : Voce.chi === 'lei'), parlaLui = f => f.voce ? Voce.chi === 'lui' : f.fase === 'domanda';
+
   // ---------- vita dei personaggi: il motore dice dove sono, qui si decide come si muovono (vedi scheletro.js)
   const CORPO = { dino: ['dino', 1], dough: ['dough', 1], donna: ['donna', 1], minidino: ['dino', .5], minidough: ['dough', .5], minidonna: ['donna', .484], donnatras: ['donnatras', 1], minidonnatras: ['donnatras', .484], drki: ['drki', .976], minidrki: ['drki', .46] };
   const vita = { a: null, chi: '', x: 0, y: 0, v: '', d: 1, prima: null, cambio: 9, chiede: '', da: 0, guarda: 0, attesa: 0, fatto: null, luce: null, stanza: '' };
@@ -82,7 +85,7 @@
     }
     vita.cambio += s * (svelto ? 2 : 1);
     let su = 0; if (punta && punta.sopra && !m.cammino && !f) { const cx = vita.x + p.w / 2, cy = vita.y + p.h * .2, a = Math.abs(punta.x - cx); su = Math.max(-1, Math.min(1, (cy - punta.y) / Math.max(30, a))); if ((vita.v === 'dx') !== (punta.x > cx)) su *= .4; }
-    vita.a.muovi(s, Math.hypot(dx, dy * (/x/.test(vita.v) ? 1 : 1.35)) / z, { parla: f && f.tipo === 'dialogo' && (f.fase === 'risposte' || f.zona && f.zona.img === 'yourself'), sguardo: su });
+    vita.a.muovi(s, Math.hypot(dx, dy * (/x/.test(vita.v) ? 1 : 1.35)) / z, { parla: parlaLei(f), sguardo: su });
   }
   /* il protagonista che va verso il fondo o ne torna: nel 1992 erano otto disegni sempre piu' piccoli. Qui e' la stessa figura viva di sempre, che si allontana senza scatti */
   const LONTANI = { dinop: ['dino', 'spalle'], dinopa: ['dino', 'fronte'], 'disk3/doughp': ['dough', 'spalle'], 'disk3/doughpa': ['dough', 'fronte'], donnap: ['donna', 'spalle'], donnapa: ['donna', 'fronte'] };
@@ -132,7 +135,7 @@
     const s = (orologio - W.t) / 1000, f = m.modale, e0 = viste.moto ? 1 - Math.exp(-s / .13) : 1, gx = (Xv - W.x) * e0, gy = (Yv - W.y) * e0; W.t = orologio; W.x += gx; W.y += gy; const X = W.x, Y = W.y;
     if (viste.moto && s > 0) { const c = 1 - Math.exp(-s / .16), P = OSSA[n].parti; W.vx += (gx / s - W.vx) * c; W.vy += (gy / s - W.vy) * c; const ax = Math.abs(W.vx), ay = Math.abs(W.vy); if (ax + ay < 5) v = W.v; else { v = ax > ay * (/x/.test(W.v) ? .7 : 1.05) ? '' : W.vy > 0 ? 'fronte' : 'spalle'; if (!v || !P[v]) v = ax < 1 && /x/.test(W.v) ? W.v : W.vx < 0 ? 'sx' : 'dx'; } }
     if (v !== W.v && W.cambio > .085) { W.prima = W.v; W.v = v; W.cambio = 0; } W.cambio += s;
-    const parla = f && f.tipo === 'dialogo' && f.zona && (f.zona === o || f.zona.n === o.n); W.a.muovi(s, (/x/.test(v) || n === 'passa2' ? Math.hypot(gx, gy) : Math.hypot(gx, gy * 1.7)) / z, { parla: parla && f.fase === 'domanda', sguardo: 0 });
+    const parla = f && f.tipo === 'dialogo' && f.zona && (f.zona === o || f.zona.n === o.n); W.a.muovi(s, (/x/.test(v) || n === 'passa2' ? Math.hypot(gx, gy) : Math.hypot(gx, gy * 1.7)) / z, { parla: parla && parlaLui(f), sguardo: 0 });
     if ((OSSA[n].stile || {}).volantini && !parla) { if (!W.offre) W.offre = orologio + 900; if (orologio > W.offre) { W.a.fai('dai', [20 + Math.random() * 4, 34 + Math.random() * 12]); W.offre = orologio + 2300 + Math.random() * 4200; } }
     const orma = Math.floor(W.a.fase * 2 + .06); if (W.orma !== undefined && orma > W.orma && W.a.w > .4) passoDiAltri(n, X, Y, z); W.orma = orma;
     W.luce = accosta(W.luce, X, Y, z);
@@ -302,7 +305,7 @@
   function tela2(c, W, A) { if (c.width < W) c.width = W; if (c.height < A) c.height = A; const e = c.getContext('2d'); e.setTransform(1, 0, 0, 1, 0, 0); e.globalAlpha = 1; e.globalCompositeOperation = 'source-over'; e.clearRect(0, 0, W, A); return e; }
   function persona(c, o, nome, fr, x, y) {
     const C = HD[nome].c, q = C[fr]; if (!q) return; let V = o._corpo; if (!V || V.nome !== nome || V.stanza !== m.nome || orologio - V.t > 500) V = o._corpo = { nome, stanza: m.nome, fr, prima: null, da: 9, n: 1 + Math.random() * 9, t: orologio, parla: 0, colpo: 0, vel: 0, luce: null };
-    const s = Math.min(.06, (orologio - V.t) / 1000); V.t = orologio; const mov = (o._mov || 0) > .3, f = m.modale, di = f && f.tipo === 'dialogo' && f.zona && (f.zona === o || f.zona.n === o.n) && f.fase === 'domanda' ? 1 : 0;
+    const s = Math.min(.06, (orologio - V.t) / 1000); V.t = orologio; const mov = (o._mov || 0) > .3, f = m.modale, di = f && f.tipo === 'dialogo' && f.zona && (f.zona === o || f.zona.n === o.n) && parlaLui(f) ? 1 : 0;
     const duo = HD.dialogo && nome === 'disk3/max' ? 'max' : HD.dialogo && nome === 'disk3/kos' ? 'kos' : ''; if (nome === 'disk3/barman' && HD.barista || duo) fr = V.fr = 0; if (fr !== V.fr) { V.prima = V.da > .05 || !C[V.prima] ? V.fr : V.prima; V.fr = fr; V.da = 0; V.vel += mov ? 0 : 5; } V.da += s; V.parla += (di - V.parla) * (1 - Math.exp(-s / .2)); V.vel += (-V.colpo * 190 - V.vel * 13) * s; V.colpo += V.vel * s;
     const u = mov ? 1 : Math.min(1, V.da / .15), P0 = u < 1 && C[V.prima] ? C[V.prima] : null, P = 6, L0 = luceFigura(x + q[4] + q[6] / 2, y + q[5] + q[7] - 40, y + q[5] + q[7] - 2);
     const x0 = Math.min(q[4], P0 ? P0[4] : 1e3) - P - (nome === 'disk3/barman' ? 3 : nome === 'disk2/giocatore' ? 4 : 0), y0 = Math.min(q[5], P0 ? P0[5] : 1e3) - P, x1 = Math.max(q[4] + q[6], P0 ? P0[4] + P0[6] : -1e3) + P, y1 = Math.max(q[5] + q[7], P0 ? P0[5] + P0[7] : -1e3) + (nome === 'disk3/barman' && HD.barista ? 20 : P), W = Math.ceil((x1 - x0) * k), A = Math.ceil((y1 - y0) * k);
@@ -482,7 +485,7 @@
   }
 
   // le scritte fisse della pagina
-  if (LINGUA.cod !== 'it') { document.title = tr(document.title); for (const e of document.querySelectorAll('#borsa,#borsa h2,#tasti button,#tasti span')) { for (const a of ['title', 'aria-label']) if (e.hasAttribute(a)) e.setAttribute(a, tr(e.getAttribute(a))); if (!e.children.length) e.textContent = tr(e.textContent); } }
+  if (LINGUA.cod !== 'it') { document.title = tr(document.title); for (const e of document.querySelectorAll('#borsa,#borsa h2,#tasti button,#tasti span,#comandi button')) { for (const a of ['title', 'aria-label']) if (e.hasAttribute(a)) e.setAttribute(a, tr(e.getAttribute(a))); if (!e.children.length) e.textContent = tr(e.textContent); } }
 
   // ---------- testi: accenti e apostrofi della tastiera Amiga
   const RESTA = new Set(['po', 'mo', 'va', 'fa', 'da', 'di', 'sta', 'to', 'be', 'cos', 'ca']);
@@ -497,7 +500,7 @@
   const nomeOgg = o => { const n = window.NOMI[o] || etichetteOgg[o] || o.toLowerCase(); return n[0].toUpperCase() + n.slice(1); };
 
   // ---------- suoni
-  const canali = {}; let musica = null;
+  const canali = {}; let musica = null, bassa = 1;            // bassa: quanto resta di musica e ambienti mentre qualcuno parla
   const N = window.AUDIO_NUOVO || { musiche: {}, effetti: {}, stanze: {}, giro: 32 }, vive = new Set(); let sfumatura = 0;
   /* dal sito (http) i suoni passano dal mescolatore del browser: volumi che valgono anche su iPhone, posizione da sinistra a destra, eco del luogo e colpi precisi.
      Aprendo il gioco dal disco quella strada resta muta, quindi si usano i lettori normali */
@@ -508,10 +511,12 @@
   function collega(a) { if (!cx) return; try { a._g = cx.createGain(); a._g.gain.value = 0; cx.createMediaElementSource(a).connect(a._g).connect(uscita); a.volume = 1; } catch (e) { a._g = null; } }
   function eco(sec) { if (!cx || ecoDi === sec) return; ecoDi = sec; const n = Math.max(1, Math.round(cx.sampleRate * sec)), b = cx.createBuffer(2, n, cx.sampleRate); for (let c = 0; c < 2; c++) { const d = b.getChannelData(c); let y = 0; for (let i = 0; i < n; i++) { const u = i / n; y += ((Math.random() * 2 - 1) - y) * (.62 - .45 * u); d[i] = i < n * .004 ? 0 : y * Math.pow(1 - u, 2.6); } } stanzaEco.buffer = b; }
   /* colpi brevi (passi, gocce, uccelli, auto): gia' caricati prima di servire, cosi' partono nell'istante giusto */
-  const colpi = {};
-  function prepara(f) { if (colpi[f]) return colpi[f]; const c = colpi[f] = { b: null, l: [] }; if (cx) fetch('audio/' + f).then(r => r.ok ? r.arrayBuffer() : Promise.reject()).then(b => new Promise((si, no) => cx.decodeAudioData(b, si, no))).then(b => { c.b = b; }).catch(() => {}); else if (!CX) for (let i = 0; i < 2; i++) { const a = new Audio('audio/' + f); a.preload = 'auto'; c.l.push(a); } else delete colpi[f]; return c; }
+  const colpi = {}, inCoda = []; let codaViva = false;
+  /* aprendo il gioco dal disco i colpi si caricano in fila, e mentre una voce sta per partire la fila aspetta */
+  function unoAllaVolta() { codaViva = true; if (Voce.attende) { setTimeout(unoAllaVolta, 120); return; } const a = inCoda.shift(); if (!a) { codaViva = false; return; } if (a.readyState > 2 || !a.paused) { unoAllaVolta(); return; } let fatto = false; const poi = () => { if (fatto) return; fatto = true; setTimeout(unoAllaVolta, 15); }; a.addEventListener('canplaythrough', poi, { once: true }); a.addEventListener('error', poi, { once: true }); setTimeout(poi, 1500); a.preload = 'auto'; a.load(); }
+  function prepara(f) { if (colpi[f]) return colpi[f]; const c = colpi[f] = { b: null, l: [] }; if (cx) fetch('audio/' + f).then(r => r.ok ? r.arrayBuffer() : Promise.reject()).then(b => new Promise((si, no) => cx.decodeAudioData(b, si, no))).then(b => { c.b = b; }).catch(() => {}); else if (!CX) for (let i = 0; i < 2; i++) { const a = new Audio(); a.preload = 'none'; a.src = 'audio/' + f; c.l.push(a); inCoda.push(a); if (!codaViva) unoAllaVolta(); } else delete colpi[f]; return c; }
   function colpo(f, vol, o) {                              // o: ritmo, lato (-1 sinistra, 1 destra), verso (lato d'arrivo), eco (quanta)
-    o = o || {}; if (!(imp.volume > 0)) return null; const c = prepara(f), v = vol * imp.volume; if (c.b && cx && cx.state === 'running') {
+    o = o || {}; if (!(imp.volume > 0)) return null; const c = prepara(f), v = vol * imp.volume * bassa; if (c.b && cx && cx.state === 'running') {
       const s = cx.createBufferSource(), g = cx.createGain(); s.buffer = c.b; s.playbackRate.value = o.ritmo || 1; g.gain.value = v; let u = g; s.connect(g); if (cx.createStereoPanner && o.lato !== undefined) { const p = cx.createStereoPanner(); p.pan.value = o.lato; if (o.verso !== undefined) { const t = cx.currentTime, d = c.b.duration / (o.ritmo || 1); p.pan.setValueAtTime(o.lato, t); if (o.centro) { const q = o.centro / (o.ritmo || 1); p.pan.linearRampToValueAtTime(0, t + q); p.pan.linearRampToValueAtTime(o.verso, t + 2 * q); } else p.pan.linearRampToValueAtTime(o.verso, t + d); } g.connect(p); u = p; } u.connect(uscita); if (o.eco && stanzaEco.buffer) { const e = cx.createGain(); e.gain.value = o.eco; u.connect(e).connect(stanzaEco); }
       s.start(); return { ferma() { g.gain.setTargetAtTime(0, cx.currentTime, .15); s.stop(cx.currentTime + 1); } };
     }
@@ -528,8 +533,8 @@
       const guarda = () => { if (fatto || T.fermo) return; if (a.ended) return via(); if (a.error) return; const manca = (o.giro - a.currentTime) / a.playbackRate; if (manca < .012) return via(); setTimeout(guarda, a.paused ? 400 : manca > 1 ? Math.min(1500, manca * 500) : Math.max(4, manca * 600)); }; guarda(); };
     vive.add(T); parti(crea()); if (o.entra) anima(); return T;
   }
-  const regola = T => Math.max(0, Math.min(1, T._v * T.livello * (T.piano || 1) * (T.onda || 1) * imp.volume));
-  function anima() { if (sfumatura) return; let prima = performance.now(); sfumatura = setInterval(() => { const ora = performance.now(), dt = Math.min(200, ora - prima); prima = ora; let resta = false; const voglio = musica && !musica.fermo ? .42 : 1;
+  const regola = T => Math.max(0, Math.min(1, T._v * T.livello * (T.piano || 1) * (T.onda || 1) * imp.volume * bassa));
+  function anima() { if (sfumatura) return; let prima = performance.now(); sfumatura = setInterval(() => { const ora = performance.now(), dt = Math.min(200, ora - prima); prima = ora; let resta = false; { const p = Voce.chi ? .5 : 1; if (bassa !== p) { bassa = Math.abs(p - bassa) < .01 ? p : bassa + (p - bassa) * Math.min(1, dt / (p < bassa ? 160 : 500)); resta = true; } } const voglio = musica && !musica.fermo ? .42 : 1;
     for (const T of vive) { if (T.livello !== T.meta) { T.livello = T.meta > T.livello ? Math.min(T.meta, T.livello + dt * T.passo) : Math.max(T.meta, T.livello - dt * T.passo); resta = true; } const p = T.amb ? voglio : T.piano || 1; if ((T.piano || 1) !== p) { const q = T.piano || 1; T.piano = Math.abs(p - q) < .02 ? p : q + (p - q) * Math.min(1, dt / 500); resta = true; } for (const a of T.el) metti(a, regola(T)); if (T.meta === 0 && T.livello === 0) spegni(T); }
     if (!resta) { clearInterval(sfumatura); sfumatura = 0; } }, 40); }
   function spegni(T) { T.fermo = true; vive.delete(T); for (const a of T.el) { a.pause(); a.src = ''; } T.el = []; }
@@ -540,7 +545,7 @@
   function zitto(T, ms) { if (!T || T.fermo) return; if (!ms) return spegni(T); T.meta = 0; T.passo = 1 / ms; anima(); }
   /* la radio di casa di Doug: prima il fruscio della sintonia, poi la canzone, sentita da un altoparlante piccolo. Con la tenda tirata arriva ovattata */
   let onAir = null; const RADIO = N.radio || { f: 'rifatta_jazzsushi.ogg', vol: .9 };
-  function regolaRadio() { const R = onAir; if (!R) return; const v = imp.volume, tenda = m && m.zone.some(z => z.n === 'dispensa' && z.r && z.f.CLOSED && !z.f.REMOVE), u = performance.now() / 1000 - R.t0, s = u < 1.5 ? mezzo((u - .7) / .8) : 1, q = u < 1.5 ? 1 - .9 * s : .10 + .05 * Math.sin(u * .7) * Math.sin(u * .23);
+  function regolaRadio() { const R = onAir; if (!R) return; const v = imp.volume * bassa, tenda = m && m.zone.some(z => z.n === 'dispensa' && z.r && z.f.CLOSED && !z.f.REMOVE), u = performance.now() / 1000 - R.t0, s = u < 1.5 ? mezzo((u - .7) / .8) : 1, q = u < 1.5 ? 1 - .9 * s : .10 + .05 * Math.sin(u * .7) * Math.sin(u * .23);
     if (R.canto) { const t = cx.currentTime; R.canto.gain.setTargetAtTime(v * RADIO.vol * s * (tenda ? .45 : .8), t, .06); R.fruscio.gain.setTargetAtTime(v * .16 * q * (tenda ? .4 : 1), t, .04); R.alto.frequency.setTargetAtTime(tenda ? 850 : 3600, t, .08); } else R.a.volume = Math.min(1, v * .45 * s * (tenda ? .5 : 1)); }
   function spegniRadio() { const R = onAir; if (!R) return; onAir = null; clearInterval(R.giro); R.a.pause(); R.a.src = ''; if (R.n) { try { R.n.stop(); } catch (e) { /* gia' ferma */ } R.canto.disconnect(); R.fruscio.disconnect(); } }
   function radio(smontata) {
@@ -552,7 +557,10 @@
   }
   const nonSuona = () => { breve('niente'); avviso(tr('Senza quel pezzo non si accende più.')); };
   function fermaSuoni(tutto) { for (const c in canali) { zitto(canali[c], 120); delete canali[c]; } if (tutto) { chiudiAmbiente(); spegniRadio(); } }
-  function volumi() { regolaRadio(); for (const T of vive) for (const a of T.el) metti(a, regola(T)); }
+  function volumi() { regolaRadio(); Voce.volume(volumeVoce()); for (const T of vive) for (const a of T.el) metti(a, regola(T)); }
+  /* le voci passano dallo stesso mescolatore, con meta' dell'eco dei passi: di piu' e non si capiscono le parole. Con la grafica del 1992 tacciono */
+  const volumeVoce = () => 1.35 * imp.volume * (imp.voci === undefined ? 1 : imp.voci), conVoci = () => Voce.lingua && imp.hd && volumeVoce() > 0;
+  Voce.banco({ cx: () => { sveglia(); return cx; }, uscita: () => uscita, eco: () => cx && stanzaEco.buffer && luogoSonoro && luogoSonoro.L.eco ? [stanzaEco, luogoSonoro.L.eco[1] * .5] : null, volume: volumeVoce });
   /* l'ambiente del luogo: uno o piu' letti lunghi, di durate diverse e con un respiro lento, piu' colpi singoli sparsi a caso. Non si ripete mai uguale.
      Se il luogo e' lo stesso di prima continua, altrimenti i due si danno il cambio */
   const sonoro = () => { const S = m && m.stanza; return S && imp.hd && (N.luoghi && N.luoghi.fontana && S.z.some(z => z.img === 'fontana') ? 'fontana' : N.stanze[S.disk + '/' + S.bg]); };
@@ -608,15 +616,17 @@
     tornello() { breve('niente'); avviso(tr('Il tornello è chiuso: ci vuole il biglietto.')); },
     ambiente(n) { const s = D.suoni[n.replace('.snd', '')]; if (s && !sonoro()) ambientazione(s[0], .35, { loop: true }); },
     musica(n) { zitto(musica, 700); const q = imp.hd && N.musiche[n]; musica = D.musiche[n] && !(imp.hd && (N.taciute || []).includes(n)) ? audio(q ? q[0] : D.musiche[n], q ? .62 : .5, q ? { giro: q[1] } : { loop: true }) : null; anima(); }, fermaMusica() { zitto(musica, 700); musica = null; anima(); },
-    cambioStanza() { const n = sonoro(); if (n) ambientazione(n); else chiudiAmbiente(); preparaPassi(); preparaVari(); chiudiScelte(); lascia(); svelto = false; salvaDopo = 3; },
-    oggetto(o, preso) { if (preso) { nuovo = o; breve(/\dY$/.test(o) ? 'moneta' : /SPORT|DIVA|KINZA|SUBU|TOZAIKU|AUTOGRAFO|PRISON|TIOKO/.test(o) ? 'carta' : 'preso'); } else if (/\dY$/.test(o)) breve('moneta', .4); if (mano === o && m && !m.ha(o)) lascia(); borsaDaRifare = true; },
+    cambioStanza() { const n = sonoro(); if (n) ambientazione(n); else chiudiAmbiente(); preparaPassi(); preparaVari(); guasti.clear(); chiudiScelte(); lascia(); svelto = false; salvaDopo = 3; },
+    oggetto(o, preso) { if (preso) { nuovo = o; if (!borsaAperta()) $('b_borsa').classList.add('chiama'); breve(/\dY$/.test(o) ? 'moneta' : /SPORT|DIVA|KINZA|SUBU|TOZAIKU|AUTOGRAFO|PRISON|TIOKO/.test(o) ? 'carta' : 'preso'); } else if (/\dY$/.test(o)) breve('moneta', .4); if (mano === o && m && !m.ha(o)) lascia(); borsaDaRifare = true; },
     speciale(n) { console.info('effetto originale non ancora rifatto:', n); },
     finita(c) { const l = new Set(leggi('ns_finiti') || []); l.add(c); scrivi('ns_finiti', [...l]); },
     fine(c) { ferma(); if (c === 'intro') scrivi('ns_prologo', 1); apriMenu(c === 'intro' ? tr('Ora scegli con chi giocare.') : c ? tr('Hai concluso la storia di {0}!', CHI[c][0]) : tr('Fine. Grazie per aver giocato!')); }
   };
   let nuovo = null, borsaDaRifare = true, salvaDopo = 0;
 
+  const vista = { W: 1, H: 1, k: 1, s: 1, x: 160, y: 100, X: 0, Y: 0, vx: 0, vy: 0, quando: 0, solo: 0, libera: false, modo: '', t: '', nome: '', cammino: null };      // la telecamera: vedi misura() e inquadra()
   // ---------- borsa
+  const borsaAperta = () => $('gioco').classList.contains('aperta'); function apriBorsa(si) { $('gioco').classList.toggle('aperta', si); if (si) $('b_borsa').classList.remove('chiama'); }
   function icona(c, o, lato) {
     c.width = c.height = lato; const q = c.getContext('2d'), A = Object.keys(HD).find(q => /^icone/.test(q) && HD[q].nomi.includes(o)), n = A ? HD[A].nomi.indexOf(o) : -1, dis = () => {
       q.clearRect(0, 0, lato, lato); if (imp.hd && n >= 0 && hdCella(q, A, n, 0, 0, lato / 24)) return;
@@ -665,7 +675,7 @@
     const { prima, altre } = m.naturale(x, y);
     if (altre.length) {
       const e = document.createElement('div'); e.className = 'scelte'; for (const a of [prima, ...altre]) { const b = document.createElement('button'); { const [v, l] = frase(a); b.textContent = [v || (l ? '' : tr('Usa')), l].join(' ').trim(); } b.onclick = v => { v.stopPropagation(); agisci(a, x, y); }; e.append(b); }
-      e.style.left = Math.max(15, Math.min(85, x / 3.2)) + '%'; e.style.top = Math.max(10, Math.min(90, y / 2)) + '%'; palco.append(e); e.firstChild.focus(); return;
+      const [X, Y] = sulPalco(x, y); e.style.left = Math.max(vista.W * .15, Math.min(vista.W * .85, X)) + 'px'; e.style.top = Math.max(vista.H * .1, Math.min(vista.H * .9, Y)) + 'px'; palco.append(e); e.firstChild.focus(); return;
     }
     if (prima) agisci(prima, x, y); else m.vai(x, y);
   }
@@ -694,13 +704,13 @@
   $('b_aiuto').onclick = () => aiutoAperto() ? chiudiAiuto() : apriAiuto();
   setInterval(() => {                                      // fermi da un po' sullo stesso passo, o tanti tentativi a vuoto: il pulsante si fa notare, senza svelare niente
     if (!m || !gioca || document.hidden || aiutoAperto() || m.strada) return; const p = AIUTI.passo(m), id = p && p.id; if (id !== passoVisto) { passoVisto = id; secondi = 0; aVuoto = 0; $('b_aiuto').classList.remove('chiama'); return; }
-    if (id && (++secondi === 240 || aVuoto >= 4) && !$('b_aiuto').classList.contains('chiama')) { aVuoto = 0; $('b_aiuto').classList.add('chiama'); avviso(tr('Bloccato? Premi Aiuto.')); }
+    if (id && (++secondi === 240 || aVuoto >= 4) && !$('b_aiuto').classList.contains('chiama')) { aVuoto = 0; $('b_aiuto').classList.add('chiama'); $('b_borsa').classList.add('chiama'); avviso(tr('Bloccato? Premi Aiuto.')); }
   }, 1000);
   /* la freccia che indica da che parte si va: sta sul bordo dell'uscita e spinge in quella direzione */
   function puntaFreccia(F, u, z) {
     const r = u && z && z.r; if (!r) { if (F._v) { F._v = ''; F.className = F._d || ''; } return; } const [x1, y1, x2, y2] = r, d = u.verso, h = Math.min(y2, 200) - Math.max(0, y1);
     const x = d === 'sx' ? Math.max(12, x1 + 2) : d === 'dx' ? Math.min(308, x2 - 2) : Math.max(14, Math.min(306, (x1 + x2) / 2)), y = d === 'giu' ? Math.min(184, y2 - 12) : d === 'su' ? Math.max(24, Math.min(170, y1 + h * .5)) : Math.max(24, Math.min(176, (y1 + y2) / 2)), v = d + x + y;
-    if (F._v !== v) { F._v = v; F.style.left = x / 3.2 + '%'; F.style.top = y / 2 + '%'; F._d = d; F.className = 'si ' + d; }
+    const [X, Y] = sulPalco(x, y), q = v + X.toFixed(0) + '|' + Y.toFixed(0); if (F._v !== q) { F._v = q; F.style.left = Math.max(18, Math.min(vista.W - 18, X)) + 'px'; F.style.top = Math.max(18, Math.min(vista.H - 18, Y)) + 'px'; F._d = d; F.className = 'si ' + d; }
   }
   function aggiornaEtichetta() {
     aggiornaUsa();
@@ -711,19 +721,19 @@
     }
     palco.classList.toggle('mano', c); puntaFreccia(F, u, Z); if (!l && !v) { e.style.display = 'none'; return; }
     e.textContent = ''; if (v) { const b = document.createElement('b'); b.textContent = v; e.append(b); } e.append(l || ''); e.style.display = 'block';
-    const w = e.offsetWidth / 2 + 4, W = palco.clientWidth; e.style.left = Math.max(w, Math.min(W - w, punta.x / 320 * W)) + 'px'; e.style.top = Math.max(e.offsetHeight * 1.7, punta.y / 200 * palco.clientHeight) + 'px';
+    const w = e.offsetWidth / 2 + 4, [X, Y] = sulPalco(punta.x, punta.y); e.style.left = Math.max(w, Math.min(vista.W - w, X)) + 'px'; e.style.top = Math.max(e.offsetHeight * 1.7, Y) + 'px';
   }
 
   /* con il dito: tocco = clic, tieni premuto = esamina, scorri = leggi i nomi senza agire (con un oggetto in mano, lasciando il dito lo usi li') */
   let conDito = matchMedia('(pointer:coarse)').matches, dito = null, ultimoTocco = 0, viaPunta = 0; const tocco = () => conDito;
   const alDito = v => trascino && trascino.mosso && v.pointerType !== 'mouse' ? { clientX: v.clientX, clientY: v.clientY - 48, target: v.target } : v;       // l'oggetto trascinato sta sopra il dito, e si usa dove lo si vede
   function vicino(x, y) {                                  // le cose piccole si prendono anche toccando appena fuori
-    const c = (X, Y) => dentro(X, Y) && (mano ? AIUTI.bersaglio(m, mano, X, Y) : (m.indica(X, Y) || {}).a); if (!m.pronto() || c(x, y)) return [x, y]; const u = 320 / Math.max(1, palco.clientWidth);
+    const c = (X, Y) => dentro(X, Y) && (mano ? AIUTI.bersaglio(m, mano, X, Y) : (m.indica(X, Y) || {}).a); if (!m.pronto() || c(x, y)) return [x, y]; const u = 1 / Math.max(.1, vista.k * vista.s);
     for (const d of [7, 14, 20]) for (let i = 0; i < 8; i++) { const X = x + Math.cos(i * Math.PI / 4) * d * u, Y = y + Math.sin(i * Math.PI / 4) * d * u; if (c(X, Y)) return [X, Y]; } return [x, y];
   }
   const senzaPunta = ms => { clearTimeout(viaPunta); viaPunta = setTimeout(() => { if (conDito && !dito && !trascino) punta = null; }, ms); };
   tela.addEventListener('pointerdown', v => {
-    const [x, y] = inScena(v); if (v.pointerType === 'mouse') { if (v.button === 0 || v.button === 2) clic(x, y, v.button === 2, v.detail > 1); return; }
+    if (borsaAperta()) { apriBorsa(false); return; } vista.vx = vista.vy = 0; const [x, y] = inScena(v); if (v.pointerType === 'mouse') { if (v.button === 0 || v.button === 2) clic(x, y, v.button === 2, v.detail > 1); return; }
     if (dito) return; clearTimeout(viaPunta); const d = dito = { id: v.pointerId, x, y, cx: v.clientX, cy: v.clientY, mosso: false, lungo: 0 }; if (mano) { punta = { x, y, cx: v.clientX, cy: v.clientY, sopra: true }; sposta(v.clientX, v.clientY); $('mano').style.display = 'block'; }
     d.timer = setTimeout(() => { if (dito !== d || d.mosso || mano) return; d.lungo = 1; if (navigator.vibrate) navigator.vibrate(12); clic(...vicino(x, y), true); }, 430);
   });
@@ -736,12 +746,14 @@
   document.addEventListener('contextmenu', v => { if (gioca) v.preventDefault(); });
   document.addEventListener('pointermove', v => {
     if (v.pointerType) conDito = v.pointerType !== 'mouse'; if (dito && v.pointerId === dito.id && !dito.mosso) { if (Math.hypot(v.clientX - dito.cx, v.clientY - dito.cy) < 11) return; dito.mosso = true; clearTimeout(dito.timer); }
+    if (dito && v.pointerId === dito.id && dito.mosso && !mano && scorre()) { trascinaVista(v); punta = null; return; }
     if (trascino && !trascino.mosso && !trascino.lungo && Math.hypot(v.clientX - trascino.x, v.clientY - trascino.y) > 7) { trascino.mosso = true; clearTimeout(trascino.timer); prendiInMano(trascino.o); }
+    if (trascino && trascino.mosso && borsaAperta() && v.clientX < $('borsa').getBoundingClientRect().left) apriBorsa(false);
     const w = alDito(v), [x, y] = inScena(w); punta = { x, y, cx: w.clientX, cy: w.clientY, sopra: v.target === tela || !!trascino }; if (mano) sposta(w.clientX, w.clientY);
   });
   document.addEventListener('pointerup', v => {
     const t = trascino, w = alDito(v); trascino = null; if (!t) return; clearTimeout(t.timer); if (!gioca || t.lungo) return;
-    if (!t.mosso) { t.gia ? lascia() : prendiInMano(t.o); if (conDito) { $('mano').style.display = 'none'; punta = null; if (mano) { $('nomeogg').textContent = nomeOgg(t.o); avviso(tr('Tocca dove vuoi usarlo.')); } } else sposta(v.clientX, v.clientY); return; }
+    if (!t.mosso) { t.gia ? lascia() : prendiInMano(t.o); if (conDito) { $('mano').style.display = 'none'; punta = null; if (mano) { $('nomeogg').textContent = nomeOgg(t.o); apriBorsa(false); avviso(nomeOgg(t.o) + '. ' + tr('Tocca dove vuoi usarlo.')); } } else sposta(v.clientX, v.clientY); return; }
     v = w; senzaPunta(0);
     const s = document.elementFromPoint(v.clientX, v.clientY), b = s && s.closest && s.closest('.ogg');
     if (b && b.dataset.o !== t.o) unisci(t.o, b.dataset.o); else if (s === tela) { const [x, y] = inScena(v); usaQui(t.o, x, y); } else lascia();
@@ -753,49 +765,88 @@
     if (/^h$/i.test(v.key)) { v.preventDefault(); apriAiuto(); return; }
     if (v.key === 'Escape') { if (mano) lascia(); else if (document.querySelector('.scelte')) chiudiScelte(); else chiediMenu(); }
     else if ((v.key === ' ' || v.key === 'Enter') && m.saltabile()) { v.preventDefault(); if (prologoVisto()) m.salta(); }
+    else if ((v.key === ' ' || v.key === 'Enter') && m.modale && Voce.chi) { v.preventDefault(); if (!v.repeat) salta(); }
     else if (v.key === ' ' && !(m.modale && m.modale.fase === 'risposte')) { v.preventDefault(); if (m.modale) avanza(); }
     else if (v.key === 'Enter' && m.modale && m.modale.fase !== 'risposte') { v.preventDefault(); avanza(); }
-    else if (/^[1-5]$/.test(v.key) && m.modale && m.modale.fase === 'risposte') { m.scegli(+v.key - 1); breve('tocco', .4); }
+    else if (/^[1-5]$/.test(v.key) && m.modale && m.modale.fase === 'risposte') { if (m.modale.risposte[+v.key - 1]) scelta(+v.key - 1); }
     else if (v.key === 'F1') { v.preventDefault(); cambiaGrafica(); }
   });
   $('b_salva').onclick = () => conSalvataggio(s => apriSalva(s)); $('b_carica').onclick = () => apriCarica(); $('b_menu').onclick = () => chiediMenu();
 
   // ---------- riquadri: dialoghi, esame, commento, cartelli
-  function ritratto(e, chiave, umore) {
-    const c = document.createElement('canvas'); c.width = c.height = 420; e.append(c); const q = c.getContext('2d'), n = chiave && (HD[chiave] ? chiave : base(chiave)), f = umore & 15, dis = () => {
-      q.clearRect(0, 0, 420, 420); const H = imp.hd && HD[n], fr = H ? Math.min(f, H.c.length - 1) : f;
-      if (H && hdCella(q, n, fr, 0, 0, 420 / 96)) return; const d = D.immagini[chiave]; if (d && !H) { e.style.border = '0'; e.style.boxShadow = 'none'; e.style.background = 'none'; e.style.borderRadius = '0'; pixel(q, chiave, f, 0, 0, 420, 420 * d[2] / d[1]); }
-    }; dis(); for (const p of [HD[n] && 'hd/' + HD[n].f, D.immagini[chiave] && 'orig/' + D.immagini[chiave][0]]) if (p) { const i = img(p); if (!pronta(i)) i.addEventListener('load', dis, { once: true }); }
-  }
+  const el = (t, c, p) => { const e = document.createElement(t); if (c) e.className = c; if (p) p.append(e); return e; };
   const mioVolto = () => m.trova(m.car + (m.car === 'donna' && m.travestita ? 'tras' : '') + '.talk', 'disk0');
   function voltoZona(z) { const n = z.tf || z.img; return !n || n === 'yourself' ? null : m.trova(n) || m.trova(n + '.talk'); }
-  function avanza() { const f = m.modale; if (!f || palco.classList.contains('carica')) return; breve('tocco', .3); m.avanti(); }
-  const el = (t, c, p) => { const e = document.createElement(t); if (c) e.className = c; if (p) p.append(e); return e; };
+  /* un ritratto resta lo stesso elemento da una battuta all'altra: la faccia cambia con dolcezza invece di sparire e riapparire */
+  const facce = {};
+  function volto(v, lato, chiave, umore) {
+    const n = chiave && (HD[chiave] ? chiave : base(chiave)), H = imp.hd && HD[n], f = umore & 15; let F = facce[lato];
+    if (!F || F.chiave !== chiave || F.hd !== !!H || F.m !== m) { const e = el('div', 'volto ' + lato), c = el('canvas', H ? 'vivo' : '', e); c.width = c.height = 420; F = facce[lato] = { e, q: c.getContext('2d'), chiave, nome: n, hd: !!H, m, V: H ? new Voce.Volto(lato) : null }; }
+    F.fr = H ? Math.min(f, H.c.length - 1) : f; v.append(F.e); const d = D.immagini[chiave];
+    if (!H && d) { const e = F.e, dis = () => { F.q.clearRect(0, 0, 420, 420); pixel(F.q, chiave, F.fr, 0, 0, 420, 420 * d[2] / d[1]); }; e.style.border = '0'; e.style.boxShadow = 'none'; e.style.background = 'none'; e.style.borderRadius = '0'; dis(); const i = img('orig/' + d[0]); if (!pronta(i)) i.addEventListener('load', dis, { once: true }); }
+    return F.e;
+  }
+  const foto = p => { const i = img(p); return pronta(i) ? i : null; };
+  function volti(s) { if (bassa !== (Voce.chi ? .5 : 1)) anima(); for (const l in facce) { const F = facce[l]; if (F.V && F.e.isConnected) F.V.dipingi(F.q, HD, foto, F.nome, F.fr, s, Voce.chi === l); } }
+
+  /* ---- le voci. Si vede il testo solo se lo si chiede, o se la battuta non ha una voce che si possa sentire */
+  const guasti = new Set(); let pausa = 0, iniziata = 0;
+  function battuta(resto) { if (!conVoci()) return null; const c = Voce.codice(m, resto); return c && !guasti.has(c) ? c : null; }
+  function dopo(f, ms) { const q = m.modale; clearTimeout(pausa); pausa = setTimeout(() => { pausa = 0; if (m && m.modale === q) f(); }, ms); }
+  function dice(c, lato, poi, seManca) {
+    const f = m.modale; f.voce = true; iniziata = performance.now(); const via = q => () => { if (m && m.modale === f) q(); };
+    Voce.parla(c, /^narratore/.test(c) ? 'fuori' : lato, via(poi), () => { guasti.add(c); f.voce = false; via(seManca || (() => { modaleVista = undefined; }))(); }); anima();
+  }
+  /* menu, finestre, scheda nascosta: la voce si ferma, e al ritorno la battuta ricomincia */
+  function taci() { if (!Voce.chi && !pausa) return; clearTimeout(pausa); pausa = 0; Voce.zitta(); modaleVista = undefined; anima(); }
+  function detta() { const f = m.modale, i = f.detta; if (i === undefined) return; delete f.detta; m.scegli(i); }
+  function scelta(i) { const f = m.modale; if (!f || f.fase !== 'risposte' || f.detta !== undefined) return; breve('tocco', .4); Voce.zitta(); f.sentita = f.q; if (codiceRisposta(f, i)) f.detta = i; else m.scegli(i); }
+  const nodo = f => f.zona.n + '|' + (f.q.n || '-') + '|', codiceRisposta = (f, i) => battuta(nodo(f) + 'r' + f.q.r.indexOf(f.risposte[i]));
+  /* un clic salta la battuta (non quello, doppio per sbaglio, che l'ha appena fatta partire) */
+  function salta() {
+    const f = m.modale; if (!f || palco.classList.contains('carica') || performance.now() - iniziata < 180) return; if (f.tipo !== 'dialogo') return avanza(); breve('tocco', .3); clearTimeout(pausa); pausa = 0; Voce.zitta();
+    if (f.detta !== undefined) detta(); else { f.sentita = f.q; if (f.fase === 'domanda') m.avanti(); else modaleVista = f.risposte.length === 1 ? undefined : modaleVista; }
+  }
+  function avanza() { const f = m.modale; if (!f || palco.classList.contains('carica')) return; breve('tocco', .3); Voce.zitta(); m.avanti(); }
+  /* le battute che possono arrivare subito dopo si caricano in anticipo */
+  function preparaVoci(f) { for (const [i, a] of f.q.r.slice(0, 5).entries()) if (m.vale(a.i)) { if (a.t !== 'NULL') Voce.prepara(battuta(nodo(f) + 'r' + i)); if (a.nx) Voce.prepara(battuta(f.zona.n + '|' + a.nx + '|d')); } }
+  const codiceRiquadro = f => f.tipo === 'esame' ? f.zona && battuta(f.zona.n + '|esame') : f.tipo === 'commento' ? battuta(f.testo === m.stanza.fine ? '|fine' : '|com') : f.tipo === 'slide' && f.testo ? battuta('slide|vignetta') : null;
+
   function vistaModale() {
-    const f = m && m.modale; if (f && f.tipo === 'dialogo' && f.fase === 'domanda' && f.q.r.length && f.q.r[0].t !== 'NULL' && f.q.r.slice(0, 5).some(a => m.vale(a.i))) { f.insieme = f.q; m.mostraRisposte(); }   // domanda e risposte insieme: un clic in meno
-    const chi = f && (f.tipo === 'dialogo' ? f.q.n + '|' + f.fase + '|' + f.q.t : f.tipo + (f.img || '')); if (f === modaleVista && chi === modaleFase) return; modaleVista = f; modaleFase = chi;
-    const F = $('fumetti'); F.textContent = ''; if (!f) return; lascia(); chiudiScelte();
-    const v = el('div', 'velo', F);
-    if (f.tipo === 'dialogo') {
-      const lui = voltoZona(f.zona), t = f.fase === 'domanda' || f.insieme === f.q ? f.q.t : null, rispondo = f.fase === 'risposte';
-      if (lui) ritratto(el('div', 'volto lui', v), lui, f.q.m); else if (t) ritratto(el('div', 'volto lui', v), mioVolto(), f.q.m);
+    const f = m && m.modale, dia = f && f.tipo === 'dialogo', domanda = dia && f.q.t !== 'NULL' && f.sentita !== f.q ? battuta(nodo(f) + 'd') : null;
+    if (dia && f.fase === 'domanda' && (imp.testi || !domanda) && f.q.r.length && f.q.r[0].t !== 'NULL' && f.q.r.slice(0, 5).some(a => m.vale(a.i))) { f.insieme = f.q; m.mostraRisposte(); }   // domanda e risposte insieme: un clic in meno
+    const rispondo = dia && f.fase === 'risposte', sola = rispondo && f.risposte.length === 1;
+    if (rispondo && f.detta !== undefined && !codiceRisposta(f, f.detta)) { const i = f.detta; delete f.detta; if (!sola) { m.scegli(i); return; } }      // la voce della risposta non c'e': se era stata scelta si va avanti, altrimenti la si fa leggere
+    if (sola && f.detta === undefined && (f.q.t === 'NULL' || f.sentita === f.q) && codiceRisposta(f, 0)) f.detta = 0;      // niente da scegliere: il protagonista risponde da solo
+    const chi = f && (dia ? f.q.n + '|' + f.fase + '|' + f.q.t + '|' + f.detta : f.tipo + (f.img || '')); if (f === modaleVista && chi === modaleFase) return; modaleVista = f; modaleFase = chi;
+    const F = $('fumetti'); F.textContent = ''; clearTimeout(pausa); pausa = 0; Voce.zitta(); if (!f) return; lascia(); chiudiScelte(); apriBorsa(false);
+    const v = el('div', 'velo', F), cod = dia ? null : codiceRiquadro(f);
+    if (dia) {
+      const lui = voltoZona(f.zona), t = f.insieme === f.q || f.fase === 'domanda' && (imp.testi || !domanda) ? f.q.t : null;
+      if (lui) volto(v, 'lui', lui, f.q.m); else if (t || f.fase === 'domanda') volto(v, 'lui', mioVolto(), f.q.m);
       if (t) { const n = el('div', 'nuvola lui', v); n.textContent = bello(t); n.style.whiteSpace = 'pre-line'; }
-      if (rispondo) {
-        const l = el('div', 'volto lei', v), n = el('div', 'nuvola lei', v); ritratto(l, mioVolto(), f.risposte[0].m);
-        f.risposte.forEach((a, i) => { const b = el('button', '', n); if (f.risposte.length > 1) el('i', '', b).textContent = i + 1; el('span', '', b).textContent = bello(a.t); b.onclick = q => { q.stopPropagation(); breve('tocco', .4); m.scegli(i); }; b.onmouseenter = b.onfocus = () => { if (l._m !== a.m) { l._m = a.m; l.textContent = ''; ritratto(l, mioVolto(), a.m); } }; });
-        if (f.risposte.length === 1) v.onclick = () => { breve('tocco', .4); m.scegli(0); }; else v.style.cursor = 'default';      // una sola risposta: vale un clic ovunque
+      if (rispondo && f.detta !== undefined) {
+        const a = f.risposte[f.detta]; volto(v, 'lei', mioVolto(), a.m); if (imp.testi) { const n = el('div', 'nuvola lei detta', v); n.textContent = bello(a.t); }
+        v.onclick = salta; dice(codiceRisposta(f, f.detta), 'lei', () => dopo(detta, 130));
+      } else if (rispondo) {
+        const n = el('div', 'nuvola lei', v); volto(v, 'lei', mioVolto(), f.risposte[0].m);
+        f.risposte.forEach((a, i) => { const b = el('button', '', n); if (!sola) el('i', '', b).textContent = i + 1; el('span', '', b).textContent = bello(a.t); b.onclick = q => { q.stopPropagation(); scelta(i); }; b.onmouseenter = b.onfocus = () => volto(v, 'lei', mioVolto(), a.m); });
+        if (sola) v.onclick = () => scelta(0); else { v.onclick = () => { if (Voce.chi) salta(); }; v.style.cursor = 'default'; }      // una sola risposta: vale un clic ovunque
         n.firstChild.focus({ focusVisible: false });
-      } else v.onclick = avanza;
+      } else v.onclick = domanda ? salta : avanza;
+      if (domanda && f.detta === undefined && (f.fase === 'domanda' || f.insieme === f.q)) dice(domanda, 'lui', () => { if (f.fase === 'domanda') dopo(() => { f.sentita = f.q; m.avanti(); }, f.q.r.length ? 130 : 420); else { f.sentita = f.q; if (sola) dopo(() => { modaleVista = undefined; }, 130); } });
+      if (conVoci()) preparaVoci(f);
     } else if (f.tipo === 'titoli') {
       const s = el('div', '', v); s.style.cssText = 'position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;gap:.5em;text-align:center;font:700 calc(var(--k)*13px)/1.25 Impact,"Trebuchet MS",sans-serif;letter-spacing:.03em;color:#fff4d9;text-shadow:0 .08em 0 #17121c,0 0 .4em #17121c,0 0 .15em #17121c'; if (!f.tempo) v.classList.add('scuro');
       let n = -1; const altra = () => { if (m.modale !== f || !s.isConnected) return; if (++n >= f.pagine.length) return; s.textContent = ''; for (const r of f.pagine[n]) if (r) el('div', '', s).textContent = tr(r); if (f.tempo) setTimeout(altra, f.tempo); }; altra(); v.onclick = avanza;
     } else if (f.tipo === 'slide') {
       const s = el('div', 'slide', v), c = el('canvas', '', s); c.width = 1280; c.height = 800; const q = c.getContext('2d'), nv = imp.hd && f.img && HD.vignette && HD.vignette[base(f.img)], iv = nv && img('hd/' + nv), dis = () => { if (iv && pronta(iv)) { q.imageSmoothingQuality = 'high'; q.drawImage(iv, 0, 0, 1280, 800); } else if (!iv || iv._rotta) pixel(q, f.img, 0, 0, 0, 1280, 800); }; dis(); if (iv) { iv.addEventListener('load', dis, { once: true }); iv.addEventListener('error', () => { iv._rotta = true; dis(); }, { once: true }); } if (f.img) img('orig/' + D.immagini[f.img][0]).addEventListener('load', dis, { once: true });
-      if (f.testo) el('p', '', s).textContent = [].concat(f.testo).join(' ').replace(/\\n/g, ' '); v.onclick = avanza;
+      if (f.testo && !(cod && !imp.testi)) el('p', '', s).textContent = [].concat(f.testo).join(' ').replace(/\\n/g, ' '); v.onclick = avanza; if (cod) dice(cod, 'fuori', () => {});
     } else {
-      if (f.tipo === 'commento') v.classList.add('scuro'); const s = el('div', 'scheda', v), d = f.img && D.immagini[f.img];
+      if (f.tipo === 'commento') v.classList.add('scuro'); const d = f.img && D.immagini[f.img], s = d || !cod || imp.testi ? el('div', 'scheda', v) : null; if (cod && f.tipo === 'esame') volto(v, 'lei', mioVolto(), 0);
       if (d) { const c = el('canvas', '', s); c.width = d[1] * 6; c.height = d[2] * 6; const q = c.getContext('2d'), dis = () => { q.clearRect(0, 0, c.width, c.height); if (!(imp.hd && hdCella(q, f.img, 0, 0, 0, 6))) pixel(q, f.img, 0, 0, 0, c.width, c.height); }; dis(); for (const p of [HD[f.img] && 'hd/' + HD[f.img].f, 'orig/' + d[0]]) if (p) img(p).addEventListener('load', dis, { once: true }); }
-      const t = f.testo.map(r => r.trim()).join(' '); el('span', '', s).textContent = t ? bello(t) : bello(f.zona && f.zona.l || ''); v.onclick = avanza;
+      const t = f.testo.map(r => r.trim()).join(' '); if (!cod || imp.testi) el('span', '', s).textContent = t ? bello(t) : bello(f.zona && f.zona.l || ''); v.onclick = avanza;
+      if (cod) dice(cod, f.tipo === 'esame' ? 'lei' : 'fuori', () => { if (!d && !imp.testi) dopo(() => m.avanti(), 450); });      // con una figura o con il testo acceso si chiude col clic, come prima
     }
   }
 
@@ -832,7 +883,7 @@
   }
   function chiediMenu() {
     if (!m || !gioca) return; if (!inCorso()) { apriMenu(); return; } const s = m.salva(); if (s) scrivi('ns_auto_' + m.car, incarta(s));
-    apriFinestra(tr('Vuoi andare al menu?'), s ? tr('Il gioco ha appena salvato da solo questo punto: lo ritrovi con Continua. Se vuoi, tienilo anche in uno dei quattro posti.') : tr('C\'è una scena in corso: se esci adesso riprendi dall\'ultimo salvataggio automatico.'), [[tr('Resta nel gioco'), null, 1], ...(s ? [[tr('Salva e vai al menu'), () => apriSalva(s, () => apriMenu())]] : []), [tr('Vai al menu'), () => apriMenu()]]);
+    apriFinestra(tr('Vuoi andare al menu?'), s ? tr('Il gioco ha appena salvato da solo questo punto: lo ritrovi con Continua. Se vuoi, tienilo anche in uno dei quattro posti.') : tr('C\'è una scena in corso: se esci adesso riprendi dall\'ultimo salvataggio automatico.'), [[tr('Resta nel gioco'), null, 1], ...(s ? [[tr('Salva e vai al menu'), () => apriSalva(s, () => apriMenu())]] : []), [tr('Vai al menu'), () => apriMenu()]]); tastiVoce((t, c, f) => { const e = document.querySelector('#finestra .foglio'), r = e.querySelector('.opzioni') || el('div', 'bottoni opzioni', e), b = el('button', '', r); b.onclick = f; return b; });
   }
 
   // ---------- menu
@@ -846,7 +897,14 @@
   }
   function tastiComuni(B) {
     const bv = B('', 'piano', () => { imp.volume = imp.volume > .6 ? .35 : imp.volume > 0 ? 0 : .7; scrivi('ns_impostazioni', imp); volumi(); tv(); }), tv = () => { bv.textContent = imp.volume > .6 ? tr('Volume: alto') : imp.volume > 0 ? tr('Volume: basso') : tr('Volume: muto'); }; tv();
+    tastiVoce(B);
     if (document.fullscreenEnabled) B(tr('Schermo intero'), 'piano', () => { document.fullscreenElement ? document.exitFullscreen() : aSchermoIntero(); });
+  }
+  /* voci e testo dei dialoghi: solo nelle lingue registrate; nelle altre il testo c'e' sempre */
+  function tastiVoce(B) {
+    if (!Voce.lingua) return; const nota = () => { scrivi('ns_impostazioni', imp); Voce.volume(volumeVoce()); modaleVista = undefined; tv(); tt(); };
+    const bv = B('', 'piano', () => { const v = imp.voci === undefined ? 1 : imp.voci; imp.voci = v > .6 ? .5 : v > 0 ? 0 : 1; nota(); }), tv = () => { bv.textContent = imp.voci === 0 ? tr('Voci: spente') : imp.voci < .6 ? tr('Voci: basse') : tr('Voci: alte'); };
+    const bt = B('', 'piano', () => { imp.testi = !imp.testi; nota(); }), tt = () => { bt.textContent = imp.testi ? tr('Testo dei dialoghi: sì') : tr('Testo dei dialoghi: no'); }; tv(); tt();
   }
   /* la lingua cambia ricaricando la pagina: prima si mette al sicuro la partita aperta */
   const BANDIERE = { it: '<path fill="#fff" d="M0 0h36v24H0z"/><path fill="#009246" d="M0 0h12v24H0z"/><path fill="#ce2b37" d="M24 0h12v24H24z"/>', fr: '<path fill="#fff" d="M0 0h36v24H0z"/><path fill="#0b3d91" d="M0 0h12v24H0z"/><path fill="#e1202c" d="M24 0h12v24H24z"/>', de: '<path fill="#1a1a1a" d="M0 0h36v8H0z"/><path fill="#d8141c" d="M0 8h36v8H0z"/><path fill="#ffce00" d="M0 16h36v8H0z"/>',
@@ -894,10 +952,10 @@
     chi(tr('Il dottor Ki'), tr('Occhiali scuri, impermeabile e poche spiegazioni. Che cosa vuole davvero? Lo scopri strada facendo.'), 'drki_talk.webp', .02, .0, .86, .96);
     el('p', '', E).textContent = tr('Lo scopo: guida ognuno dei tre fino in fondo alla sua storia. Si svolgono nella stessa città e negli stessi giorni, perciò si incrociano di continuo. Puoi giocarle nell\'ordine che vuoi; quando le hai finite tutte e tre, si apre il gran finale. Parla con tutti, raccogli quello che puoi e prova a combinarlo.');
     el('h4', '', E).textContent = tr('I comandi'); const L = el('div', 'comandi', E);
-    for (const [a, b] of conDito ? [[tr('Tocca'), tr('cammina o agisci; due tocchi per fare in fretta')], [tr('Tieni premuto'), tr('esamina una cosa o un oggetto della borsa')], [tr('Scorri il dito'), tr('sulla scena, per leggere i nomi delle cose')], [tr('Trascina'), tr('un oggetto dalla borsa sulla scena o su un altro oggetto, per usarlo')], [tr('Aiuto'), tr('un indizio')], [tr('Salva'), tr('quattro posti a tua scelta; il gioco salva anche da solo')]] : [[tr('Clic'), tr('cammina o agisci; doppio clic per fare in fretta')], [tr('Clic destro'), tr('esamina')], [tr('Trascina'), tr('un oggetto dalla borsa sulla scena o su un altro oggetto, per usarlo')], ['H', tr('un indizio')], ['F1', tr('grafica nuova o del 1992')], [tr('Salva'), tr('quattro posti a tua scelta; il gioco salva anche da solo')]]) { el('b', '', L).textContent = a; el('span', '', L).textContent = b; }
+    for (const [a, b] of conDito ? [[tr('Tocca'), tr('cammina o agisci; due tocchi per fare in fretta')], [tr('Tieni premuto'), tr('esamina una cosa o un oggetto della borsa')], [tr('Scorri il dito'), tr('sulla scena: sposti la vista, oppure leggi i nomi delle cose se la vedi intera')], [tr('Trascina'), tr('un oggetto dalla borsa sulla scena o su un altro oggetto, per usarlo')], [tr('Aiuto'), tr('un indizio')], [tr('Salva'), tr('quattro posti a tua scelta; il gioco salva anche da solo')]] : [[tr('Clic'), tr('cammina o agisci; doppio clic per fare in fretta')], [tr('Clic destro'), tr('esamina')], [tr('Trascina'), tr('un oggetto dalla borsa sulla scena o su un altro oggetto, per usarlo')], ['H', tr('un indizio')], ['F1', tr('grafica nuova o del 1992')], [tr('Salva'), tr('quattro posti a tua scelta; il gioco salva anche da solo')]]) { el('b', '', L).textContent = a; el('span', '', L).textContent = b; }
   }
   function riprendi() { $('menu').className = ''; gioca = true; ultimo = 0; }
-  function ferma() { fermaSuoni(true); ui.fermaMusica(); }
+  function ferma() { taci(); fermaSuoni(true); ui.fermaMusica(); }
   function avvia(f) { ferma(); m = new Motore(D, ui); m.finiti = new Set(leggi('ns_finiti') || []); modaleVista = undefined; f(m); borsaDaRifare = true; if (conDito && !schermoChiesto && document.fullscreenEnabled && !document.fullscreenElement && Math.min(screen.width, screen.height) < 620) { schermoChiesto = true; aSchermoIntero(); } riprendi(); }
   let schermoChiesto = false;
   function provaStrada() {
@@ -905,19 +963,55 @@
   }
   function cambiaGrafica() { imp.hd = !imp.hd; scrivi('ns_impostazioni', imp); borsaDaRifare = true; modaleVista = undefined; }
 
-  // ---------- misure della finestra
+  // ---------- misure della finestra e telecamera
+  /* la scena (mondo) puo' essere piu' grande della finestra che la mostra (palco): sul telefono in verticale riempie lo spazio e segue il protagonista, il dito la sposta.
+     W H = palco; k = punti schermo per punto del gioco; s = ingrandimento del momento; x y = punto del gioco al centro; libera = la muove il giocatore */
+  const mondo = $('mondo'), DITA = matchMedia('(pointer:coarse)').matches || navigator.maxTouchPoints > 0; let ultimoDt = 0;
+  function sulPalco(x, y) { return [vista.X + x * vista.k * vista.s, vista.Y + y * vista.k * vista.s]; }
+  const scorre = () => 320 * vista.k * vista.s > vista.W + 2 || 200 * vista.k * vista.s > vista.H + 2;
+  function applica() {
+    const z = vista.k * vista.s, asse = (c, tutto, spazio) => { const m = spazio / z / 2; return m * 2 >= tutto ? tutto / 2 : Math.max(m, Math.min(tutto - m, c)); }, p = q => Math.round(q * 4) / 4;
+    vista.x = asse(vista.x, 320, vista.W); vista.y = asse(vista.y, 200, vista.H); vista.X = p(vista.W / 2 - vista.x * z); vista.Y = p(vista.H / 2 - vista.y * z);
+    const t = 'translate(' + vista.X + 'px,' + vista.Y + 'px)' + (Math.abs(vista.s - 1) > .0005 ? ' scale(' + vista.s.toFixed(4) + ')' : ''); if (t !== vista.t) { vista.t = t; mondo.style.transform = t; }
+  }
+  function trascinaVista(v) {
+    const d = dito, z = vista.k * vista.s, x = d.px === undefined ? d.cx : d.px, y = d.px === undefined ? d.cy : d.py, ora = performance.now(), dt = Math.max(4, ora - (d.po || ora - 16)), a = (x - v.clientX) / z, b = (y - v.clientY) / z;
+    vista.x += a; vista.y += b; vista.vx = vista.vx * .5 + a / dt * .5; vista.vy = vista.vy * .5 + b / dt * .5; vista.quando = ora; d.px = v.clientX; d.py = v.clientY; d.po = ora; vista.libera = true; applica();
+  }
+  function inquadra(dt) {
+    const p = m.pg, c = m.visibile(p), nuova = vista.nome !== m.nome, piano = calmo ? 1 : 1 - Math.exp(-dt / 240); if (!m.stanza) return;
+    if (m.cammino && m.cammino !== vista.cammino) vista.libera = false; vista.cammino = m.cammino;
+    /* senza protagonista (primi piani, scene di racconto) si vede tutta la scena */
+    vista.solo = nuova ? (c && !m.bloccato ? 0 : 9e3) : c && !m.bloccato ? 0 : vista.solo + dt; const intera = Math.min(1, vista.W / (320 * vista.k), vista.H / (200 * vista.k)), S = vista.solo > 500 ? intera : 1;
+    if (nuova) { vista.nome = m.nome; vista.libera = false; vista.vx = vista.vy = 0; vista.s = S; vista.x = p.x + p.w / 2; vista.y = p.y + p.h / 2; applica(); if (S === 1 && scorre() && conDito && !leggi('ns_vista')) { scrivi('ns_vista', 1); avviso(tr('Scorri il dito sulla scena per guardarti intorno.')); } return; }
+    vista.s = Math.abs(S - vista.s) < .002 ? S : vista.s + (S - vista.s) * piano;
+    if (!m.modale) {
+      const q = punta && punta.sopra && !m.bloccato && scorre() && (trascino ? trascino.mosso : dito ? dito.mosso && mano : !conDito) ? palco.getBoundingClientRect() : null;     // con un oggetto in mano, o col mouse: vicino al bordo la vista scorre
+      if (q) { const f = (a, l) => { const b = Math.min(56, l * .13); return a < b ? Math.max(-1, a / b - 1) : a > l - b ? Math.min(1, (a - l + b) / b) : 0; }, a = f(punta.cx - q.left, q.width), b = f(punta.cy - q.top, q.height); if (a || b) { vista.x += a * dt * .16; vista.y += b * dt * .16; vista.libera = true; [punta.x, punta.y] = inScena({ clientX: punta.cx, clientY: punta.cy }); } }
+      if (!vista.libera) { vista.x += (p.x + p.w / 2 - vista.x) * piano; vista.y += (p.y + p.h / 2 - vista.y) * piano; }
+      else if (!dito && Math.abs(vista.vx) + Math.abs(vista.vy) > .003 && performance.now() - vista.quando < 1500) { vista.x += vista.vx * dt; vista.y += vista.vy * dt; const r = Math.exp(-dt / 200); vista.vx *= r; vista.vy *= r; }
+    }
+    applica();
+  }
+  /* telefono in orizzontale: borsa e comandi stanno in un cassetto */
+  $('b_borsa').onclick = () => apriBorsa(!borsaAperta()); $('tasti').addEventListener('click', () => apriBorsa(false));
+  $('b_vista').onclick = () => { const q = vista.modo === 'largo' ? 'grande' : 'intera', prima = vista.k * vista.s; imp[q] = !imp[q]; scrivi('ns_impostazioni', imp); breve('tocco', .3); misura(); vista.s = calmo ? 1 : prima / vista.k; vista.libera = false; applica(); };
   function misura() {
     const c = getComputedStyle($('gioco')), n = q => parseFloat(c[q]) || 0, W = innerWidth - n('paddingLeft') - n('paddingRight'), H = innerHeight - n('paddingTop') - n('paddingBottom'), basso = H < 520, P = basso ? Math.max(124, Math.min(230, W - 1.6 * H)) : Math.max(132, Math.min(210, W * .11)), Q = 92, a = Math.min((W - P) / 320, H / 200), b = Math.min(W / 320, (H - Q) / 200), lato = a >= b * .97; k = lato ? a : b;
-    const w = Math.floor(320 * k), h = Math.floor(200 * k), ritto = !lato && H - h > 190; $('gioco').classList.toggle('sotto', !lato); $('gioco').classList.toggle('ritto', ritto); $('gioco').classList.toggle('basso', lato && basso); palco.style.width = w + 'px'; palco.style.height = h + 'px'; palco.style.setProperty('--k', k); palco.style.setProperty('--sotto', H - h + 'px');
-    const B = $('borsa'); B.style.width = (lato ? P : w) + 'px'; B.style.height = (lato ? h : ritto ? H - h : Q) + 'px';
-    const r = conDito ? Math.min(devicePixelRatio || 1, 2, 1600 / w) : Math.min(devicePixelRatio || 1, 2560 / w); tela.width = appoggio.width = Math.round(w * r); tela.height = appoggio.height = Math.round(h * r); fondo.width = tela.width; fondo.height = tela.height; fondoFatto = null; scaldate = ''; ridotte.clear(); k = tela.width / 320;
+    const ritto = !lato && H - 200 * k > 190, largo = lato && basso && DITA, G = $('gioco').classList, B = $('borsa'), SOTTO = 126;
+    vista.modo = ritto ? 'ritto' : largo ? 'largo' : ''; if (ritto) { vista.W = W; vista.H = Math.floor(Math.min(H - SOTTO, W / .38 / 1.6)); k = imp.intera ? Math.min(W / 320, vista.H / 200) : vista.H / 200; } else if (largo) { vista.W = W; vista.H = H; k = (imp.grande ? Math.max : Math.min)(W / 320, H / 200); }
+    const w = Math.floor(320 * k), h = Math.floor(200 * k); if (!vista.modo) { vista.W = w; vista.H = h; } vista.k = w / 320;
+    G.toggle('sotto', !lato); G.toggle('ritto', ritto); G.toggle('largo', largo); G.toggle('basso', lato && basso); G.toggle('ingrandita', w > vista.W + 2 || h > vista.H + 2); if (!largo) apriBorsa(false);
+    palco.style.width = vista.W + 'px'; palco.style.height = vista.H + 'px'; mondo.style.width = w + 'px'; mondo.style.height = h + 'px'; palco.style.setProperty('--k', ritto ? Math.min(vista.H / 200, W / 170) : largo ? Math.min(W / 320, H / 200) : k);
+    B.style.width = largo ? '' : (lato ? P : ritto ? W : w) + 'px'; B.style.height = largo ? '' : (lato ? h : ritto ? H - vista.H : Q) + 'px';
+    const r = conDito ? Math.min(devicePixelRatio || 1, 2, 1600 / w) : Math.min(devicePixelRatio || 1, 2560 / w); tela.width = appoggio.width = Math.round(w * r); tela.height = appoggio.height = Math.round(h * r); fondo.width = tela.width; fondo.height = tela.height; fondoFatto = null; scaldate = ''; ridotte.clear(); k = tela.width / 320; vista.t = ''; applica();
   }
   addEventListener('resize', misura); addEventListener('orientationchange', () => setTimeout(misura, 250)); misura();
 
   // ---------- ciclo
   function giro(ora) {
-    requestAnimationFrame(giro); if (!m || !gioca) return; if (finestra()) { ultimo = 0; return; }
-    let dt = ultimo ? Math.min(150, ora - ultimo) : 0; ultimo = ora; if (!m.cammino && !m.evento) svelto = false; if (svelto) dt *= 2.6;
+    requestAnimationFrame(giro); if (!m || !gioca) { taci(); return; } if (finestra()) { taci(); ultimo = 0; return; }
+    let dt = ultimo ? Math.min(150, ora - ultimo) : 0; ultimo = ora; ultimoDt = dt; if (!m.cammino && !m.evento) svelto = false; if (svelto) dt *= 2.6;
     if (m.stanza && !stanzaPronta(ora)) { resto = 0; if (borsaDaRifare) rifaiBorsa(); return; }
     const tocca = () => m.evento && !m.cammino && !m.bloccato && !m.pausa && !m.modale && m.evento !== vita.fatto;      // arrivato davanti alla cosa: prima il gesto, poi l'effetto
     if (tocca()) { vita.fatto = m.evento; vita.attesa = gesto(m.evento); } if (!m.evento) vita.fatto = null;
@@ -927,9 +1021,9 @@
       if (m.stanza) avanzaColori();
       if (salvaDopo && m.pronto() && !--salvaDopo) salvaDaSolo();
     }
-    if (borsaDaRifare) rifaiBorsa(); vistaModale(); { const t = m.modale || vita.attesa > 0 ? 1 : Math.min(1, resto / BATTITO); prossimoDt = dt; oraVivo = ora; animaVita(dt, t); if (m.stanza) passi(); disegna(t); } aggiornaEtichetta(); scalda();
+    if (borsaDaRifare) rifaiBorsa(); vistaModale(); volti(dt / 1000); { const t = m.modale || vita.attesa > 0 ? 1 : Math.min(1, resto / BATTITO); prossimoDt = dt; oraVivo = ora; animaVita(dt, t); if (m.stanza) passi(); disegna(t); } inquadra(ultimoDt); aggiornaEtichetta(); scalda();
   }
-  requestAnimationFrame(giro); apriMenu();
+  document.addEventListener('visibilitychange', () => { if (document.hidden) taci(); }); requestAnimationFrame(giro); apriMenu();
   if (/[?&]misura/.test(location.search)) {              // prova di fluidita': il risultato finisce nel registro del server
     provaStrada(); let n = 0, a = 0, peggio = 0, t0 = 0; setTimeout(() => { t0 = a = performance.now(); m.vai(60, 180); requestAnimationFrame(function f(t) { n++; peggio = Math.max(peggio, t - a); a = t; if (t - t0 < 6000) requestAnimationFrame(f); else fetch('risultato?fps=' + (n / (t - t0) * 1000).toFixed(1) + '&peggiore_ms=' + peggio.toFixed(0) + '&tela=' + tela.width + 'x' + tela.height); }); }, 2500);
   }

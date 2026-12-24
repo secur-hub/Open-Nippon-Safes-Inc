@@ -168,3 +168,12 @@ ORA COMPLETA IL RESTO|NOW COMPLETE THE REST|MAINTENANT, TERMINE LE RESTE|JETZT B
 DELL'AVVENTURA|OF THE ADVENTURE|DE L'AVENTURE|DES ABENTEUERS
 HAI FINITO LE TRE PARTI|YOU HAVE FINISHED THE THREE PARTS|TU AS FINI LES TROIS PARTIES|DU HAST DIE DREI TEILE BEENDET
 ED ORA IL GRAN FINALE|AND NOW THE GRAND FINALE|ET MAINTENANT LE GRAND FINAL|UND NUN DAS GROSSE FINALE
+Voci: alte|Voices: loud|Voix : fortes|Stimmen: laut
+Voci: basse|Voices: low|Voix : basses|Stimmen: leise
+Voci: spente|Voices: off|Voix : coupées|Stimmen: aus
+Testo dei dialoghi: sì|Dialogue text: on|Texte des dialogues : oui|Dialogtext: an
+Testo dei dialoghi: no|Dialogue text: off|Texte des dialogues : non|Dialogtext: aus
+Scorri il dito sulla scena per guardarti intorno.|Swipe across the scene to look around.|Fais glisser le doigt sur la scène pour regarder autour de toi.|Wische über die Szene, um Dich umzusehen.
+sulla scena: sposti la vista, oppure leggi i nomi delle cose se la vedi intera|across the scene: it moves the view, or shows the names of things when you see the whole scene|sur la scène : tu déplaces la vue, ou tu lis les noms des choses si tu la vois en entier|über die Szene: Das verschiebt die Ansicht oder zeigt die Namen der Dinge, wenn Du die ganze Szene siehst
+Borsa e comandi|Bag and controls|Sac et commandes|Tasche und Befehle
+Scena intera o ingrandita|Whole or enlarged scene|Scène entière ou agrandie|Ganze oder vergrößerte Szene
