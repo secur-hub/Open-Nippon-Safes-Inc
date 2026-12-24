@@ -160,7 +160,7 @@
     const n = Math.floor(B.t / B.battuta / 2), [C1, C2] = COLORI[n % COLORI.length], l = B.t * 2 * Math.PI / B.battuta, f = W.vivo * (.86 + .14 * (calmo ? .5 : B.colpo)); W.col = [C1, C2]; W.luce = { a: [1.16, 1.08, 1.02], b: [1, .92, .96] };
     // ---- dietro: tre fasci che si incrociano su di lei, piu' il riflesso sulle assi
     if (W.vivo > .02) { c.save(); c.globalCompositeOperation = 'lighter'; const p = calmo ? 0 : 1; for (const [x0, d, col, a] of [[112, 14 * Math.sin(l * .25), C1, .62], [208, -14 * Math.sin(l * .25 + .6), C2, .62], [160, 5 * Math.sin(l * .5), '255,236,206', .42]]) fascio(c, x0, 24, W.x + d * p, W.y, 15, col, a * f); c.restore(); pozza(c, W.x, W.y - .5, 25 * z, 5 * z, C1, .5 * f); pozza(c, W.x, W.y - .5, 15 * z, 3 * z, '255,240,214', .5 * f); }
-    macchia(c, W.x, W.y - .3, 17 * z, 3.4 * z, .5); const M = B.molle; for (const i of [0, 1]) { const px = lato || !M.pl ? (i ? 2.8 : -2.8) : M[i ? 'pr' : 'pl'][0]; macchia(c, W.x + px * z, W.y - .5, 5.4 * z, 1.7 * z, .6); }
+    macchia(c, W.x, W.y - .3, 17 * z, 3.4 * z, .5); const M = B.molle; for (const i of [0, 1]) { const px = lato || !M.pl ? (i ? 2.8 : -2.8) : B.orma(i); macchia(c, W.x + px * z, W.y - .5, 5.4 * z, 1.7 * z, .6); }
     figuraBallo(c, W); return true;
   }
   /* un fascio di luce morbido dal faro (x0,y0) al punto (x,y), largo r in fondo */
