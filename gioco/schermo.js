@@ -145,16 +145,47 @@
     if (nuova || ++W.pari % 2 === 0 || W.cambio < .1) { if (nuova) { W.c.width = w; W.c.height = h; } const e = W.c.getContext('2d'); e.setTransform(1, 0, 0, 1, 0, 0); e.clearRect(0, 0, w, h); mostra(e, W.a, w / 2 / k, (h - 5 * z * k) / k, z, W.v, W.prima, W.cambio, W.luce); }
     c.imageSmoothingEnabled = true; c.drawImage(W.c, X * k - w / 2, Y * k - (h - 5 * z * k)); return true;
   }
-  /* il numero di Donna sul palco: il motore dice dove sta e da che parte guarda, i passi di danza sono di Scheletro.Ballo */
-  const BALLO = { donna: 1, 'disk3/balla': 2 };
+  /* il numero di Donna sul palco: il motore dice dove sta e quando cammina, passi e giravolte sono di Scheletro.Ballo, qui ci sono le luci.
+     I vecchi fotogrammi in cui si girava su se stessa ora chiedono una piroetta; quelli di spalle la fanno voltare */
+  const BALLO = { donna: 1, 'disk3/balla': 2 }, COLORI = [['255,120,190', '110,120,255'], ['255,176,86', '190,90,255'], ['120,200,255', '255,90,150'], ['255,214,130', '255,80,120']];
   function ballo(c, o, nome, x, y) {
     const tipo = m.stanza.bg === 'night' && BALLO[nome]; if (!tipo || typeof Scheletro === 'undefined' || !Scheletro.pronto('ballo') || !Scheletro.pronto('donna')) return false;
-    const v = tipo === 2 || o.fr > 20 ? 'spalle' : o.fr < 9 ? 'dx' : o.fr < 18 ? 'sx' : 'fronte', z = tipo === 2 ? .95 : 1, X = tipo === 2 ? x + 24.8 : x + 16, avanti = Math.max(0, Math.min(1, (y - 28) / 20)), Y = (tipo === 2 ? y + 63 : y + HD.donna.c[18][5] + HD.donna.c[18][7]) - (tipo === 2 ? 10 : 8 * avanti); let W = ballo.W;      // il palco dipinto finisce un po' prima di quello del 1992
-    if (!W || W.stanza !== m.nome || orologio - W.t > 700) W = ballo.W = { a: new Scheletro.Ballo(), stanza: m.nome, x: X, y: Y, v, prima: null, cambio: 9, t: orologio, luce: null };
-    const s = (orologio - W.t) / 1000, d = Math.abs(X - W.x); W.t = orologio; const q = 1 - Math.exp(-s / .09); W.x += (X - W.x) * q; W.y += (Y - W.y) * q; if (v !== W.v && W.cambio > .1) { W.prima = W.v; W.v = v; W.cambio = 0; } W.cambio += s; const lato = /x/.test(W.v);
-    const N0 = imp.hd && N.musiche.action, suona = musica && musica.el && musica.el[musica.el.length - 1]; W.a.battuta = N0 && N0[2] || 1.92;
-    W.a.muovi(s, d * q / z, { lato, numero: tipo === 2 ? 'finale' : 'palco', sguardo: .3, musica: suona && !suona.paused ? suona.currentTime - .03 : 0 }); W.luce = { a: [1.06, 1.02, .98], b: [1, .96, .94] };
-    macchia(c, W.x, W.y - .3, 17 * z, 3.4 * z, .55); for (const l of [-1, 1]) macchia(c, W.x + l * 2.8 * z, W.y - .5, 5.4 * z, 1.7 * z, .6); mostra(c, W.a, W.x, W.y, z, W.v, W.prima, W.cambio, W.luce); return true;
+    const fr = o.fr, di = tipo === 1 && fr > 0 && fr < 9 ? 'dx' : tipo === 1 && fr > 9 && fr < 18 ? 'sx' : '', z = tipo === 2 ? .95 : 1, X = tipo === 2 ? x + 24.8 : x + 16, avanti = Math.max(0, Math.min(1, (y - 28) / 20)), Y = (tipo === 2 ? y + 63 : y + HD.donna.c[18][5] + HD.donna.c[18][7]) - (tipo === 2 ? 10 : 8 * avanti); let W = ballo.W;      // il palco dipinto finisce un po' prima di quello del 1992
+    if (!W || W.stanza !== m.nome || orologio - W.t > 700) W = ballo.W = { a: new Scheletro.Ballo(), stanza: m.nome, x: X, y: Y, z, v: di || 'fronte', prima: null, cambio: 9, t: orologio, luce: null, fermo: 9, spalle: 0, vivo: 0 };
+    const s = (orologio - W.t) / 1000, B = W.a; W.t = orologio; const q = 1 - Math.exp(-s / .09), gx = (X - W.x) * q; W.x += gx; W.y += (Y - W.y) * q; W.z += (z - W.z) * (1 - Math.exp(-s / .25));
+    if (tipo === 2) W.spalle = 1; else if (fr === 22 || fr === 23) W.spalle = 1; else if (fr >= 18 && fr <= 20) W.spalle = 0; if (tipo === 1 && (fr === 0 || fr === 9) && !W.spalle && W.v === 'fronte') B.piroetta();
+    const v = di && Math.abs(gx) / Math.max(s, .001) > 3 ? di : di && di === W.v ? di : 'fronte'; if (v !== W.v && W.cambio > .1) { if (v === 'fronte') B.apri(W.v === 'dx' ? 1 : -1); W.prima = W.v; W.v = v; W.cambio = 0; } W.cambio += s; const lato = /x/.test(W.v);
+    const N0 = imp.hd && N.musiche.action, suona = musica && musica.el && musica.el[musica.el.length - 1], ferma = !!m.modale || !m.buio && !m.pausa; B.battuta = N0 && N0[2] || 1.92; W.vivo += ((ferma ? 0 : 1) - W.vivo) * (1 - Math.exp(-s / .5));
+    B.muovi(s, Math.abs(gx) / z, { lato, ferma, dietro: !!W.spalle, numero: tipo === 2 ? 'finale' : 'palco', sguardo: .3, musica: suona && !suona.paused ? suona.currentTime - .03 : 0 });
+    const n = Math.floor(B.t / B.battuta / 2), [C1, C2] = COLORI[n % COLORI.length], l = B.t * 2 * Math.PI / B.battuta, f = W.vivo * (.86 + .14 * (calmo ? .5 : B.colpo)); W.col = [C1, C2]; W.luce = { a: [1.16, 1.08, 1.02], b: [1, .92, .96] };
+    // ---- dietro: tre fasci che si incrociano su di lei, piu' il riflesso sulle assi
+    if (W.vivo > .02) { c.save(); c.globalCompositeOperation = 'lighter'; const p = calmo ? 0 : 1; for (const [x0, d, col, a] of [[112, 14 * Math.sin(l * .25), C1, .62], [208, -14 * Math.sin(l * .25 + .6), C2, .62], [160, 5 * Math.sin(l * .5), '255,236,206', .42]]) fascio(c, x0, 24, W.x + d * p, W.y, 15, col, a * f); c.restore(); pozza(c, W.x, W.y - .5, 25 * z, 5 * z, C1, .5 * f); pozza(c, W.x, W.y - .5, 15 * z, 3 * z, '255,240,214', .5 * f); }
+    macchia(c, W.x, W.y - .3, 17 * z, 3.4 * z, .5); const M = B.molle; for (const i of [0, 1]) { const px = lato || !M.pl ? (i ? 2.8 : -2.8) : M[i ? 'pr' : 'pl'][0]; macchia(c, W.x + px * z, W.y - .5, 5.4 * z, 1.7 * z, .6); }
+    figuraBallo(c, W); return true;
+  }
+  /* un fascio di luce morbido dal faro (x0,y0) al punto (x,y), largo r in fondo */
+  let raggi = null; function fascio(c, x0, y0, x, y, r, col, a) {
+    if (!raggi) raggi = {}; let q = raggi[col]; if (!q) { q = raggi[col] = document.createElement('canvas'); q.width = 96; q.height = 160; const e = q.getContext('2d'), I = e.createImageData(96, 160), [R, V, B] = col.split(',').map(Number); for (let j = 0; j < 160; j++) { const u = j / 159, h = 6 + 40 * u; for (let i = 0; i < 96; i++) { const d = Math.abs(i - 47.5) / h, k = (j * 96 + i) * 4; I.data[k] = R; I.data[k + 1] = V; I.data[k + 2] = B; I.data[k + 3] = d < 1 ? 255 * Math.pow(1 - d * d, 1.6) * Math.min(1, u * 9) * (1 - .55 * u) * Math.min(1, (1 - u) * 7) : 0; } } e.putImageData(I, 0, 0); if (Object.keys(raggi).length > 14) raggi = null; }
+    const dx = x - x0, dy = y - y0, L = Math.hypot(dx, dy) + 2; c.save(); c.globalAlpha = Math.max(0, Math.min(1, a)); c.translate(x0 * k, y0 * k); c.rotate(-Math.atan2(dx, dy)); c.imageSmoothingEnabled = true; c.drawImage(q, -r * 1.05 * k, 0, r * 2.1 * k, L * k); c.restore();
+  }
+  function pozza(c, x, y, w, h, col, a) { c.save(); c.globalCompositeOperation = 'lighter'; c.translate(x * k, y * k); c.scale(w * k, h * k); const r = c.createRadialGradient(0, 0, 0, 0, 0, 1); r.addColorStop(0, 'rgba(' + col + ',' + a + ')'); r.addColorStop(.5, 'rgba(' + col + ',' + a * .5 + ')'); r.addColorStop(1, 'rgba(' + col + ',0)'); c.fillStyle = r; c.beginPath(); c.arc(0, 0, 1, 0, 7); c.fill(); c.restore(); }
+  /* la figura passa da una tela sua: cosi' le si possono dare il contorno acceso dai due fari e il riflesso sul palco lucido */
+  let telaB = null, orloB = null; function figuraBallo(c, W) {
+    const z = W.z, w = Math.ceil(100 * z * k), h = Math.ceil(98 * z * k), sotto = 14 * z * k; if (!telaB) { telaB = document.createElement('canvas'); orloB = document.createElement('canvas'); } if (telaB.width !== w || telaB.height !== h) { telaB.width = orloB.width = w; telaB.height = orloB.height = h; }
+    const e = telaB.getContext('2d'); e.setTransform(1, 0, 0, 1, 0, 0); e.globalCompositeOperation = 'source-over'; e.clearRect(0, 0, w, h); mostra(e, W.a, w / 2 / k, (h - sotto) / k, z, W.v, W.prima, W.cambio, W.luce); const X = W.x * k - w / 2, Y = W.y * k - (h - sotto), f = W.vivo;
+    if (f > .02) {                                        // riflesso: solo i piedi e il bordo del vestito, che si perde subito
+      const o = orloB.getContext('2d'); o.setTransform(1, 0, 0, 1, 0, 0); o.globalCompositeOperation = 'source-over'; o.clearRect(0, 0, w, h); const R = 13 * z * k; o.save(); o.translate(0, R * 1.0); o.scale(1, -.62); o.drawImage(telaB, 0, h - sotto - R * 1.62, w, R * 1.62, 0, -R * 0 - R * 1.0 / .62 + 0, w, R * 1.62); o.restore();
+      o.globalCompositeOperation = 'destination-in'; const s = o.createLinearGradient(0, 0, 0, R); s.addColorStop(0, 'rgba(0,0,0,1)'); s.addColorStop(1, 'rgba(0,0,0,0)'); o.fillStyle = s; o.fillRect(0, 0, w, h); c.save(); c.globalAlpha = .26 * f; c.drawImage(orloB, X, W.y * k - .6 * k); c.restore();
+    }
+    c.drawImage(telaB, X, Y); if (f < .02) return;
+    const d = Math.max(1, .5 * k); [[1, W.col[1]], [-1, W.col[0]]].forEach(([v, col]) => { const o = orloB.getContext('2d'); o.setTransform(1, 0, 0, 1, 0, 0); o.globalCompositeOperation = 'source-over'; o.clearRect(0, 0, w, h); o.drawImage(telaB, 0, 0); o.globalCompositeOperation = 'destination-out'; o.drawImage(telaB, -v * d, d * .55); o.drawImage(telaB, -v * d * .5, d * .3); o.globalCompositeOperation = 'source-in'; o.fillStyle = 'rgb(' + col + ')'; o.fillRect(0, 0, w, h); c.save(); c.globalCompositeOperation = 'lighter'; c.globalAlpha = (.62 + .25 * (calmo ? .5 : W.a.colpo)) * f; c.drawImage(orloB, X, Y); c.restore(); });
+  }
+  /* davanti a tutto, dopo il buio in sala: foschia nei fasci, luci di ribalta che corrono a tempo, pulviscolo */
+  function luciPalco() {
+    const W = ballo.W; if (!W || W.stanza !== m.nome || orologio - W.t > 60 || W.vivo < .02 || !W.col) return; const B = W.a, [C1, C2] = W.col, f = W.vivo, T = B.t / B.battuta * 4, col = calmo ? .5 : B.colpo;
+    g.save(); g.globalCompositeOperation = 'lighter'; fascio(g, 112, 24, W.x + (calmo ? 0 : 14 * Math.sin(T * Math.PI / 8)), W.y, 15, C1, .30 * f); fascio(g, 208, 24, W.x - (calmo ? 0 : 14 * Math.sin(T * Math.PI / 8 + .6)), W.y, 15, C2, .30 * f); g.restore();
+    for (let i = 0; i < 9; i++) { const x = 117 + i * 10.75, acc = calmo ? .5 : Math.max(0, 1 - Math.abs(((T * 2 - Math.abs(i - 4)) % 4 + 4) % 4 - .6) / .9), a = (.22 + .55 * acc) * f; pozza(g, x, 107.5, 6.5, 5, i % 2 ? C2 : C1, a * .6); pozza(g, x, 107.5, 1.5, 1.1, '255,246,224', a); }
+    if (!calmo) for (let i = 0; i < 16; i++) { const u = (i * .618 + B.t * (.018 + .006 * (i % 3))) % 1, y = W.y - 4 - 62 * u, x = W.x + 22 * Math.sin(i * 2.4 + B.t * .22) + 3 * Math.sin(B.t * .7 + i), a = Math.sin(Math.PI * u) * (.35 + .35 * Math.sin(B.t * 2 + i * 1.9)) * f; if (a > .02) pozza(g, x, y, .75, .75, '255,240,215', a); }
   }
   /* il barista asciuga il bicchiere con piccoli giri del polso; ogni tanto lo alza, lo guarda in controluce e ricomincia. Misure in pixel del disegno di riferimento (21 = 1 unita') */
   function due(x, y, tx, ty, a, b, verso) { const dx = tx - x, dy = ty - y, d = Math.max(Math.abs(a - b) + 1, Math.min(a + b - 1, Math.hypot(dx, dy))), g = Math.atan2(dy, dx), A = Math.acos((a * a + d * d - b * b) / (2 * a * d)); return [x + Math.cos(g + verso * A) * a, y + Math.sin(g + verso * A) * a]; }
@@ -402,7 +433,8 @@
     const t = oraVivo / 1000 % 3600, giro = t * .13, F = 280, U = .2417; g.save(); g.globalCompositeOperation = 'source-atop';
     g.fillStyle = 'rgba(24,6,48,.20)'; g.fillRect(0, 0, W, A);
     for (const [x, y, r, c, a] of [[52, 158, 46, '255,178,92', .24], [168, 179, 46, '255,178,92', .24], [40, 60, 150, '150,96,255', .10 + .05 * Math.sin(t * .5)], [285, 60, 130, '190,90,255', .10 + .05 * Math.sin(t * .43 + 2)]]) { const q = g.createRadialGradient(x * k, y * k, 0, x * k, y * k, r * k); q.addColorStop(0, 'rgba(' + c + ',' + a + ')'); q.addColorStop(1, 'rgba(' + c + ',0)'); g.fillStyle = q; g.fillRect((x - r) * k, (y - r) * k, 2 * r * k, 2 * r * k); }
-    for (const a of L) {                                  // ogni figura e' un piano dritto alla profondita' dei suoi piedi
+    for (const a of L) { if ((a.n === 'donna' || a.n === 'balla') && ballo.W && ballo.W.vivo > .3) continue;      // chi balla ha le sue luci
+                                                          // ogni figura e' un piano dritto alla profondita' dei suoi piedi
       const io = a.yourself && vita.chi === a.img, x0 = io ? vita.x : a.x, y0 = io ? vita.y : a.y, piede = Math.min(215, y0 + a.h), z = piede > 119 ? F / (piede - 20) : 2.83, dz = z - 2.35, v = Math.sign(dz) || 1; if (Math.abs(dz) < .02) continue;
       g.save(); g.beginPath(); g.rect((x0 - 4) * k, (y0 - 6) * k, (a.w + 8) * k, (a.h + 12) * k); g.clip();
       for (let r = -5; r <= 4; r++) { const n = Math.max(4, Math.floor(26 * Math.cos(r * U) + .5)); for (let id = 0; id < n; id++) { const h = trito(id + 2, r + 11); if (h < .3) continue; const lo = id / n * 2 * Math.PI + giro, c = Math.cos(r * U), dx = Math.sin(lo) * c, dy = Math.sin(r * U), d = Math.cos(lo) * c; if (d * v < .08) continue;
@@ -476,10 +508,11 @@
     const p = m.pausa;
     if (m.buio) {                                         // mezzo buio dell'Amiga: colori dimezzati, tranne nel cerchio del riflettore
       if (!ombraBuio || ombraBuio.width !== W || ombraBuio.height !== A) { ombraBuio = document.createElement('canvas'); ombraBuio.width = W; ombraBuio.height = A; }
-      const e = ombraBuio.getContext('2d'); e.globalCompositeOperation = 'copy'; e.fillStyle = 'rgba(0,0,0,.5)'; e.fillRect(0, 0, W, A);
-      if (m.faro) { const z = m.cerca('police'), w = z && z.w || 48, h = z && z.h || 64, H = hdStanza(), B = ballo.W, segue = H && B && B.stanza === m.nome && orologio - B.t < 60 && !(m.pausa && m.pausa.tipo === 'faro'), [x, y] = segue ? [B.x - w / 2, B.y - 34 - h / 2] : m.faro; e.globalCompositeOperation = 'destination-out'; if (H || !z || !z.chiave) { e.save(); e.translate((x + w / 2) * k, (y + h / 2) * k); e.scale(w / 2 * k * (segue ? 1.2 : 1), h / 2 * k * (segue ? 1.14 : 1)); const q = e.createRadialGradient(0, 0, 0, 0, 0, 1.12); q.addColorStop(0, '#000'); q.addColorStop(.82, '#000'); q.addColorStop(1, 'rgba(0,0,0,0)'); e.fillStyle = q; e.beginPath(); e.arc(0, 0, 1.12, 0, 7); e.fill(); e.restore(); } else pixel(e, z.chiave, 0, x * k, y * k, w * k, h * k); }
+      const e = ombraBuio.getContext('2d'); e.globalCompositeOperation = 'copy'; const B = ballo.W, segue = hdStanza() && B && B.stanza === m.nome && orologio - B.t < 60 && !(m.pausa && m.pausa.tipo === 'faro'); e.fillStyle = 'rgba(4,0,10,' + (.5 + (segue ? .16 * B.vivo : 0)) + ')'; e.fillRect(0, 0, W, A);
+      if (m.faro || segue) { const z = m.cerca('police'), w = z && z.w || 48, h = z && z.h || 64, H = hdStanza(), [x, y] = segue ? [B.x - w / 2, B.y - 34 - h / 2] : m.faro; e.globalCompositeOperation = 'destination-out'; if (H || !z || !z.chiave) { e.save(); if (!m.faro) e.globalAlpha = B.vivo; e.translate((x + w / 2) * k, (y + h / 2) * k); e.scale(w / 2 * k * (segue ? 1.45 : 1), h / 2 * k * (segue ? 1.32 : 1)); const q = e.createRadialGradient(0, 0, 0, 0, 0, 1.12); q.addColorStop(0, '#000'); q.addColorStop(segue ? .62 : .82, '#000'); q.addColorStop(1, 'rgba(0,0,0,0)'); e.fillStyle = q; e.beginPath(); e.arc(0, 0, 1.12, 0, 7); e.fill(); e.restore(); } else pixel(e, z.chiave, 0, x * k, y * k, w * k, h * k); }
       g.drawImage(ombraBuio, 0, 0);
     }
+    luciPalco();
     if (m.esito) { g.textAlign = 'center'; g.lineJoin = 'round'; g.font = '700 ' + 11 * k + 'px "Trebuchet MS",sans-serif'; g.lineWidth = 2.4 * k; g.strokeStyle = '#17121c'; g.fillStyle = '#fff4d9'; m.esito.slice(0, 2).forEach((s, i) => { s = s.trim(); g.strokeText(s, 160 * k, (38 + 20 * i) * k, 312 * k); g.fillText(s, 160 * k, (38 + 20 * i) * k, 312 * k); }); }
     if (p && p.tipo === 'dissolve') { g.fillStyle = 'rgba(0,0,0,' + (1 - p.n / p.durata) + ')'; g.fillRect(0, 0, W, A); }
     if (p && p.tipo === 'scossa') { g.fillStyle = 'rgba(210,20,10,' + (.55 * Math.abs(Math.sin(p.n / p.durata * Math.PI * 3))) + ')'; g.globalCompositeOperation = 'multiply'; g.fillRect(0, 0, W, A); g.globalCompositeOperation = 'source-over'; }   // l'originale lampeggia a ogni fotogramma: qui tre onde lente, per non dare fastidio agli occhi
@@ -704,6 +737,7 @@
     if (m.cammino) { if (doppio) svelto = true; return; }
     if (!m.pronto() || palco.classList.contains('carica')) return; svelto = doppio;
     if (mano) { if (destro) lascia(); else usaQui(mano, x, y); return; }
+    if (!destro && cassettaAperta() && x > CASSETTA.r[0] && x < CASSETTA.r[2] && y > CASSETTA.r[1] && y < CASSETTA.r[3]) { guardaDentro(); breve('tocco', .25); return; }
     const A = m.azioni(x, y);
     if (destro) { const e = A.find(a => a.t === 'EXAMINE'); if (e) agisci(e, x, y); else { const l = m.etichetta(null, x, y); if (l) avviso(bello(l)); } return; }
     const { prima, altre } = m.naturale(x, y);
@@ -793,6 +827,7 @@
     if (b && b.dataset.o !== t.o) unisci(t.o, b.dataset.o); else if (s === tela) { const [x, y] = inScena(v); usaQui(t.o, x, y); } else lascia();
   });
   document.addEventListener('keydown', v => {
+    if (dentroAperto() && !finestra() && v.key === 'Escape') { v.preventDefault(); chiudiDentro(); return; }
     if (finestra()) { if (v.key === 'Escape') { v.preventDefault(); chiudiFinestra(); } return; }
     if (!gioca) { if (v.key === 'Escape' && m) riprendi(); return; }
     if (aiutoAperto()) { if (v.key === 'Escape' || /^h$/i.test(v.key)) { v.preventDefault(); chiudiAiuto(); } return; }
@@ -846,6 +881,32 @@
   function preparaVoci(f) { for (const [i, a] of f.q.r.slice(0, 5).entries()) if (m.vale(a.i)) { if (a.t !== 'NULL') Voce.prepara(battuta(nodo(f) + 'r' + i)); if (a.nx) Voce.prepara(battuta(f.zona.n + '|' + a.nx + '|d')); } }
   const codiceRiquadro = f => f.tipo === 'esame' ? f.zona && battuta(f.zona.n + '|esame') : f.tipo === 'commento' ? battuta(f.testo === m.stanza.fine ? '|fine' : '|com') : f.tipo === 'slide' && f.testo ? battuta('slide|vignetta') : null;
 
+  /* la cassetta degli attrezzi del prologo si guarda da vicino: esplosivo e telecomando si toccano li' dentro, grandi, invece di cercarli in pochi punti della scena.
+     Le mosse sono quelle di sempre (m.fai sulle stesse zone): cambia solo dove si tocca */
+  const CASSETTA = { stanza: 'doughit/fogne', r: [242, 84, 288, 118], cose: [['plastico', 'disk1/plastic', 12.2, 27, 34.5, -4], ['telecomando', 'disk1/tele', 56, 21, 31, 5]] };
+  let cassettaPrima = null; const dentroAperto = () => document.getElementById('dentro');
+  const restano = () => CASSETTA.cose.filter(([n]) => { const z = m.cerca(n); return z && !z.f.REMOVE; }), cassettaAperta = () => !!m && imp.hd && m.nome === CASSETTA.stanza && m.flagLocali().has('TOOLBOXOPEN') && restano().length > 0;
+  function chiudiDentro() { const e = dentroAperto(); if (e) e.remove(); }
+  function disegnaDentro(dove, chiudi, via) {
+    const f = el('div', 'fondo', dove), i = el('img', '', f); i.src = 'hd/cassetta_dentro.webp' + (HD.v ? '?' + HD.v : ''); i.alt = ''; i.draggable = false;
+    for (const [n, h, x, y, w, giro] of CASSETTA.cose) {
+      const z = m.cerca(n), va = via === n; if (!z || z.f.REMOVE && !va) continue; const H = HD[h].c[0], b = el('button', 'cosa' + (va ? ' preso' : ''), f), c = el('canvas', '', b); c.width = H[2]; c.height = H[3]; const g = img('hd/' + HD[h].f), fa = () => c.getContext('2d').drawImage(g, H[0], H[1], H[2], H[3], 0, 0, H[2], H[3]); pronta(g) ? fa() : g.addEventListener('load', fa, { once: true });
+      b.style.cssText = 'left:' + x + '%;top:' + y + '%;width:' + w + '%'; c.style.setProperty('--giro', giro + 'deg'); const l = bello(z.l); el('span', '', b).textContent = l; b.setAttribute('aria-label', tr('Prendi') + ' ' + l); b.onclick = q => { q.stopPropagation(); if (!va) prendiDentro(n); };
+    }
+    const x = el('button', 'chiudi', f); x.textContent = '×'; x.title = tr('Chiudi'); x.setAttribute('aria-label', tr('Chiudi')); x.onclick = q => { q.stopPropagation(); chiudi(); }; return f;
+  }
+  function apriDentro(via) { chiudiDentro(); const v = el('div', 'velo scuro', palco); v.id = 'dentro'; const nato = performance.now(); v.onclick = q => { q.stopPropagation(); if (performance.now() - nato > 400) chiudiDentro(); }; disegnaDentro(v, chiudiDentro, via); if (via) v.classList.add('gia'); return v; }
+  function prendiDentro(n) {
+    if (m.modale) { Voce.zitta(); m.avanti(); } const v = apriDentro(n), z = m.cerca(n), da = performance.now();      // il gesto parte appena il personaggio e' libero
+    (function prova() { if (!v.isConnected || !m || z.f.REMOVE) return; if (m.fai(z, (z.r[0] + z.r[2]) / 2, (z.r[1] + z.r[3]) / 2)) { const t = setInterval(() => { if (v.isConnected && m && !z.f.REMOVE && performance.now() - da < 6000) return; clearInterval(t); if (!v.isConnected) return; if (restano().length && z.f.REMOVE) apriDentro().classList.add('gia'); else setTimeout(() => { if (v.isConnected) chiudiDentro(); }, z.f.REMOVE ? 450 : 0); }, 60); } else if (performance.now() - da < 3000) setTimeout(prova, 60); else chiudiDentro(); })();
+  }
+  /* appena il coperchio si alza si guarda dentro */
+  function guardaCassetta() {
+    if (dentroAperto() && (!gioca || !m || m.nome !== CASSETTA.stanza || !imp.hd)) chiudiDentro(); if (!m || m.nome !== CASSETTA.stanza) { cassettaPrima = null; return; }
+    const ora = m.flagLocali().has('TOOLBOXOPEN'); if (cassettaPrima === false && ora && cassettaAperta()) { if (!m.pronto()) return; guardaDentro(); } cassettaPrima = ora;
+  }
+  function guardaDentro() { const e = m.cerca('cassettaexa'); if (e && !e.f.REMOVE) m.fai(e, 264, 104); else apriDentro(); }
+
   function vistaModale() {
     const f = m && m.modale, dia = f && f.tipo === 'dialogo', domanda = dia && f.q.t !== 'NULL' && f.sentita !== f.q ? battuta(nodo(f) + 'd') : null;
     if (dia && f.fase === 'domanda' && (imp.testi || !domanda) && f.q.r.length && f.q.r[0].t !== 'NULL' && f.q.r.slice(0, 5).some(a => m.vale(a.i))) { f.insieme = f.q; m.mostraRisposte(); }   // domanda e risposte insieme: un clic in meno
@@ -876,6 +937,8 @@
     } else if (f.tipo === 'slide') {
       const s = el('div', 'slide', v), c = el('canvas', '', s); c.width = 1280; c.height = 800; const q = c.getContext('2d'), nv = imp.hd && f.img && HD.vignette && HD.vignette[base(f.img)], iv = nv && img('hd/' + nv), dis = () => { if (iv && pronta(iv)) { q.imageSmoothingQuality = 'high'; q.drawImage(iv, 0, 0, 1280, 800); } else if (!iv || iv._rotta) pixel(q, f.img, 0, 0, 0, 1280, 800); }; dis(); if (iv) { iv.addEventListener('load', dis, { once: true }); iv.addEventListener('error', () => { iv._rotta = true; dis(); }, { once: true }); } if (f.img) img('orig/' + D.immagini[f.img][0]).addEventListener('load', dis, { once: true });
       if (f.testo && !(cod && !imp.testi)) el('p', '', s).textContent = [].concat(f.testo).join(' ').replace(/\\n/g, ' '); v.onclick = avanza; if (cod) dice(cod, 'fuori', () => {});
+    } else if (f.tipo === 'esame' && f.zona && f.zona.n === 'cassettaexa' && cassettaAperta()) {
+      chiudiDentro(); v.classList.add('scuro', 'guarda'); disegnaDentro(v, avanza); if (!cod || imp.testi) { const n = el('div', 'nuvola lei detta', v); n.textContent = bello(f.testo.map(r => r.trim()).join(' ')); } v.onclick = avanza; if (cod) dice(cod, 'lei', () => {});
     } else {
       if (f.tipo === 'commento') v.classList.add('scuro'); const d = f.img && D.immagini[f.img], s = d || !cod || imp.testi ? el('div', 'scheda', v) : null; if (cod && f.tipo === 'esame') volto(v, 'lei', mioVolto(), 0);
       if (d) { const c = el('canvas', '', s); c.width = d[1] * 6; c.height = d[2] * 6; const q = c.getContext('2d'), dis = () => { q.clearRect(0, 0, c.width, c.height); if (!(imp.hd && hdCella(q, f.img, 0, 0, 0, 6))) pixel(q, f.img, 0, 0, 0, c.width, c.height); }; dis(); for (const p of [HD[f.img] && 'hd/' + HD[f.img].f, 'orig/' + d[0]]) if (p) img(p).addEventListener('load', dis, { once: true }); }
@@ -1024,7 +1087,8 @@
     if (!m.modale) {
       const q = punta && punta.sopra && !m.bloccato && scorre() && (trascino ? trascino.mosso : dito ? dito.mosso && mano : !conDito) ? palco.getBoundingClientRect() : null;     // con un oggetto in mano, o col mouse: vicino al bordo la vista scorre
       if (q) { const f = (a, l) => { const b = Math.min(56, l * .13); return a < b ? Math.max(-1, a / b - 1) : a > l - b ? Math.min(1, (a - l + b) / b) : 0; }, a = f(punta.cx - q.left, q.width), b = f(punta.cy - q.top, q.height); if (a || b) { vista.x += a * dt * .16; vista.y += b * dt * .16; vista.libera = true; [punta.x, punta.y] = inScena({ clientX: punta.cx, clientY: punta.cy }); } }
-      if (!vista.libera) { vista.x += (p.x + p.w / 2 - vista.x) * piano; vista.y += (p.y + p.h / 2 - vista.y) * piano; }
+      const B = ballo.W, scena = B && B.stanza === m.nome && orologio - B.t < 60 && m.buio;      // durante lo spettacolo si guarda il palco
+      if (!vista.libera) { vista.x += ((scena ? 160 + (B.x - 160) * .6 : p.x + p.w / 2) - vista.x) * piano; vista.y += ((scena ? B.y - 30 : p.y + p.h / 2) - vista.y) * piano; }
       else if (!dito && Math.abs(vista.vx) + Math.abs(vista.vy) > .003 && performance.now() - vista.quando < 1500) { vista.x += vista.vx * dt; vista.y += vista.vy * dt; const r = Math.exp(-dt / 200); vista.vx *= r; vista.vy *= r; }
     }
     applica();
@@ -1038,7 +1102,7 @@
     vista.modo = ritto ? 'ritto' : largo ? 'largo' : ''; if (ritto) { vista.W = W; vista.H = Math.floor(Math.min(H - SOTTO, W / .38 / 1.6)); k = imp.intera ? Math.min(W / 320, vista.H / 200) : vista.H / 200; } else if (largo) { vista.W = W; vista.H = H; k = (imp.grande ? Math.max : Math.min)(W / 320, H / 200); }
     const w = Math.floor(320 * k), h = Math.floor(200 * k); if (!vista.modo) { vista.W = w; vista.H = h; } vista.k = w / 320;
     G.toggle('sotto', !lato); G.toggle('ritto', ritto); G.toggle('largo', largo); G.toggle('basso', lato && basso); G.toggle('ingrandita', w > vista.W + 2 || h > vista.H + 2); if (!largo) apriBorsa(false);
-    palco.style.width = vista.W + 'px'; palco.style.height = vista.H + 'px'; mondo.style.width = w + 'px'; mondo.style.height = h + 'px'; palco.style.setProperty('--k', ritto ? Math.min(vista.H / 200, W / 170) : largo ? Math.min(W / 320, H / 200) : k);
+    palco.style.width = vista.W + 'px'; palco.style.height = vista.H + 'px'; palco.style.setProperty('--alto', vista.H + 'px'); mondo.style.width = w + 'px'; mondo.style.height = h + 'px'; palco.style.setProperty('--k', ritto ? Math.min(vista.H / 200, W / 170) : largo ? Math.min(W / 320, H / 200) : k);
     B.style.width = largo ? '' : (lato ? P : ritto ? W : w) + 'px'; B.style.height = largo ? '' : (lato ? h : ritto ? H - vista.H : Q) + 'px';
     const r = conDito ? Math.min(devicePixelRatio || 1, 2, 1600 / w) : Math.min(devicePixelRatio || 1, 2560 / w); tela.width = appoggio.width = Math.round(w * r); tela.height = appoggio.height = Math.round(h * r); fondo.width = tela.width; fondo.height = tela.height; fondoFatto = null; scaldate = ''; ridotte.clear(); k = tela.width / 320; vista.t = ''; applica();
   }
@@ -1057,7 +1121,7 @@
       if (m.stanza) avanzaColori();
       if (salvaDopo && m.pronto() && !--salvaDopo) salvaDaSolo();
     }
-    if (borsaDaRifare) rifaiBorsa(); vistaModale(); volti(dt / 1000); { const t = m.modale || vita.attesa > 0 ? 1 : Math.min(1, resto / BATTITO); prossimoDt = dt; oraVivo = ora; animaVita(dt, t); if (m.stanza) passi(); disegna(t); } inquadra(ultimoDt); aggiornaEtichetta(); scalda();
+    if (borsaDaRifare) rifaiBorsa(); vistaModale(); guardaCassetta(); volti(dt / 1000); { const t = m.modale || vita.attesa > 0 ? 1 : Math.min(1, resto / BATTITO); prossimoDt = dt; oraVivo = ora; animaVita(dt, t); if (m.stanza) passi(); disegna(t); } inquadra(ultimoDt); aggiornaEtichetta(); scalda();
   }
   document.addEventListener('visibilitychange', () => { if (document.hidden) taci(); }); requestAnimationFrame(giro); apriMenu();
   if (/[?&]misura/.test(location.search)) {              // prova di fluidita': il risultato finisce nel registro del server

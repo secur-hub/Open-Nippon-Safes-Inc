@@ -88,6 +88,23 @@ JavaScript senza dipendenze e senza passaggi di costruzione: si apre `gioco/inde
 - **Telefono:** vedi sotto.
 - **Sito di prova** collegato a questo deposito.
 - **Suono su iPhone:** vedi sotto. **Finestre:** tutte hanno una X in alto a destra che resta visibile scorrendo; "Come si gioca" si apre dall'inizio (prima il fuoco andava su "Ho capito", in fondo).
+- **Cassetta degli attrezzi del prologo** e **spettacolo di Donna**: rifatti, vedi sotto.
+
+## Cassetta degli attrezzi (prologo)
+
+Sul telefono si finiva per aprirla e chiuderla senza riuscire a prendere niente. Ora, appena si apre, si guarda dentro da vicino: plastico e telecomando sono grandi e si toccano lì. In `schermo.js`, da `CASSETTA` a `guardaDentro`.
+
+- Cambia solo dove si tocca: le mosse passano sempre da `m.fai` sulle zone del 1992, quindi enigma, battute e ordine degli eventi restano uguali.
+- Finché dentro resta qualcosa, toccare la cassetta aperta la fa guardare invece di chiuderla. Si esce con la X, toccando fuori o con Esc. Vuota, si apre e si chiude come prima.
+- Il disegno è `gioco/hd/cassetta_dentro.webp`, fatto da `strumenti/disegni/cassetta.html` (`node strumenti/disegni/cassetta.js` lo rifà). Gli oggetti sono figure a parte.
+
+## Spettacolo di Donna
+
+- **Coreografia** in `scheletro.js`, classe `Ballo`. `FIGURE` = posizioni delle braccia, `FRASI` = otto tempi ciascuna (anca, discesa, braccia, viso, piedi), `NUMERI` = ordine delle frasi. Per cambiare il ballo si toccano solo queste tabelle.
+- Ogni gesto passa per molle in catena: anche, petto, testa, braccia, capelli. I piedi restano piantati e il ginocchio si piega di conseguenza.
+- **Il tempo è quello della musica**: quattro tempi per battuta, riallineati di continuo al brano che si sente. Durata e ordine della scena restano del 1992.
+- **Luci** in `schermo.js`: `ballo` (fasci e luce a terra), `figuraBallo` (contorno acceso e riflesso), `luciPalco` (ribalta, foschia, pulviscolo), `effetti` (buio in sala e riflettore che la segue). I colori cambiano ogni due battute. Niente lampeggi; con "meno movimento" nel sistema i fasci stanno fermi.
+- In verticale la telecamera (`inquadra`) segue il palco durante il numero.
 
 ## Voci
 
@@ -180,7 +197,7 @@ Da guardare a mano dopo ogni modifica allo schermo: 390 × 664 e 844 × 340 con 
 
 1. Riascoltare i dubbi sulle voci.
 2. Voci in inglese, francese e tedesco (facoltativo: circa 1.100 battute per lingua).
-3. Prova su telefoni veri, soprattutto iPhone: musica ed effetti, ritorno da un'altra app, sincronia, fluidità, cassetto della borsa.
+3. Prova su telefoni veri, soprattutto iPhone: musica ed effetti, ritorno da un'altra app, sincronia, fluidità (anche durante lo spettacolo di Donna), cassetto della borsa, cassetta degli attrezzi.
 4. Dominio definitivo.
 5. Idee non decise: controller, versione a schermo intero installabile.
 

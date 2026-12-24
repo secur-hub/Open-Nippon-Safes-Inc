@@ -1,0 +1,45 @@
+<!doctype html><meta charset="utf8"><!-- l'interno della cassetta degli attrezzi vista dall'alto (prologo). Si fotografa con strumenti/disegni/cassetta.js; telecomando ed esplosivo stanno a parte, perche' si prendono -->
+<style>body{margin:0;background:transparent}</style>
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="820" viewBox="0 0 1200 820">
+<defs>
+<filter id="ferro" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency=".012 .19" numOctaves="4" seed="4" result="n"/><feColorMatrix in="n" values="0 0 0 0 .05  0 0 0 0 .04  0 0 0 0 .07  .9 .6 0 0 -.62" result="g"/><feTurbulence type="fractalNoise" baseFrequency=".022" numOctaves="5" seed="11" result="m"/><feColorMatrix in="m" values="0 0 0 0 .42  0 0 0 0 .20  0 0 0 0 .10  0 2.9 0 0 -1.78" result="r"/><feMerge result="t"><feMergeNode in="SourceGraphic"/><feMergeNode in="r"/><feMergeNode in="g"/></feMerge><feComposite in="t" in2="SourceAlpha" operator="in"/></filter>
+<filter id="stoffa"><feTurbulence type="fractalNoise" baseFrequency=".5" numOctaves="3" seed="2"/><feColorMatrix values="0 0 0 0 .6  0 0 0 0 .5  0 0 0 0 .7  .5 .4 0 0 -.34" result="g"/><feMerge result="t"><feMergeNode in="SourceGraphic"/><feMergeNode in="g"/></feMerge><feComposite in="t" in2="SourceAlpha" operator="in"/></filter>
+<filter id="cuoio"><feTurbulence type="turbulence" baseFrequency=".035" numOctaves="4" seed="9"/><feColorMatrix values="0 0 0 0 .20  0 0 0 0 .01  0 0 0 0 .03  1.5 0 0 0 -.28" result="g"/><feMerge result="t"><feMergeNode in="SourceGraphic"/><feMergeNode in="g"/></feMerge><feComposite in="t" in2="SourceAlpha" operator="in"/></filter>
+<filter id="ombra" x="-30%" y="-30%" width="160%" height="170%"><feGaussianBlur stdDeviation="13"/></filter><filter id="sf"><feGaussianBlur stdDeviation="5"/></filter>
+<linearGradient id="bordo" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#8d8ba2"/><stop offset=".4" stop-color="#5a586e"/><stop offset="1" stop-color="#33313f"/></linearGradient>
+<linearGradient id="fondo" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#231c2c"/><stop offset=".5" stop-color="#3b3048"/><stop offset="1" stop-color="#2a2134"/></linearGradient>
+<radialGradient id="ott" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#ffe9a4"/><stop offset=".45" stop-color="#c8913a"/><stop offset="1" stop-color="#5d3711"/></radialGradient>
+<linearGradient id="rosso" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#d8313a"/><stop offset=".5" stop-color="#a8182a"/><stop offset="1" stop-color="#6d0b1c"/></linearGradient>
+<linearGradient id="nastro" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4d4b55"/><stop offset=".2" stop-color="#2b2a31"/><stop offset="1" stop-color="#17161b"/></linearGradient>
+<linearGradient id="oro" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffe9a8"/><stop offset=".5" stop-color="#dba64a"/><stop offset="1" stop-color="#a06c22"/></linearGradient>
+<g id="vite"><circle r="13" fill="#1a1722"/><circle r="10.5" fill="url(#bordo)"/><path d="M-6 -4 L6 4" stroke="#1a1722" stroke-width="3.4"/><path d="M-7 -6 A9 9 0 0 1 3 -9" stroke="#d6d4e6" stroke-width="2" fill="none" opacity=".8"/></g>
+</defs>
+<!-- cassetta: bordo, pareti in prospettiva, fondo -->
+<rect x="14" y="14" width="1172" height="792" rx="44" fill="#120e18"/>
+<rect x="21" y="21" width="1158" height="778" rx="38" fill="url(#bordo)" filter="url(#ferro)"/>
+<path d="M50 32 H1150" stroke="#d9d7ea" stroke-width="5" opacity=".55" stroke-linecap="round"/><path d="M32 50 V770" stroke="#d9d7ea" stroke-width="4" opacity=".35" stroke-linecap="round"/>
+<rect x="66" y="66" width="1068" height="688" rx="22" fill="#120e18"/>
+<g filter="url(#ferro)"><path d="M72 72 H1128 L1088 122 H112 Z" fill="#2c2838"/><path d="M72 72 L112 122 V706 L72 748 Z" fill="#373245"/><path d="M1128 72 L1088 122 V706 L1128 748 Z" fill="#524d64"/><path d="M72 748 L112 706 H1088 L1128 748 Z" fill="#666079"/></g>
+<rect x="112" y="122" width="976" height="584" rx="6" fill="url(#fondo)" filter="url(#stoffa)"/>
+<path d="M112 706 V122 H1088" fill="none" stroke="#0d0913" stroke-width="34" opacity=".6" filter="url(#ombra)"/>
+<rect x="112" y="122" width="976" height="584" rx="6" fill="none" stroke="#120e18" stroke-width="5"/>
+<use href="#vite" x="44" y="44"/><use href="#vite" x="1156" y="44"/><use href="#vite" x="44" y="776"/><use href="#vite" x="1156" y="776"/><use href="#vite" x="44" y="410"/><use href="#vite" x="1156" y="410"/>
+<!-- cerniere e serratura -->
+<g stroke="#120e18" stroke-width="5"><rect x="250" y="8" width="130" height="50" rx="9" fill="url(#ott)"/><rect x="820" y="8" width="130" height="50" rx="9" fill="url(#ott)"/><rect x="546" y="752" width="108" height="58" rx="10" fill="url(#ott)"/></g>
+<g fill="#3a2209"><circle cx="276" cy="33" r="7"/><circle cx="354" cy="33" r="7"/><circle cx="846" cy="33" r="7"/><circle cx="924" cy="33" r="7"/><circle cx="600" cy="774" r="9"/><path d="M595 776h10l5 22h-20z"/></g>
+<!-- scomparto -->
+<g filter="url(#ferro)"><rect x="596" y="124" width="22" height="580" fill="#6a657d"/></g><path d="M596 124V704M618 124V704" stroke="#120e18" stroke-width="4"/><path d="M601 128V700" stroke="#c9c6dc" stroke-width="2.5" opacity=".5"/><rect x="620" y="126" width="26" height="576" fill="#0d0913" opacity=".5" filter="url(#sf)"/>
+<!-- libro: la parodia dell'originale -->
+<g transform="translate(652 425) rotate(-4)"><rect x="6" y="22" width="238" height="262" rx="8" fill="#000" opacity=".6" filter="url(#ombra)"/>
+<path d="M14 8H236V262H14Z" fill="#120e18"/><path d="M228 14 h13 v246 h-222 v-12 h209z" fill="#e9d5a4"/><path d="M231 16V248M235 16V252M239 16V256M22 251H230M22 255H234" stroke="#a88a52" stroke-width="1.6"/>
+<rect x="8" y="4" width="222" height="246" rx="5" fill="url(#rosso)" stroke="#120e18" stroke-width="5" filter="url(#cuoio)"/><rect x="8" y="4" width="222" height="246" rx="5" fill="none" stroke="#120e18" stroke-width="5"/><path d="M34 7V247" stroke="#4a0713" stroke-width="6" opacity=".7"/><path d="M40 9V245" stroke="#ff7d78" stroke-width="2" opacity=".5"/>
+<rect x="50" y="20" width="166" height="214" rx="4" fill="none" stroke="url(#oro)" stroke-width="4"/><rect x="58" y="28" width="150" height="198" rx="2" fill="none" stroke="url(#oro)" stroke-width="1.6"/>
+<g fill="url(#oro)" font-family="Impact,Anton,'Arial Narrow',sans-serif" text-anchor="middle" stroke="#4a0713" stroke-width="1.2" paint-order="stroke"><text x="133" y="86" font-size="47" textLength="122">DONE</text><text x="133" y="119" font-size="24" textLength="112">WITH THE</text><text x="133" y="166" font-size="44" textLength="126">THIEF</text></g><path d="M133 186l9 11-9 11-9-11z M84 197h32M150 197h32" fill="#dba64a" stroke="#dba64a" stroke-width="3"/></g>
+<!-- cassetta musicale -->
+<g transform="translate(910 470) rotate(82 84 100)"><g transform="translate(-20 46)"><rect x="4" y="12" width="222" height="142" rx="12" fill="#000" opacity=".6" filter="url(#ombra)"/><rect x="0" y="0" width="222" height="142" rx="11" fill="url(#nastro)" stroke="#0e0b13" stroke-width="5"/><path d="M12 6H208" stroke="#a7a5b4" stroke-width="2.5" opacity=".7"/>
+<rect x="16" y="14" width="190" height="86" rx="6" fill="#efe3c4" stroke="#0e0b13" stroke-width="3"/><rect x="16" y="36" width="190" height="10" fill="#c8262f"/><rect x="16" y="49" width="190" height="5" fill="#dba64a"/><text x="111" y="33" text-anchor="middle" font-family="'Comic Neue','Segoe Print',cursive" font-weight="700" font-size="19" fill="#26202e">STALIN</text>
+<rect x="46" y="60" width="130" height="32" rx="16" fill="#1b1920" stroke="#0e0b13" stroke-width="3"/><g fill="#f3efe6" stroke="#0e0b13" stroke-width="2"><circle cx="66" cy="76" r="12"/><circle cx="156" cy="76" r="12"/></g><g stroke="#1b1920" stroke-width="4"><path d="M66 66v20M57 71l18 10M57 81l18-10M156 66v20M147 71l18 10M147 81l18-10"/></g><rect x="88" y="65" width="46" height="22" rx="3" fill="#5a3a28"/>
+<path d="M46 142l10-28h110l10 28" fill="#26242b" stroke="#0e0b13" stroke-width="3"/><g fill="#0e0b13"><circle cx="78" cy="129" r="5"/><circle cx="144" cy="129" r="5"/><circle cx="12" cy="132" r="4"/><circle cx="210" cy="132" r="4"/></g></g></g>
+<!-- luce che cade dall'alto a sinistra -->
+<path d="M66 66H620L330 754H66Z" fill="#fff" opacity=".035"/>
+</svg>
