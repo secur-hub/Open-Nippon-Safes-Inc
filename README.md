@@ -36,9 +36,10 @@ Rifacimento amatoriale e gratuito per Windows di *Nippon Safes Inc.*, l'avventur
 
 - **Clic**: cammina o agisci. **Clic destro**: esamina.
 - **Trascina** un oggetto dalla borsa sulla scena o su un altro oggetto per usarlo.
+- Quando un posto porta altrove, una **freccia** indica da che parte si va.
 - **H** o *Aiuto*: un indizio (non svela mai la soluzione). **F1**: grafica nuova o originale.
 - **Sul telefono**: tocca per agire, tieni premuto per esaminare, scorri il dito per leggere i nomi delle cose, trascina gli oggetti dalla borsa.
-- **Lingua**: italiano, inglese, francese o tedesco. Parte con quella del browser e si cambia dal menu, anche a partita iniziata.
+- **Lingua**: italiano, inglese, francese o tedesco. Parte con quella del browser e si cambia dal menu con le bandiere, anche a partita iniziata.
 - Il gioco salva da solo; *Salva* e *Carica* gestiscono quattro posti a scelta.
 
 ## Che cosa cambia rispetto all'originale
@@ -46,7 +47,8 @@ Rifacimento amatoriale e gratuito per Windows di *Nippon Safes Inc.*, l'avventur
 - Motore riscritto in JavaScript, senza dipendenze.
 - Fondali, personaggi e oggetti ridisegnati con l'aiuto di un'intelligenza artificiale, a partire dalla grafica originale.
 - Personaggi animati con uno scheletro: camminata continua, respiro, gesti, luce della stanza sul corpo. Percorsi, tempi della storia ed enigmi restano quelli originali.
-- Acqua, fiamme, insegne ed esplosioni animate dal vivo; Donna balla davvero sul palco dell'Hot Sushi e il barista asciuga i bicchieri.
+- Acqua, fiamme, insegne ed esplosioni animate dal vivo; Donna balla davvero sul palco dell'Hot Sushi e il barista asciuga i bicchieri; Max e Kos chiacchierano davvero al loro tavolo. Lampadine e semafori si accendono uno per uno, la fontana del parco e il tubo davanti a casa di Doug scorrono (e si sentono di più da vicino), le chiome si muovono al vento.
+- La radio in casa di Doug si può accendere.
 - Musiche risuonate dalle note originali con strumenti nuovi, effetti sonori rifatti. Ogni luogo ha il suo ambiente, fatto di registrazioni vere e di suoni sparsi a caso, che non si ripete mai uguale; i passi cambiano con il pavimento e cadono quando il piede tocca terra. Con la grafica originale (**F1**) tornano anche i suoni del 1992.
 - Quattro lingue: i testi della storia in inglese, francese e tedesco sono le traduzioni originali del 1992, dalla versione internazionale; menu, indizi, nomi degli oggetti in borsa e le poche scritte che mancavano sono tradotti per questa versione.
 - Schermata e comandi adatti anche a telefoni e tavolette.

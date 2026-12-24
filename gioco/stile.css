@@ -21,12 +21,16 @@ button{font:inherit;color:inherit;cursor:pointer}
 @keyframes no{25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}.ogg.no{animation:no .12s 3}
 #nomeogg{min-height:2.5em;font-size:14px;line-height:1.2;text-align:center;color:var(--carta)}
 #tasti{display:grid;gap:6px}#tasti button{border:2px solid #000;border-radius:9px;background:#3a2f45;padding:8px 4px;font-size:15px}#tasti button:hover{background:#57476a}
+#tasti button{display:flex;align-items:center;justify-content:center;gap:.5em}#tasti svg{flex:none;width:1.35em;height:1.35em;fill:none;stroke:var(--oro);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}#tasti button.chiama svg{stroke:var(--ink)}#tasti span{min-width:0}
 .sotto #borsa{flex-direction:row;align-items:center;border-left:0;border-top:3px solid #000;padding:8px}
 .sotto .ogg{touch-action:pan-x}.sotto #borsa h2{display:none}.sotto #oggetti{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:58px;overflow:auto hidden}.sotto #nomeogg{min-height:0;width:90px;font-size:12px}
 #mano{position:fixed;width:64px;height:64px;margin:-32px 0 0 -32px;pointer-events:none;display:none;z-index:40;filter:drop-shadow(0 4px 5px #000a)}
 /* etichetta */
 #etichetta{position:absolute;pointer-events:none;display:none;transform:translate(-50%,-155%);white-space:nowrap;background:var(--ink);color:var(--carta);border-radius:6px;padding:.18em .6em .24em;font-size:.95em;z-index:5}
 #etichetta b{color:var(--oro);font-weight:700;margin-right:.35em}
+/* la freccia delle uscite */
+#freccia{position:absolute;width:2.7em;height:2.7em;margin:-1.35em;pointer-events:none;opacity:0;transition:opacity .15s;z-index:4;filter:drop-shadow(0 .12em .1em #0009)}#freccia.si{opacity:1}#freccia svg{display:block;width:100%;height:100%;animation:spinge .85s cubic-bezier(.45,0,.4,1) infinite alternate}#freccia path{fill:var(--oro);stroke:var(--ink);stroke-width:2;stroke-linejoin:round}
+#freccia.dx{rotate:90deg}#freccia.giu{rotate:180deg}#freccia.sx{rotate:-90deg}@keyframes spinge{from{transform:translateY(12%) scale(.94)}to{transform:translateY(-14%)}}
 #avviso{position:absolute;left:50%;bottom:5%;transform:translateX(-50%);background:var(--ink);padding:.3em .9em;border-radius:6px;opacity:0;transition:opacity .25s;pointer-events:none;z-index:6}#avviso.si{opacity:1}
 /* scelta fra piu' azioni */
 .scelte{position:absolute;display:grid;gap:3px;transform:translate(-50%,-50%);z-index:8}
@@ -57,7 +61,8 @@ button{font:inherit;color:inherit;cursor:pointer}
 .piano{border:2px solid #ffffff40;border-radius:.6em;background:#17121ccc;padding:.55em .95em;font-size:1em}.piano:hover{border-color:var(--oro)}
 #menu button:focus-visible{outline:3px solid var(--oro);outline-offset:2px}
 #menu .dice{margin:0;font-size:1.15em;font-weight:700;line-height:1.35;min-height:2.7em;text-wrap:pretty}
-#menu .lingue{display:flex;flex-wrap:wrap;gap:.2em 1em}#menu .lingue button{border:0;background:none;color:#e2d8bd;padding:.35em 0;font-size:1em;text-decoration:underline transparent;text-underline-offset:.3em}#menu .lingue button:hover{text-decoration-color:currentColor}#menu .lingue .scelta{color:#ffc24a;font-weight:700;text-decoration-color:currentColor}
+#menu .lingue{display:flex;flex-wrap:wrap;gap:.7em}#menu .lingue button{position:relative;border:0;background:none;padding:0;line-height:0;border-radius:.35em;opacity:.72;transition:opacity .15s,transform .15s,box-shadow .15s}#menu .lingue svg{display:block;width:2.9em;height:auto;border-radius:.3em;box-shadow:0 0 0 2px #17121c}#menu .lingue button:hover{opacity:1;transform:translateY(-2px)}#menu .lingue .scelta{opacity:1;box-shadow:0 0 0 2px #17121c,0 0 0 4.5px var(--oro)}
+@media (pointer:coarse){#menu .lingue button{display:grid;place-items:center;min-width:48px}#menu .lingue svg{width:44px}}
 #menu footer{margin-top:auto;font-size:max(11px,.82em);color:#e2d8bd;line-height:1.4}
 .chi{position:absolute;top:33.5%;height:48.5%;padding:0;border:0;border-radius:.6em;background:none;cursor:pointer;transition:background .15s,box-shadow .15s}.chi.dough{left:41.5%;width:17.4%}.chi.donna{left:59.2%;width:17.8%}.chi.dino{left:77.4%;width:18.1%}
 .chi:hover,#menu .chi:focus-visible{background:#ffffff1c;box-shadow:0 0 0 4px var(--oro),0 0 26px #eeb13a99;outline:none}

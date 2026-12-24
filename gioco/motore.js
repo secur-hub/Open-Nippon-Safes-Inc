@@ -22,11 +22,35 @@
   const PERCORSI = new Map(), ISOLE = new WeakMap(), SCENETTE = new WeakMap();       // pavimenti gia' calcolati
 
   /* dove fermarsi per non coprire chi si ha davanti (sfondo/zona, ai piedi) */
+  const LUOGHI = /^(residenza|portares|museo|top|radio)$/;       // posti segnati come oggetti fissi: il clic ci va davanti
+  /* davanti alla residenza la strada per la piazza era un angolino di 20 punti sotto l'uscita del parco: si clicca tutta la strada disegnata */
+  const USCITE_LARGHE = { 'resest/via2': [252, 173, 320, 200] };
   const ACCANTO = { 'hotsushi/chan': [56, 150], 'hotsushi/bottega': [56, 150], 'caveau/cubo': [262, 150] };
   /* scale come si vedono nel disegno (sfondo/zona): solo per il clic, lo scatto resta quello originale */
   const SCALE = { 'museum/salita': [2, 116, 36, 200], 'museum/discesa': [0, 12, 36, 92], 'market/salita': [84, 152, 132, 178], 'market/discesa': [186, 108, 230, 142] };
   /* bersagli minuscoli: per posarci un oggetto basta arrivare vicino (l'originale chiedeva 6x4 pixel esatti) */
   const LARGHE = { 'caveau/anti': [70, 43, 95, 62], 'caveau/anti2': [141, 43, 166, 62], 'caveau/anti3': [213, 43, 238, 62] };
+  /* chi passa per strada: nel 1992 correva (90 unita' al secondo, un uomo ne fa 45). Stesso percorso, stessa partenza e stesso arrivo, ma al passo giusto:
+     il ciclo dura di piu' e ogni fotogramma sposta di meno. numero = velocita' rispetto all'originale */
+  const PASSO = { 'disk3/punkpassa': .56, 'disk3/punkpassa3': .54, 'disk3/monacopassa3': .47, 'disk3/polipassa': .5, 'disk3/geipassa': .46, 'disk3/passa': .72, 'disk3/passa2': .46, 'disk3/passa4': .7, 'disk3/ripassa': .52, 'disk3/ripassa3': .52, 'disk3/riripassa3': .52, 'disk3/passapl3': .52, 'disk3/losco': .8, 'disk3/losco2': .8,
+    'disk3/dinop': .45, 'disk3/dinopa': .45, 'disk3/donnap': .45, 'disk3/donnapa': .45, 'disk3/donnap2': .45, 'disk3/donnap2a': .45, 'disk3/doughp2': .45, 'disk3/doughp2a': .45, 'disk3/vdonnapa': .45, 'disk3/vdoughp': .45, 'disk3/vdoughpa': .45, 'disk2/uscita': .5, 'disk2/entrata': .5, 'disk2/improg': .5, 'disk2/improga': .5 };
+  const pronti = {};
+  function andatura(chiave, P) {
+    const r = PASSO[chiave]; if (!r || !P) return P; if (pronti[chiave]) return pronti[chiave]; const O = P.map(o => o.slice());
+    for (let i = 0; i < O.length; i++) {
+      if (O[i][0] !== 'LOOP' || !(+O[i][1] > 0)) continue; let j = i; while (O[j][0] !== 'ENDLOOP') j++; const c = O.slice(i + 1, j), sposta = o => /^(INC|DEC)$/.test(o[0]) && /^[xy](\.|$)/.test(o[1]) && /^\d+$/.test(o[2]), mosse = c.filter(sposta); if (!mosse.length) { i = j; continue; }
+      const mostra = c.filter(o => o[0] === 'SHOW').length, mio = mosse.some(o => /yourself/.test(o[1])), n = +O[i][1];
+      if (mostra > 1) {                                   // passi a scatti (fermo, fermo, salto): lo stesso spazio, ma continuo
+        const pose = c.filter(o => o[0] === '=').map(o => o[2]), N = Math.round(n * mostra / r), T = {}; for (const o of mosse) T[o[1]] = (T[o[1]] || 0) + (o[0] === 'INC' ? 1 : -1) * +o[2] * n; const f = c.find(o => o[0] === '='), nuovo = [['LOOP', String(N)], ...Object.keys(T).map(k => [T[k] < 0 ? 'DEC' : 'INC', k, (Math.abs(T[k]) / N).toFixed(6)]), ...(f ? [['=', f[1], pose[0]]] : []), ['SHOW'], ['ENDLOOP', Object.keys(T)]];
+        O.splice(i, j - i + 1, ...nuovo); i += nuovo.length - 1; continue;
+      }
+      if (mio && mosse.some(o => o[3] || +o[2] % 2)) { i = j; continue; }      // il protagonista resta su posizioni intere
+      const N = mio ? n * 2 : Math.round(n / r), q = n / N; O[i][1] = String(N); O[j] = ['ENDLOOP', [...new Set(mosse.map(o => o[1]))]];
+      for (let h = i + 1; h < j; h++) { const o = O[h]; if (sposta(o)) { const v = (o[3] ? 1 / +o[2] : +o[2]) * q; O[h] = [o[0], o[1], mio ? String(v) : v.toFixed(6)]; } else if (/^(INC|DEC)$/.test(o[0]) && o[3]) o[2] = String(Math.max(1, Math.round(+o[2] / q))); }
+      i = j;
+    }
+    return pronti[chiave] = O;
+  }
   class Motore {
     constructor(dati, avvisi) {
       this.d = dati;
@@ -121,7 +145,7 @@
       z.chiave = k; z.w = i ? i[1] : 0; z.h = i ? i[2] : 0; z.quanti = i ? i[3] : 0;
       if (z.k === 'A') {
         const p = z.s && this.d.programmi[this.stanza.disk + '/' + z.s];
-        if (p) { z.prog = p.o; z.var = {}; for (const v in p.v) z.var[v] = p.v[v].slice(); z.ip = 0; z.giri = 0; z.giro = 0; }
+        if (p) { z.prog = andatura(this.stanza.disk + '/' + z.s, p.o); z.var = {}; for (const v in p.v) z.var[v] = p.v[v].slice(); z.ip = 0; z.giri = 0; z.giro = 0; }
       }
     }
 
@@ -156,7 +180,9 @@
       if (i) { this.pg.x = i[0]; this.pg.y = i[1]; this.pg.fr = i[2] || 0; }
       if (S.musica) this.musicaScelta = S.musica;
       this.misuraPg(); this.pg.z = this.pg.y + this.pg.h;
-      this.ui.fermaSuoni(true);
+      /* dove l'originale non dice da che parte guarda, guardava sempre a destra: anche chi arrivava da destra, e non si capiva piu' da dove si era venuti */
+      if (i && i[2] === undefined) { const v = this.pg.quanti === 24 ? [0, 9, 18, 21] : [0, 7, 14, 17], x = i[0] + (this.pg.w >> 1); this.pg.fr = x >= 215 ? v[1] : x > 105 && /^parco/.test(S.bg) && this.andava !== undefined ? v[this.andava] : 0; }
+      this.andava = undefined; this.ui.fermaSuoni(true);
       this.ui.cambioStanza(k);
       this.esegui(S.c, null);
       const dopo = () => this.esegui(S.ac, null);
@@ -344,9 +370,10 @@
       ISOLE.set(this.camminabile, a); return a;
     }
     naturale(x, y) {
-      const A = this.azioni(x, y), F = A.filter(a => a.t !== 'EXAMINE'), sopra = this.colpisci(null, x, y), prima = F.find(a => a.z === sopra) || F[0] || this.scale(x, y) || A[0] || null;
+      const A = this.azioni(x, y), vedi = A.some(a => a.t === 'EXAMINE'), F = A.filter(a => a.t !== 'EXAMINE' && !(vedi && a.t === 'GET' && a.z.f.FIXED && !a.z.ic && !a.z.c && !LUOGHI.test(a.z.n))), sopra = this.colpisci(null, x, y), prima = F.find(a => a.z.n === 'radio' && a.t === 'GET') || F.find(a => a.z === sopra) || F[0] || this.scale(x, y) || A[0] || null;
       const coperta = z => { const s = prima.z; if (z === s) return false; if (s.k === 'A' || !s.r) return false; const r = z.k === 'A' ? [z.x, z.y, z.x + z.w, z.y + z.h] : z.r;      // anche una figura: il pacco nella cassetta della posta di Doug
         return r[0] >= s.r[0] && r[1] >= s.r[1] && r[2] <= s.r[2] && r[3] <= s.r[3]; };
+      if (!F.length) for (const n in USCITE_LARGHE) { const [q, w] = n.split('/'), r = USCITE_LARGHE[n]; if (q === this.stanza.bg && x > r[0] && x < r[2] && y > r[1] && y < r[3]) { const z = this.cerca(w); if (z && !z.f.REMOVE) return { prima: { t: z.t, z }, altre: [] }; } }
       return { prima, altre: prima ? F.filter(a => a !== prima && coperta(a.z)) : [] };
     }
     etichetta(cosa, x, y) { const z = this.colpisci(cosa, x, y); return z && !z.f.NONAME && z.l ? z.l : null; }
@@ -392,6 +419,7 @@
     // ---------- esecuzione di una zona
     avviaZona(z) {
       const poi = () => this.esegui(z.c, z);
+      if (z.t === 'GET' && z.n === 'radio' && z.f.FIXED && this.ui.radio) this.ui.radio(this.flagLocali().has('GOTMAGNETE'));      // in piu' rispetto all'originale: si accende e si spegne
       switch (z.t) {
         case 'EXAMINE': this.modale = { tipo: 'esame', zona: z, img: z.img && z.img !== 'yourself' ? this.trova(z.img) : null, testo: z.d || [], fatto: poi }; return;
         case 'SPEAK': this.dialogo(z, poi); return;
@@ -509,7 +537,7 @@
       const d = this.colpisci('DOOR', x, y);
       if (d) {
         this.portaFatta = d;
-        if (!d.f.CLOSED) { if (d.loc) { if (d.sp) this.inizio = d.sp; this.cambio = d.loc; this.trappola = null; } } else this.esegui(d.c, d);
+        if (!d.f.CLOSED) { if (d.loc) { if (d.sp) this.inizio = d.sp; this.andava = { rightexit: 0, leftexit: 1, centerexit: 2, topexit: 3 }[d.n]; this.cambio = d.loc; this.trappola = null; } } else this.esegui(d.c, d);
       }
       const t = this.colpisci('TRAP', x, y), L = this.flagLocali();
       if (t) { L.add('@ENTER'); this.esegui(t.c, t); L.delete('@ENTER'); this.trappola = t; }
@@ -521,7 +549,7 @@
       const [c, n] = rif.split('.'); const o = n ? this.cerca(n) : a, k = { x: 'x', y: 'y', z: 'z', f: 'fr' }[c];
       return o && k ? [o, k] : null;
     }
-    leggi(v, a) { if (/^-?\d+$/.test(v)) return +v; if (a.var[v]) return a.var[v][0]; const c = this.campo(v, a); return c ? c[0][c[1]] : 0; }
+    leggi(v, a) { if (/^-?\d+(\.\d+)?$/.test(v)) return +v; if (a.var[v]) return a.var[v][0]; const c = this.campo(v, a); return c ? c[0][c[1]] : 0; }
 
     programmi() {
       for (const a of this.zone.filter(z => z.k === 'A').reverse()) {
@@ -539,7 +567,7 @@
             case 'START': if (z) { z.f.ACTING = 1; z.f.ACTIVE = 1; z.f.REMOVE = 0; } break;      // l'originale spegne REMOVE due fotogrammi dopo la scomparsa: chi viene avviato si vede
             case 'SOUND': if (z) this.attesa = z; break;
             case 'LOOP': a.giri = this.leggi(o[1], a); a.giro = a.ip; break;
-            case 'ENDLOOP': if (--a.giri !== 0) a.ip = a.giro; break;
+            case 'ENDLOOP': if (--a.giri !== 0) a.ip = a.giro; else if (o[1]) for (const r of o[1]) { const c = this.campo(r, a); if (c) c[0][c[1]] = Math.round(c[0][c[1]] * 1e4) / 1e4; } break;
             case 'CALL': this.chiama(o[1], a); break;
             case 'MOVE': this.camminaVerso(this.leggi(o[1], a), this.leggi(o[2], a)); break;
             case 'PUT': if (z) this.timbra({ stanza: this.nome, img: z.chiave, fr: z.fr, x: this.leggi(o[2], a), y: this.leggi(o[3], a), z: z.z, maschera: !!o[4] }); break;

@@ -1,0 +1,2 @@
+/* generato da strumenti/dialogo.py: parte = [x, y, larghezza, altezza nel foglio, x, y nella figura] */
+(window.HD=window.HD||{}).dialogo={"f":"dialogo.webp","p":{"max":{"giu":[0,0,376,371,0,56],"su":[380,0,376,372,0,56],"testa":[760,0,128,146,69,0],"bocca":[892,0,84,71,88,73],"braccio":[980,0,99,124,183,191],"mano":[0,376,91,92,255,173]},"kos":{"giu":[95,376,372,357,0,51],"su":[471,376,272,357,100,51],"testa":[747,376,151,148,129,0],"bocca":[902,376,94,73,158,75],"mano":[1000,376,126,108,16,204]}}};

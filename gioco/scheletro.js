@@ -66,6 +66,7 @@
     dino: { braccia: 23, gomito: 20, apri: 3, busto: 5, rolla: 2.2, molla: .6, spinta: 27, alza: .05, respiro: .024, ritmo: 3.7, passo: 46, largo: 5, fianchi: 2.4 },
     donna: { braccia: 20, gomito: 11, apri: 0, busto: 3, rolla: 3, molla: .5, spinta: 24, alza: .045, respiro: .016, ritmo: 3.3, passo: 40, largo: 3, fianchi: 1.4 },
     dough: { braccia: 29, gomito: 24, apri: 0, busto: 6, rolla: 1.6, molla: .75, spinta: 33, alza: .07, respiro: .015, ritmo: 2.9, passo: 47, largo: 3.4, fianchi: 1.6 },
+    passa2: { braccia: 7, gomito: 10, apri: 0, busto: 2, rolla: .8, molla: .35, spinta: 14, alza: .03, respiro: .012, ritmo: 3.6, passo: 27, largo: 2, fianchi: 1 },      // kimono: passi corti e lisci
     comune: { braccia: 19, gomito: 13, apri: 0, busto: 3, rolla: 1.6, molla: .6, spinta: 26, alza: .05, respiro: .012, ritmo: 3.4, passo: 44, largo: 3.4, fianchi: 1.6 }
   };
   const fatti = {}, stile = n => fatti[n] || (fatti[n] = Object.assign({}, STILI[n] || STILI.comune, OSSA[n] && OSSA[n].stile));

@@ -13,7 +13,12 @@ Ai piedi del monastero|At the foot of the monastery|Au pied du monastère|Am Fu�
 Aiuto|Hint|Aide|Hilfe
 Altruista, ingenuo, pasticcione: un tipo sucker.|Altruist, naive, muddler: a sucker type.|Altruiste, ingénu, faiseur d'embrouilles : un type sucker.|Selbstlos, naiv, chaotisch: ein Typ Sucker.
 Annulla|Cancel|Annuler|Abbrechen
+Accendi|Turn on|Allume|Schalte ein:
+Spegni|Turn off|Éteins|Schalte aus:
+la radio|the radio|la radio|das Radio
+Senza quel pezzo non si accende più.|Without that part it won't turn on any more.|Sans cette pièce, elle ne s'allume plus.|Ohne dieses Teil geht es nicht mehr an.
 Apri|Open|Ouvre|Öffne
+Chiudi|Close|Ferme|Schließe
 Arena del sumo|Sumo arena|Arène de sumo|Sumo-Arena
 Automatico|Automatic|Automatique|Automatisch
 Bagni Sento|Sento baths|Bains Sento|Bäder Sento
@@ -70,7 +75,7 @@ Occhiali scuri, impermeabile e poche spiegazioni. Che cosa vuole davvero? Lo sco
 Ora scegli con chi giocare.|Now choose who to play.|Maintenant, choisis avec qui jouer.|Wähl jetzt, mit wem Du spielen willst.
 Parco|Park|Parc|Park
 Parco, i punk|Park, the punks|Parc, les punks|Park, die Punks
-Parla|Talk to|Parle à|Sprich mit
+Parla con|Talk to|Parle à|Sprich mit
 Partita salvata.|Game saved.|Partie sauvegardée.|Spiel gespeichert.
 Piazza dell'Hot Sushi|Hot Sushi square|Place du Hot Sushi|Hot-Sushi-Platz
 Piazza di Kinza|Kinza square|Place de Kinza|Platz von Kinza
@@ -105,6 +110,7 @@ Siamo a Tioko, metropoli giapponese piena di luci, sushi bar, monasteri e guai. 
 Sovrascrivere?|Overwrite?|Remplacer ?|Überschreiben?
 Sovrascrivi|Overwrite|Remplacer|Überschreiben
 Sposta|Move|Déplace|Verschiebe
+Togli|Remove|Enlève|Entferne
 Stanza dell'imperatore|Emperor's room|Chambre de l'empereur|Zimmer des Kaisers
 Stazione di Kinza|Kinza station|Station de Kinza|Station Kinza
 Stazione di Subu|Subu station|Station de Subu|Station Subu

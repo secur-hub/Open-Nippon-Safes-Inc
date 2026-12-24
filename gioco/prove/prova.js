@@ -73,9 +73,23 @@ prova('zone sovrapposte: vince quella dell\'etichetta, nessuna resta irraggiungi
   for (const k in D.stanze) { const [c, s] = k.split('/'); if (s === 'common' || c === 'it') continue; const viste = new Set(), verbi = new Set();
    for (const acceso of [0, 1]) { const q = stanzaDi({ dinoit: 'dino', donnait: 'donna', doughit: 'dough', drkiit: 'drki' }[c], s), N = z => z.n + ' ' + z.t; if (acceso) q.zone.forEach(z => { if (z.k === 'Z') z.f.REMOVE = 0; });
     const taglio = (i, max) => { const t = new Set([0]); q.zone.forEach(z => { const r = z.k === 'A' ? [z.x, z.y, z.x + z.w, z.y + z.h] : z.r; if (r) for (const v of [r[i], r[i + 2]]) for (const d of [0, 1]) if (v + d >= 0 && v + d < max) t.add(v + d); }); return [...t]; }, X = taglio(0, 320), Y = taglio(1, 200);
-    for (const y of Y) for (const x of X) { const n = q.naturale(x, y); if (n.prima) viste.add(N(n.prima.z)); if (n.altre.length) menu++; n.altre.forEach(a => viste.add(N(a.z))); q.azioni(x, y).forEach(a => { verbi.add(N(a.z)); if (a.t === 'EXAMINE') viste.add(N(a.z)); }); } }
+    for (const y of Y) for (const x of X) { const n = q.naturale(x, y); if (n.prima) viste.add(N(n.prima.z)); if (n.altre.length) menu++; n.altre.forEach(a => viste.add(N(a.z))); q.azioni(x, y).forEach(a => { if (!(a.t === 'GET' && a.z.f.FIXED && !a.z.ic && !a.z.c)) verbi.add(N(a.z)); if (a.t === 'EXAMINE') viste.add(N(a.z)); }); } }
     for (const z of verbi) if (!viste.has(z)) perse.push(k + '/' + z);
   } assert(!perse.length, 'non raggiungibili: ' + perse.join('; ')); console.log('     punti con menu', menu);
+});
+prova('davanti alla residenza: la strada porta verso la piazza, il marciapiede in alto nel parco, per tutti e tre', () => {
+  for (const pg of ['dino', 'donna', 'dough']) for (const da of [[20, 130], [270, 100]]) for (const [x, y, dove] of [[310, 185, 'via2'], [270, 188, 'via2'], [300.5, 176, 'via2'], [310, 130, 'parco15'], [8, 190, 'parco1']]) {
+    const m = new Motore(D); m.impostaPg(pg); m.inizio = da; m.cambiaStanza('resest'); chiudi(m); const a = m.naturale(x, y).prima; assert(a, pg + ' niente in ' + x + ',' + y); m.fai(a.z, x, y); for (let n = 0; n < 500 && /resest$/.test(m.nome); n++) { if (m.modale) chiudi(m); m.passoGioco(); } assert.equal(m.nome.split('/')[1], dove, pg + ' da ' + da + ' clic ' + x + ',' + y); }
+});
+prova('nel parco ogni uscita porta dove dice, e chi arriva da destra guarda a sinistra', () => {
+  let n = 0; for (const k in D.stanze) { const [c, st] = k.split('/'); if (!/^parco\d/.test(st)) continue; const pg = 'mini' + ({ dinoit: 'dino', donnait: 'donna', doughit: 'dough' }[c] || 'dough');
+    for (const u of D.stanze[k].z.filter(z => z.t === 'DOOR' && z.loc && !(z.f || []).includes('LOCKED'))) { const m = stanzaDi(pg, st); chiudi(m); m.pg.x = st === 'parco16' ? 200 : st === 'parco23' || st === 'parco24' ? 100 : 150; m.pg.y = 115; const z = m.cerca(u.n), [x1, y1, x2, y2] = z.r, qui = m.nome; m.fai(z, (x1 + x2) / 2, Math.min(199, (y1 + y2) / 2));
+      for (let i = 0; i < 500 && m.nome === qui; i++) { if (m.modale) chiudi(m); m.passoGioco(); } assert.equal(m.nome.split('/')[1], u.loc.split('.')[0].toLowerCase(), k + ' ' + u.n); if (m.pg.x >= 215 && !(u.sp[2] >= 0)) assert.equal(m.pg.fr, m.pg.quanti === 24 ? 9 : 7, k + ' ' + u.n + ' guarda dalla parte sbagliata'); n++; } } console.log('     uscite provate', n);
+});
+prova('le parole: chi porta altrove dice Vai/Entra/Esci, mai Apri o Prendi', () => {
+  require('../vie.js'); const V = globalThis.VIE; let n = 0; for (const k in D.stanze) for (const z0 of D.stanze[k].z) { const z = { ...z0, f: Object.fromEntries((z0.f || []).map(f => [f, 1])) }, l = globalThis.LINGUA ? LINGUA.italiano(k, z0) || '' : z.l || ''; if (z.t !== 'DOOR' || !z.loc || !z.l || z.f.NONAME) continue;
+    if (/^(bussa|chiama)/.test(l)) continue; for (const c of ['it', 'en', 'fr', 'de']) { const u = V.uscita(k, z, l, () => null, c); assert(u && u.v && /^(sx|dx|su|giu)$/.test(u.verso), k + ' ' + z.n + ' "' + l + '" ' + c); } n++; } console.log('     uscite con nome', n);
+  const u = V.uscita('doughit/resest', { n: 'residenza', t: 'GET', f: { FIXED: 1 }, r: [69, 109, 110, 180] }, 'Residenza', () => null, 'it'); assert.equal(u.v + ' ' + u.d, 'Vai alla residenza');
 });
 prova('scale: un clic sulla scala disegnata fa salire e scendere, a Dino e a Donna', () => {
   const tocca = (m, x, y) => { const a = m.naturale(x, y).prima; assert(a, 'niente in ' + [x, y]); assert(m.indica(x, y), 'senza nome ' + [x, y]); if (a.t === 'SCALE') m.vai(...a.meta); else m.fai(a.z, x, y); let n = 0; do { m.passoGioco(); if (m.modale) chiudi(m); } while ((!m.pronto() || n < 260) && ++n < 900); return m.pg.y + m.pg.h; };

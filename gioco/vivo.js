@@ -8,13 +8,18 @@ float h1(vec2 p){ p=fract(p*vec2(127.1,311.7)); p+=dot(p,p+34.23); return fract(
 float no(vec2 p){ vec2 i=floor(p),f=fract(p); f=f*f*(3.-2.*f); return mix(mix(h1(i),h1(i+vec2(1,0)),f.x),mix(h1(i+vec2(0,1)),h1(i+vec2(1,1)),f.x),f.y); }
 float fb(vec2 p){ float a=.5,s=0.; for(int i=0;i<4;i++){ s+=a*no(p); p=p*2.03+vec2(17.3,9.1); a*=.5; } return s; }`;
   const FS = `precision highp float;
-uniform sampler2D fondo,mappa,luce; uniform vec4 box,vapore,getti[4],luci[6]; uniform vec3 anelli[4],tinte[6],chiaro; uniform vec2 dim,ha,sfera; uniform float t,k,lava,pali,insegna,pista,tubi;
+uniform sampler2D fondo,mappa,luce; uniform vec4 box,vapore,getti[4],luci[6]; uniform vec3 anelli[4],tinte[6],chiaro; uniform vec2 dim,ha,sfera; uniform float t,k,lava,pali,insegna,pista,tubi,bulbi; uniform vec4 semaf[4],vento[8];
 ${RUMORE}
 vec2 uvb(vec2 p){ return clamp((p-box.xy)/box.zw,.001,.999); }
 vec3 quadro(vec2 p){ return texture2D(fondo,uvb(p)).rgb; }
 vec4 sopra(vec4 a,vec4 b){ return b+a*(1.-b.a); }
 void main(){
   vec2 p=vec2(gl_FragCoord.x,dim.y-gl_FragCoord.y)/k; vec4 o=vec4(0.); bool dentro=all(greaterThan(p,box.xy))&&all(lessThan(p,box.xy+box.zw));
+#if VENTO
+  /* foglie, teli e sacchi mossi da una brezza a folate: il quadro si sposta di poco, sempre in modo diverso */
+  if(dentro){ float F=0.; for(int i=0;i<VENTO;i++){ vec2 d=(p-vento[i].xy)/vento[i].zw; F=max(F,1.-dot(d,d)); }
+    if(F>0.){ F=smoothstep(0.,.55,F); float raf=.25+1.1*smoothstep(.3,.75,no(vec2(t*.21-p.x*.012,4.))); vec2 w=vec2(no(vec2(p.x*.07-t*.75,p.y*.09))-.5,(no(vec2(p.x*.08+9.,p.y*.08+t*.6))-.5)*.6)*2.5+vec2(no(p*.55+vec2(-t*2.1,3.))-.5,no(p*.55+vec2(7.,t*1.8))-.5)*.75; o=vec4(quadro(p+w*F*raf),1.)*smoothstep(0.,.12,F); } }
+#endif
 #if ACQUA
   if(dentro){
     vec3 M=texture2D(mappa,uvb(p)).rgb; float a=smoothstep(.03,.4,M.r);
@@ -27,15 +32,18 @@ void main(){
       float m0=smoothstep(.05,.3,texture2D(mappa,uvb(p0)).r),m1=smoothstep(.05,.3,texture2D(mappa,uvb(p1)).r); vec3 c=mix(mix(fermo,quadro(p0),m0),mix(fermo,quadro(p1),m1),abs(1.-2.*a0));
       vec2 r=g*.24-fg*t*.24+on*1.7; float rete=1.-abs(2.*no(r+vec2(t*.33*v,0.))-1.),rete2=1.-abs(2.*no(r*1.55+vec2(-t*.27*v,9.))-1.); float caus=pow(rete*rete2,lava>.5?3.:6.);
       c*=.84+.32*no(g*.07-fg*t*.09+vec2(t*.12,4.)); c+=chiaro*caus*(lava>.5?.75:.55)*q*(.35+dot(c,vec3(.5))); float punta=pow(max(0.,no(g*1.6-fg*t*1.5+vec2(t*2.4,t*1.1))-.62)*2.6,2.); if(lava<.5) c+=punta*q*.30*(.3+dot(c,vec3(.6)));
-      c+=chiaro*max(0.,cerchi)*.30*q; c*=1.-max(0.,-cerchi)*.22*q; o=vec4(c*a,a);
+      c+=chiaro*max(0.,cerchi)*.30*q; c*=1.-max(0.,-cerchi)*.22*q; o=sopra(o,vec4(c*a,a));
     }
   }
 #endif
 #if GETTI
-  for(int i=0;i<GETTI;i++){ vec4 g=getti[i]; if(g.w<.1) continue; float y=(p.y-g.y)/(g.z-g.y); vec2 dp=(p-vec2(g.x,g.z))*vec2(1.,2.2); float l=length(dp);
-    if(y>-.02&&y<1.03){ float lar=g.w*(.75+.55*y)*(1.+.14*sin(p.y*1.7-t*19.)),x=(p.x-g.x+.18*sin(p.y*.9-t*13.))/lar,s=no(vec2(p.x*2.6/g.w+3.,p.y*.55-t*13.)),z=no(vec2(p.x*5./g.w,p.y*.9-t*19.)); float A=smoothstep(1.,.45,abs(x))*(.45+.5*s)*smoothstep(-.02,.06,y); vec3 c=mix(vec3(.55,.86,.88),vec3(1.),smoothstep(.45,.85,s*.6+z*.5)); o=sopra(o,vec4(c*A,A)); }
-    float sch=smoothstep(4.6*g.w/1.5,0.,l)*(.35+.9*no(dp*1.5+vec2(t*5.,-t*7.))); sch*=smoothstep(-5.,0.,p.y-g.z+2.); if(sch>.01) o=sopra(o,vec4(vec3(.86,1.,.98)*sch,sch)*.75);
-    vec2 gc=vec2((p.x-g.x)*1.1,p.y-g.z+1.); float tt=fract(t*1.9+float(i)*.3); for(int j=0;j<4;j++){ float e=float(j)-1.5,u=fract(tt+e*.27); vec2 b=vec2(e*3.4*u,-5.5*u+9.*u*u); float dr=smoothstep(.42,.1,length(gc-b))*(1.-u); o=sopra(o,vec4(vec3(.9,1.,1.)*dr,dr)*.8); } }
+  for(int i=0;i<GETTI;i++){ vec4 g=getti[i]; bool filo=g.w<0.; g.w=abs(g.w); if(g.w<.1) continue; float y=(p.y-g.y)/(g.z-g.y); vec2 dp=(p-vec2(g.x,g.z))*vec2(1.,2.2); float l=length(dp),s0=float(i)*7.3;
+    /* la portata non e' mai costante; un "filo" (tubo che perde) a tratti si riduce a gocce sparse, poi riprende */
+    float por=filo?smoothstep(.34,.62,no(vec2(t*.42,s0+2.)))*(.55+.7*no(vec2(t*2.7,s0+5.))):.78+.44*no(vec2(t*.85,s0));
+    if(y>-.02&&y<1.03&&por>.02){ float lar=g.w*por*(.75+.55*y)*(1.+.14*sin(p.y*1.7-t*19.)),x=(p.x-g.x+(filo?.10:.18)*sin(p.y*.9-t*13.)+(no(vec2(t*1.3,y*2.+s0))-.5)*.35*y)/lar,s=no(vec2(p.x*2.6/g.w+3.,p.y*.55-t*13.)),z=no(vec2(p.x*5./g.w,p.y*.9-t*19.)); float A=smoothstep(1.,.45,abs(x))*(.45+.5*s)*smoothstep(-.02,.06,y); vec3 c=mix(vec3(.55,.86,.88),vec3(1.),smoothstep(.45,.85,s*.6+z*.5)); o=sopra(o,vec4(c*A,A)); }
+    float sch=smoothstep(4.6*g.w/1.5,0.,l)*(.35+.9*no(dp*1.5+vec2(t*5.,-t*7.)))*min(1.,por); sch*=smoothstep(-5.,0.,p.y-g.z+2.); if(sch>.01) o=sopra(o,vec4(vec3(.86,1.,.98)*sch,sch)*.75);
+    if(filo){ for(int j=0;j<2;j++){ float q=t*(.83+float(j)*.37)+float(j)*.4,n=floor(q),u=fract(q)*1.7; if(h1(vec2(n,s0+float(j)))<.3||u>1.) continue; vec2 b=vec2(g.x+(h1(vec2(n,3.))-.5)*.7,mix(g.y,g.z,u*u)); float dr=smoothstep(.34,.12,length((p-b)*vec2(1.,.62))); o=sopra(o,vec4(vec3(.85,.96,1.)*dr,dr)*.9); } }
+    float gr=filo?.45:1.; vec2 gc=vec2((p.x-g.x)*1.1,p.y-g.z+1.)/gr; for(int j=0;j<6;j++){ float q=t*(1.15+.21*h1(vec2(float(j),s0)))+float(j)*.37,n=floor(q),u=fract(q),e=(h1(vec2(n,float(j)+s0))-.5)*7.,v=3.6+3.4*h1(vec2(n+5.,float(j))); vec2 b=vec2(e*u,-v*u*1.35+v*1.7*u*u); float dr=smoothstep(.42,.1,length(gc-b))*(1.-u)*min(1.,por*1.3); o=sopra(o,vec4(vec3(.9,1.,1.)*dr,dr)*.8); } }
 #endif
 #if PALI
   /* strada vista all'indietro dal taxi: fuga in (160,99); z = 1 dove il guardrail e' a 144 unita' dal centro. Tutto tocca terra a y = 99+22/z e si allontana alla stessa velocita' */
@@ -51,11 +59,21 @@ void main(){
   if(dentro){ vec3 L=texture2D(luce,uvb(p)).rgb;
     if(L.r>.02){ float c=h1(vec2(floor(p.x/3.2),floor(p.y/22.))),fl=.6+.4*no(vec2(t*7.+c*50.,c*9.)); vec2 w=vec2((no(vec2(t*5.+c*40.,p.y*.35))-.5)*1.5,(no(vec2(t*6.+c*70.,3.))-.35)*1.5); vec3 q=quadro(p+w); float a=smoothstep(.05,.45,L.r); q*=.82+.42*fl; o=sopra(o,vec4(q*a,a)); o.rgb+=vec3(1.,.5,.14)*L.r*.22*fl; }
     if(L.g>.02){ if(pista>.5){ vec2 c=floor(vec2((p.x-168.)/(1.+(p.y-150.)*.012)/9.,p.y/5.)); float s=h1(c)+floor(t*1.6+h1(c+7.)*2.)*.37; vec3 q=.5+.5*cos(6.283*(s+vec3(0.,.33,.67))); float b=.55+.45*sin(t*5.+h1(c)*6.); o+=vec4(q*L.g*.42*b,0.); }
+      else if(bulbi>.5){ float f=L.b,disco=smoothstep(.47,.60,L.g),alone=L.g*L.g*(1.-disco)*1.6,T=mod(t+bulbi*5.3,17.),u,on;
+        /* tre numeri che si alternano, come le insegne vere: la luce che corre, le meta' che si scambiano, tutto acceso con un battito. Il filamento si scalda in fretta e si raffredda piano */
+        if(T<8.5){ u=fract(f-t*(.62+.05*bulbi)); on=1.-smoothstep(.70,.86,u)*(1.-smoothstep(.955,1.,u)); } else if(T<12.5){ u=fract(t*.8+floor(f*4.)*.5); on=smoothstep(0.,.07,u)*(1.-smoothstep(.5,.68,u)); on=max(on,.10); } else { u=T-12.5; on=u<1.8?1.-smoothstep(.0,.16,fract(u/.9))*(1.-smoothstep(.34,.42,fract(u/.9))):1.; }
+        vec2 cella=floor(p/3.); float vecchia=step(.972,h1(cella)); on*=.93+.07*no(vec2(t*7.,f*9.+h1(cella)*5.)); on*=1.-vecchia*step(.55,no(vec2(t*9.,h1(cella)*40.)))*.6;
+        o=sopra(o,vec4(vec3(.13,.055,.025),1.)*disco*(1.-on)*.74); o.rgb+=vec3(1.,.72,.34)*(disco*(on*.20)+alone*on*.62); }
       else if(tubi>.5){ float s=step(.965,no(vec2(t*13.,1.)))*step(.6,no(vec2(t*.6,5.))); o=sopra(o,vec4(0.,0.,0.,L.g*s*.5)); o.rgb+=vec3(.75,1.,1.)*L.g*(.07+.03*sin(t*90.)*0.+.03*no(vec2(t*4.,2.))); }
       else { float f=fract(L.b+(insegna>.5?floor(p.x/5.2)*.25:0.)-t*(insegna>.5?.95:.23)),on=smoothstep(.0,.08,f)*smoothstep(.55,.44,f); o=sopra(o,vec4(vec3(.05,.02,.0),1.)*L.g*(1.-on)*.42); o.rgb+=vec3(1.,.78,.36)*L.g*on*.5; } } }
 #endif
+#if SEMAFORI
+  for(int i=0;i<SEMAFORI;i++){ vec4 q=semaf[i]; vec2 d=(p-q.xy)/q.z; if(abs(d.x)>2.2||d.y<-2.2||d.y>4.2) continue; float f=fract(t/19.+q.w); int acc=f<.44?2:f<.52?1:0;      // verde, giallo, rosso; le due strade si danno il turno
+    for(int j=0;j<3;j++){ vec2 e=d-vec2(0.,float(j)); float l=length(e),disco=smoothstep(.44,.36,l); vec3 c=j==0?vec3(1.,.13,.06):j==1?vec3(1.,.66,.1):vec3(.1,1.,.62);
+      if(j==acc){ o.rgb+=c*(disco*.42+exp(-l*l*2.2)*.34); o.rgb+=vec3(.55)*smoothstep(.22,0.,l); } else o=sopra(o,vec4(vec3(.05,.05,.06),1.)*disco*.72); } }
+#endif
 #if LUCI
-  for(int i=0;i<LUCI;i++){ vec4 l=luci[i]; if(l.z<.5) continue; float d=length((p-l.xy)*vec2(1.,1.12))/l.z; if(d>1.) continue; float s=float(i)*13.7,f=l.w<1.5?.45+.75*no(vec2(t*6.5+s,1.))*no(vec2(t*2.1+s,8.))*1.6:l.w<2.5?.6+.4*sin(t*.7+s):.55+.45*sin(t*2.6+s)*no(vec2(t*3.,s)); o.rgb+=tinte[i]*pow(1.-d,2.)*f; }
+  for(int i=0;i<LUCI;i++){ vec4 l=luci[i]; if(l.z<.5) continue; float d=length((p-l.xy)*vec2(1.,1.12))/l.z; if(d>1.) continue; float s=float(i)*13.7,f=l.w<1.5?.45+.75*no(vec2(t*6.5+s,1.))*no(vec2(t*2.1+s,8.))*1.6:l.w<2.5?.6+.4*sin(t*.7+s):l.w>3.5?.72+.14*sin(t*5.2+s)*no(vec2(t*.5,s))+.14*no(vec2(t*3.,s)):.55+.45*sin(t*2.6+s)*no(vec2(t*3.,s)); o.rgb+=tinte[i]*pow(1.-d,2.)*f; }
 #endif
 #if VAPORE
   { vec2 d=(p-vapore.xy)/vapore.zw; if(d.y>-1.&&d.y<.18&&abs(d.x)<1.2){ vec2 q=vec2(p.x*.045+sin(t*.23)*.3,p.y*.05+t*.32); float n=fb(q*1.4+vec2(fb(q+t*.07)*1.3,0.)); float a=smoothstep(.42,.86,n)*smoothstep(-1.,-.25,d.y)*smoothstep(.18,-.05,d.y)*smoothstep(1.15,.5,abs(d.x)+max(0.,-d.y)*.2)*.42; o=sopra(o,vec4(vec3(.72,.9,.92)*a,a)); } }
@@ -65,7 +83,7 @@ void main(){
 #endif
   gl_FragColor=vec4(o.rgb,o.a);
 }`;
-  const NOMI = ['fondo', 'mappa', 'luce', 'box', 'vapore', 'getti', 'luci', 'anelli', 'tinte', 'chiaro', 'dim', 'ha', 'sfera', 't', 'k', 'lava', 'pali', 'insegna', 'pista', 'tubi'];
+  const NOMI = ['fondo', 'mappa', 'luce', 'box', 'vapore', 'getti', 'luci', 'anelli', 'tinte', 'chiaro', 'dim', 'ha', 'sfera', 't', 'k', 'lava', 'pali', 'insegna', 'pista', 'tubi', 'bulbi', 'semaf', 'vento'];
   function programma(gl, fs, nomi) {
     const s = (t, q) => { const z = gl.createShader(t); gl.shaderSource(z, q); gl.compileShader(z); if (!gl.getShaderParameter(z, gl.COMPILE_STATUS)) throw new Error('vivo: ' + gl.getShaderInfoLog(z)); return z; };
     const P = gl.createProgram(); gl.attachShader(P, s(gl.VERTEX_SHADER, 'attribute vec2 v;void main(){gl_Position=vec4(v,0.,1.);}')); gl.attachShader(P, s(gl.FRAGMENT_SHADER, fs)); gl.linkProgram(P); if (!gl.getProgramParameter(P, gl.LINK_STATUS)) throw new Error('vivo: ' + gl.getProgramInfoLog(P));
@@ -87,15 +105,15 @@ void main(){
     const S = chi && D[chi]; if (!S) { if (!vuota) { W && (W.gl.clearColor(0, 0, 0, 0), W.gl.clear(W.gl.COLOR_BUFFER_BIT)); tela.style.display = 'none'; vuota = true; qui = null; } return; }
     if (!prepara()) return; const { gl } = W; const s0 = Math.min(1, 1280 / w), a0 = Math.round(w * s0); if (qui === chi && tela.width === a0 && !vuota && t >= ultimaT && t - ultimaT < .024) return; ultimaT = t;
     if (qui !== chi) {                                    // un programma su misura: ogni scena calcola solo quello che ha, e solo dove serve
-      const n = { ACQUA: S.m && !S.pali ? 1 : 0, GETTI: (S.getti || []).length, PALI: S.pali ? 1 : 0, LUCE: S.l ? 1 : 0, LUCI: Math.min(6, (S.luci || []).length), VAPORE: S.vapore ? 1 : 0, SFERA: S.sfera ? 1 : 0, ANELLI: Math.min(4, (S.anelli || []).length + (S.getti || []).length) }, d = Object.keys(n).map(q => '#define ' + q + ' ' + n[q] + '\n').join('');
+      const n = { ACQUA: S.m && !S.pali ? 1 : 0, GETTI: (S.getti || []).length, PALI: S.pali ? 1 : 0, LUCE: S.l ? 1 : 0, LUCI: Math.min(6, (S.luci || []).length), VAPORE: S.vapore ? 1 : 0, SFERA: S.sfera ? 1 : 0, SEMAFORI: (S.semafori || []).length, VENTO: Math.min(8, (S.vento || []).length), ANELLI: Math.min(4, (S.anelli || []).length + (S.getti || []).length) }, d = Object.keys(n).map(q => '#define ' + q + ' ' + n[q] + '\n').join('');
       try { X = W.P[d] || (W.P[d] = programma(gl, d + FS, NOMI)); } catch (e) { rotto = true; console.warn(e.message); W = null; return; }
-      const R = []; if (n.ACQUA || n.PALI || n.LUCE) R.push([S.b[0], S.b[1], S.b[0] + S.b[2], S.b[1] + S.b[3]]); for (const q of S.getti || []) R.push([q[0] - 12, q[1] - 4, q[0] + 12, q[2] + 8]); for (const q of S.luci || []) R.push([q[0] - q[2], q[1] - q[2], q[0] + q[2], q[1] + q[2]]); if (S.vapore) { const v = S.vapore; R.push([v[0] - v[2] * 1.2, v[1] - v[3], v[0] + v[2] * 1.2, v[1] + v[3] * .2]); } if (S.sfera) R.push([0, 0, 320, 200]);
+      const R = []; if (n.ACQUA || n.PALI || n.LUCE || n.VENTO) R.push([S.b[0], S.b[1], S.b[0] + S.b[2], S.b[1] + S.b[3]]); for (const q of S.getti || []) R.push([q[0] - 12, q[1] - 4, q[0] + 12, q[2] + 8]); for (const q of S.luci || []) R.push([q[0] - q[2], q[1] - q[2], q[0] + q[2], q[1] + q[2]]); if (S.vapore) { const v = S.vapore; R.push([v[0] - v[2] * 1.2, v[1] - v[3], v[0] + v[2] * 1.2, v[1] + v[3] * .2]); } if (S.sfera) R.push([0, 0, 320, 200]); for (const q of S.semafori || []) R.push([q[0] - 2.3 * q[2], q[1] - 2.3 * q[2], q[0] + 2.3 * q[2], q[1] + 4.3 * q[2]]);
       area = [Math.max(0, Math.min(...R.map(q => q[0]))), Math.max(0, Math.min(...R.map(q => q[1]))), Math.min(320, Math.max(...R.map(q => q[2]))), Math.min(200, Math.max(...R.map(q => q[3])))]; gl.disable(gl.SCISSOR_TEST); gl.clearColor(0, 0, 0, 0); gl.clear(gl.COLOR_BUFFER_BIT);
       qui = chi; for (const T of tex) { T.via = true; gl.deleteTexture(T); } tex = [stoffa(gl, S.q), stoffa(gl, S.m), stoffa(gl, S.st || S.l, !!S.st)]; }
     const U = X.U; gl.useProgram(X.P); if (!tex.every(T => T.ok)) { ultimaT = -9; return; } const s = Math.min(1, 1280 / w), a = Math.round(w * s), b = Math.round(h * s); if (tela.width !== a || tela.height !== b) { tela.width = a; tela.height = b; }
     gl.viewport(0, 0, a, b); tex.forEach((T, i) => { gl.activeTexture(gl.TEXTURE0 + i); gl.bindTexture(gl.TEXTURE_2D, T); }); gl.uniform1i(U.fondo, 0); gl.uniform1i(U.mappa, 1); gl.uniform1i(U.luce, 2);
-    gl.uniform4fv(U.box, S.b || [0, 0, 320, 200]); gl.uniform4fv(U.vapore, S.vapore || [0, 0, 0, 0]); gl.uniform4fv(U.getti, riga(S.getti, 4, 4)); gl.uniform3fv(U.anelli, riga([...(S.anelli || []).map(q => [q[0], q[1], .7]), ...(S.getti || []).map(q => [q[0], q[2], 1.6])], 4, 3)); gl.uniform4fv(U.luci, riga((S.luci || []).map(q => [q[0], q[1], q[2], q[4]]), 6, 4)); gl.uniform3fv(U.tinte, riga((S.luci || []).map(q => q[3].map(c => c * q[5])), 6, 3));
-    gl.uniform3fv(U.chiaro, S.c || [1, 1, 1]); gl.uniform2f(U.dim, a, b); gl.uniform2f(U.ha, S.m ? 1 : 0, S.l ? 1 : 0); gl.uniform2fv(U.sfera, S.sfera || [0, 0]); gl.uniform1f(U.t, t % 3600); gl.uniform1f(U.k, a / 320); for (const n of ['lava', 'pali', 'insegna', 'pista', 'tubi']) gl.uniform1f(U[n], S[n] || 0);
+    gl.uniform4fv(U.box, S.b || [0, 0, 320, 200]); gl.uniform4fv(U.vapore, S.vapore || [0, 0, 0, 0]); gl.uniform4fv(U.getti, riga(S.getti, 4, 4)); gl.uniform3fv(U.anelli, riga([...(S.anelli || []).map(q => [q[0], q[1], .7]), ...(S.getti || []).map(q => [q[0], q[2], q[3] < 0 ? .8 : 1.6])], 4, 3)); gl.uniform4fv(U.luci, riga((S.luci || []).map(q => [q[0], q[1], q[2], q[4]]), 6, 4)); gl.uniform3fv(U.tinte, riga((S.luci || []).map(q => q[3].map(c => c * q[5])), 6, 3));
+    gl.uniform3fv(U.chiaro, S.c || [1, 1, 1]); gl.uniform2f(U.dim, a, b); gl.uniform2f(U.ha, S.m ? 1 : 0, S.l ? 1 : 0); gl.uniform2fv(U.sfera, S.sfera || [0, 0]); gl.uniform1f(U.t, t % 3600); gl.uniform1f(U.k, a / 320); for (const n of ['lava', 'pali', 'insegna', 'pista', 'tubi', 'bulbi']) gl.uniform1f(U[n], S[n] || 0); gl.uniform4fv(U.semaf, riga(S.semafori, 4, 4)); gl.uniform4fv(U.vento, riga(S.vento, 8, 4));
     { const z = a / 320, y1 = Math.ceil(area[3] * z), x0 = Math.floor(area[0] * z); gl.enable(gl.SCISSOR_TEST); gl.scissor(x0, b - y1, Math.ceil(area[2] * z) - x0, y1 - Math.floor(area[1] * z)); } gl.drawArrays(gl.TRIANGLES, 0, 3); if (vuota) { tela.style.display = ''; vuota = false; }
   }
 
