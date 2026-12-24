@@ -120,7 +120,9 @@ Revisione generale del gioco, poi corretto quasi tutto quello che è emerso.
 
 **Da rifare:** la registrazione `drki_5aeda9` (Dr. Ki, `dinoit/plaza4`) era tagliata dopo un secondo: tolta, al suo posto compare il testo. Va rigenerata dalle registrazioni di partenza.
 
-**Non toccati:** il nome Doug/Dough, che oscilla già nell'originale; i vecchi suoni non usati in `gioco/audio` (`rifatta_action`, `rifatta_donnasing`, `rifatta_karasing`, `nuovo_strada`, `nuovo_passo*`), che i giocatori non scaricano; tre aiuti forse troppo espliciti, da rileggere.
+**Non toccati:** il nome Doug/Dough, che oscilla già nell'originale; i vecchi suoni non usati in `gioco/audio` (`rifatta_action`, `rifatta_donnasing`, `rifatta_karasing`, `nuovo_strada`, `nuovo_passo*`), che i giocatori non scaricano.
+
+**Aiuti riscritti** perché svelavano quasi la soluzione (regola 2), nelle quattro lingue: interruttori del caveau, domande del laboratorio, indovinelli del maestro.
 
 ## Cassetta degli attrezzi (prologo)
 

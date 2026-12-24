@@ -19,7 +19,7 @@
 19|Such den Eingang, gleich hier vor Dir.
 20|Unten links, nahe beim Eingang, ist etwas an der Wand, das man entfernen kann.
 21|Hinter dem Paneel sind vier Schalter. Nur eine Kombination öffnet den Tresorraum.
-22|Fast alle an: Nur einer muss aus bleiben. Welcher?
+22|So viele Kombinationen gibt es nicht. Geh der Reihe nach vor, ändere immer nur einen Schalter und merk Dir, was Du schon probiert hast.
 23|Etwas hat sich geöffnet: Geh nachsehen.
 24|Die Tür zum Tresorraum ist offen.
 25|Diesmal ist die richtige Tür die gepanzerte.
@@ -108,7 +108,7 @@
 108|Eine einzige richtige Antwort reicht völlig. Ansonsten… sei einfach Dino.
 109|Jetzt bist Du ein Genie: Hier darfst Du nichts falsch machen.
 110|Denk an die Schule: Sterne, Seefahrer, Kugeln, Stromschläge.
-111|Zähl nach: Als dieses Spiel herauskam, galten noch die alten Planeten. Kolumbus kennt jeder. Bei der Kugel hilft die Geometriestunde, und die Kraft zwischen zwei Ladungen nimmt mit dem Quadrat des Abstands ab.
+111|Antworte wie ein Schulbuch von 1992, nicht wie eines von heute. Du brauchst etwas Astronomie, Geschichte, Geometrie und Physik: Wenn Dir eine Formel nicht einfällt, schlag sie nach.
 112|Der Computer steuert die Tür, ist aber nicht angeschlossen.
 113|Ein Computer ohne Kabel ist nur ein Ziergegenstand.
 114|Hinter einem Paneel ist eine leere Steckdose.
@@ -412,7 +412,7 @@
 412|Der Mönch kocht: Beruhige ihn und lass Dich dann wieder draußen sehen.
 413|Der Meister gibt Rätsel auf: Du brauchst mehrere richtige Antworten hintereinander.
 414|Denk in Ruhe nach. Bei einem Fehler geht es wieder bei den Blättern los.
-415|Mandarinen: Fang bei der letzten an und geh rückwärts. Samurai: Wer nie lügt, sagt Dir schon, wer wen schlägt. Fährmann: Denk an beide Fahrten. Schnaps: Was auf der einen Seite fehlt, ist auf der anderen. Stadt: Nenn das Alter der Zeit x.
+415|Nimm Papier und Stift: In jedem Rätsel steckt schon alles, was Du brauchst. Lies es noch einmal langsam und trau nicht der ersten Antwort, die Dir einfällt.
 416|Du kannst jetzt Dinge anheben, aber solange Du sprichst, kannst Du Dich nicht bewegen. Du brauchst jemanden, der alles wiederholt, was er hört…
 417|Im Garten gibt es sehr geschwätzige Vögel. Um einen zu fangen, braucht man eine Falle, und eine Falle beginnt… in der Küche.
 418|Durchsuche die Zellen der anderen Mönche: Einer von ihnen ist nicht so friedlich.

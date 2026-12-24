@@ -19,7 +19,7 @@
 19|Look for the entrance, right here in front of you.
 20|At the bottom left, near the way in, there's something on the wall you can remove.
 21|Behind the panel there are four switches. Only one combination opens the vault.
-22|Nearly all of them on: just one has to stay off. Which one?
+22|There aren't that many combinations. Be methodical, change one switch at a time and remember the ones you've tried.
 23|Something has opened: go and see.
 24|The vault door is open.
 25|This time the right door is the armoured one.
@@ -108,7 +108,7 @@
 108|One right answer is more than enough. For the rest… just be Dino.
 109|You're a genius now: here you mustn't get anything wrong.
 110|Think of school: stars, sailors, spheres, sparks.
-111|Count: when this game came out the planets were still the old ones. Everybody knows Columbus. For the sphere, remember your geometry lessons, and the force between two charges falls with the square of the distance.
+111|Answer like a school book from 1992, not one from today. You need a little astronomy, history, geometry and physics: if you can't remember a formula, look it up.
 112|The computer controls the door, but it isn't connected.
 113|A computer without a cable is just an ornament.
 114|There's an empty socket behind a panel.
@@ -412,7 +412,7 @@
 412|The monk is cooking: reassure him, then let him see you outside again.
 413|The master asks riddles: you need several right answers in a row.
 414|Think it over calmly. If you get one wrong, you start again from the leaves.
-415|Mandarins: start from the last one and work back. Samurai: the one who never lies already tells you who beats whom. Boatman: think of both trips. Wine: what's missing on one side is on the other. City: call x the age of time.
+415|Take pen and paper: every riddle already holds all you need. Read it again slowly and don't trust the first answer that comes to mind.
 416|You can lift things now, but while you're chanting you can't move. You need someone who repeats everything they hear…
 417|There are some very chatty birds in the garden. To catch one you need a trap, and a trap starts… in the kitchen.
 418|Search the other monks' cells: one of them isn't so peaceful.

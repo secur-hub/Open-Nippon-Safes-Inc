@@ -19,7 +19,7 @@
 19|Cherche l'entrée, juste ici devant toi.
 20|En bas à gauche, près de l'entrée, il y a quelque chose à enlever sur le mur.
 21|Derrière le panneau il y a quatre interrupteurs. Une seule combinaison ouvre la chambre forte.
-22|Presque tous allumés : un seul doit rester éteint. Lequel ?
+22|Il n'y a pas tant de combinaisons. Procède avec ordre, change un interrupteur à la fois et retiens celles déjà essayées.
 23|Quelque chose s'est ouvert : va voir.
 24|La porte de la chambre forte est ouverte.
 25|Cette fois, la bonne porte est la porte blindée.
@@ -108,7 +108,7 @@
 108|Une seule bonne réponse suffit largement. Pour le reste… fais ton Dino.
 109|Maintenant tu es un génie : ici tu ne dois faire aucune erreur.
 110|Pense à l'école : les étoiles, les navigateurs, les boules, les décharges.
-111|Compte : quand ce jeu est sorti, les planètes étaient encore celles d'autrefois. Colomb, tout le monde connaît. Pour la sphère, souviens-toi du cours de géométrie, et la force entre deux charges diminue avec le carré de la distance.
+111|Réponds comme un livre d'école de 1992, pas comme un d'aujourd'hui. Il te faut un peu d'astronomie, d'histoire, de géométrie et de physique : si tu as oublié une formule, révise-la.
 112|L'ordinateur commande la porte, mais il n'est pas branché.
 113|Un ordinateur sans câble n'est qu'un bibelot.
 114|Derrière un panneau il y a une prise vide.
@@ -412,7 +412,7 @@
 412|Le moine cuisine : rassure-le, puis montre-toi de nouveau dehors.
 413|Le maître pose des énigmes : il faut plusieurs bonnes réponses de suite.
 414|Réfléchis calmement. Si tu te trompes, tu recommences depuis les feuilles.
-415|Mandarines : pars de la dernière et remonte. Samouraïs : celui qui ne ment jamais te dit déjà qui bat qui. Marinier : pense aux deux trajets. Saké : ce qui manque d'un côté est de l'autre. Ville : appelle x l'âge du temps.
+415|Prends un papier et un crayon : chaque énigme contient déjà tout ce qu'il faut. Relis-la lentement et ne te fie pas à la première réponse qui te vient.
 416|Maintenant tu sais soulever les choses, mais tant que tu récites tu ne peux pas bouger. Il te faut quelqu'un qui répète tout ce qu'il entend…
 417|Dans le jardin il y a des oiseaux très bavards. Pour en attraper un il faut un piège, et un piège commence… à la cuisine.
 418|Fouille les cellules des autres moines : l'un d'eux n'est pas si pacifique.

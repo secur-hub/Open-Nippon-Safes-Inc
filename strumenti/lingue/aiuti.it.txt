@@ -19,7 +19,7 @@
 19|Cerca l'ingresso, proprio qui davanti.
 20|In basso a sinistra, vicino all'entrata, c'è qualcosa sul muro da togliere.
 21|Dietro il pannello ci sono quattro interruttori. Solo una combinazione apre il caveau.
-22|Quasi tutti accesi: uno solo deve restare spento. Quale?
+22|Le combinazioni non sono tante. Vai con ordine, cambia un interruttore alla volta e tieni a mente quelle già provate.
 23|Si è aperto qualcosa: vai a vedere.
 24|La porta del caveau è aperta.
 25|Stavolta la porta giusta è quella blindata.
@@ -108,7 +108,7 @@
 108|Una sola risposta esatta basta e avanza. Il resto… fai Dino.
 109|Adesso sei un genio: qui non devi sbagliare niente.
 110|Pensa alla scuola: le stelle, i navigatori, le palle, le scosse.
-111|Conta: quando uscì questo gioco i pianeti erano ancora quelli di una volta. Colombo lo sanno tutti. Per la sfera c'è una vecchia filastrocca di scuola, e la forza tra due cariche cala con il quadrato della distanza.
+111|Rispondi come un libro di scuola del 1992, non come uno di oggi. Ti servono un po' di astronomia, storia, geometria e fisica: se non ricordi una formula, ripassala.
 112|Il computer comanda la porta, ma non è collegato.
 113|Un computer senza filo è solo un soprammobile.
 114|Dietro un pannello c'è una presa vuota.
@@ -412,7 +412,7 @@
 412|Il monaco sta cucinando: rassicuralo e torna a farti vedere fuori.
 413|Il maestro fa indovinelli: servono risposte giuste di fila.
 414|Ragiona con calma. Se sbagli, si riparte dalle foglie.
-415|Mandarini: parti dall'ultimo e torna indietro. Samurai: chi non mente mai ti dice già chi batte chi. Barcaiolo: pensa a tutti e due i viaggi. Grappa: quello che manca da una parte sta dall'altra. Città: chiama x l'età del tempo.
+415|Prendi carta e penna: in ogni indovinello c'è già tutto quello che serve. Rileggilo piano e non fidarti della prima risposta che ti viene in mente.
 416|Adesso sai sollevare le cose, ma finché reciti non puoi muoverti. Ti serve qualcuno che ripeta tutto quello che sente…
 417|In giardino ci sono degli uccelli molto chiacchieroni. Per prenderne uno ci vuole una trappola, e una trappola comincia… dalla cucina.
 418|Fruga nelle celle degli altri monaci: uno di loro non è così pacifico.
