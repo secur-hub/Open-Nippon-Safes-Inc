@@ -51,9 +51,20 @@
     const [v, d] = t[Math.max(0, LINGUE.indexOf(lingua))].split('|'); const g = verso(s, z); return { v, d, verso: g === 'giu' && /^(entra|bagni|hotel|lucky|arena)/.test(k) ? 'su' : g };
   }
   function verso(s, z) {
-    if (!z.r) return 'su'; const [x1, y1, x2, y2] = z.r, n = z.n || '', cx = (x1 + x2) / 2; if (/^tgz\d/.test(s)) return cx < 160 ? 'sx' : 'dx';
+    if (!z.r) return 'su'; if (s === 'estcarcere') return z.n === 'exit' ? 'dx' : 'sx'; /* la strada va di qua e di la', le zone del 1992 stanno tutte e due in basso */ const [x1, y1, x2, y2] = z.r, n = z.n || '', cx = (x1 + x2) / 2; if (/^tgz\d/.test(s)) return cx < 160 ? 'sx' : 'dx';
     if (/leftexit|exitl$/.test(n)) return 'sx'; if (/rightexit|exitr$/.test(n)) return 'dx'; if (/topexit|exitc$/.test(n)) return 'su'; if (/centerexit|exita$/.test(n)) return 'giu';
     if (x1 <= 15 && x2 < 100) return 'sx'; if (x2 >= 305 && x1 > 220) return y1 >= 185 ? 'giu' : 'dx'; return y2 >= 195 && y1 >= 150 ? 'giu' : 'su';
   }
-  r.VIE = { uscita, gesto, persona, verso, T };
+  /* le frecce sul telefono: i passaggi aperti della stanza, e dove metterle. Solo strade e porte gia' aperte: una porta chiusa (magazzini, arena, caveau...) resta da scoprire */
+  const PUNTO = { 'estcarcere.exit': [236, 162], 'estcarcere.exit2': [116, 188] }, STRADE = /^(via1\.(exit|plaza1)|vicolo\.exit)$/;
+  function frecce(m, italiano, lingua) {
+    const s = m.nome.split('/')[1], L = [];
+    for (const z of m.zone) {
+      if (!z.r || z.k === 'A' || z.f.REMOVE || z.t !== 'DOOR' && z.t !== 'COMMAND' || z.stanza && z.stanza !== m.nome) continue; const it = italiano(m.nome, z) || '', u = uscita(m.nome, z, it, n => m.cerca(n), lingua); if (!u) continue; const q = s + '.' + z.n;
+      if ((z.f.CLOSED || z.f.LOCKED) && !STRADE.test(q)) continue; const x1 = Math.max(0, z.r[0]), y1 = Math.max(0, z.r[1]), x2 = Math.min(320, z.r[2]), y2 = Math.min(200, z.r[3]), x = (x1 + x2) / 2, y = (y1 + y2) / 2; if (x2 <= x1 || y2 <= y1 || !m.azioni(x, y).some(a => a.z === z)) continue;
+      const d = u.verso, P = PUNTO[q] || (/^tgz\d/.test(s) ? [d === 'sx' ? 12 : 308, 150] : [d === 'sx' ? x1 + 10 : d === 'dx' ? x2 - 10 : x, d === 'giu' ? y2 - 8 : d === 'su' ? y1 + (y2 - y1) * .6 : y]);
+      L.push({ z, x, y, px: P[0], py: P[1], d, frase: (u.v + ' ' + u.d).trim() });
+    } return L;
+  }
+  r.VIE = { frecce, uscita, gesto, persona, verso, T };
 })(typeof window !== 'undefined' ? window : globalThis);

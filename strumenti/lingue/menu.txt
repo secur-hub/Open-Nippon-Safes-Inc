@@ -190,3 +190,5 @@ Scarica da GitHub|Download from GitHub|Télécharger sur GitHub|Von GitHub herun
 La borsa è piena: usa qualcosa prima di prendere altro.|Your bag is full: use something before taking more.|Ton sac est plein : utilise quelque chose avant de prendre autre chose.|Die Tasche ist voll: Benutze erst etwas, bevor Du mehr nimmst.
 Questo salvataggio è rovinato e non si può aprire. Provane un altro.|This saved game is damaged and can't be opened. Try another one.|Cette sauvegarde est abîmée et ne peut pas être ouverte. Essaies-en une autre.|Dieser Spielstand ist beschädigt und lässt sich nicht öffnen. Versuche einen anderen.
 Automatico, stanza prima|Automatic, previous room|Automatique, pièce précédente|Automatisch, voriger Ort
+Frecce|Arrows|Flèches|Pfeile
+compaiono quando cammini: toccale per uscire da quella parte|they appear when you walk: tap one to leave that way|elles apparaissent quand tu marches : touche-en une pour sortir de ce côté|sie erscheinen beim Gehen: Tippe einen an, um dort hinauszugehen

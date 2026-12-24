@@ -106,7 +106,7 @@ Revisione generale del gioco, poi corretto quasi tutto quello che è emerso.
 - Se il protagonista è fuori scena, durante uno scoppio e davanti al museo nel prologo si vede tutta la scena (`inquadra`).
 - Menu in orizzontale rifatto: pulsanti a sinistra, disegno a destra, niente si copre.
 - Con un oggetto scelto si può scorrere la scena; la borsa non torna più all'inizio, mostra la cosa appena presa e sfuma dove continua (`bordiBorsa`).
-- Una freccetta sul bordo avvisa che c'è qualcuno con cui parlare fuori vista (`altrove`).
+- Un fumetto sul bordo avvisa che c'è qualcuno con cui parlare fuori vista (`altrove`).
 - Il secondo tocco di un doppio tocco non sceglie più una risposta (`saltata`).
 - Radio di Doug su un lettore già sbloccato. Sfondi vivi, traffico e scoppi ripartono se il telefono spegne la grafica 3D. Le immagini perse per la rete si richiedono da capo; quelle delle stanze lontane si liberano (`sfoltisci`).
 
@@ -209,6 +209,8 @@ Tutto in fondo a `schermo.js` ("misure della finestra e telecamera") e nelle ult
 - Il pulsante con gli angoli passa da scena intera a ingrandita; la scelta resta salvata (`intera`, `grande` in `ns_impostazioni`), una per orientamento.
 - Con un oggetto in mano, vicino al bordo la vista scorre da sola.
 - Primi piani e scene di racconto, dove il protagonista non c'è, si vedono interi.
+- **Frecce delle uscite** (`mostraUscite` in `schermo.js`, `VIE.frecce` in `vie.js`): solo col dito. Toccando la scena per camminare compaiono per qualche secondo, senza nomi, e si toccano per uscire, anche mentre il personaggio cammina. Se l'uscita è fuori vista stanno sul bordo. Ci sono solo per strade e porte già aperte: quelle chiuse restano da scoprire.
+- **Tangenziale:** nel 1992 i passaggi sono riquadri invisibili in mezzo alla strada. Col dito toccare l'asfalto fa solo camminare: si esce con le frecce. Con il mouse come prima.
 - Gesti: tocco = agisci, due tocchi = svelto, tieni premuto = esamina, scorri = sposta la vista (o leggi i nomi, se la scena è intera).
 - Computer e tavolette in orizzontale: come prima, borsa a destra.
 
@@ -237,6 +239,7 @@ node gioco/prove/aiuti.js          ogni passo delle storie ha i suoi tre aiuti
 node gioco/prove/voci.js           ogni battuta trova il suo file; bocche e ritratti completi
 node gioco/prove/blocchi.js        fuori dalla strada giusta non si resta bloccati
 node gioco/prove/caso.js           mosse a caso con seme fisso: niente errori, sempre qualcosa da fare (parte 0/4, numero di mosse)
+node gioco/prove/frecce.js         ogni freccia porta altrove e nessuna strada ne è senza
 LINGUA=en node -r ./gioco/prove/lingua.js gioco/prove/prova.js      (anche fr e de)
 ```
 
