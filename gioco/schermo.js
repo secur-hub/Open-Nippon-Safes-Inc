@@ -563,7 +563,7 @@
   function lettoreNuovo() { const a = new Audio(); a.src = SILENZIO; collega(a); if (a._g) lettori.push(a); return a; }
   function sblocca() { if (!cx) return; while (lettori.length < LETTORI) if (!lettoreNuovo()._g) return; for (const a of lettori) if (!a._pronto && !a._T && !a._prova) { a._prova = true; const p = a.play(); if (p) p.then(() => { a._pronto = true; }, () => {}).then(() => { a._prova = false; }); } }
   const prendiLettore = () => cx && (lettori.find(a => !a._T && a._pronto) || lettori.find(a => !a._T)) || lettoreNuovo();
-  function rendiLettore(a) { a._T = null; a.onended = a.onerror = null; a.pause(); if (a._g) { a._g.gain.value = 0; a.loop = false; a.src = SILENZIO; } else a.src = ''; }
+  function rendiLettore(a) { a._T = null; if (a.basta) { a.basta(); return; } a.onended = a.onerror = null; a.pause(); if (a._g) { a._g.gain.value = 0; a.loop = false; a.src = SILENZIO; } else a.src = ''; }
   /* cio' che dovrebbe suonare ed e' fermo (tocco mancante, telefonata, altra app) riparte; un effetto breve ormai passato si lascia perdere */
   function riprova() {
     if (document.hidden) return; if (onAir && onAir.a.paused) onAir.a.play().catch(() => {});
@@ -617,7 +617,12 @@
       a._rotto = false; carica(); return a; };
     const parti = a => { if (T.fermo) return; const vita = T.vita; vive.add(T); T.pronti = T.pronti.filter(x => x !== a); T.el.push(a); metti(a, regola(T)); a.play().catch(() => {}); if (!o.giro) return; const dopo = crea(); let fatto = false; const cambio = () => { if (!fatto) { fatto = true; parti(dopo); } };
       const guarda = () => { if (fatto || T.fermo || T.vita !== vita) return; if (a._T !== T || a.ended) return cambio(); if (a.error) { setTimeout(guarda, 300); return; } const manca = (o.giro - a.currentTime) / a.playbackRate; if (manca < .012) return cambio(); setTimeout(guarda, a.paused ? 400 : manca > 1 ? Math.min(1500, manca * 500) : Math.max(4, manca * 600)); }; guarda(); };
-    T.riparti = () => parti(crea()); T.riparti(); if (o.entra) anima(); return T;
+    /* gli effetti della stanza sono gia' in memoria: partono nell'istante giusto, senza aspettare la rete ne' il lettore del telefono */
+    const subito = () => { const b = colpi[f] && colpi[f].b; if (!b || !cx || cx.state !== 'running') return false; const c = cx, g = c.createGain(), r = o.ritmo ? Math.min(8, Math.max(.1, o.ritmo)) : 1, giro = o.giro / r, S = new Set(); let quando = c.currentTime, timer = 0;
+      const a = { _g: g, _T: T, paused: false, ended: false, error: null, pause() {}, play() { return Promise.resolve(); }, basta() { clearInterval(timer); for (const s of S) try { s.stop(); } catch (e) { /* gia' finito */ } S.clear(); g.disconnect(); } };
+      const uno = () => { const s = c.createBufferSource(); s.buffer = b; s.playbackRate.value = r; s.loop = !!o.loop && !o.giro; s.connect(g); s.onended = () => { S.delete(s); if (!o.loop && !o.giro) via(a); }; S.add(s); s.start(quando); };
+      metti(a, regola(T)); g.connect(uscita); vive.add(T); T.el.push(a); if (o.giro) { const avanti = () => { if (quando < c.currentTime) quando = c.currentTime; while (quando < c.currentTime + 2.5) { uno(); quando += giro; } }; avanti(); timer = setInterval(avanti, 500); } else uno(); return true; };
+    T.riparti = () => { if (!subito()) parti(crea()); }; T.riparti(); if (o.entra) anima(); return T;
   }
   const regola = T => Math.max(0, Math.min(1, T._v * T.livello * (T.piano || 1) * (T.onda || 1) * (T.ciclo && !gioca ? .12 : 1) * imp.volume * bassa));
   function anima() { if (sfumatura) return; let prima = performance.now(); sfumatura = setInterval(() => { const ora = performance.now(), dt = Math.min(200, ora - prima); prima = ora; let resta = false; { const p = Voce.chi ? .5 : 1; if (bassa !== p) { bassa = Math.abs(p - bassa) < .01 ? p : bassa + (p - bassa) * Math.min(1, dt / (p < bassa ? 160 : 500)); resta = true; } } const voglio = musica && !musica.fermo ? .42 : 1;
@@ -676,7 +681,10 @@
     if (!gioca || document.hidden || !N.colpi || orologio - ultimoAltri < (/^pazza/.test(n) ? 260 : 130) || X < -14 || X > 334) return; const f = variante('passo_' + suolo()), L = luogoSonoro && luogoSonoro.L; if (!f) return; ultimoAltri = orologio;
     const leggero = /^(passa2|pazza|monaco)/.test(n); colpo(f, .32 * daQui([X, Y, 230]) * (.5 + .5 * Math.min(1, z)) * (leggero ? .7 : 1) * tra(.8, 1.1), { ritmo: (leggero ? 1.14 : 1) * tra(.92, 1.08), lato: Math.max(-.8, Math.min(.8, (X - 160) / 180)), eco: L && L.eco ? L.eco[1] * 1.2 : .06 });
   }
-  function preparaVari() { for (const n in N.vari || {}) if (m.stanza.z.some(z => z.so && z.so[0] === n)) for (let i = 0; i < (N.colpi && N.colpi[N.vari[n][0]] || 0); i++) prepara(N.vari[n][0] + '_' + i + '.ogg'); }
+  /* gli effetti che la stanza usera' (calci, porte, allarmi): si caricano entrando */
+  const fileEffetto = n => imp.hd && n in N.effetti ? 'fx_' + n + '.ogg' : D.suoni[n] && D.suoni[n][0];
+  function preparaEffetti() { if (!cx) return; for (const z of m.stanza.z) if (z.t === 'HEAR' && z.so) { const n = z.so[0].toLowerCase().replace('.snd', ''), f = !(imp.hd && (N.vari && N.vari[n] || N.taciuti && N.taciuti.includes(n))) && fileEffetto(n); if (f) prepara(f); } }
+  function preparaVari() { preparaEffetti(); for (const n in N.vari || {}) if (m.stanza.z.some(z => z.so && z.so[0] === n)) for (let i = 0; i < (N.colpi && N.colpi[N.vari[n][0]] || 0); i++) prepara(N.vari[n][0] + '_' + i + '.ogg'); }
   function preparaPassi() { const g = suolo(); for (const q of [g, 'tacchi', 'tacchilegno']) if (q === g || /^(pietra|legno)$/.test(g) && /donna/.test(m.pg.img || '')) for (let i = 0; i < (N.colpi && N.colpi['passo_' + q] || 0); i++) prepara('passo_' + q + '_' + i + '.ogg'); }
   function passi() {
     const p = m.pg; if (!p || !N.colpi) return; const via = rientro && orologio - rientro.t < 60 ? rientro : null, A = via ? via.a : vita.chi === p.img ? vita.a : null; let anda, ritmo, fase;
@@ -688,6 +696,8 @@
     if (camminava && !anda && A && !via) { const v = m.nome; setTimeout(() => { if (m && m.nome === v && !m.cammino && m.visibile(p)) unPasso(chi, X, z, .55); }, 110); } camminava = anda;      // chi si ferma accosta l'altro piede
   }
 
+  function effetto(n, c, loop, freq) { const s = D.suoni[n], q = imp.hd && n in N.effetti; zitto(canali[c], 60); canali[c] = audio(fileEffetto(n), q ? .7 : .55, { loop, giro: loop && q ? N.effetti[n] : 0, ritmo: freq && Math.abs(freq / s[1] - 1) > .01 ? freq / s[1] : 0 }); canali[c].ciclo = !!loop; }
+
   // ---------- collegamento con la logica
   const ui = {
     suono(n, c, loop, freq) {
@@ -696,7 +706,8 @@
         const q = N.vari[n]; let f = variante(q[0]); const pronto = f => colpi[f] && (colpi[f].b || colpi[f].l.length); if (f && cx && !pronto(f)) for (let i = 0; i < N.colpi[q[0]]; i++) if (pronto(q[0] + '_' + i + '.ogg')) { f = q[0] + '_' + i + '.ogg'; break; }
         const io = m.animazioni().filter(z => /^auto|^taxi|^furg/.test(z.n || '') && m.visibile(z)).sort((p, q) => Math.abs(q.x + q.w / 2 - 160) - Math.abs(p.x + p.w / 2 - 160))[0], d = q[3] && io ? io.x + io.w / 2 > 160 ? .85 : -.85 : undefined, o = { ritmo: tra(1 - q[2], 1 + q[2]), lato: d, verso: d === undefined ? undefined : -d, centro: .95, eco: luogoSonoro && luogoSonoro.L.eco ? luogoSonoro.L.eco[1] : 0 }, qui = m.nome, da = performance.now();
         if (f && !colpo(f, q[1], o) && cx) { const t = setInterval(() => { if (!m || m.nome !== qui || performance.now() - da > 500) clearInterval(t); else if (pronto(f)) { clearInterval(t); colpo(f, q[1], o); } }, 40); } return; }
-      const q = imp.hd && n in N.effetti; zitto(canali[c], 60); canali[c] = audio(q ? 'fx_' + n + '.ogg' : s[0], q ? .7 : .55, { loop, giro: loop && q ? N.effetti[n] : 0, ritmo: freq && Math.abs(freq / s[1] - 1) > .01 ? freq / s[1] : 0 }); canali[c].ciclo = !!loop; },
+      if (n === 'pugno' && m.nome === 'drkiit/hotsushi' && !freq) { const qui = m; setTimeout(() => { if (m === qui && m.nome === 'drkiit/hotsushi') effetto(n, c, loop, freq); }, 9 * BATTITO); return; }      // il calcio si sente quando il dottor Ki vola fuori, non un terzo di secondo prima
+      effetto(n, c, loop, freq); },
     fermaSuoni, radio, piena() { breve('niente'); avviso(tr('La borsa è piena: usa qualcosa prima di prendere altro.')); }, chiuso() { breve('niente'); avviso(tr('Il ristorante è ancora chiuso.')); }, muto(z) { const g = VIE.gesto(z, z.t, LINGUA.italiano(m.nome, z) || '', false), chiuso = z.t === 'DOOR' || andare({ z, t: z.t }); breve('niente'); avviso(tr(chiuso ? 'Qui è chiuso.' : z.t === 'GET' && g === 'Prendi' ? 'Non si riesce a prendere.' : 'Non succede niente.')); },
     strada(da, a) { return m.stanza.bg === 'plaza2' && Traffico.aspetta(da, a, () => { breve('niente'); avviso(tr('È rosso per i pedoni: aspetta che si fermino le auto.')); }); },
     tornello() { breve('niente'); avviso(tr('Il tornello è chiuso: ci vuole il biglietto.')); },
@@ -1128,7 +1139,8 @@
     [25, tr('Sul telefono, frecce in tangenziale e fuori dal carcere'), tr('Niente più uscite per sbaglio toccando la strada')],
     [25, tr('La storia di questa riedizione, con il prima e dopo'), tr('La trama e i personaggi in un pulsante a parte'), tr('Il modulo per scriverci e questa cronistoria')],
     [25, tr('In casa di Doug il televisore trasmette davvero il telegiornale'), tr('E c\'è una sorpresa nascosta: prova a guardare bene i suoi scaffali'), tr('Tende, cassetti e armadi, una volta aperti, restano aperti: si toccano subito le cose che ci sono dentro'), tr('Un indirizzo nuovo, nipponsafes.app, e un pulsante per condividere il gioco'), tr('Sistemata la scena dell\'arresto di Dino, con il motore e la sirena della camionetta')],
-    [26, tr('I personaggi parlano anche in inglese'), tr('Le labbra seguono le parole inglesi')]
+    [26, tr('I personaggi parlano anche in inglese'), tr('Le labbra seguono le parole inglesi')],
+    [26, tr('Effetti sonori a tempo con le scene, anche con la rete lenta')]
   ], giorno = g => new Date(2026, 11, g).toLocaleDateString(LINGUA.cod, { day: 'numeric', month: 'long', year: 'numeric' });
   function cronistoria() {
     const L = versioni(), E = apriFinestra(tr('Cronistoria delle versioni'), tr('Versione attuale: {0}', L.length) + ' (' + giorno(L[L.length - 1][0]) + ')', [[tr('Indietro'), perche], [tr('Chiudi'), null, 1]]); E.className = 'racconto versioni'; E.parentNode.querySelector('.chiudi').focus({ focusVisible: false, preventScroll: true });

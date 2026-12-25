@@ -112,6 +112,7 @@ Revisione generale del gioco, poi corretto quasi tutto quello che è emerso.
 - Dino: museo lasciato prima dei sarcofagi, due tocchi sul robot, porta della torre TV. I salvataggi rimasti incastrati si riparano da soli (`ripara`).
 - Donna: residenza chiusa se ci si allontanava dopo l'assunzione, 50 yen pagati due volte al giornalaio, biglietto del metrò usato due volte.
 - Borsa: i doppioni non la riempiono più (`UNO_BASTA`, `TRE_BASTANO`); se è piena davvero, lo dice (`ui.piena`).
+- **Effetti a tempo (26 dicembre 2026):** prima ogni effetto si scaricava quando serviva e arrivava tardi (l'allarme dell'auto dopo le luci, il calcio al dottor Ki quasi perso). Ora si caricano entrando nella stanza (`preparaEffetti`) e partono dalla memoria (`subito` in `audio`); se non sono ancora arrivati si usa il lettore di prima. Il calcio all'Hot Sushi suona quando il dottor Ki vola fuori (9 fotogrammi dopo il comando originale). Misurato nel browser con 250 ms di ritardo di rete: calcio insieme al volo, allarme a 30 ms dalle luci.
 - I suoni continui (allarme, macchine) tornano caricando una partita; nel menu si sentono piano.
 
 **Telefono**
