@@ -4,6 +4,18 @@ Quaderno di lavoro del rifacimento: che cosa è stato fatto, come funziona ogni 
 
 Per giocare basta il [README](README.md). **Attenzione: qui e nelle prove ci sono anticipazioni sugli enigmi.**
 
+
+## Firma dei salvataggi (vale per tutti gli account)
+
+Autore e firma di ogni commit sono sempre **secur-hub**, mai lo strumento usato, e senza righe "Co-Authored-By": altrimenti GitHub lo mette fra i contributori. Prima del primo commit, in ogni copia nuova del progetto:
+
+```
+git config user.name secur-hub
+git config user.email "$(git log --author=secur-hub -1 --format=%ae)"
+```
+
+Prima di pubblicare si controlla con `git log -5 --format='%an | %cn'`.
+
 ## In breve
 
 | Parte | Stato |
