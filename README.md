@@ -54,7 +54,7 @@ Per giocare senza rete, dal proprio computer:
 - **H** o *Aiuto*: un indizio (non svela mai la soluzione). **F1**: grafica nuova o originale.
 - **Sul telefono**: tocca per agire, tieni premuto per esaminare, trascina gli oggetti dalla borsa. In verticale la scena riempie lo schermo: scorri il dito per guardarti intorno. In orizzontale borsa e comandi si aprono con il pulsante a destra. Il pulsante con gli angoli mostra la scena intera o ingrandita.
 - **Lingua**: italiano, inglese, francese o tedesco. Parte con quella del browser e si cambia dal menu con le bandiere, anche a partita iniziata.
-- **Voci**: in italiano i personaggi parlano. Dal menu si regola il volume delle voci (o si spengono) e si sceglie se mostrare anche il testo.
+- **Voci**: in italiano e in inglese i personaggi parlano. Dal menu si regola il volume delle voci (o si spengono) e si sceglie se mostrare anche il testo.
 - Il gioco salva da solo; *Salva* e *Carica* gestiscono quattro posti a scelta.
 
 ## Che cosa cambia rispetto all'originale
@@ -67,7 +67,7 @@ Per giocare senza rete, dal proprio computer:
 - Nel locale dell'Hot Sushi gira la palla a specchi e i suoi riflessi passano su muri, tavoli e persone; al pacinko le palline rimbalzano davvero sui chiodi, a tempo con i suoni e con chi gioca; le lampade di Honest Chan illuminano la bottega.
 - La radio in casa di Doug si può accendere: trasmette una canzone giapponese da un disco del 1925.
 - Musiche risuonate dalle note originali con strumenti nuovi; quelle dell'Hot Sushi, dello spettacolo di Donna, del karaoke e del salone sono rielaborate da lì con Suno. Effetti sonori rifatti. Ogni luogo ha il suo ambiente, fatto di registrazioni vere e di suoni sparsi a caso, che non si ripete mai uguale; i passi cambiano con il pavimento e cadono quando il piede tocca terra. Con la grafica originale (**F1**) tornano anche i suoni del 1992.
-- In italiano i dialoghi sono recitati da voci sintetiche create per il gioco con ElevenLabs, e nei ritratti le labbra seguono le parole; i citofoni, il robot e gli altri apparecchi si animano a modo loro. Nelle altre lingue resta il testo.
+- In italiano e in inglese i dialoghi sono recitati da voci sintetiche create per il gioco con ElevenLabs, e nei ritratti le labbra seguono le parole; i citofoni, il robot e gli altri apparecchi si animano a modo loro. Nelle altre lingue resta il testo.
 - Quattro lingue: i testi della storia in inglese, francese e tedesco sono le traduzioni originali del 1992, dalla versione internazionale; menu, indizi, nomi degli oggetti in borsa e le poche scritte che mancavano sono tradotti per questa versione.
 - Schermata e comandi adatti anche a telefoni e tavolette.
 - Inventario più semplice, indizi, una spiegazione quando qualcosa non si può ancora fare, salvataggi; tolta la schermata della password.

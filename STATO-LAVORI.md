@@ -239,7 +239,7 @@ Pulsante nel menu iniziale e in quello di gioco (`perche()` in `schermo.js`), ne
 - Dal menu: *Voci: alte / basse / spente* e *Testo dei dialoghi: sì / no*. Il menu appare solo nelle lingue registrate.
 - Restano solo testo tre punti: le battute col punteggio di Kos in versione generica, sostituite dalle 64 frasi.
 
-### Voci in inglese: tutte registrate (1.149 battute), da ascoltare e poi accendere
+### Voci in inglese: accese nel gioco (26 dicembre 2026, col sì del proprietario)
 
 Deciso il 25 dicembre 2026: prima i testi e il copione, poi una prova piccola (un dialogo tra Doug e Donna), poi il resto. Nessun credito ElevenLabs ancora speso.
 
@@ -253,14 +253,16 @@ Deciso il 25 dicembre 2026: prima i testi e il copione, poi una prova piccola (u
   - *Precisione* su 160 frasi vere segnate a mano (campione TIMIT di NLTK, solo come metro, non è nel deposito; ritocchi tarati su metà delle voci e misurati sull'altra metà): scarto mediano 9,7 ms col riconoscitore pronto (77% entro 20 ms), 8,6 ms coi nostri modelli (78%). È parlato letto e tranquillo: con voci recitate, urla e risate va ricontrollato.
   - L'italiano non cambia: stesse uscite di prima, confrontate su tutti i testi.
 - **Come si fa quando arrivano le voci:** `pip install pocketsphinx numpy`; mp3 in `voci/en/registrazioni/<codice>.mp3`; indicazioni fra parentesi quadre, se servono, in `voci/en/regia/regia.json` (altrimenti il testo viene dal copione); `python strumenti/voci.py en`; poi `node gioco/prove/voci.js en`. Scrive `gioco/voci/en/*.ogg` e `gioco/voci/en.js`. Per accendere le voci: in `gioco/index.html` cambiare `/^(it)$/` in `/^(it|en)$/` e lanciare `node strumenti/pagine.js`. Provato su una copia del gioco, con audio finto. Parola nuova nei testi: `python strumenti/inglese.py dizionario <cmudict.dict>`.
-- **Tutti i personaggi registrati (25 dicembre 2026), col sì del proprietario:** 1.149 battute, circa 89 minuti, le stesse voci italiane del conto ElevenLabs (`eleven_v4`, `language_code` en, stabilità 0,5). Il proprietario le ascolta sulla pagina privata del copione e segna quelle da rifare. **Non sono ancora nel gioco:** si accendono col suo sì (vedi "Come si fa": copiare `gioco/voci/en/` e `en.js`, cambiare `index.html`, `pagine.js`; peso circa 29 MB, si scarica solo la battuta che serve). Gli mp3 non sono nel deposito: si riscaricano dalla cronologia del conto (`/v1/history`).
+- **Tutti i personaggi registrati (25 dicembre 2026), col sì del proprietario:** 1.149 battute, circa 89 minuti, le stesse voci italiane del conto ElevenLabs (`eleven_v4`, `language_code` en, stabilità 0,5). Il proprietario le ascolta sulla pagina privata del copione e segna quelle da rifare. **Accese nel gioco** (versione 18): `gioco/voci/en/` e `en.js`, 29 MB, si scarica solo la battuta che serve. Francese e tedesco restano con il solo testo. Gli mp3 non sono nel deposito: si riscaricano dalla cronologia del conto (`/v1/history`).
 - **Nel deposito:** testi recitati in `strumenti/lingue/regia.en.txt` (letti da `voci.py en`; le parole devono restare quelle del copione), tempi delle parole in `strumenti/lingue/tempi.en.txt` (non si possono riscaricare: non cancellarli). `donna_89d725` è la stessa registrazione di `donna_787b1d`.
 - **Controlli:** 98,3% delle vocali cade nella parola giusta secondo i tempi di ElevenLabs; dove i nostri modelli escono dai tempi (166 battute) `voci.py` usa da solo il riconoscitore guidato; `gioco/prove/voci.js en` passa su una copia del gioco (1.313 punti su 1.316 con voce). L'orecchio del proprietario resta il controllo vero.
 - **Registrare sempre con `/v1/text-to-speech/<voce>/with-timestamps`** (stesso prezzo): dà anche il tempo di ogni lettera, da salvare in `voci/en/tempi/<codice>.json` come `{"lettere": [[carattere, inizio, fine], ...]}`. Con quella guida `inglese.py` riconosce una frasetta alla volta e non si perde su risate, sussurri e urla. Senza guida il riconoscitore pronto riesce su 112 frasi di prova su 160.
 - **Crediti:** spesi per l'inglese 39.777 in tutto; ne restano 34.335 fino al 24 gennaio 2027 (circa 0,4 per carattere, indicazioni comprese).
 - **Indicazioni di recitazione:** quelle italiane, fra quadre, si rileggono dalla cronologia del conto ElevenLabs (`/v1/history`, campo `dialogue`): corrispondono esattamente per 948 battute su 1.149. Vanno riportate sul testo inglese in `voci/en/regia/regia.json`.
 - **Citofoni, radio e robot non hanno effetti:** confrontando le registrazioni italiane pulite con quelle nel gioco sono uguali, quindi in inglese non manca niente e il computer del proprietario non serve. Voci di poliziotto grosso e secondo monaco: "Direttore del museo" e "Figaro", come in italiano. `giornalaio_429b3a` è la stessa registrazione di `giornalaio_15631b`.
-- **Mancano:** l'ascolto del proprietario, i rifacimenti, l'accensione nel gioco.
+- **Corretto insieme:** in inglese, francese e tedesco i commenti del narratore all'ingresso di 14 stanze (e uno alla fine) erano testo semplice e non un elenco di righe: lo schermo dava errore e non comparivano. Sistemato in `lingua.js`, con una prova in `prove/lingua.js`.
+- **Traduzioni del menu:** `lingue.py` vuole gli archivi del 1992; per cambiare solo il menu si aggiorna `menu.txt` e si riscrive la voce `menu` di `gioco/lingue/*.js` con le stesse regole.
+- **Mancano:** l'ascolto del proprietario e i rifacimenti. Per rifare una battuta: registrarla, `voci.py en`, copiare `.ogg` e `en.js`.
 
 ### Dubbi da riascoltare
 - "Doug" suona "Dag" quasi sempre: per ora lasciato così.
