@@ -1056,7 +1056,7 @@
   /* la storia della riedizione, raccontata dal proprietario. Autori: manuale del 1992, Hall of Light, ScummVM. Numeri: voci/it.js */
   const POSTA = 'faraone82@gmail.com';
   /* il modulo spedisce al servizio strumenti/contatto. L'antibot vale solo per l'indirizzo del sito: altrove (gioco scaricato) resta il collegamento alla posta */
-  const CHIAVE = '', SCRIVI = CHIAVE && location.hostname === 'nippon-safes.faraone-fabrizio.workers.dev' && { dove: 'https://nippon-contatto.faraone-fabrizio.workers.dev', chiave: CHIAVE };
+  const CHIAVE = '0x4AAAAAAHBCBifekdXAViH5', SCRIVI = CHIAVE && location.hostname === 'nippon-safes.faraone-fabrizio.workers.dev' && { dove: 'https://nippon-contatto.faraone-fabrizio.workers.dev', chiave: CHIAVE };
   function scrivici() {
     const E = apriFinestra(tr('Scrivici'), tr('Un suggerimento, un errore, un ricordo: leggiamo tutto.'), [[tr('Annulla')]]), r = E.nextSibling; E.className = 'modulo'; const campo = (t, k, n, tipo) => { const l = el('label', '', E); el('span', '', l).textContent = t; const c = el(k, '', l); c.maxLength = n; if (tipo) c.type = tipo; return c; };
     const nome = campo(tr('Il tuo nome (facoltativo)'), 'input', 60, 'text'), posta = campo(tr('La tua email, se vuoi una risposta'), 'input', 120, 'email'), testo = campo(tr('Il messaggio'), 'textarea', 4000); nome.autocomplete = 'name'; posta.autocomplete = 'email'; testo.rows = 5; const trappola = el('input', 'trappola', E); trappola.tabIndex = -1; trappola.autocomplete = 'off'; trappola.setAttribute('aria-hidden', 'true');

@@ -21,7 +21,7 @@ export default {
     const m = { nome: riga(d.nome, 60), email: riga(d.email, 120), lingua: riga(d.lingua, 2), testo: String(d.testo ?? '').replace(/[\u0000-\u0008\u000b-\u001f\u007f]/g, '').trim().slice(0, 4000) };
     if (m.testo.length < 3 || m.email && !/^[a-z0-9._%+-]+@[a-z0-9-]+(\.[a-z0-9-]+)+$/i.test(m.email)) return dice(400, 'dati');
     const v = await fetch('https://challenges.cloudflare.com/turnstile/v0/siteverify', { method: 'POST', body: new URLSearchParams({ secret: env.TURNSTILE_SECRET, response: String(d.prova || ''), remoteip: ip }) }).then(r => r.json()).catch(() => ({}));
-    if (!v.success) return dice(403, 'robot');
+    if (!v.success) { const c = v['error-codes'] || []; if (c.some(x => /secret/.test(x))) { console.error('chiave Turnstile sbagliata'); return dice(500, 'chiave'); } return dice(403, 'robot'); }
     try { await env.POSTA.send(new EmailMessage(env.DA, env.A, lettera(env, m))); } catch (e) { console.error('invio non riuscito', e && e.message); return dice(502, 'invio'); }
     return dice(200);
   }
