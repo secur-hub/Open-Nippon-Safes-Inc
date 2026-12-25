@@ -55,16 +55,23 @@
     if (/leftexit|exitl$/.test(n)) return 'sx'; if (/rightexit|exitr$/.test(n)) return 'dx'; if (/topexit|exitc$/.test(n)) return 'su'; if (/centerexit|exita$/.test(n)) return 'giu';
     if (x1 <= 15 && x2 < 100) return 'sx'; if (x2 >= 305 && x1 > 220) return y1 >= 185 ? 'giu' : 'dx'; return y2 >= 195 && y1 >= 150 ? 'giu' : 'su';
   }
-  /* le frecce sul telefono: i passaggi aperti della stanza, e dove metterle. Solo strade e porte gia' aperte: una porta chiusa (magazzini, arena, caveau...) resta da scoprire */
-  const PUNTO = { 'estcarcere.exit': [236, 162], 'estcarcere.exit2': [116, 188] }, STRADE = /^(via1\.(exit|plaza1)|vicolo\.exit)$/;
+  /* le frecce sul telefono: solo in tangenziale e fuori dal carcere, dove le uscite non si vedono; i passaggi e dove metterle */
+  const PUNTO = { 'estcarcere.exit': [236, 162], 'estcarcere.exit2': [116, 188] };
   function frecce(m, italiano, lingua) {
-    const s = m.nome.split('/')[1], L = [];
+    const s = m.nome.split('/')[1], L = []; if (!CON_FRECCE.test(m.nome)) return L;
     for (const z of m.zone) {
       if (!z.r || z.k === 'A' || z.f.REMOVE || z.t !== 'DOOR' && z.t !== 'COMMAND' || z.stanza && z.stanza !== m.nome) continue; const it = italiano(m.nome, z) || '', u = uscita(m.nome, z, it, n => m.cerca(n), lingua); if (!u) continue; const q = s + '.' + z.n;
-      if ((z.f.CLOSED || z.f.LOCKED) && !STRADE.test(q)) continue; const x1 = Math.max(0, z.r[0]), y1 = Math.max(0, z.r[1]), x2 = Math.min(320, z.r[2]), y2 = Math.min(200, z.r[3]), x = (x1 + x2) / 2, y = (y1 + y2) / 2; if (x2 <= x1 || y2 <= y1 || !m.azioni(x, y).some(a => a.z === z)) continue;
-      const d = u.verso, P = PUNTO[q] || (/^tgz\d/.test(s) ? [d === 'sx' ? 12 : 308, 150] : [d === 'sx' ? x1 + 10 : d === 'dx' ? x2 - 10 : x, d === 'giu' ? y2 - 8 : d === 'su' ? y1 + (y2 - y1) * .6 : y]);
+      if (z.f.CLOSED || z.f.LOCKED) continue; const x1 = Math.max(0, z.r[0]), y1 = Math.max(0, z.r[1]), x2 = Math.min(320, z.r[2]), y2 = Math.min(200, z.r[3]), x = (x1 + x2) / 2, y = (y1 + y2) / 2; if (x2 <= x1 || y2 <= y1 || !m.azioni(x, y).some(a => a.z === z)) continue;
+      const d = u.verso, P = PUNTO[q] || [d === 'sx' ? 12 : 308, 150];
       L.push({ z, x, y, px: P[0], py: P[1], d, frase: (u.v + ' ' + u.d).trim() });
     } return L;
   }
-  r.VIE = { frecce, uscita, gesto, persona, verso, T };
+  /* dove si cammina toccando la strada in quelle stanze: il punto calpestabile piu' vicino, sullo stesso pavimento, a dodici punti dai passaggi */
+  const CON_FRECCE = /\/(tgz\d|estcarcere)$/;
+  function fermo(m, x, y) {
+    if (!CON_FRECCE.test(m.nome)) return null; const R = m.zone.filter(z => z.t === 'DOOR' && z.loc && z.r && !z.f.REMOVE).map(z => z.r), I = m.isole(), p = m.pg, qui = I[Math.max(0, Math.min(199, p.y + p.h)) * 320 + Math.max(0, Math.min(319, p.x + (p.w >> 1)))]; let e = 1e9, v = null;
+    for (let b = 0; b < 200; b++) for (let a = 0; a < 320; a++) { const n = I[b * 320 + a]; if (!n || qui && n !== qui) continue; const d = (a - x) ** 2 + (b - y) ** 2; if (d < e && !R.some(r => a > r[0] - 12 && a < r[2] + 12 && b > r[1] - 12 && b < r[3] + 12)) { e = d; v = [a, b]; } }
+    return v || [p.x + (p.w >> 1), p.y + p.h];
+  }
+  r.VIE = { fermo, frecce, uscita, gesto, persona, verso, T };
 })(typeof window !== 'undefined' ? window : globalThis);

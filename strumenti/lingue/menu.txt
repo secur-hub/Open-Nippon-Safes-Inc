@@ -191,4 +191,4 @@ La borsa è piena: usa qualcosa prima di prendere altro.|Your bag is full: use s
 Questo salvataggio è rovinato e non si può aprire. Provane un altro.|This saved game is damaged and can't be opened. Try another one.|Cette sauvegarde est abîmée et ne peut pas être ouverte. Essaies-en une autre.|Dieser Spielstand ist beschädigt und lässt sich nicht öffnen. Versuche einen anderen.
 Automatico, stanza prima|Automatic, previous room|Automatique, pièce précédente|Automatisch, voriger Ort
 Frecce|Arrows|Flèches|Pfeile
-compaiono quando cammini: toccale per uscire da quella parte|they appear when you walk: tap one to leave that way|elles apparaissent quand tu marches : touche-en une pour sortir de ce côté|sie erscheinen beim Gehen: Tippe einen an, um dort hinauszugehen
+in tangenziale e fuori dal carcere, quando cammini: toccale per andare da quella parte|on the ring road and outside the prison, when you walk: tap one to go that way|sur la rocade et devant la prison, quand tu marches : touche-en une pour aller de ce côté|auf der Umgehungsstraße und vor dem Gefängnis, beim Gehen: Tippe einen an, um dorthin zu gehen
