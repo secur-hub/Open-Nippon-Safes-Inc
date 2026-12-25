@@ -1,0 +1,11 @@
+# Testo recitato inglese, con le indicazioni fra quadre: codice|testo. Prova Doug-Donna; da riportare in voci/en/regia/regia.json
+donna_60c7ab|[softly, seductively] Excuse me... the door was open, so I came in... Are you... Mister Nuts?
+doug_f2c6bf|[formal, professional] In person. What can I do for you, miss... [hesitates] er...
+donna_595e60|[seductively] My stage name is... Donna Fatale. [mischievously] But cute boys like you... [whispers] can call me Donna.
+doug_7f1cfc|[shocked] DONNA FATALE? Aren't you the one who does the strip... [gulps, embarrassed] ehm... who works at the Hot Sushi?
+donna_0ae5a3|[offended, scoffing] OH! That DUMP! Luckily, I've left that place. [proudly] Now I have a job at the Imperial residence. [purring] But why don't you just call me Donna?
+doug_bfc98e|[intrigued] At the residence, you say... very interesting. [casually] And do you know... the Emperor?
+donna_ff1c9c|[mischievously] Puci Puci and I are... VEEERY close friends.
+doug_1675e0|[bewildered] Puci... Puci?
+donna_b6f981|[giggles, sultry] Yes, that's what I call the Emperor. [whispers] He loves it, but he doesn't want people to know...
+doug_6c49fb|[politely] I see... it must be a fascinating job. But let's get back to business. What can I do for you?
