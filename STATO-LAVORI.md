@@ -165,6 +165,9 @@ Pulsante nel menu iniziale e in quello di gioco (`perche()` in `schermo.js`), ne
 - **Autori** (manuale del 1992, Hall of Light, ScummVM): Paolo Costabel programmazione Amiga, Massimo Magnasciutti grafica e animazioni, Marco Caprelli musica ed effetti, Riccardo Ballarino e Sandro Carrara programmazione PC, Bruno Boz produzione.
 - **Numeri:** 1.148 battute, 96 minuti, oltre 69.000 caratteri di testo (contati dai file). I token o crediti spesi non sono scritti da nessuna parte nel deposito: si aggiungono se il proprietario li ricava dal conto ElevenLabs.
 - Se cambiano le voci, aggiornare i numeri in `perche()`.
+- **Prima e dopo:** tre scene (castello, strada, casa di Doug) con un cursore fra il disegno del 1992 (`orig/sfondi_*`) e quello nuovo (`hd/`).
+- **Modulo "Scrivici": pronto ma SPENTO.** `scrivici()` in `schermo.js` spedisce al servizio Cloudflare separato `nippon-contatto` (sorgente `strumenti/contatto/contatto.js`), che controlla l'antibot Turnstile, frena chi insiste e manda una email al proprietario senza conservare niente. Finché `CHIAVE` è vuota si vede il collegamento alla posta. Non fa parte della pubblicazione automatica: se si cambia il sorgente va ripubblicato a parte.
+  Per accenderlo il proprietario deve, nel pannello Cloudflare: 1) confermare l'indirizzo di arrivo in Email Routing (la prova di invio è fallita, probabilmente per questo); 2) creare un widget Turnstile per `nippon-safes.faraone-fabrizio.workers.dev`; 3) mettere la chiave segreta in `TURNSTILE_SECRET` di `nippon-contatto` (ora c'è un valore a caso, quindi rifiuta tutto). Poi si scrive la chiave pubblica in `CHIAVE` e si prova. La chiave segreta non va mai nel deposito.
 
 ## Voci
 

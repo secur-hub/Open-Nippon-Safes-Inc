@@ -217,3 +217,19 @@ E adesso?|What's next?|Et maintenant ?|Und jetzt?
 Continueremo a tradurre i dialoghi e vogliamo aggiungere lingue che nell'originale non c'erano. Le traduzioni consumano token, che si pagano: se ti va, una piccola donazione ci aiuta. Il gioco resta gratis.|We will keep translating the dialogue, and we want to add languages the original never had. Translations use up tokens, which cost money: if you feel like it, a small donation helps us. The game stays free.|Nous continuerons à traduire les dialogues et nous voulons ajouter des langues que l'original n'avait pas. Les traductions consomment des tokens, qui sont payants : si tu veux, un petit don nous aide. Le jeu reste gratuit.|Wir übersetzen die Dialoge weiter und möchten Sprachen hinzufügen, die es im Original nicht gab. Übersetzungen verbrauchen Tokens, und die kosten Geld: Wenn Du magst, hilft uns eine kleine Spende. Das Spiel bleibt kostenlos.
 Speriamo di far rivivere a tutti ricordi vecchi e nuovi. Per qualsiasi suggerimento o richiesta scrivici:|We hope to bring back old memories for everyone, and create new ones. For any suggestion or request, write to us:|Nous espérons faire revivre à tous des souvenirs, anciens et nouveaux. Pour toute suggestion ou demande, écris-nous :|Wir hoffen, bei allen alte Erinnerungen zu wecken und neue zu schaffen. Für Vorschläge oder Wünsche schreib uns:
 Fabrizio e Andrea|Fabrizio and Andrea|Fabrizio et Andrea|Fabrizio und Andrea
+Prima e dopo|Before and after|Avant et après|Vorher und nachher
+Trascina il cursore: a sinistra il disegno del 1992, a destra quello di oggi.|Drag the slider: the 1992 picture is on the left, today's is on the right.|Fais glisser le curseur : à gauche le dessin de 1992, à droite celui d'aujourd'hui.|Zieh den Regler: links das Bild von 1992, rechts das von heute.
+Oggi|Today|Aujourd'hui|Heute
+Scrivici|Write to us|Écris-nous|Schreib uns
+Un suggerimento, un errore, un ricordo: leggiamo tutto.|A suggestion, a bug, a memory: we read everything.|Une suggestion, un bug, un souvenir : nous lisons tout.|Ein Vorschlag, ein Fehler, eine Erinnerung: Wir lesen alles.
+Il tuo nome (facoltativo)|Your name (optional)|Ton nom (facultatif)|Dein Name (freiwillig)
+La tua email, se vuoi una risposta|Your email, if you would like a reply|Ton e-mail, si tu veux une réponse|Deine E-Mail, falls Du eine Antwort möchtest
+Il messaggio|Your message|Ton message|Deine Nachricht
+Nome ed email servono solo per risponderti: il gioco non li conserva.|Your name and email are only used to reply to you: the game does not store them.|Ton nom et ton e-mail servent seulement à te répondre : le jeu ne les conserve pas.|Name und E-Mail dienen nur dazu, Dir zu antworten: Das Spiel speichert sie nicht.
+Invia|Send|Envoyer|Senden
+Invio in corso...|Sending...|Envoi en cours...|Wird gesendet...
+Scrivi prima il messaggio.|Write your message first.|Écris d'abord ton message.|Schreib zuerst Deine Nachricht.
+L'indirizzo email non sembra giusto.|That email address doesn't look right.|L'adresse e-mail ne semble pas correcte.|Die E-Mail-Adresse scheint nicht zu stimmen.
+Aspetta un attimo: il controllo antibot non ha ancora finito.|One moment: the anti-bot check hasn't finished yet.|Un instant : le contrôle antirobot n'est pas encore terminé.|Einen Moment: Die Anti-Bot-Prüfung ist noch nicht fertig.
+Non sono riuscito a inviare. Riprova fra un minuto, oppure scrivi a {0}.|It couldn't be sent. Try again in a minute, or write to {0}.|L'envoi a échoué. Réessaie dans une minute ou écris à {0}.|Senden fehlgeschlagen. Versuch es in einer Minute noch einmal oder schreib an {0}.
+Messaggio inviato. Grazie!|Message sent. Thank you!|Message envoyé. Merci !|Nachricht gesendet. Danke!
