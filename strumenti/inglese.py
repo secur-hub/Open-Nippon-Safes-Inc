@@ -52,7 +52,7 @@ def dizionario(cmu):
     manca = sorted(w for w in W if w not in NOSTRE and w not in D)
     if manca: raise SystemExit('senza pronuncia: '+' '.join(manca))
     with open(DIZ, 'w', encoding='utf8', newline='\n') as h:
-lic = open(os.path.join(os.path.dirname(os.path.abspath(cmu)), 'LICENSE'), encoding='utf8').read().strip().split('\n')
+        lic = open(os.path.join(os.path.dirname(os.path.abspath(cmu)), 'LICENSE'), encoding='utf8').read().strip().split('\n')
         h.write("# Pronuncia delle parole del copione inglese. Generato da strumenti/inglese.py: non modificare a mano, le aggiunte vanno in NOSTRE\n# Dal dizionario CMUdict, con questa licenza:\n"+''.join(('# '+r).rstrip()+'\n' for r in lic))
         for w in sorted(W): h.write(w+'='+'/'.join(dict.fromkeys(NOSTRE.get(w) or D[w]))+'\n')
     return len(W)
