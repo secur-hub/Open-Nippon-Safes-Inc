@@ -106,7 +106,6 @@ Revisione generale del gioco, poi corretto quasi tutto quello che è emerso.
 - Se il protagonista è fuori scena, durante uno scoppio e davanti al museo nel prologo si vede tutta la scena (`inquadra`).
 - Menu in orizzontale rifatto: pulsanti a sinistra, disegno a destra, niente si copre.
 - Con un oggetto scelto si può scorrere la scena; la borsa non torna più all'inizio, mostra la cosa appena presa e sfuma dove continua (`bordiBorsa`).
-- Un fumetto sul bordo avvisa che c'è qualcuno con cui parlare fuori vista (`altrove`).
 - Il secondo tocco di un doppio tocco non sceglie più una risposta (`saltata`).
 - Radio di Doug su un lettore già sbloccato. Sfondi vivi, traffico e scoppi ripartono se il telefono spegne la grafica 3D. Le immagini perse per la rete si richiedono da capo; quelle delle stanze lontane si liberano (`sfoltisci`).
 

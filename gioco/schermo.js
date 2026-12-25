@@ -1139,12 +1139,6 @@
     const d = dito, z = vista.k * vista.s, x = d.px === undefined ? d.cx : d.px, y = d.px === undefined ? d.cy : d.py, ora = performance.now(), dt = Math.max(4, ora - (d.po || ora - 16)), a = (x - v.clientX) / z, b = (y - v.clientY) / z;
     vista.x += a; vista.y += b; vista.vx = vista.vx * .5 + a / dt * .5; vista.vy = vista.vy * .5 + b / dt * .5; vista.quando = ora; d.px = v.clientX; d.py = v.clientY; d.po = ora; vista.libera = true; applica();
   }
-  /* sul telefono la scena non si vede tutta: se c'e' qualcuno con cui parlare fuori vista, un fumetto sul bordo lo dice */
-  let guardato = 0; for (const d of ['sx', 'dx']) palco.append(Object.assign(document.createElement('i'), { className: 'altri ' + d, textContent: '…' })); function altrove() {
-    if (performance.now() - guardato < 250) return; guardato = performance.now(); const z = vista.k * vista.s, a = vista.x - vista.W / z / 2, b = vista.x + vista.W / z / 2; let sx = false, dx = false;
-    if (scorre() && conDito && !m.modale && !m.bloccato && vista.s === 1) for (const q of m.zone) { if (q.t !== 'SPEAK' || q.f.REMOVE || q.stanza && q.stanza !== m.nome) continue; const x = q.k === 'A' ? m.visibile(q) ? q.x + q.w / 2 : -1 : q.r ? (q.r[0] + q.r[2]) / 2 : -1, y = q.k === 'A' ? q.y : q.r ? q.r[1] : -1; if (x < 0 || x > 320 || y < -40 || y > 200) continue; if (x < a - 6) sx = true; if (x > b + 6) dx = true; }
-    palco.classList.toggle('altri-sx', sx); palco.classList.toggle('altri-dx', dx);
-  }
   function inquadra(dt) {
     const p = m.pg, c = m.visibile(p) && p.x < 320 && p.y < 200 && p.x + p.w > 0 && p.y + p.h > 0 && m.nome !== 'dinoit/plaza3' && !(window.Vivo && Vivo.attivi), nuova = vista.nome !== m.nome, piano = calmo ? 1 : 1 - Math.exp(-dt / 240); if (!m.stanza) return;
     if (m.cammino && m.cammino !== vista.cammino) vista.libera = false; vista.cammino = m.cammino;
@@ -1189,7 +1183,7 @@
       if (m.stanza) avanzaColori();
       if (salvaDopo && m.pronto() && !--salvaDopo) salvaDaSolo();
     }
-    if (borsaDaRifare) rifaiBorsa(); vistaModale(); guardaCassetta(); volti(dt / 1000); { const t = m.modale || vita.attesa > 0 ? 1 : Math.min(1, resto / BATTITO); prossimoDt = dt; oraVivo = ora; animaVita(dt, t); if (m.stanza) passi(); disegna(t); } inquadra(ultimoDt); altrove(); mostraUscite(); aggiornaEtichetta(); scalda();
+    if (borsaDaRifare) rifaiBorsa(); vistaModale(); guardaCassetta(); volti(dt / 1000); { const t = m.modale || vita.attesa > 0 ? 1 : Math.min(1, resto / BATTITO); prossimoDt = dt; oraVivo = ora; animaVita(dt, t); if (m.stanza) passi(); disegna(t); } inquadra(ultimoDt); mostraUscite(); aggiornaEtichetta(); scalda();
   }
   document.addEventListener('visibilitychange', () => { if (document.hidden) taci(); }); requestAnimationFrame(giro); corpiArrivati(); apriMenu();
   if (/[?&]misura/.test(location.search)) {              // prova di fluidita': il risultato finisce nel registro del server

@@ -125,8 +125,6 @@ html{-webkit-text-size-adjust:100%;overscroll-behavior:none}body,button{-webkit-
 /* la borsa sfuma dalla parte in cui continua */
 #oggetti[data-oltre=dx]{mask-image:linear-gradient(90deg,#000 calc(100% - 30px),#0003)}#oggetti[data-oltre=sx]{mask-image:linear-gradient(270deg,#000 calc(100% - 30px),#0003)}#oggetti[data-oltre=sxdx]{mask-image:linear-gradient(90deg,#0003,#000 30px,#000 calc(100% - 30px),#0003)}
 #oggetti[data-oltre=giu]{mask-image:linear-gradient(#000 calc(100% - 30px),#0003)}#oggetti[data-oltre=su]{mask-image:linear-gradient(0deg,#000 calc(100% - 30px),#0003)}#oggetti[data-oltre=sugiu]{mask-image:linear-gradient(#0003,#000 30px,#000 calc(100% - 30px),#0003)}
-/* c'e' qualcuno con cui parlare fuori dalla vista, da questa parte */
-.altri{display:none;position:absolute;z-index:6;top:38%;padding:0 .5em .3em;font:800 17px/1.1 sans-serif;color:var(--ink);background:var(--carta);border:2px solid var(--ink);border-radius:.7em;pointer-events:none}.altri.sx{left:6px;border-bottom-left-radius:0}.altri.dx{right:6px;border-bottom-right-radius:0}.altri-sx .altri.sx,.altri-dx .altri.dx{display:block}
 /* telefono: le uscite come frecce da toccare. Il pulsante e' piu' grande di quello che si vede */
 #uscite{position:absolute;inset:0;z-index:4;pointer-events:none;opacity:0;visibility:hidden;transition:opacity .2s,visibility .2s}#uscite.si{opacity:1;visibility:visible}
 .via{position:absolute;left:0;top:0;display:flex;align-items:center;justify-content:center;width:52px;height:52px;padding:0;border:0;background:none;pointer-events:none;touch-action:manipulation;-webkit-tap-highlight-color:transparent}#uscite.si .via{pointer-events:auto}
