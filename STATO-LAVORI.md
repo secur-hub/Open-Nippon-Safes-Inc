@@ -48,6 +48,7 @@ JavaScript senza dipendenze e senza passaggi di costruzione: si apre `gioco/inde
 | `vie.js` | parole e direzione della freccia per ogni uscita |
 | `aiuti.js` | aiuti graduali |
 | `lingua.js`, `lingue/` | traduzioni |
+| `pc.js` | il gioco dentro il computer di Doug |
 | `voce.js`, `voci/` | voci, bocche, palpebre, apparecchi che parlano |
 | `hd/` | disegni nuovi e loro tabelle; `orig/` disegni del 1992 (si rivedono con F1) |
 | `audio/` | musiche, effetti, ambienti |
@@ -140,6 +141,16 @@ Sul telefono si finiva per aprirla e chiuderla senza riuscire a prendere niente.
 - **Luci** in `schermo.js`: `ballo` (fasci e luce a terra), `figuraBallo` (contorno acceso e riflesso), `luciPalco` (ribalta, foschia, pulviscolo), `effetti` (buio in sala e riflettore che la segue). I colori cambiano ogni due battute. Niente lampeggi; con "meno movimento" nel sistema i fasci stanno fermi.
 - In verticale la telecamera (`inquadra`) segue il palco durante il numero.
 
+## Casa di Doug: computer e televisore
+
+**Computer (sorpresa).** Nel 1992, esaminando il computer sullo scaffale, Doug dice che «per giocare a tetris va bene». Ora in quel riquadro c'è **Accendi il computer** (`accendiPc` in `schermo.js`): si vede da vicino la cassa arancione e dentro gira *Nippon Bloks*, un gioco di blocchi che cadono scritto da zero (`pc.js`, scaricato solo quando serve).
+
+- Schermo 240 × 200 con i sedici colori EGA, caratteri disegnati a punti, avvio finto coerente con le parole di Doug, cicalino a onda quadra. Ogni otto righe si apre una cassaforte e si accelera. Nome e disegni sono nostri: quello del gioco famoso è un marchio registrato e compare solo nella battuta originale.
+- Comandi: i cinque tasti grandi della tastiera (tenendo premuto ripetono), un tocco sullo schermo gira il pezzo; frecce, spazio, P ed Esc sul computer. Si mette in pausa da solo se si apre una finestra o si cambia scheda.
+- Non tocca la partita: conserva solo il record (`ns_blocchi`). Vale solo nella storia di Doug, dietro la tenda.
+
+**Televisore.** Il telegiornale si guarda dentro lo schermo (`televisore` e `dipingiTv` in `schermo.js`): neve all'accensione, poi lo studio con l'annunciatore (ritratto, voce e labbra di prima), titolo che scorre e la torre in diretta; dopo la notizia, la sigla del telequiz. Con la grafica del 1992 resta il ritratto semplice. Testi e ordine non cambiano.
+
 ## Donazioni
 
 - Pulsante "Sostieni il progetto" nei due menu (`sostieni` e `DONA` in `schermo.js`), in quattro lingue: spiega a che cosa serve e apre la pagina PayPal.Me del proprietario, nella lingua del gioco, oppure la pagina GitHub. La pagina PayPal "donate" non va usata: il conto non la accetta.
@@ -167,7 +178,7 @@ Pulsante nel menu iniziale e in quello di gioco (`perche()` in `schermo.js`), ne
 - Se cambiano le voci, aggiornare i numeri in `perche()`.
 - **Musiche e suoni:** musiche rifatte sulle melodie del 1992; rumori e ambienti da raccolte di pubblico dominio o a uso libero (fonti nel README); il disco del 1925 nella radio di Doug.
 - **Prossimi passi** scritti nella pagina: altre lingue, altri dialoghi parlati, errori da togliere, esperienza di gioco, forse un'app negli store, sempre gratuita. C'è anche il collegamento a GitHub.
-- **Cronistoria delle versioni** (`cronistoria()`): elenco in `versioni()`, 16 versioni ricavate dalle pubblicazioni su GitHub e raggruppate. I numeri sono stati dati a posteriori. **A ogni novità importante si aggiunge una versione in fondo**, con le traduzioni: il numero attuale, nel menu e nella finestra, si aggiorna da solo.
+- **Cronistoria delle versioni** (`cronistoria()`): elenco in `versioni()`, le prime 16 ricavate dalle pubblicazioni su GitHub e raggruppate. I numeri sono stati dati a posteriori. **A ogni novità importante si aggiunge una versione in fondo**, con le traduzioni: il numero attuale, nel menu e nella finestra, si aggiorna da solo.
 - **Prima e dopo:** tre scene (castello, strada, casa di Doug) con un cursore fra il disegno del 1992 (`orig/sfondi_*`) e quello nuovo (`hd/`).
 - **Modulo "Scrivici": acceso** (solo sul sito; nel gioco scaricato resta il collegamento alla posta). `scrivici()` in `schermo.js` spedisce al servizio Cloudflare separato `nippon-contatto` (sorgente `strumenti/contatto/contatto.js`), che controlla l'antibot Turnstile (widget "Nippon safes"), frena chi insiste e manda una email al proprietario senza conservare niente. `CHIAVE` è quella pubblica; quella segreta sta solo in `TURNSTILE_SECRET` del servizio, mai nel deposito.
   L'email arriva solo se l'indirizzo di destinazione è confermato in Email Routing di Cloudflare: **da verificare con un messaggio vero**. Il servizio non fa parte della pubblicazione automatica: se si cambia il sorgente va ripubblicato a parte, conservando la chiave segreta (`keep_bindings`).
@@ -252,6 +263,7 @@ node gioco/prove/aiuti.js          ogni passo delle storie ha i suoi tre aiuti
 node gioco/prove/voci.js           ogni battuta trova il suo file; bocche e ritratti completi
 node gioco/prove/blocchi.js        fuori dalla strada giusta non si resta bloccati
 node gioco/prove/caso.js           mosse a caso con seme fisso: niente errori, sempre qualcosa da fare (parte 0/4, numero di mosse)
+node gioco/prove/pc.js             regole del gioco dentro il computer di Doug
 node gioco/prove/frecce.js         ogni freccia porta altrove e nessuna strada ne è senza
 LINGUA=en node -r ./gioco/prove/lingua.js gioco/prove/prova.js      (anche fr e de)
 ```

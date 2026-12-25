@@ -294,3 +294,24 @@ La storia di questa riedizione, con il prima e dopo|The story of this new editio
 La trama e i personaggi in un pulsante a parte|The story and characters under their own button|L'histoire et les personnages dans un bouton à part|Handlung und Figuren hinter einem eigenen Knopf
 Il modulo per scriverci e questa cronistoria|The form to write to us and this history|Le formulaire pour nous écrire et cet historique|Das Kontaktformular und diese Versionsgeschichte
 Indietro|Back|Retour|Zurück
+Accendi il computer|Turn on the computer|Allume l'ordinateur|Schalte den Computer ein
+colori|colours|couleurs|Farben
+Premi un tasto|Press a key|Appuie sur une touche|Drück eine Taste
+Punti|Points|Points|Punkte
+Righe|Lines|Lignes|Reihen
+Cassaforte|Safe|Coffre|Tresor
+Dopo|Next|Suivant|Danach
+Pausa|Paused|Pause|Pause
+Nuovo record!|New record!|Nouveau record !|Neuer Rekord!
+Fine partita|Game over|Partie finie|Spiel vorbei
+Aperta!|Cracked!|Ouvert !|Geknackt!
+A sinistra|Left|À gauche|Nach links
+A destra|Right|À droite|Nach rechts
+Gira|Rotate|Tourne|Drehen
+Giù|Down|En bas|Nach unten
+Lascia cadere|Drop|Lâche|Fallen lassen
+Non riesco a caricare il gioco. Controlla la rete.|The game could not be loaded. Check your connection.|Impossible de charger le jeu. Vérifie ta connexion.|Das Spiel konnte nicht geladen werden. Prüfe die Verbindung.
+Edizione straordinaria|Breaking news|Édition spéciale|Sondersendung
+In diretta|Live|En direct|Live
+In casa di Doug il televisore trasmette davvero il telegiornale|The television in Doug's house really shows the news|Chez Doug, la télévision diffuse vraiment le journal|In Dougs Wohnung zeigt der Fernseher wirklich die Nachrichten
+E c'è una sorpresa nascosta: prova a guardare bene i suoi scaffali|And there is a hidden surprise: take a good look at his shelves|Et il y a une surprise cachée : regarde bien ses étagères|Und es gibt eine versteckte Überraschung: Sieh Dir seine Regale genau an
