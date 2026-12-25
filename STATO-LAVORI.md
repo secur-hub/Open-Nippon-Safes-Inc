@@ -158,6 +158,14 @@ La scena originale (la mano che disegna i tre protagonisti, poi loro che passegg
 - Tolti i 17 secondi iniziali di scrivania vuota e buia: si parte dal foglio che arriva (`calma` in `motore.js`, programma `disk1/lhand`).
 - Per saltarla servono due tocchi vicini (`saltaTitoli` in `schermo.js`); al primo compare un avviso. Chi non ha mai visto il prologo non può saltarla, come prima.
 
+## Perché questa riedizione
+
+Pulsante nel menu iniziale e in quello di gioco (`perche()` in `schermo.js`), nelle quattro lingue: la storia raccontata dal proprietario, il restauro con Codex vicino all'originale, le voci, il grazie agli autori e all'Amiga, l'indirizzo per scrivere (`POSTA`), le donazioni.
+
+- **Autori** (manuale del 1992, Hall of Light, ScummVM): Paolo Costabel programmazione Amiga, Massimo Magnasciutti grafica e animazioni, Marco Caprelli musica ed effetti, Riccardo Ballarino e Sandro Carrara programmazione PC, Bruno Boz produzione.
+- **Numeri:** 1.148 battute, 96 minuti, oltre 69.000 caratteri di testo (contati dai file). I token o crediti spesi non sono scritti da nessuna parte nel deposito: si aggiungono se il proprietario li ricava dal conto ElevenLabs.
+- Se cambiano le voci, aggiornare i numeri in `perche()`.
+
 ## Voci
 
 - 1.088 battute diverse in italiano, più 64 frasi intere per il punteggio che dice Kos: in tutto 1.149 file. Voci sintetiche inventate per il gioco con ElevenLabs. Registrazioni di partenza, copione e regia restano fuori da questo deposito.
