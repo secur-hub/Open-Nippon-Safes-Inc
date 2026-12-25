@@ -246,7 +246,7 @@ Deciso il 25 dicembre 2026: prima i testi e il copione, poi una prova piccola (u
 - **Una sola versione per battuta:** dove il 1992 aveva due traduzioni della stessa frase ora ce n'è una, quindi l'inglese non ha bisogno di `VOCI.varianti`.
 - **Nomi uguali dappertutto in inglese:** Doug, Dr. Ki (a volte era Dr. Woo), Tyoko, Susy Yong, Breadway, Kaiten-Zushi, "Dead Mouse" e "Allen key" come nella borsa.
 - **Copione:** `node strumenti/copione.js` scrive `strumenti/lingue/copione.en.tsv`: 1.149 registrazioni, circa 73.700 caratteri, con gli stessi codici dell'italiano. La colonna "da dire" ha numeri, yen e sigle in lettere e niente parole tutte maiuscole. Le 64 frasi dei punteggi di Kos sono già per esteso. Restano solo testo, come in italiano, le risposte dei quiz e i profili del test.
-- **Da decidere:** l'accento del negoziante Chan (nel 1992 scambia la erre con la elle, anche in inglese). Nei testi è rimasto.
+- **Chan parla in modo normale in inglese** (deciso dal proprietario): nel 1992 scambiava la erre con la elle. L'italiano, testo e voce, non è cambiato. Nella recitazione: simpatico e un po' furbo, senza accento caricato.
 - **Mancano:** indicazioni di recitazione ed elenco delle voci (sul computer del proprietario), registrazioni, e in `strumenti/voci.py` pronuncia e modelli dei suoni inglesi (oggi sono solo italiani). I disegni delle bocche vanno bene come sono.
 
 ### Dubbi da riascoltare

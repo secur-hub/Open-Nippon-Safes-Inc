@@ -217,16 +217,16 @@ dino_ad50fe	dino	dinoit/plaza1	Excuse me, could you tell me the time?	Excuse me,
 geisha_6d0246	geisha	dinoit/plaza1	I'm sorry, but I left my watch at home.	I'm sorry, but I left my watch at home.	Mi spiace, ma ho dimenticato a casa l'orologio.
 poliziotto_magro_68fb6b	poliziotto_magro	dinoit/plaza1	Move along! Move along!	Move along! Move along!	Circolare! Circolare!
 dino_f84305	dino	dinoit/plaza1	I'd like to swap this lighter.	I'd like to swap this lighter.	Vorrei barattare questo accendino.
-chan_7a34b4	chan	dinoit/plaza1	Velly well. What would you like in exchange?	Velly well. What would you like in exchange?	Molto bene. Che vuole in cambio?
+chan_7a34b4	chan	dinoit/plaza1	Very well. What would you like in exchange?	Very well. What would you like in exchange?	Molto bene. Che vuole in cambio?
 dino_5e8216	dino	dinoit/plaza1	I'd like that Allen key.	I'd like that Allen key.	Mi piace quella brugola
 chan_9c9e55	chan	dinoit/plaza1	OK! The Allen key is yours!	OK! The Allen key is yours!	Ok! La brugola e' sua!
-chan_1abc63	chan	dinoit/plaza1	Hello, honoulable gentleman. Would you like to buy something?	Hello, honoulable gentleman. Would you like to buy something?	Salve, onolevole signole. Volete acquistale qualcosa ?
+chan_1abc63	chan	dinoit/plaza1	Hello, honourable gentleman. Would you like to buy something?	Hello, honourable gentleman. Would you like to buy something?	Salve, onolevole signole. Volete acquistale qualcosa ?
 dino_08dcbb	dino	dinoit/plaza1	No, thanks. I was just having a look.	No, thanks. I was just having a look.	No grazie! Sto solo dando un' occhiata.
 dino_1c399d	dino	dinoit/plaza1	How much is that Allen key?	How much is that Allen key?	Quanto costa quella brugola?
 chan_9f4c20	chan	dinoit/plaza1	Only 200 yen! Do you want it?	Only two hundred yen! Do you want it?	Sono appena 200 yen! Lo vuole?
 dino_c9d91b	dino	dinoit/plaza1	I haven't got any change on me...	I haven't got any change on me...	Sono senza spiccioli..
-chan_a442d8	chan	dinoit/plaza1	Never mind! If you have something that intelests me, we can make an exchange!	Never mind! If you have something that intelests me, we can make an exchange!	Non impolta! Se ha un oggetto che mi intelessa, possiamo fale scambio!
-chan_e188f6	chan	dinoit/plaza1	All light, goodbye then.	All light, goodbye then.	Bene, allola allivedelci.
+chan_a442d8	chan	dinoit/plaza1	Never mind! If you have something that interests me, we can make an exchange!	Never mind! If you have something that interests me, we can make an exchange!	Non impolta! Se ha un oggetto che mi intelessa, possiamo fale scambio!
+chan_e188f6	chan	dinoit/plaza1	All right, goodbye then.	All right, goodbye then.	Bene, allola allivedelci.
 narratore_896b28	narratore	dinoit/plaza3	Dino Fagioli, a former boxer of Italian origin, has been fired again and is wandering around town looking for work...	Dino Fagioli, a former boxer of Italian origin, has been fired again and is wandering around town looking for work...	Dino Fagioli, ex pugile di origine italiana, e' stato di nuovo licenziato e vaga per la citta' in cerca di lavoro...
 dino_884bb0	dino	dinoit/plaza3	I'M INNOCEEEENT!	I'm innoceeeent!	SONO INNOCENTEEEEE!
 dino_1e44e6	dino	dinoit/plaza3	"Museum"... never heard of it. It must be a new shop...	"Museum"... never heard of it. It must be a new shop...	"Museum"... mai sentito deve essere un nuovo negozio..
@@ -572,7 +572,7 @@ hotdog_c88f26	hotdog	donnait/parco12	I'm sorry, but I've run out of mustard.	I'm
 donna_35e838	donna	donnait/parco25	It's a fountain.	It's a fountain.	E' una fontana
 donna_c02723	donna	donnait/plaza1	There's all sorts of junk!	There's all sorts of junk!	C'e' ogni sorta di cianfrusaglia!
 donna_7b5f24	donna	donnait/plaza1	Every time I come back to this place, it looks worse than when I left it...	Every time I come back to this place, it looks worse than when I left it...	Ogni volta che torno in questo posto, mi sembra peggio di quando l'ho lasciato
-chan_6dd6f0	chan	donnait/plaza1	Hello, pletty lady. Would you like to buy something?	Hello, pletty lady. Would you like to buy something?	Salve, bella signolina. Volete acquistale qualcosa ?
+chan_6dd6f0	chan	donnait/plaza1	Hello, pretty lady. Would you like to buy something?	Hello, pretty lady. Would you like to buy something?	Salve, bella signolina. Volete acquistale qualcosa ?
 donna_d73f30	donna	donnait/plaza1	No, thanks! I was just having a look.	No, thanks! I was just having a look.	No grazie! Sto solo dando un' occhiata.
 donna_de93ac	donna	donnait/plaza4	I've known a lot of guys with the face of an idiot, but this one beats them all!	I've known a lot of guys with the face of an idiot, but this one beats them all!	Ho conosciuto molti tizi con la faccia da imbecille, ma questo li batte tutti!
 donna_fdf1b7	donna	donnait/plaza4	Maybe I could talk that big idiot into winning the 50,000 yen for me...	Maybe I could talk that big idiot into winning the fifty thousand yen for me...	Forse potrei convincere questo grosso idiota a vincere i 50.000Y per me...
@@ -1091,10 +1091,10 @@ uomo_piazza_c63855	uomo_piazza	drkiit/hotsushi	Hey, pal! This is a respectable p
 drki_96e539	drki	drkiit/hotsushi	It's a really stupid rubber mouse.	It's a really stupid rubber mouse.	E' uno stupidissimo topo di gomma.
 drki_b236f4	drki	drkiit/hotsushi	It's my lucky charm.	It's my lucky charm.	E' il mio portafortuna.
 drki_75e67e	drki	drkiit/hotsushi	Bah! 100% synthetic rubbish!	Bah! One hundred percent synthetic rubbish!	Bah! Robaccia sintetica al 100%!
-chan_48ff44	chan	drkiit/hotsushi	For this miselable fob I can give you a fine mouse in pulest latex lubber!	For this miselable fob I can give you a fine mouse in pulest latex lubber!	Per questo miselo ciondolo posso dalle un plegiato topo in pulissimo lattice di gomma!
+chan_48ff44	chan	drkiit/hotsushi	For this miserable fob I can give you a fine mouse in the purest latex rubber!	For this miserable fob I can give you a fine mouse in the purest latex rubber!	Per questo miselo ciondolo posso dalle un plegiato topo in pulissimo lattice di gomma!
 chan_be5965	chan	drkiit/hotsushi	A beautiful tie like this for that ugly fob? Out of the question!	A beautiful tie like this for that ugly fob? Out of the question!	Una bella clavatta come questa pel quel blutto ciondolo? Non se ne palla neanche!
-chan_098b56	chan	drkiit/hotsushi	A lubber mouse! Just what I needed! I've just lun out of them! I can give you this tie in exchange!	A lubber mouse! Just what I needed! I've just lun out of them! I can give you this tie in exchange!	Un topo di gomma! Giusto quello che mi selviva! Li ho appena esauliti! Posso dalle questa clavatta in cambio!
-chan_09098a	chan	drkiit/hotsushi	Good molning, honoulable gentleman. What would you like? I have some beautiful goods! I sell and swap everything.	Good molning, honoulable gentleman. What would you like? I have some beautiful goods! I sell and swap everything.	Buongiolno, onolevole signole. Cosa desidela? Ho della bellissima mercanzia! Vendo e balatto ogni cosa.
+chan_098b56	chan	drkiit/hotsushi	A rubber mouse! Just what I needed! I've just run out of them! I can give you this tie in exchange!	A rubber mouse! Just what I needed! I've just run out of them! I can give you this tie in exchange!	Un topo di gomma! Giusto quello che mi selviva! Li ho appena esauliti! Posso dalle questa clavatta in cambio!
+chan_09098a	chan	drkiit/hotsushi	Good morning, honourable gentleman. What would you like? I have some beautiful goods! I sell and swap everything.	Good morning, honourable gentleman. What would you like? I have some beautiful goods! I sell and swap everything.	Buongiolno, onolevole signole. Cosa desidela? Ho della bellissima mercanzia! Vendo e balatto ogni cosa.
 drki_e03fcf	drki	drkiit/hotsushi	No, I'm just having a look.	No, I'm just having a look.	No, stavo solo dando un' occhiata.
 drki_c4b068	drki	drkiit/hotsushi	How much is that mouse?	How much is that mouse?	Quanto costa quel topo?
 drki_2b40f9	drki	drkiit/hotsushi	How much is the tie?	How much is the tie?	Quanto costa la cravatta?

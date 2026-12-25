@@ -165,15 +165,15 @@ dino_ad50fe|Excuse me, could you tell me the time?
 geisha_6d0246|I'm sorry, but I left my watch at home.
 poliziotto_magro_68fb6b|Move along! Move along!
 dino_f84305|I'd like to swap this lighter.
-chan_7a34b4|Velly well. What would you like in exchange?
+chan_7a34b4|Very well. What would you like in exchange?
 dino_5e8216|I'd like that Allen key.
 chan_9c9e55|OK! The Allen key is yours!
-chan_1abc63|Hello, honoulable gentleman. Would you like to buy something?
+chan_1abc63|Hello, honourable gentleman. Would you like to buy something?
 dino_1c399d|How much is that Allen key?
 chan_9f4c20|Only 200 yen! Do you want it?
 dino_c9d91b|I haven't got any change on me...
-chan_a442d8|Never mind! If you have something that intelests me, we can make an exchange!
-chan_e188f6|All light, goodbye then.
+chan_a442d8|Never mind! If you have something that interests me, we can make an exchange!
+chan_e188f6|All right, goodbye then.
 narratore_896b28|Dino Fagioli, a former boxer of Italian origin, has been fired again and is wandering around town looking for work...
 dino_1e44e6|"Museum"... never heard of it. It must be a new shop...
 poliziotto_magro_121d70|I hope you've got a good explanation for the judge...
@@ -456,7 +456,7 @@ donna_12b304|Two hot dogs without mustard, please.
 hotdog_5eef56|That's 450 yen!
 hotdog_c88f26|I'm sorry, but I've run out of mustard.
 donna_7b5f24|Every time I come back to this place, it looks worse than when I left it...
-chan_6dd6f0|Hello, pletty lady. Would you like to buy something?
+chan_6dd6f0|Hello, pretty lady. Would you like to buy something?
 donna_de93ac|I've known a lot of guys with the face of an idiot, but this one beats them all!
 donna_fdf1b7|Maybe I could talk that big idiot into winning the 50,000 yen for me...
 donna_b4a77e|There's that idiot! Let's hope he won!
@@ -859,10 +859,10 @@ uomo_piazza_c63855|Hey, pal! This is a respectable place! We don't want any tram
 drki_96e539|It's a really stupid rubber mouse.
 drki_b236f4|It's my lucky charm.
 drki_75e67e|Bah! 100% synthetic rubbish!
-chan_48ff44|For this miselable fob I can give you a fine mouse in pulest latex lubber!
+chan_48ff44|For this miserable fob I can give you a fine mouse in the purest latex rubber!
 chan_be5965|A beautiful tie like this for that ugly fob? Out of the question!
-chan_098b56|A lubber mouse! Just what I needed! I've just lun out of them! I can give you this tie in exchange!
-chan_09098a|Good molning, honoulable gentleman. What would you like? I have some beautiful goods! I sell and swap everything.
+chan_098b56|A rubber mouse! Just what I needed! I've just run out of them! I can give you this tie in exchange!
+chan_09098a|Good morning, honourable gentleman. What would you like? I have some beautiful goods! I sell and swap everything.
 drki_e03fcf|No, I'm just having a look.
 drki_c4b068|How much is that mouse?
 drki_2b40f9|How much is the tie?
