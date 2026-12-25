@@ -13,7 +13,7 @@ function lettera(env, d) {
 
 export default {
   async fetch(q, env) {
-    const o = q.headers.get('Origin') || '', buona = o === env.SITO, H = { 'Content-Type': 'application/json', 'Cache-Control': 'no-store', Vary: 'Origin', ...(buona ? { 'Access-Control-Allow-Origin': o, 'Access-Control-Allow-Methods': 'POST', 'Access-Control-Allow-Headers': 'Content-Type' } : {}) }, dice = (n, errore) => new Response(JSON.stringify(errore ? { errore } : { ok: true }), { status: n, headers: H });
+    const o = q.headers.get('Origin') || '', buona = !!o && env.SITO.split(' ').includes(o),      /* SITO: gli indirizzi del gioco, separati da uno spazio */ H = { 'Content-Type': 'application/json', 'Cache-Control': 'no-store', Vary: 'Origin', ...(buona ? { 'Access-Control-Allow-Origin': o, 'Access-Control-Allow-Methods': 'POST', 'Access-Control-Allow-Headers': 'Content-Type' } : {}) }, dice = (n, errore) => new Response(JSON.stringify(errore ? { errore } : { ok: true }), { status: n, headers: H });
     if (!buona) return dice(403, 'origine'); if (q.method === 'OPTIONS') return new Response(null, { status: 204, headers: H }); if (q.method !== 'POST') return dice(405, 'metodo');
     const ip = q.headers.get('CF-Connecting-IP') || '-'; if (env.FRENO && !(await env.FRENO.limit({ key: ip })).success) return dice(429, 'troppi');
     let d; try { const t = await q.text(); if (t.length > 20000) return dice(413, 'lungo'); d = JSON.parse(t); } catch { return dice(400, 'dati'); } if (!d || typeof d !== 'object') return dice(400, 'dati');

@@ -283,6 +283,7 @@ Da guardare a mano dopo ogni modifica allo schermo: 390 × 664 e 844 × 340 con 
 ## Pubblicazione
 
 - **Deposito:** ramo `main`. Nei messaggi e nei file niente nomi degli strumenti automatici usati per lavorare.
+- **Indirizzo ufficiale: https://nipponsafes.app** (dominio su Cloudflare, collegato al progetto `nippon-safes`: si aggiorna insieme). Il vecchio indirizzo `workers.dev` resta acceso; i salvataggi sono separati fra i due. Il modulo "Scrivici" accetta entrambi (`SCRIVI` in `schermo.js`, variabile `SITO` di `nippon-contatto`, separati da uno spazio); ogni indirizzo va anche aggiunto fra gli hostname del widget Turnstile "Nippon safes".
 - **Sito di prova:** progetto Cloudflare `nippon-safes`, collegato a `main`; a ogni invio ripubblica la sola cartella `gioco/` (nessuna costruzione). Comando: `npx wrangler deploy --name nippon-safes --assets gioco --compatibility-date 2026-12-01`. L'indirizzo gratuito si legge nel pannello Cloudflare.
 - **Dominio definitivo:** da comprare e collegare allo stesso progetto.
 - Limiti da ricordare: massimo 25 MB per file e 20.000 file per versione sul piano gratuito. Oggi circa 3.000 file, 198 MB.
