@@ -136,7 +136,17 @@ def am_grotta():
     t = tempo(N); return norma(vento(N, .8, .5))*.5+gocce(N, 14, 4.)*.9+st(sum(np.sin(2*np.pi*f*t+f)*a for f, a in ((41, 1), (61.7, .7), (82.4, .4)))*onda(N, 6, .3, 1))*.35
 def am_fornace(): return fuoco(N, 26)*.9+norma(larga(lambda: banda(N, 45, 260))*onda(N, .6, .5, 1)[:, None])*.8+norma(vento(N, .5, .1))*.2
 def am_taxi(): return norma(larga(lambda: banda(N, 60, 320)))*.8+ronzio(N, 34, (1, .8, .5, .3, .2))*.5*onda(N, 3, .7, 1)[:, None]+norma(larga(lambda: banda(N, 700, 2600)))*.10
-AMB = dict(piazza=-29, strada=-27, vicolo=-32, quartiere=-32, autostrada=-27, parco=-29, montagna=-28, monastero=-29, pietra=-32, candele=-31, interno=-37, orologio=-35, museo=-33, caveau=-32, metro=-28, laboratorio=-30, fogne=-28, terme=-29, arena=-27, mercato=-28, ristorante=-28, salone=-29, grotta=-28, fornace=-27, taxi=-27)
+def am_furgone():                                       # dentro la camionetta della polizia (vignetta di Dino): diesel che accelera e cala, lamiere sulle buche, sirena sul tetto
+    t = tempo(N); gi = 17+3.5*np.sin(2*np.pi*t/16)+1.2*np.sin(2*np.pi*t/6.4+1); fa = np.cumsum(gi)/SR       # giri al secondo; tutto torna uguale ogni 32 s
+    scoppi = np.exp(-((fa*2) % 1)*5.5); mot = filtra(np.tanh(1.6*(scoppi-.35)+.5*np.sin(2*np.pi*fa)+.35*np.sin(4*np.pi*fa+.6)), (35, -30), (60, -5), (120, 0), (450, 2), (900, -4), (2200, -18), (5000, -50))
+    y = st(norma(mot))*.95 + norma(larga(lambda: banda(N, 90, 420)))*.35 + st(norma(banda(N, 500, 2600))*scoppi)*.22
+    for b in np.arange(1.2, 34, 2.9)+g.uniform(-.7, .7, 12):
+        for d, v in ((0, 1.), (g.uniform(.13, .2), .6)):                                                  # ruote davanti, poi dietro
+            k = int(.5*SR); u = tempo(k); c = np.sin(2*np.pi*58*u*(1-.3*u))*np.exp(-u*13)*1.7 + sum(np.sin(2*np.pi*f*u+g.uniform(0, 6))*np.exp(-u*z)*a for f, z, a in ((310, 20, .22), (742, 26, .15), (1290, 34, .09), (2140, 45, .05))); metti(y, c, b+d, v*g.uniform(.5, 1), g.uniform(.3, .7))
+    s = filtra(np.tanh(2*senoide(620+330*(.5-.5*np.cos(2*np.pi*t/2)))), (250, -24), (600, 0), (1500, 0), (2600, -14), (6000, -40)); s = eco(st(norma(s)), 1.2, .5, .5)
+    k = X*SR; u = np.linspace(1e-4, 1, k); s[:k] *= (u/np.sin(u*np.pi/2))[:, None]; s[-k:] *= (u/np.sin(u*np.pi/2))[::-1, None]       # la sirena e' la stessa nei due giri: qui serve una sfumatura diritta
+    return y + s*.30
+AMB = dict(furgone=-23, piazza=-29, strada=-27, vicolo=-32, quartiere=-32, autostrada=-27, parco=-29, montagna=-28, monastero=-29, pietra=-32, candele=-31, interno=-37, orologio=-35, museo=-33, caveau=-32, metro=-28, laboratorio=-30, fogne=-28, terme=-29, arena=-27, mercato=-28, ristorante=-28, salone=-29, grotta=-28, fornace=-27, taxi=-27)
 
 # ---------- effetti nuovi
 def T(sec): n = int(sec*SR); return n, tempo(n)

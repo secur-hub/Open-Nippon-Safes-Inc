@@ -285,13 +285,21 @@
   function sotto(nome, fr, x, y, c) { const q = HD.ombre.includes(nome) && HD[nome].c[fr]; if (q) ombra(x + q[4] + q[6] / 2, y + q[5] + q[7] - 1, q[6] * .62, c || g); }
   /* gli agenti che circondano il ladro: nel 1992 comparivano tutti insieme, a coppie identiche, e muovevano il manganello all'unisono. Qui nelle fogne sbucano uno alla volta dal foro (nel locale li scopre il sipario), e poi ognuno ha il suo tempo */
   const AGENTE = /(^|\/)police$/, DALFONDO = /^fogne$/; let squadra = null;
+  /* Dino arrestato davanti al museo: nel 1992 chi saltava giu' dal furgone era un disegno a parte, piu' grande, e per un attimo gli agenti sembravano tre. Qui ognuno scende dal portellone con un salto solo, della stessa misura, e resta dov'e' atterrato */
+  const alMuseo = () => m.nome === 'dinoit/plaza3', PORTELLONE = [154, 149], SALTO = .95;
+  function scende(a) {
+    const T = Math.min(1, a.da / SALTO), C = HD[a.n].c, arrivo = [a.x + C[0][4] + C[0][6] / 2, a.y + C[0][5] + C[0][7]], v = Math.max(0, Math.min(1, (T - .22) / .42)), giu = Math.max(0, Math.min(1, (T - .64) / .36));
+    const X = PORTELLONE[0] + (arrivo[0] - PORTELLONE[0]) * v, Y = PORTELLONE[1] + (arrivo[1] - PORTELLONE[1]) * v * v - Math.sin(v * Math.PI) * 1.5, z = .84 + .16 * v, fr = v < .3 ? 2 : T < .64 ? 3 : giu < .55 ? 2 : 0, q = C[fr], misura = fr === 2 ? .86 : 1, molla = fr === 2 && v === 1 ? 1 - .05 * Math.sin(giu / .55 * Math.PI) : 1;      // piegato era disegnato piu' in grande
+    if (T >= .64 && a.orma < 1) { a.orma = 1; passoDiAltri('polizia', arrivo[0], arrivo[1], 1.3); } macchia(g, X, Y + (v > 0 && v < 1 ? 3 : -.4), 21 * z, 3.6 * z, .5 * (v < 1 ? .45 : 1));
+    g.save(); g.globalAlpha = Math.min(1, T / .16); g.translate(X * k, Y * k); g.scale(z * misura, z * misura * molla); g.translate(-(a.x + q[4] + q[6] / 2) * k, -(a.y + q[5] + q[7]) * k); hdCella(g, a.n, fr, a.x, a.y, k); g.restore();
+  }
   function pattuglia() {
     const P = (m.timbri || []).filter(p => p.stanza === m.nome && AGENTE.test(p.img)); if (!P.length) { squadra = null; return; }
     if (!squadra || squadra.stanza !== m.nome || orologio - squadra.t > 800) squadra = { stanza: m.nome, l: [], t: orologio }; const Q = squadra, s = Math.min(.08, (orologio - Q.t) / 1000); Q.t = orologio;
     for (const p of P) if (!Q.l.some(a => a.x === p.x && a.y === p.y)) Q.l.push({ x: p.x, y: p.y, n: HD[p.img] ? p.img : base(p.img), i: Q.l.length, da: 0, pugno: 0, fino: .5 + Math.random() * .7, mescola: 1, seme: Math.random() * 9, orma: 0 });
     const medio = Q.l.reduce((q, a) => q + a.x, 0) / Q.l.length, fondo = DALFONDO.test(m.stanza.bg);
     for (const a of Q.l) {
-      const q = HD[a.n] && HD[a.n].c[0]; if (!q || !pronta(img('hd/' + HD[a.n].f))) continue; a.da += s; const dura = 1.05, u0 = fondo ? Math.max(0, Math.min(1, (a.da - a.i * .3) / dura)) : 1; if (u0 <= 0) continue; const u = 1 - Math.pow(1 - u0, 1.7), passi = u0 * 3.5;
+      const q = HD[a.n] && HD[a.n].c[0]; if (!q || !pronta(img('hd/' + HD[a.n].f))) continue; a.da += s; if (alMuseo() && a.da < SALTO) { scende(a); continue; } const dura = 1.05, u0 = fondo ? Math.max(0, Math.min(1, (a.da - a.i * .3) / dura)) : 1; if (u0 <= 0) continue; const u = 1 - Math.pow(1 - u0, 1.7), passi = u0 * 3.5;
       a.fino -= s; if (a.fino <= 0 && u0 >= 1) { a.pugno = 1 - a.pugno; a.mescola = 0; a.fino = a.pugno ? .22 + Math.random() * .3 : Math.random() < .3 ? 1.1 + Math.random() * 1.3 : .3 + Math.random() * .25; } a.mescola = Math.min(1, a.mescola + s / .11);
       const n = Math.floor(passi); if (n > a.orma && u0 < 1) { a.orma = n; passoDiAltri('polizia', a.x + 24, a.y + 62, .9); }
       const t = orologio / 1000 + a.seme, z = .74 + .26 * u, X = a.x + q[4] + q[6] / 2 + (medio - a.x) * .55 * (1 - u), Y = a.y + q[5] + q[7] - 5 * (1 - u) - Math.abs(Math.sin(passi * Math.PI)) * 1.1 * (1 - u0 * .4), piega = u0 < 1 ? Math.sin(passi * Math.PI) * .022 : Math.sin(t * .9) * .006 + Math.sin(t * .37) * .005;
@@ -473,7 +481,7 @@
   // ---------- effetti nuovi: scoppi, spruzzi e scossoni (vivo.js) al posto dei pochi disegni dell'originale
   const SCOPPI = { boom: [32, 34, 62, 1], boomino: [16, 18, 34, .55], explosion: [32, 32, 50, .8] };      // centro, distanza del pavimento, grandezza
   const calmo = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches; let prossimoDt = 16, oraVivo = 0, mosso = false;
-  const sostituita = a => !!(hdStanza() && window.Vivo && SCOPPI[a.img] && !(a.img === 'explosion' && a.fr === 5));
+  const sostituita = a => !!(hdStanza() && alMuseo() && a.img === 'police' || hdStanza() && window.Vivo && SCOPPI[a.img] && !(a.img === 'explosion' && a.fr === 5));
   function grandi(L) {
     if (!window.Vivo) return; const S = m.stanza, H = hdStanza();
     for (const a of m.animazioni()) {
@@ -978,6 +986,10 @@
     let x = 0, n = 7; while (x < 320) { n = (n * 73 + 41) % 997; const w = 16 + n % 20, h = 46 + n * 7 % 78; q.fillStyle = '#0d1a42'; q.fillRect(x, 240 - h, w, h); for (let a = 4; a < w - 4; a += 6) for (let b = 6; b < h - 4; b += 8) { const k = (n + a * 13 + b * 7 + Math.floor(t * .5 + a + b)) % 11; if (k < 4) { q.fillStyle = k ? '#f6cf6a' : '#fff1bd'; q.fillRect(x + a, 240 - h + b, 3, 4); } } x += w + 2; }
   }
 
+  /* la vignetta di Dino portato via: motore, scossoni e sirena della camionetta finche' resta aperta */
+  let camionetta = null;
+  function guardaCamionetta(f) { const si = !!f && f.tipo === 'slide' && /prologob$/.test(f.img || ''); if (si && !(camionetta && !camionetta.fermo)) camionetta = audio('amb_furgone.ogg', .75, { giro: N.giro, entra: 500 }); else if (!si && camionetta) { zitto(camionetta, 900); camionetta = null; } }
+
   function vistaModale() {
     const f = m && m.modale, dia = f && f.tipo === 'dialogo', domanda = dia && f.q.t !== 'NULL' && f.sentita !== f.q ? battuta(nodo(f) + 'd') : null;
     if (dia && f.fase === 'domanda' && (imp.testi || !domanda) && f.q.r.length && f.q.r[0].t !== 'NULL' && f.q.r.slice(0, 5).some(a => m.vale(a.i))) { f.insieme = f.q; m.mostraRisposte(); }   // domanda e risposte insieme: un clic in meno
@@ -985,7 +997,7 @@
     if (rispondo && f.detta !== undefined && !codiceRisposta(f, f.detta)) { const i = f.detta; delete f.detta; if (!sola) { m.scegli(i); return; } }      // la voce della risposta non c'e': se era stata scelta si va avanti, altrimenti la si fa leggere
     if (sola && f.detta === undefined && (f.q.t === 'NULL' || f.sentita === f.q) && codiceRisposta(f, 0)) f.detta = 0;      // niente da scegliere: il protagonista risponde da solo
     const chi = f && (dia ? f.q.n + '|' + f.fase + '|' + f.q.t + '|' + f.detta : f.tipo + (f.img || '')); if (f === modaleVista && chi === modaleFase) return; modaleVista = f; modaleFase = chi;
-    const F = $('fumetti'); F.textContent = ''; clearTimeout(pausa); pausa = 0; Voce.zitta(); if (!f) return; lascia(); chiudiScelte(); apriBorsa(false);
+    const F = $('fumetti'); F.textContent = ''; clearTimeout(pausa); pausa = 0; Voce.zitta(); guardaCamionetta(f); if (!f) return; lascia(); chiudiScelte(); apriBorsa(false);
     const v = el('div', 'velo', F), cod = dia ? null : codiceRiquadro(f);
     if (dia) {
       const tv = eLaTv(f), vetro = tv ? televisore(v, f, f.q.n ? 'tg' : rispondo && f.risposte[0].nx === 'end' ? 'quiz' : 'neve') : v, lui = tv && !f.q.n ? null : voltoZona(f.zona), t = f.insieme === f.q || f.fase === 'domanda' && (imp.testi || !domanda) ? f.q.t : null;
@@ -1115,7 +1127,7 @@
     [25, tr('Grande giro di controllo: via i punti in cui ci si bloccava'), tr('Avvio più rapido e salvataggi più sicuri'), tr('Traduzioni e aiuti corretti')],
     [25, tr('Sul telefono, frecce in tangenziale e fuori dal carcere'), tr('Niente più uscite per sbaglio toccando la strada')],
     [25, tr('La storia di questa riedizione, con il prima e dopo'), tr('La trama e i personaggi in un pulsante a parte'), tr('Il modulo per scriverci e questa cronistoria')],
-    [25, tr('In casa di Doug il televisore trasmette davvero il telegiornale'), tr('E c\'è una sorpresa nascosta: prova a guardare bene i suoi scaffali'), tr('Tende, cassetti e armadi, una volta aperti, restano aperti: si toccano subito le cose che ci sono dentro'), tr('Un indirizzo nuovo, nipponsafes.app, e un pulsante per condividere il gioco')]
+    [25, tr('In casa di Doug il televisore trasmette davvero il telegiornale'), tr('E c\'è una sorpresa nascosta: prova a guardare bene i suoi scaffali'), tr('Tende, cassetti e armadi, una volta aperti, restano aperti: si toccano subito le cose che ci sono dentro'), tr('Un indirizzo nuovo, nipponsafes.app, e un pulsante per condividere il gioco'), tr('Sistemata la scena dell\'arresto di Dino, con il motore e la sirena della camionetta')]
   ], giorno = g => new Date(2026, 11, g).toLocaleDateString(LINGUA.cod, { day: 'numeric', month: 'long', year: 'numeric' });
   function cronistoria() {
     const L = versioni(), E = apriFinestra(tr('Cronistoria delle versioni'), tr('Versione attuale: {0}', L.length) + ' (' + giorno(L[L.length - 1][0]) + ')', [[tr('Indietro'), perche], [tr('Chiudi'), null, 1]]); E.className = 'racconto versioni'; E.parentNode.querySelector('.chiudi').focus({ focusVisible: false, preventScroll: true });

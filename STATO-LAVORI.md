@@ -159,6 +159,11 @@ Sul telefono si finiva per aprirla e chiuderla senza riuscire a prendere niente.
 
 Sul telefono il cestino resta fuori vista a destra, e in mezzo alla strada c'era un'uscita invisibile del 1992 (50 × 20 punti): chi toccava a destra finiva in piazza. Ora per uscire si tocca il fondo della strada a sinistra del centro (`USCITE_LARGHE`, `plaza3/piazza`); toccando più a destra, o più in alto, ci si passa oltre (`stretta` e `vai` in `motore.js`). Vale per tutti e tre i personaggi. Prova in `prove/blocchi.js`.
 
+## L'arresto di Dino davanti al museo
+
+- Nel 1992 l'agente che salta giù dal furgone era un disegno a parte (`police`, pose 2 e 3), più grande, sopra quelli già a terra: per un attimo sembravano tre. Con la grafica nuova quel disegno non si mostra (`sostituita`) e ogni agente fa un solo salto dal portellone al suo posto (`scende`, chiamata da `pattuglia`), uno dopo l'altro. Tempi, testi e ordine della scena non cambiano; con la grafica del 1992 resta com'era.
+- Vignetta della camionetta (`prologob`): motore, scossoni e sirena finché resta aperta (`guardaCamionetta`), file `audio/amb_furgone.ogg`, prodotto da `python3 -I strumenti/ambienti.py <uscita> x furgone`.
+
 ## Motori di ricerca e condivisioni
 
 - **`strumenti/pagine.js` scrive tutto** (testata di `gioco/index.html` fra i segni `<!-- pagina -->`, copie `en/`, `fr/`, `de/`, pagina "Scopri il gioco" in quattro lingue, `sitemap.xml`, `robots.txt`). **Dopo ogni modifica a `gioco/index.html`, o alle frasi del gioco usate lì, va rilanciato:** `node strumenti/pagine.js`. Le copie non si toccano a mano; `prove/pagine.js` avvisa se sono vecchie.
