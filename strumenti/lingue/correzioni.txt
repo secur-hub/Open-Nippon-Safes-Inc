@@ -26,3 +26,4 @@ de|*|||l|Flublatt=Flugblatt
 de|*|||l|Tausche den Maus=Tausche die Maus
 de|*|||l|Dunklen Typ=Dunkler Typ
 de|*|||l|Prüfe das Fenchel=Prüfe den Fenchel
+en|*|||l|to Tioko=to Tyoko

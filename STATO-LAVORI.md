@@ -132,7 +132,7 @@ Revisione generale del gioco, poi corretto quasi tutto quello che è emerso.
 
 **Da rifare:** la registrazione `drki_5aeda9` (Dr. Ki, `dinoit/plaza4`) era tagliata dopo un secondo: tolta, al suo posto compare il testo. Va rigenerata dalle registrazioni di partenza.
 
-**Non toccati:** il nome Doug/Dough, che oscilla già nell'originale; i vecchi suoni non usati in `gioco/audio` (`rifatta_action`, `rifatta_donnasing`, `rifatta_karasing`, `nuovo_strada`, `nuovo_passo*`), che i giocatori non scaricano.
+**Non toccati:** il nome Doug/Dough nei testi italiani, che oscilla già nell'originale; i vecchi suoni non usati in `gioco/audio` (`rifatta_action`, `rifatta_donnasing`, `rifatta_karasing`, `nuovo_strada`, `nuovo_passo*`), che i giocatori non scaricano.
 
 **Aiuti riscritti** perché svelavano quasi la soluzione (regola 2), nelle quattro lingue: interruttori del caveau, domande del laboratorio, indovinelli del maestro.
 
@@ -237,6 +237,17 @@ Pulsante nel menu iniziale e in quello di gioco (`perche()` in `schermo.js`), ne
 - I file si scaricano solo quando servono (i successivi, in anticipo). Se un file manca o non parte in tempo, compare il testo.
 - Dal menu: *Voci: alte / basse / spente* e *Testo dei dialoghi: sì / no*. Il menu appare solo nelle lingue registrate.
 - Restano solo testo tre punti: le battute col punteggio di Kos in versione generica, sostituite dalle 64 frasi.
+
+### Voci in inglese: testi e copione pronti, voci non ancora registrate
+
+Deciso il 25 dicembre 2026: prima i testi e il copione, poi una prova piccola (un dialogo tra Doug e Donna), poi il resto. Nessun credito ElevenLabs ancora speso.
+
+- **Testi rivisti** in `strumenti/lingue/parlato.en.txt`: una riga per battuta, `codice della voce|testo`, valida in tutti i punti dove quella battuta compare. Tolti refusi, sbagli di traduzione ("date" per "appuntamento", "change" per "chance", la risposta sbagliata del monaco) e frasi goffe. Si applica con `python -I strumenti/correggi.py`, che scrive `gioco/lingue/en.js`: sono anche i testi che si leggono nel gioco.
+- **Una sola versione per battuta:** dove il 1992 aveva due traduzioni della stessa frase ora ce n'è una, quindi l'inglese non ha bisogno di `VOCI.varianti`.
+- **Nomi uguali dappertutto in inglese:** Doug, Dr. Ki (a volte era Dr. Woo), Tyoko, Susy Yong, Breadway, Kaiten-Zushi, "Dead Mouse" e "Allen key" come nella borsa.
+- **Copione:** `node strumenti/copione.js` scrive `strumenti/lingue/copione.en.tsv`: 1.149 registrazioni, circa 73.700 caratteri, con gli stessi codici dell'italiano. La colonna "da dire" ha numeri, yen e sigle in lettere e niente parole tutte maiuscole. Le 64 frasi dei punteggi di Kos sono già per esteso. Restano solo testo, come in italiano, le risposte dei quiz e i profili del test.
+- **Da decidere:** l'accento del negoziante Chan (nel 1992 scambia la erre con la elle, anche in inglese). Nei testi è rimasto.
+- **Mancano:** indicazioni di recitazione ed elenco delle voci (sul computer del proprietario), registrazioni, e in `strumenti/voci.py` pronuncia e modelli dei suoni inglesi (oggi sono solo italiani). I disegni delle bocche vanno bene come sono.
 
 ### Dubbi da riascoltare
 - "Doug" suona "Dag" quasi sempre: per ora lasciato così.

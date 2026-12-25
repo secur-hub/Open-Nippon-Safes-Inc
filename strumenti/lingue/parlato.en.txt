@@ -1,0 +1,961 @@
+# Testi inglesi rivisti per essere recitati: refusi, sbagli di traduzione e frasi goffe del 1992. Una riga per battuta: codice della voce (gioco/voci/posti.js)|testo
+# Vale in tutti i punti del gioco dove quella battuta compare. %s = punti, %P = risposta del quiz. Si applica con  python -I strumenti/correggi.py  (e da solo dentro lingue.py), dopo correzioni.txt
+dino_9a0de8|Ehm... the man with the chin said "boh"?
+dino_44d786|Ehm... the tired little man washes whiter?
+dino_85d0f5|Ehm... the man with the pine cones said "enough"?
+omino_sumo_8c1fd4|What on earth are you talking about? Has your brain melted?
+dino_4e6a44|Melted? I don't think so, I hardly ever use it...
+dino_5f2a14|Ah... now I remember! "The Sento man said yes!"
+omino_sumo_7fa3fa|So Mr. Y thinks you're up to the match, eh? All right.
+omino_sumo_b0befb|Here. This is the standard contract for hiring a professional wrestler. By signing it, you agree to pay your manager 19% of your winnings.
+omino_sumo_8c0356|You also sign over the exclusive rights to your image, for promotional use, for a period of 12 years. All clear?
+dino_3233e4|Ehm... only up to where you said "This is the standard contract"...
+dino_4a05b8|There you go.
+omino_sumo_71b722|Good. That's all settled. Congratulations! You're a sumo wrestler now. By the way... how much do you weigh?
+dino_a21a8c|138 kilos. Why, do I have to go on a diet?
+omino_sumo_cacd2a|Only 138 kilos?! But that's terrible! A sumo wrestler has to weigh at least 150!
+omino_sumo_d9df5a|You've got to fatten up, or you won't be able to fight the match!
+dino_ebd7d9|Gulp! It doesn't matter. I just have to try. It's a matter of life or death!
+omino_sumo_96c934|Exactly! Your death! Anyway, if you really want to commit suicide, go to the Sento baths in the SUBU district. You'll find Mister Y there. He's the one who organises the matches.
+guardiano_ee07d5|What have you done?! You wretch! All these masterpieces ruined!
+dino_dba1b5|I'm sorry... your lordship. I got locked in...
+guardiano_02ec74|Out of here! And don't let me see you again!
+dino_a336a9|Please, governor! Don't throw me out! If I don't have a job, they'll put me back in prison...
+guardiano_db4400|Oh, all right. Since the prison governor recommended you, I'll give you another chance...
+guardiano_d39d80|Go downstairs and tidy up the sarcophagi. And try not to do any more damage!
+dino_2dea57|Thank you, doctor! You won't regret it.
+dino_60aa15|Once, when I had indigestion from eating too many beans, I dreamt of something like that...
+dino_d1690e|Now this is a real work of art! What a steady hand! What a sense of colour! And as a portrait, it's a very good likeness!
+dino_7eb69e|It's the little man from the "Men at work" sign...
+dino_80369b|This must be the bust of some famous man... surely a benefactor of humanity...
+dino_a473df|It must be a statue of William Hotel...
+dino_88b8ae|It's three quarters of an hour slow.
+dino_c28fa7|Now that's what I call a broken heart...
+dino_5aec35|With such an intelligent look, he must have been a great scientist.
+dino_d740f6|Perhaps the sculptor ran out of bronze after doing the nose...
+dino_8dfde4|It's a block of plexiglass with something inside...
+dino_54970b|It's an alcohol thermometer.
+dino_5679ef|It's a fennel bulb.
+dino_b3e8d6|It's a little bag of bean seeds.
+dino_1c5d7d|It says "STIMUL. DATA #430B"
+dino_3811d1|It says "STIMUL. DATA #430C"
+dino_8f29c1|It says "STIMUL. DATA #430D"
+dino_a22954|It says "STIMUL. DATA #430E"
+dino_4a8037|It says "NIPPON SAFES INC. COPY"
+dino_599d68|It says "PORNOSHOW #16"
+dino_18935c|It says "CRAY EMULATOR"
+dino_9ff9bf|It says "COBOL COMPILER"
+dino_054a95|There's a strange white powder inside... maybe it's sugar...
+dino_1b5b43|It doesn't smell of anything... Hey! Where did those pink elephants come from?
+dino_28b665|"HIROSHIMA BEANS WITH MUSHROOMS" This coupon is good for one free tasting.
+dino_26ea8f|"THE DEAD MOUSE" The place for really cool cats.
+dino_884b18|"KAITEN-ZUSHI RESTAURANT" Opening soon. Grand opening competition.
+dino_69ec92|"SENTO BATHS" Your nose deserves a treat too.
+dino_804705|"Make a donation to the tennis elbow research fund"
+narratore_92d66f|MITSUSHITA TECHNOLOGIES is the subsidiary of MITSUSHITA INC. that deals with advanced technology. Many amazing inventions were born in these laboratories, from the portable grand piano to the digital nose-picker...
+scienziato_4c65c8|Good morning. Are you the volunteer? Congratulations! You're really brave. If our experiment succeeds, you'll go down in history!
+segretaria_6a487e|So you're here about the advertisement, right? Wait just a moment. Professor Buoz will be here immediately.
+dino_b05dd3|It's a guy handing out leaflets.
+dino_c3ccca|"Hiroshima beans with mushrooms: a truly explosive charge"
+dino_4a79df|Can you open the door for me? I'd like to come in...
+dino_892e54|I read that you're looking for volunteers for an experiment...
+signor_mitsu_423e1d|Do you have an appointment?
+dino_e5e7fd|No, no! I'm free all day!
+signor_mitsu_2f09ae|I'm sorry, but I can't let you in without an appointment... Security reasons...
+signor_mitsu_3e64ac|Ah, you're a volunteer... Please, come in.
+dino_6c22f1|"MITSUSHITA CORPORATION" "To each according to his abilities, from each according to our needs" I wonder if they have a job for me...
+losco_187e57|Psst... hey, pal!
+dino_dd9e9d|Uh... are you talking to me, sir?
+losco_9793f5|Yes, you! You look like a smart guy. How would you like to earn some money?
+dino_173915|Uh... sure. I've just been fired.
+losco_813087|Then listen to what you've got to do. Go to the top of the TV tower. They'll give you a parcel.
+losco_970a73|Bring it to me at the "EIMIN" hotel and I'll give you 5000 yen. But mind you, don't try to open it!
+dino_bfc892|Right... I have to go to the "TOWER" hotel and pick up a TV for Mr. Eimin?
+losco_a5408c|NOOO! You have to go to the top of the Tyoko TV tower. You'll find a parcel there. Bring it to me at the "EIMIN" hotel. GOT IT?
+dino_85aba2|SURE! I have to go to Mr. Tyoko, pick up a tower and take it to the parcels office...
+losco_32365f|Wait... I'll write it down for you. You can read, can't you?
+dino_77c2fe|OF COURSE! I finished third grade! Don't worry, sir. I'll do just what you said!
+losco_76228d|If idiots could fly, this one would be an airship.
+annunciatore_1ea6c6|"Latest news. A man has climbed to the top of the TV tower in the Kinza district and is threatening to jump. More details in our next bulletin."
+tassista_8d2a46|Sure! If you've got the money...
+dino_a8c00f|Uh... do you think 100 yen will be enough?
+dino_9913d8|Er... I'm afraid they fired me without giving me my severance pay...
+tassista_94c9fe|100 yen? The most you'll get with that is a ticket for the underground.
+tassista_0ce3a2|Then I'm sorry, but you'll have to walk.
+narratore_4de48a|Let's leave our three heroes to meditate on this affair. As always, good has triumphed, and the treasures of the world are safe from the clutches of evildoers... for now! For at this very moment... in some dark dungeon of a ruined castle, a shady character is plotting against humanity... but we'll tell you that story another time. THE END
+dino_31d6d4|Bah! Books... safes... secret agents... I didn't understand a thing!
+doug_ce7619|Hey! Your hands are free! Why didn't you say so before?!
+dino_ea5189|Oh, yes! Mister secret agent forgot to tie them. But I didn't want to interrupt his story...
+donna_9dbf38|Quick, untie us!
+donna_7408dc|What a horrible end! It's really dreadful!
+doug_f03b97|Yeah! With that book I could have been rich!
+dino_b1e43a|And what will we do now?
+doug_953f3c|I don't know about you, but I'm going back to my old line of work. Now that NIPPON SAFES is bankrupt, I expect business to pick up!
+donna_abe606|Well, I guess I was never meant to sing on Breadway. In the meantime, I still have to make up my mind about a certain marriage proposal...
+dino_69df89|That's strange... there's a kind of hole in my memory... I remember being tied to a weird chair, and then I found myself here... I wonder what happened to me!
+dino_86ca7c|There's just one thing I don't understand... all this fuss over a book... couldn't he just buy it in a bookshop?!
+narratore_289f95|MAX M., drunkard and crook. He used to be a computer graphics artist and video game designer...
+narratore_956e3c|...before he fell from grace because of a series of games in dubious taste...
+narratore_0f86be|Who could forget the crazy "Bloody Revenge of the Terrible Twin Bears"...
+narratore_54f2ad|...the loony shoot 'em up "Stink Them Away!"...
+narratore_aa28ef|...and worst of all, the obscene "Nippon Safes Inc.", which many still remember with horror...
+narratore_a4ab93|Now, to survive, he sells information about the puzzles in this adventure.
+narratore_c543e4|Tell him your problems, and perhaps he'll be able to help you...
+narratore_c00334|...but don't forget to buy him a drink of rice wine first.
+narratore_b59cbe|KOS, known as "the Professor" because he has a degree in physics...
+narratore_c7ec30|...a degree he slyly extorted from the Chancellor of the university.
+narratore_8c2626|...starting from the COBOL listing of a "Tower of Hanoi" program, copied from an old computer magazine.
+narratore_50bc3d|After serving time in prison for planting a virus in the Tyoko police network...
+narratore_8eefcd|...he has been reduced to giving out information about this video game...
+narratore_e9b0c2|...and in his spare time he keeps the books for the Japanese mafia.
+max_3a7274|Tell me, friend, what can we do for you?
+dino_7bc49d|Nothing, I've changed my mind. I want to solve this adventure without any help.
+dino_883f11|How far have I got in the adventure?
+max_cb60c6|Good for you, young man! That's the spirit of a true adventurer!
+kos_f29e2e|You have solved about %s % of "DINO FAGIOLI IN SEARCH OF THE LOST INTELLIGENCE"
+robot_4d24c1|"Visual recognition failed. You have 15 seconds to leave the room."
+dino_4b9a13|Uh-oh!
+robot_07f84d|"OW! MY MAGNETOSCOPIC SENSORS!"
+scienziato_e12669|What is the value of E, the base of natural logarithms?
+dino_d65f64|Uh... 69?
+scienziato_08c3c8|Hmm... the increase in conductivity doesn't seem to be stable... We'd better keep the subject under observation for a few days...
+scienziato_ba39ec|There is some improvement, but we're not at the ideal level yet. Let's try repeating the treatment...
+dino_66bc08|Two thirds pi r cubed.
+dino_0ef565|Four thirds pi r cubed.
+professore_ae8754|In what year did Columbus discover America?
+dino_eaaf63|In seventeen eighty-nine.
+dino_07cdfb|In fourteen eighty-nine.
+dino_6682ce|In fourteen ninety-two.
+dino_50fa3b|In twelve ninety-two.
+professore_6914c6|What is the formula for Coulomb attraction?
+dino_c73968|One over four pi epsilon zero, times Q1 Q2 over r.
+dino_387376|One over four pi epsilon zero, times Q1 Q2 over r cubed.
+dino_fab6f8|One over two pi epsilon zero, times Q1 Q2 over r.
+dino_c37c70|One over four pi epsilon zero, times Q1 Q2 over r squared.
+dino_6cf094|...Heisenberg's uncertainty principle says that delta x times delta p is greater than or equal to h-bar over two...
+dino_779558|...the theory of relativity says that, in an inertial frame of reference, a body travelling at speed v is shortened by the square root of one minus v squared over c squared...
+dino_7b8512|...Murphy's first law says that a slice of bread always lands buttered side down...
+professore_4a7279|EUREKA! It seems that Minsk's theory is confirmed. Now we will give you the IQ test.
+scienziato_e7b9f9|What you see here is a cerebral stimulator that uses electromagnetic impulses.
+professore_efa79e|It is based on Minsk's theory, according to which an individual's IQ is closely linked to the electrical conductivity of his neuronal synapses.
+scienziato_a297fd|Now we will give you a shock treatment, which we hope will raise the conductivity of your neuronal circuits...
+professore_0b8eef|...to a level higher than that of any other human being. Are you ready?
+dino_9eec2a|Uh... is it dangerous?
+scienziato_e8114a|Not at all! The probability of causing a neuronal current overload, and so of destroying the brain, is less than 70%!
+dino_3e16f6|Ah! Thank goodness! I was afraid there might be some risk...
+dino_de3d52|Excuse me, where can I buy tickets for the underground?
+uomo_guanti_c75d1b|You can get them at the newsstand just opposite, sir.
+narratore_a69ae8|The Tyoko Museum is one of the most famous in the world. It houses such treasures as the rocking sphinx of Tutankhamen, Van Grog's ear and Columbus's egg.
+dino_7ce129|EMPEROR HAYAWARA II "This life-size reproduction of our sovereign was made with laser scanning techniques, which reproduce every tiny detail"
+dino_b9276d|"FANFANOPHREN THE THEBAN" They only found half of this one...
+dino_6de0f1|"HANDREOPTIS VI OF EGYPT" He must have been a very important pharaoh. I wonder why they embalmed him sitting on the throne...
+dino_9f7110|"QUEEN RAPHAELLA KARRAS" I think she's the one who killed herself with an aspirin. You couldn't trust doctors in those days...
+dino_c69735|"TUTANKRAXIS THE MAGNIFICENT" Oh, yes. He's the one who had pyramids built for his whole family...
+dino_c3ed27|"CHEOPIPPO BAUDESES III" Now I know who they used as the model for the obelisks...
+guardiano_5850ee|Aaagh! My precious sarcophagi! I'm going to kill you...
+dino_fe2237|Don't be angry, your excellency. Maybe we can glue them back together...
+guardiano_dde9bd|So you're the new assistant? Good. Some precious works of art have arrived. Go up to the vault and take them out of their crates.
+guardiano_77e42d|Be very careful. They're extremely fragile. I'll be back when you've finished.
+dino_f5624f|Don't worry, your honour! I'll be ever so careful!
+dino_e24364|BURP! What a feast! I wonder why the cook started crying after the twenty-fifth course...
+dino_62ba5e|There's something shiny in there...
+dino_271a1b|Ooh! There are so many lovely things!
+dino_c954ca|Hot Sushi... it must be a fish and chip shop.
+dino_ad50fe|Excuse me, could you tell me the time?
+geisha_6d0246|I'm sorry, but I left my watch at home.
+poliziotto_magro_68fb6b|Move along! Move along!
+dino_f84305|I'd like to swap this lighter.
+chan_7a34b4|Velly well. What would you like in exchange?
+dino_5e8216|I'd like that Allen key.
+chan_9c9e55|OK! The Allen key is yours!
+chan_1abc63|Hello, honoulable gentleman. Would you like to buy something?
+dino_1c399d|How much is that Allen key?
+chan_9f4c20|Only 200 yen! Do you want it?
+dino_c9d91b|I haven't got any change on me...
+chan_a442d8|Never mind! If you have something that intelests me, we can make an exchange!
+chan_e188f6|All light, goodbye then.
+narratore_896b28|Dino Fagioli, a former boxer of Italian origin, has been fired again and is wandering around town looking for work...
+dino_1e44e6|"Museum"... never heard of it. It must be a new shop...
+poliziotto_magro_121d70|I hope you've got a good explanation for the judge...
+dino_489114|Wow! What a beautiful car. Fancy leaving it unattended like that, with all the crooks there are around...
+dino_f298ce|Hello, sir! Do you need a hand?
+losco_ad084f|Hey! That's very kind of you! You see, the door seems to be stuck...
+dino_1d5081|Leave it to me! You just have to pull hard...
+dino_d28bce|That gentleman seems to be in trouble...
+drki_864635|Are you Mr. Fagioli? I was at the match. It was very instructive... Would you be interested in a job offer?
+dino_2d6efe|A job? Sure! Mr. Y got very angry because I beat his champion, and he fired me... What is it?
+drki_972b59|It's a very delicate matter... Can I count on your discretion?
+dino_99446e|Certainly! Everyone tells me I'm discreetly dumb...
+drki_e5ab8e|Very good. You see, I work for the secret service...
+dino_60c99f|Oooh! You're a kind of 00... uh, what was it? I don't have much of a memory for numbers...
+drki_8f6526|I see you've got the idea. I have been entrusted with a very delicate and very dangerous mission. But you look like a brave man to me...
+dino_55e4b6|Of course! I'm not afraid of anything, except looking at myself in the mirror...
+drki_27aadd|Very good. Here is what you will have to do...
+drki_021898|You must break into "MITSUSHITA TECHNOLOGIES" and steal an extremely rare element, kept in the armoured safe.
+dino_30c357|STEAL? BUT THAT'S AGAINST THE LAW!
+drki_f86cc9|You forget that we secret agents have a licence to steal, like politicians...
+dino_63dfa9|Oh, yeah! I forgot. You can count on me, sir. I'll carry out the mission in the name of Her Majesty!
+drki_5aeda9|Excellent! Once you've got the rare element, bring it to me at the HOT SUSHI. I'll be waiting for you there.
+dino_5ad259|Here you are, pretty lady! With this money you can take care of your mother...
+donna_37b267|My hero! How can I ever thank you?
+dino_01f76f|Oh, it was nothing! That Mr. Butotta isn't as strong as they say...
+donna_ce76a7|Don't be so modest! You're a real champion! I knew it the moment I saw you... Now I must run to my mama and give her the good news! Goodbye, and thank you again!
+dino_290173|"Big match tonight! Champion Buta Futotta takes on an unknown wrestler! 50,000¥ prize!"
+dino_ee9805|PHILANTHROPOPHAGIST?
+doug_daeb7e|Hey there, do you remember me?
+dino_0bf1cb|Sure! You're the gentleman who wanted a ticket for the underground!
+doug_531e94|Aaagh! OK... let's try to stay calm...
+doug_714b66|Do you remember I asked you for a ticket for tonight's sumo match, the one with Buta Futotta... You didn't happen to find one, did you?
+dino_e6f55a|Oh! Now I remember! I'm afraid I didn't find a ticket for the wrestling match, sir.
+dino_a0b23b|But if you like, I can give you this ticket for tonight's sumo match...
+doug_d67a03|PERFECT! I'd given up hope! And now, as I promised, I'll help you put on weight.
+doug_4a809d|Here! It's a voucher for a free lunch at the KAITEN-ZUSHI!
+dino_f460c8|Uh... and you're saying that if I eat this piece of paper, I'll put on ten kilos?
+doug_ff290a|NOOO! YOU'RE NOT SUPPOSED TO EAT IT! You go to the Kaiten-Zushi, and there they'll give you all the food you want. Is that clear?
+dino_a0cb40|SURE! Thank you very much, sir. And enjoy the sumo match tonight!
+doug_56dbf7|WRESTLING! NOT SUMO! Ehm... what am I saying?
+doug_e6567a|Hello, friend! Do you work here?
+dino_edb23b|Well... in a manner of speaking...
+doug_1f357b|So what's the problem?
+dino_e97a4b|I'M TOO THIN! If I don't put on at least 10 kilos, they won't let me in! Is it my fault if I've got a slender build?
+doug_49b69a|Cheer up! Maybe I can help you!
+dino_3d4a11|REALLY? Oh, thank you, sir! You're so kind! I don't know how to thank you!
+doug_107885|Well, I'd really love to see that match. Could you get me a ticket?
+dino_eccc5f|A ticket? Sure! Here you are!
+doug_0aa0a5|But this is a ticket for the underground! I meant a ticket for tonight's match!
+dino_966299|Ah! Right! Silly me... of course! A ticket for the match... uh... which match?
+doug_ca1018|TONIGHT'S SUMO MATCH! THE ONE WITH THE 50,000 YEN PRIZE! THE ONE WITH BUTA FUTOTTA! GOT IT?
+dino_54f2d8|Oh... that match! Why didn't you say so? Don't worry! I'll find you a ticket for the wrestling match, sir!
+doug_fa19ba|SUMO! SUMO!
+dino_368bec|Of course... sumo! What did I say? But remember... you promised to help me!
+dino_15a990|What's happened to you, pretty lady? Why are you crying like that?
+donna_4fc31c|Sniff... sniff... it's my poor mama. She's very ill, and I haven't got the money for her treatment...
+dino_56d444|What a sad story. Here, this is all I've got. It's not much, but I hope it helps...
+donna_cc1bce|Thank you, sir. You're so kind. But for my mama I need 50,000 yen. It's a very complicated operation...
+dino_297a5a|Goodness, that's a pile of money! Where could anyone find that much?
+donna_9b86d0|Well, maybe there is a way... look at that poster...
+donna_b440cf|If only there were someone as big and strong as you, as good and generous as you, and as brave as you, who could win that match, my mama could be cured!
+dino_a84cd2|You're right... but where can we find a guy like that? Hey! Just a moment! I could give it a try!
+donna_79f9ea|You'd do that for me? You're an angel! A true philanthropophagist!
+dino_194556|Oh, don't mention it! You know, I had a mama once, too...
+dino_c79cf7|But how do I get into the match? Do you think Mr. Futotta will want to fight me?
+donna_436d46|I'll take care of that. In the meantime, you train for the match. Remember: you simply must win, to save my mama.
+dino_666ed2|Hey guys, got 100 yen?
+punk_bionda_a64b59|Hey, are you trying to steal our job?
+punk_bionda_26dfb8|Get lost, can't you see we're busy?!
+dino_eb2d59|"GRAND OPENING COMPETITION Whoever guesses the number of balls in the jar will win a voucher for a colossal feast!"
+dino_72a772|How much is a full meal?
+cuoco_67c46e|Only 2000 yen.
+cuoco_10d47d|Ah, you've come for the free tasting, haven't you? Here, try the fabulous HIROSHIMA beans with mushrooms!
+dino_e6d408|Oooh! What exciting pictures. Pity they don't come across too well in 80x25 monochrome...
+dino_89f215|I could write an adventure game... but maybe I'd better get on with solving this one!
+dino_82c4c4|With my intelligence, it'll be easy to write a program to find the access code.
+dino_92f2b2|It doesn't work! It must be a pirate copy... that's why you should always buy the originals, especially when it's a beautiful, well-made game like this one...
+dino_e17a4d|It's an Oric 1 running the CP/M operating system.
+dino_507682|It's a four-pin serial printer.
+professore_890aa3|What is the value of E, the base of natural logarithms?
+dino_56ac32|I'll take a guess... 2.718281828459
+scienziato_a45656|Well, well! That's correct!
+scienziato_751fb0|I'm sorry, but the test shows that you have no central nervous system. Even our science can do nothing for such a hopeless case...
+scienziato_06dce5|I'm sorry, but your IQ, although lower than that of a mouse, is not low enough for our purposes. Goodbye.
+scienziato_652d81|Good! You are the ideal subject for our experiments. Come, everything is ready. All we needed was a guinea pig... ehm, I mean a volunteer.
+dino_6364fb|They're the same.
+dino_95c19a|Uh... it depends on the scales...
+dino_f52436|Uh... I don't know, my calendar has stopped...
+dino_0145ad|Black.
+dino_022fd0|Uh... I don't know, I've never met Mr. Napoleon...
+dino_6da332|Fifty-seven.
+dino_b9227e|Uh... I don't know, I wasn't very good at geography in nursery school...
+scienziato_3a565b|Before using you in our experiments, we'll have to give you a little test...
+professore_7541bf|We'll ask you some simple questions. Try to answer correctly.
+dino_4ef783|Uh... can I have the spare question?
+dino_cec13c|Uh... how long have I got to answer?
+narratore_183c88|The Sento baths are a typical local institution. Businessmen like to meet here to talk, far from prying ears...
+dino_8b31c3|Oooh! What a powerful physique. I'm sure he always ate up all his mama's beans, too!
+mister_y_1fc897|Well, well. That's what I call a real man, capisce? There aren't many guys who can ring my gong. What did you wanna tell me, picciotto?
+dino_521faf|Well... I'd like to enter the match with Mr. Butotta. They told me to talk to you...
+mister_y_d62acc|You wanna fight Futotta, the champion?! Ha ha! Kid, you got pine cones for brains!
+dino_8f2d36|Uh? What pine cones?
+mister_y_1febc9|Ha ha! I like you, picciotto! All muscle and no brain! You're perfect for this job.
+mister_y_a0e5c3|OK! I'm gonna give you a chance. Go to the arena and tell 'em the Sento man said yes.
+dino_44bcd0|What an enormous gong... you'd have to be Hercules to ring it!
+dino_287b5b|It's empty.
+dino_faf4c7|Hello! Are you Mr. Tower, the one who's supposed to give me a parcel?
+suicida_31b186|A parcel? No, no. I'm here for a different reason...
+dino_2c7de9|Ah, I see! You came up to look at the view, didn't you?
+suicida_82c6c0|Not exactly... I want to jump off.
+dino_4b92eb|Ah, so you're a parachutist!
+suicida_28f7c8|NO! I WANT TO KILL MYSELF, IS THAT CLEAR?
+dino_9d86a2|Kill yourself? But that's dangerous! You could get hurt! And why do you want to do such a terrible thing?
+suicida_b54c6a|Heart trouble...
+dino_02219c|You've got a bad heart? I'm sure they can cure you! Modern medicine works miracles...
+suicida_fe4188|No, no. You don't understand. "Heart Trouble" is the title of the 32,768-episode soap opera I wrote.
+suicida_4e3b60|A true masterpiece, believe me! A story of intrigue, human conflict, sex, drugs and weary billionaires.
+suicida_4473b9|But the TYOKO NETWORK turned it down! Two years of hard work thrown in the bin!
+dino_677631|What a sad story! But you've got to be brave. And besides, you're still young! You can always write another one...
+suicida_98b14c|Hey, you're right! I was just thinking of a story about three people: a smart thief, a sexy girl and a big idiot...
+suicida_a2fd99|I could call it SMART, SEXY & SUCKER...
+dino_d7592a|That's more like it! See? There was no need to kill yourself...
+direttore_carcere_c5d0a5|Hmm... there's no previous record in our files... you look like a good man... How did you get yourself into this mess?
+dino_cbee25|Mr. Headmaster... I didn't know that helping people in trouble was a crime...
+direttore_carcere_e29a55|"Governor". All right, I want to give you a chance to redeem yourself.
+direttore_carcere_05affc|Here's a letter of introduction. They're looking for a handyman at the museum. Go there, and try not to get into any more trouble.
+dino_ac2630|Thank you, your honour! I promise I'll stay out of trouble!
+direttore_carcere_a57ef6|GOVERNOR! Go on, before I change my mind.
+dino_c4e2e8|"JOBS OFFERED" Volunteers wanted for scientific experiment. Apply to MITSUSHITA TECHNOLOGIES.
+passante_quiz_72c076|Could you tell me how many kilometres of underground there are in the Tyoko railway network?
+dino_3c3138|The length of the Tyoko underground network is %P
+passante_5739fd|Here, my good man! Buy yourself a coffee!
+dino_88983e|Actually, I don't know...
+dino_9b09cf|To KINZA station.
+dino_f61154|To SUBU station.
+giornalaio_ffc022|That's 100 yen.
+giornalaio_15631b|Then come back when you've made up your mind.
+dino_4b0b24|"MITSUSHITA CORPORATION" "To each according to his abilities, from each according to our needs"
+dino_140f30|"NINOK" The unmistakable brand!
+dino_556ebb|"DYNABYTE" Being ridiculous is our business.
+pazza_1_a9558b|Well, really! A beautiful woman can't even take a walk any more without being pestered by some dandy!
+pazza_3_6ef320|I'm not buying anything! I'm not buying anything!
+donna_77c5d7|In the flesh and lipstick! How's it going, handsome?
+doug_f877c6|Just great! I met that person. The sword is still in the residence, and with this key you should find it easily!
+donna_6a2c53|You're a treasure! How can I ever repay you?
+doug_5bc980|Whew! I'd say you already have! But maybe you could do me a little favour...
+doug_024e77|Oh... it was nothing!
+donna_0ad927|But I've got a little present for you, too... with the compliments of Puci Puci!
+doug_4645f7|THE LETTER OF INTRODUCTION! You're wonderful! I knew I could count on you.
+donna_971b23|I wish I could stay longer, but I have to get back to the residence... Puci Puci worries if I'm late.
+donna_8d36a3|But we'll meet again... you and I have so much in common...
+doug_309351|Goodbye, and thank "Puci Puci" for me!
+doug_9f6efb|You said you know the Emperor... Could you possibly get me a letter of introduction?
+donna_cb127f|A letter? But of course! Puci Puci would never refuse me a little favour like that.
+donna_764c82|I have to run now. Goodbye, sweetheart! And thank you so much!
+donna_60c7ab|Excuse me... the door was open, so I came in... Are you Mr. Nuts?
+doug_f2c6bf|In person. What can I do for you, miss... er...
+donna_595e60|My stage name is Donna Fatale. But cute boys like you can call me Donna.
+doug_7f1cfc|DONNA FATALE? Aren't you the one who does the strip... ehm... who works at the HOT SUSHI?
+donna_0ae5a3|Oh! THAT DUMP! Luckily, I've left that place. Now I have a job at the Imperial residence. But why don't you just call me Donna?
+doug_bfc98e|At the residence, you say... very interesting. And do you know the Emperor?
+donna_ff1c9c|Puci Puci and I are VEEERY close friends.
+doug_1675e0|Puci Puci?
+donna_b6f981|Yes, that's what I call the Emperor. He loves it, but he doesn't want people to know...
+doug_6c49fb|I see... it must be a fascinating job... But let's get back to business. What can I do for you?
+donna_787b1d|OH, DOUG... I need help so badly. They told me you're a genius, an EINSTEIN, a LEONARDO DA VINCI, a PICO DELLA GIRANDOLA!
+doug_37f163|Well... let's not exaggerate. Let's just say I get by. What's the problem?
+donna_cd7908|Well... it's rather embarrassing... It would mean breaking the law, just a little... a mere trifle...
+donna_b752b8|I don't want to offend you, but they told me that you... how can I put it... have some experience with these things...
+doug_950f96|In all modesty, I must admit I'm an artist when it comes to monetary surgery!
+donna_359d0e|SURGERY?
+doug_48dcd8|Monetary surgery. It means removing money from where there is too much of it (banks, museums, plumbers' houses) and redistributing it where there is a shortage (my pockets).
+donna_b1d6c0|What a noble idea! You're a kind of ROBIN GOOD! Then I'm sure you'll help me!
+donna_78f0d8|You see, I'm looking for a sword, the KATANA SHINJUKU, and a certain person has it... Unfortunately, this person isn't able to get about...
+doug_af121b|Did she have an accident?
+donna_05ae4b|In a way... she's in jail! All you have to do is help her get out! Oh, please, tell me you'll help me!
+doug_2edffb|A jailbreak? Hmm... it's not really my field, but I think I can do it...
+donna_ce33d0|It's got the hotel's phone number on it: 696969
+donna_735c62|The little bottle is full now.
+donna_c739e1|It's an empty bottle of the famous VICE perfume.
+donna_709c9f|It's a poster with a picture of Susy Yong.
+narratore_fcea78|The "ETERNAL REST", one of Tyoko's famous hotels. The city's housing shortage has favoured the rise of these great hotels, with comfortable rooms measuring one metre by two...
+portiere_34727e|I'm sorry, miss, but only guests can go up.
+donna_5e6a65|There's no point going up until I know which room is Futotta's!
+donna_1ad8bf|With all these rooms, how will I ever find Futotta's?
+donna_d60c29|My message is in pigeonhole 127.
+donna_937549|And that's him taken care of!
+portiere_22ea38|"ETERNAL REST" hotel, good morning.
+donna_f95b75|Hurry home! Your wife is cheating on you!
+portiere_1879e5|What is this, a joke? I'm not married!
+portiere_9ee08e|Another nutcase! People like you should be locked up!
+portiere_74e7df|WHAT?! MY MITSUSHINO 50? I HAVEN'T FINISHED PAYING FOR IT YET!
+portiere_f6a2ba|Yes, miss. How can I help you?
+donna_fa274d|I'd like a room, please.
+donna_ab837f|Could you tell me which room Mr. Futotta is in?
+donna_3abb24|I'd like to leave a message for Mr. Futotta... Do you have a pen and paper, please?
+portiere_afceb7|Certainly, here you are.
+donna_62ab27|Thank you very much. There. Shall I leave it with you?
+portiere_726e36|All right. I'll see that he gets it...
+portiere_0a525e|I'm sorry, but we're full. With tonight's match, there isn't a single free room in the whole of Tyoko.
+portiere_e63eb2|I'm sorry, but Mr. Futotta doesn't want to be disturbed.
+donna_f94742|Please, I'm a great admirer of the champion. I'd do anything to meet him...
+portiere_122965|I'm sorry, but I have strict orders...
+donna_c36878|I beg you! If you let me through, I'm willing to satisfy your every desire... if you know what I mean...
+portiere_f0b207|I'm sorry for you, but I don't desire anything that a woman could give me... if you know what I mean...
+donna_29f270|Just my luck to pick one who isn't into women...
+narratore_66dab4|Tyoko prison, a compulsory stop for any self-respecting crook.
+donna_8e1fe3|What a horrible place! I really hope I never set foot in there again...
+secondo_8ce8f1|Hey, Donna! In trouble again? Don't tell me you did the bottle number again!
+donna_d01f70|Yes! It's an absolute scandal! Instead of arresting criminals, they pick on an artist like me!
+donna_db2b81|Could you call me a taxi, please? I don't want to stay here a second longer...
+secondo_529ccf|Don't take it so hard! All great artists are misunderstood...
+secondo_d3d592|Sorry, but I can only use the telephone for official business.
+donna_39f3d9|It's my friend Secondo. He's a good man, I've known him since the first time they arrested me. In all these years, he's never managed to get a promotion...
+donna_76c171|Top-quality steel. It would even stand up to cannon fire...
+donna_52f2fd|Slot number 127... this must be it.
+donna_c6452b|Mr. Futotta? I'm one of your biggest fans. May I come in for a moment? I need to talk to you...
+donna_9738fb|Whew! That guy could do with a good diet! I'm bruised all over...
+max_cf8619|At last! Where have you been?
+kos_f23adf|We were starving to death!
+max_aad071|Anyway, here's your generous tip! And they say we're stingy!
+donna_86cc8a|Fifty measly yen? Are you sure you don't have Scottish blood?
+kos_9a7fab|It may not seem much to you, but to us it's a lot...
+max_4d663b|Hey! Wait a minute! We told you with mustard!
+kos_9c3000|Go back to whoever sold them to you and tell him to put mustard on them, or there's no tip!
+max_2e6598|Tell me, baby, what can we do for you?
+donna_f2c560|Boys, have I ever told you how cute you are?
+kos_8e244c|Are you pulling our leg? What are you after with all this sweet talk?
+donna_31bafb|Well, since we've known each other for so long, I was wondering if you could lend me a little money...
+max_5fa8ef|A loan? Our motto is "Money lent is money lost".
+kos_e3c4d2|But we could pay you for a little service...
+max_ecea90|We want something hot to satisfy our appetites...
+donna_03274c|I knew it! You men are all the same!
+kos_aafcf4|No, no, you've got it all wrong! We were talking about hot dogs! If you go and buy them for us, we'll give you a good tip!
+donna_0eac9c|OK! But you'll have to give me the money. I'm broke...
+max_c21399|Here you are! 500 yen for two hot dogs. And whatever you do, don't forget the mustard!
+kos_b3e835|You have solved about %s % of "DONNA FATALE AND THE LAST SERENADE"
+donna_6bd204|Hello, handsome! Looking for company?
+drki_7b49ad|Are you Donna Fatale? I saw you dance. You're good. It's a pity they didn't let you finish your number...
+donna_0bc9dd|Oh, those old-fashioned prudes! Every time I'm about to do that number, it's the same old story...
+drki_db16c5|What's a pretty girl like you doing in a place like this? You deserve a far better stage...
+donna_e9c241|Do you really mean it? Do you think I could dance on Breadway?
+drki_242ce3|I should tell you that I'm a retired producer of musicals... but I still have many friends in the business, and I like to discover new talent...
+donna_6a7e40|Really? Could you get me an audition for a musical? I've always dreamt of becoming a HollyWould star.
+drki_17e7cf|Hmm... I could telephone some of my friends. But in return I'd need a favour...
+donna_893a0a|I'd do anything to make it in show business! Would you like me to show you my number at your place?
+drki_c9c494|Never mind that! I've already seen enough. You see, antiques are my hobby, and there's one item I want more than anything else...
+drki_337c5e|It's an ancient samurai sword... the KATANA SHINJUKU!
+drki_9ecaf2|It's the only one of its kind in the world, and it belongs to the Emperor. Naturally, he has no intention of selling it...
+drki_14e52f|...but the Emperor has a weakness for beautiful women... If you can somehow get hold of that sword, I'll make you the new Banda Osiris!
+donna_88de25|Wow! I can already see myself at the top of an endless staircase, wearing nothing but ostrich feathers! I'll do anything to find that sword, mister!
+donna_f065af|Josko the barman. Before working here he was a Xeroks technician. He's such a rock 'n' roll fan that they call him LITTLE TONER.
+donna_76c4a6|Hi, Josko. All quiet?
+donna_4794f4|Hey, Josko! Can you see me in Banda Osiris's clothes?
+barista_0c2794|Hi, Donna. There's a guy sitting in the booth who was looking for you...
+barista_fc2fb3|Everything's OK, Donna.
+barista_13f490|I'm used to seeing you out of your clothes, Donna.
+donna_9cc2f1|"SUBU PACHINKO PARLOUR Come and win!"
+donna_9190df|I'd like to exchange this perfume. Is that possible?
+cassiera_5bfdfd|Certainly. Would you like to exchange it for something else, or would you rather have your money back?
+donna_abefdd|I'd rather have a refund, if you don't mind.
+cassiera_590c15|All right. Here you are: 200 yen.
+donna_6806c6|I'd like to exchange this compact disc. Is that possible?
+donna_46173a|I'd like Susy Yong's latest hit.
+cassiera_aaf9f5|All right. Here you are. Goodbye.
+donna_43e6a9|VICE - THE SMART BOMB OF CHARM - 200¥ That's the one I use.
+donna_3419f5|MAGILLA - SOLVES THE PROBLEM OF UNWANTED HAIR AT THE ROOT - 150¥
+donna_9256b1|DARK LADY - THE NAIL POLISH FOR PUSSYCATS IN LOVE - 50¥
+donna_63d5f2|HOT RED - THE LIPSTICK FOR PROFESSIONALS OF LOVE - 50¥
+donna_730554|STINKY - FOR THE SPORTING WOMAN - 70¥
+donna_869042|HOW TO GET RICH WITH VIDEO GAMES - MAX & KOS - 29.99¥
+donna_e67b75|MITSUSHITA PENS - THE ONLY CUBE-SHAPED PENS
+donna_eb5f7b|It's Susy Yong's latest hit.
+donna_7ad4c7|MITSUSHITA COLOURED PENCILS - THE ONLY LEMON-FLAVOURED ONES
+donna_e1bccf|MITSUSHITA DIGITAL WATCHES WITH SOLID CRYSTAL DISPLAY
+donna_797d4b|THE BLOODY REVENGE OF THE TERRIBLE TWIN BEARS - .95¥
+uomo_guanti_46c4ec|You can get them at the newsstand just opposite, miss.
+donna_eb5eff|HOT DOGS SPECIAL - with mustard: 250¥ - without mustard: 225¥
+donna_12b304|Two hot dogs without mustard, please.
+hotdog_5eef56|That's 450 yen!
+hotdog_c88f26|I'm sorry, but I've run out of mustard.
+donna_7b5f24|Every time I come back to this place, it looks worse than when I left it...
+chan_6dd6f0|Hello, pletty lady. Would you like to buy something?
+donna_de93ac|I've known a lot of guys with the face of an idiot, but this one beats them all!
+donna_fdf1b7|Maybe I could talk that big idiot into winning the 50,000 yen for me...
+donna_b4a77e|There's that idiot! Let's hope he won!
+geisha_ef4dfc|Congratulations, Miss Fatale! The art of making tea has no more secrets for you now!
+donna_1bc463|About time! I'll never touch another drop of hot water in my life!
+donna_9f1977|I'd like to take a course in making tea...
+geisha_5218f3|Certainly, miss. What kind of tea are you interested in?
+donna_1f405a|Ehm... I don't know... the kind the Emperor drinks...
+geisha_cd2b94|There are 172 different kinds of tea in the tradition of the Imperial household, each with its own preparation ritual. Don't you know which one interests you?
+donna_eb39c8|I'm afraid not... Thank you anyway, I'll come back when I've found out.
+geisha_e13566|We have a special discount for those who take all the courses... For 50,000 yen you'll become the most expert tea maker in all Tyoko!
+donna_2c6d15|50,000 yen? Ehm... thank you. I'll think about it.
+donna_036262|I've decided to take all your courses. Here's the money.
+geisha_e65c19|An excellent choice! You won't regret it!
+donna_020489|What a beautiful kimono! I must remember to ask her where she bought it...
+donna_c431d2|Jasmine tea... lemon tea... cherry tea... Margherita tea... Neapolitan tea... Four Seasons tea... ham and mushroom tea... four cheese tea...
+donna_b4456c|"Ancient Kinza Tea School - 1001 ways to make tea"
+narratore_e9c142|Amid the skyscrapers of TYOKO, a large park surrounds the Emperor's residence. This place seems to have remained outside of time, with its traditional architecture in stark contrast to the city's modern buildings...
+donna_7eb98c|"FEMALE STAFF WANTED" Apply within.
+citofono_residenza_735a4a|Yes? What do you want?
+donna_001774|I'd like to visit the residence. Is that possible?
+donna_e437a4|I read that you're looking for staff... What kind of job is it?
+donna_52ad42|About that job as a maid... do you think a diploma from the ancient Kinza tea school might help?
+citofono_residenza_8083b9|You have a diploma from the famous Kinza school? Congratulations! Please, come in for an interview.
+citofono_residenza_f10e35|I'm sorry, visiting hours are over. Come back tomorrow.
+citofono_residenza_5d5531|The Emperor needs a new personal maid. But a great many qualifications are required...
+citofono_residenza_2fc786|It is essential to know the traditional method of making tea. The Emperor is very fussy about these things... Are you able to satisfy him?
+donna_37d4c6|As for satisfying him, I'd know what to do... but I've never been any good at making tea. The only thing I can cook is hot water...
+citofono_residenza_d6375b|Then I'm sorry. I don't think you're the right person.
+donna_b652eb|OH NO! My perm! My hair colour! What a disaster!
+segretario_ccd833|I must find her! The Emperor will be furious if he finds out she's run away!
+narratore_6111b8|The inside of the Imperial residence! Only a few lucky mortals have access to this forbidden place!
+segretario_d71e76|Good morning, miss. My name is Hajime Mashita, and I am the Emperor's private secretary.
+segretario_463a29|You will take the place of the old maid. Your duties are very simple: you must indulge the Emperor, whatever he asks of you.
+segretario_44a86d|Here, these are the keys to the entrance. If you have any problems, come to me.
+donna_35bc50|Why has the Emperor barricaded himself in his room?
+donna_1e2b68|What happened to the old maid?
+segretario_4c55a6|It's an unpleasant story... she tried to steal a precious sword belonging to the Emperor...
+segretario_8ecefa|She's in prison now. But the sword was never found. I hope we won't have any such problems with you...
+donna_52d141|Don't worry! I went to nursery school with the Sisters of the Blessed Angelico! It would never cross my mind to do such a shameful thing!
+segretario_20d59d|Alas, our beloved sovereign is gravely ill... with an illness that is impossible to cure...
+donna_4145c0|Oh! I'm so sorry! What illness is it?
+segretario_c34f86|It is LOVE! The Emperor has fallen madly in love with a pop singer. He doesn't eat, he doesn't sleep, and he won't see anyone.
+segretario_01316a|He stays shut up in his room, sighing... but please, don't tell anyone! If word got out, there would be a scandal...
+donna_dde305|Don't worry! I won't say a word. And who knows, I may even find a cure for our sovereign...
+figaro_e3124b|Stop! Don't say a word, mademoiselle! Je sais, je sais. You have come pour le nez, n'est-ce pas? That ugly big nose!
+figaro_871f54|Don't worry, mademoiselle! Figaro will cut that horrible appendage down to size!
+figaro_6bee85|Je suis a great expert in noses, mademoiselle! It was I who operated on CYRANO DE BERGERAC...
+donna_f4503f|What are you talking about?! There's nothing wrong with my nose!
+figaro_19727f|MAIS CERTAINEMENT! Your problem is the sticking-out ears, oui? I saw it at once!
+figaro_2e73fd|You are lucky! You are talking to the personal beautician of Prince Charles of England...
+donna_6e01fe|Stop talking nonsense! I'm here because I want to look like the woman in this photo!
+figaro_2fd78e|Oh là là! Mademoiselle, you are asking for a miracle!
+figaro_40b215|I can certainly improve your appearance, but to make you as beautiful as that... c'est très difficile! Anyway, je vais do my best...
+donna_3a56b2|This guy is getting on my nerves...
+figaro_6e3ece|Et voilà! Mademoiselle is served! I must say that, although the raw material wasn't up to much, I have surpassed myself! This is my chef-d'œuvre!
+donna_b90cf2|Hey! Not bad at all! I'm sure the Emperor won't notice the difference!
+donna_cbfc8b|What a beautiful view! The park of the residence is a real paradise!
+donna_00b2b5|There are five strange holes...
+donna_ec2a81|There's only a piece of paper... What can have happened to the katana?
+imperatore_3fa581|SUSY! MY LOVE! You've come at last! Now I'll never let you go away again...
+imperatore_f7cf4a|You're beautiful! You're a rare flower! Your eyes are black pearls...
+donna_705d53|Your Highness, you're making me blush!
+imperatore_307da6|I have so many things to tell you! I've dreamt of you night after night, I haven't slept for months. But now you are here...
+imperatore_410832|I beg you! Sing me a song! Ever since I heard you sing "O Bella Ciao", I've been in love with you!
+donna_6c044f|Well... actually, my voice isn't at its best...
+imperatore_36ec8d|I beg you! Don't disappoint me! I'll give you anything you want, if you'll sing for me!
+donna_36a2c8|Well... I'm too excited... right now I can't even remember the words...
+imperatore_98ece0|Get out of here, impostor! And never again try to take advantage of a desperate man's love!
+imperatore_7cd624|Who is it? NO! IT ISN'T YOU! GO AWAY! LEAVE ME ALONE!
+imperatore_438e23|Who is it? OHHH! IT CAN'T BE! MY DREAM IS COMING TRUE!
+imperatore_dcb502|Who is it? That impostor again? Go away!
+imperatore_6d1497|That voice... so it is you! MY LOVE! Come in, quickly!
+imperatore_dbbfe0|Wonderful! What a voice! What feeling! You are the woman of my life!
+donna_9122d5|Your Highness, I'm embarrassed...
+imperatore_ac8acb|Don't call me Highness! To you I shall be Puci Puci, and you will be my kitten!
+donna_2cab96|Puci Puci? What a cute nickname! It's a great honour for me!
+donna_bdb407|Puci Puci, may I ask you a favour? A very dear friend of mine needs a little letter of introduction...
+imperatore_8b7493|Is that all? Of course, no problem! There! With this, your friend will find every door open!
+imperatore_d50b6a|This is nothing! As my future wife, you will have everything a woman could wish for...
+donna_dcfa8d|Future wife? That wasn't part of the plan...
+imperatore_37cc1d|What do you mean? Would you refuse the Emperor your hand?
+donna_72f772|Well... I... really, I have to think it over...
+imperatore_46ae9b|But of course! Think about it as long as you like! But until you've made up your mind, you will stay locked in the residence. In the meantime, I'll see to the wedding preparations!
+donna_dabf98|There's no dial tone. I'd need a token.
+donna_a36ce0|Kilometres of asphalt lie between this place and the centre of Tyoko.
+donna_f9c2b1|Please, could you give me a lift into town?
+bemutsu_f3562a|I never refuse to help a beautiful lady in trouble. Hop in, miss.
+donna_7206f3|How kind of you! And they say that chivalry is dead...
+donna_96e395|"LAST FOOD" What a fitting name!
+donna_99db4a|Thank you very much! You've been very kind.
+donna_acd321|Please, could you give me a lift to the prison?
+bemutsu_cfdd3f|What a happy coincidence! You again, miss! Please, hop in. I was just going in that direction.
+donna_11179c|It's a karaoke, one of those machines for learning to sing.
+karaoke_39f070|"Intelligent Karaoke. Insert the disc you want to play."
+karaoke_684c9f|"Hello, I'm your Intelligent Karaoke. Are you ready to learn to sing? Let's begin!"
+karaoke_98048f|"What the hell is this stuff? Do you take me for a stupid computer?"
+donna_edf99b|Could you direct me to a good tea school?
+geisha_399465|What a coincidence! I happen to run a tea school, in the KINZA district! Come and see me.
+giornalaio_3b4cbe|Hey! This coin is a fake!
+giornalaio_331ee0|Another 50 yen, please.
+donna_3ab7fd|To TOZAIKU station.
+passante_quiz_651cf2|How many geishas are there in Tyoko?
+donna_f2b691|In Tyoko there are about... %P
+donna_395549|"...great expectations for the sumo match between champion Buta Futotta and an unknown challenger."
+donna_7b079f|"The city's hotels are fully booked, so much so that even the champion has had to make do with the "ETERNAL REST" hotel in the TOZAIKU district..."
+pazza_1_308bf5|Sorry, but I'm in a hurry!
+donna_1022d9|It's a heap of rubbish...
+doug_94c34c|I have a letter of introduction here...
+doug_a96422|Ehm... has one of your followers, by any chance, reached the state of universal harmony with everything?
+citofono_monastero_900b8a|I'm sorry for you, but our followers are all in excellent health...
+citofono_monastero_742613|Is it from some monk of our order?
+doug_613c62|No, from someone higher up...
+citofono_monastero_2cf922|...The great sage of SHANGRI-LA?
+doug_3d3fba|HIGHER UP... HIGHER UP...
+citofono_monastero_fc2300|...Andreotti?
+doug_1c1fdf|Well, not THAT high up...
+citofono_monastero_7fa7c6|Very well, Mr. Nuts. Come on up.
+citofono_monastero_400f8c|Zen discipline gives us supernatural powers...
+citofono_monastero_4bbf5f|Although in this case we were helped by the closed-circuit camera and your photo in yesterday's paper...
+doug_e6ba63|You wouldn't happen to have a spare jade Buddha, would you?
+doug_627ed0|I'd like to join your order...
+citofono_monastero_dac326|Bravo... bravo... nice try! Now get down to solving this adventure seriously.
+doug_0e0890|A reservation?
+citofono_monastero_909b1e|I'm sorry, but without a reservation you'll have to wait until one of our followers reaches the state of universal harmony with everything...
+citofono_monastero_b8ed3d|In other words, until he kicks the bucket.
+doug_212d25|But isn't there any other way to get in?
+citofono_monastero_aeaeec|Well... if you had a letter of introduction from someone VEEERY high up, we might be able to find you a place...
+narratore_e27753|Here are the headquarters of Doug "Einstein" Nuts, the place where the evil genius works out his diabolical plans!
+doug_5446f8|It's my diploma from the Elettra School for Thieves. I took the course in safes and alarm systems. Passed with full marks.
+doug_1cd6d8|It's my sonic superdrill! It can go through even the hardest steel. Unfortunately, the batteries only last 2 seconds...
+doug_8ea95c|It's my X-ray detector. It lets me see through any wall... pity that the radiation it gives off sets off every alarm within 100 miles...
+doug_08e22f|This is... er... let's see... darn it! I can't remember what the heck this thing is!
+doug_0bde3e|It's my 100 MHz 80586. 32 megabytes of RAM, a 700 gigabyte optical hard disk... SuperCGA card... It's fine for playing Tetris, but for serious work I still use my ZX81...
+doug_0d9298|The usual TV quiz with Mike O-Hayo-San. Better turn it off.
+doug_2a8e51|Let's see if there's anything interesting on...
+annunciatore_23fd1c|...SPECIAL BULLETIN. A man has climbed the Tyoko television tower and is threatening to jump.
+annunciatore_08225b|The reasons for this insane act are unknown... More details in our next bulletin...
+doug_d01aba|She called me sweetheart...
+doug_6e09bb|Whew! What a fascinating girl. So innocent and naive... she needs a man like me by her side!
+doug_b038aa|Wow! Better than Boudini! If I don't make it as a thief, I can always take up conjuring...
+doug_0e5f91|Not now. I'm too tired. This little trick takes a great mental effort.
+doug_dbf261|"Mr. Nuts, you are probably wondering who paid your bail."
+doug_f18b63|"My name is not important. All you need to know is that I require your assistance for a very delicate job."
+doug_d47ca4|"I am willing to pay you very well, but the utmost discretion is essential."
+doug_7d72a9|"I will be waiting for you at the "Hot Sushi" with further details. Dr. Ki"
+doug_d2df11|It's an old issue of "Beetleman".
+doug_46811f|It's the explosive I ordered.
+doug_803349|"Dear customer, please find enclosed the detonator you requested."
+doug_770aa4|"Unfortunately, the high-powered explosive you ordered is temporarily out of stock."
+doug_0134ce|"We will inform you promptly as soon as new supplies arrive. Yours sincerely, Loburano Chan, Managing Director, MITSUSHITA UNLIMITED"
+doug_30f7b1|There are 7154 of them!
+doug_534726|It's a pot full of boiling water.
+doug_0bb175|Certainly! I've picked up every last leaf!
+doug_85bf81|Ehm... not yet. I was just relaxing for a moment.
+monaco_1_03f205|Let us go and check...
+monaco_1_ac323e|I told you not to let yourself be distracted. Go on, back to work.
+doug_40e7c1|It's a parking meter.
+doug_79703f|Ehm... excuse me, sir. Could you take me to the SAKU-RAMBO monastery?
+tassista_e6874b|YOU AGAIN? Wasn't the last lesson enough? You don't think I'd trust you after what happened, do you?
+tassista_f80a8b|HEY! It's a ticket for tonight's match! You're a lifesaver! I'd already given up hope of seeing it!
+doug_631b3a|Could you give me a ride to the SAKU-RAMBO monastery?
+tassista_b8b148|To the monastery? I'd take you to the North Pole, if you like! You can ask anything of your friend "Killer" Cab!
+narratore_93ff11|Tyoko prison. An inmate, having paid his debt to society, returns to freedom, ready for a new, honest life...
+doug_e3fa49|It's my second home, where I spend my holidays...
+secondo_137859|Hey, "doc"! Your visit was shorter than usual this time! What's the matter, don't you like your dear old Tyoko prison any more?
+doug_f7b858|On the contrary! Unfortunately, duty calls. I've just received an important assignment.
+secondo_d5128d|What is it? Do you have to rob some henhouse?
+doug_b00204|Your irony doesn't touch me, my good man! I'll leave you to your work. See you never!
+secondo_215413|You mean see you soon!
+secondo_defe15|How dare you! You're lucky I can't leave my post, or else...
+doug_93612e|The service in this hotel leaves much to be desired...
+doug_ca5eed|Secondo, the warder, is on duty at the gate today as well. I wouldn't want to be in his shoes... at least I get out of this place now and then!
+secondo_cb6e51|What is it? Forgotten something? Don't worry, you'll pick it up next time! Hee hee!
+narratore_e8188a|Somewhere in the Tyoko sewers, a man is about to carry out his criminal plan...
+doug_56a4e0|It smells of jasmine... Tyoko's sewers are the cleanest in the world!
+doug_026eca|I planned this job to move on to a better life, not to the next one!
+doug_10854d|Something tells me I should find a safe place first...
+doug_4f929d|Let's see... explosive, remote control for the detonator... OK! I haven't forgotten anything.
+poliziotto_grosso_58216c|Well, well! It's Doug "Einstein" Nuts, the explosives artist.
+cameriera_2e91bd|What happened?!
+doug_6e3df5|I've come to free you. But first you have to tell me where you hid the KATANA SHINJUKU.
+cameriera_1652a5|The Emperor's sword? It's in a secret crypt in the residence. Here, this is the key.
+doug_dd67c0|Thanks, sister! You don't know what this means to me.
+cameriera_91eb7e|Don't thank me. You got me out of there, so now we're even. I don't like being in anyone's debt. Now let's go, before the alarm goes off.
+guru_79a51f|Good, my son. You have passed this test, too. Now Zen has no more secrets for you. Go to your cell and practise your new mental powers.
+guru_a62907|Yes... I knew he would come. Leave us, brother.
+guru_98456a|A peasant went on a pilgrimage to the three temples of SHANGRI-LA. He took some mandarins with him (the fruit, not the officials).
+guru_6d934e|When he reached the first temple, the temple of the Child Buddha, he left half of his mandarins plus half a mandarin as an offering.
+guru_46cc55|At the second temple, the temple of the Adult Buddha, he left half of the remaining mandarins plus half a mandarin.
+guru_8e325e|When at last he reached the final temple, the temple of the Elder Buddha, he offered the monks half of the mandarins he had left plus half a mandarin.
+guru_4bcb78|He kept the last mandarin for the journey home. How many mandarins were there?
+doug_439bfb|Uh... could you say that again? I didn't quite get it.
+guru_2d6b1d|Correct. Oddly enough, on the way home the peasant met a mandarin (the official, not the fruit), who stole his last mandarin (the fruit, not the official)...
+guru_c3dc9e|My son, you are not yet ready for our order. Go back to Brother Shinpui.
+guru_2c367a|A billion years ago, the Forbidden City was two fifths as old as time will be in a billion years from now.
+guru_383ae2|How old is the Forbidden City today?
+doug_b3f303|Three and a half billion years.
+doug_50a802|Seven billion years.
+doug_8c231f|Two billion, three million, 763 thousand, 512 years, seven months, twelve days and three hours.
+guru_e059f6|Correct. It is further proof that the Big Bang theory is right...
+guru_ee3e85|One day, three samurai challenged one another to a duel.
+guru_028a26|"I am stronger than the blue samurai", said the red samurai.
+guru_2759aa|"I am stronger than the black samurai", said the blue samurai.
+guru_be26f0|"I am stronger than both of you", said the black samurai.
+guru_fb278c|One of them was lying. Blue samurai never lie. Who won the duel?
+doug_6f4204|The black samurai.
+doug_20f68a|The red samurai.
+doug_c01a87|The blue samurai.
+guru_ad1b10|Correct. After his victory, he signed a big advertising contract with a toothpick company, and with the proceeds he founded "MITSUSHITA Inc.".
+guru_aff3d4|A boatman was ferrying a merchant across a river.
+guru_84f425|When they reached the shore, he asked the merchant for 20 yen. "20 yen?" said the merchant. "But the fare is 10 yen!"
+guru_226dad|"That is true", replied the boatman, "but since I had to go upstream, I worked twice as hard".
+guru_93cfba|After a while the merchant returned, and the boatman took him back. "That will be 10 yen", said the boatman.
+guru_858069|"Oh, no!" replied the merchant. "You charged me double when you were going against the current. This time the current was with you, so I'll only pay you half."
+guru_b2f1fa|If there had been no current, would the boatman have worked just as hard to ferry the merchant?
+doug_3a11a3|No, he'd have worked harder.
+doug_6353b1|Yes, just as hard.
+doug_847820|No, he'd have worked less.
+guru_9f0c43|Correct. In fact, in that case the boatman would have earned only 20 yen.
+guru_245868|One day, the monk Matsugami was bottling some rice wine.
+guru_72c36f|By mistake, he poured some of the wine into the container of holy water for the meditation ceremony.
+guru_4ecfee|When he realised his mistake, he poured some of the liquid from the holy water back into the wine, so that the wine container was just as full as before.
+guru_5fb809|Tell me, at this point, was there more wine in the water, or more water in the wine?
+doug_9b217a|As much water in the wine as wine in the water.
+doug_2a035e|More water in the wine.
+doug_93c601|More wine in the water.
+guru_69416f|Correct. Nevertheless, the meditation ceremony was merrier than usual that time...
+guru_cfd7a8|I know you, my son. I know why you have come, and I know that your conscience is stained by many crimes.
+guru_2b4300|But Buddha is inscrutable, and perhaps you have been chosen to fulfil a design of the Supreme Spirit...
+guru_4db9b7|But first you must pass the hardest test. Many call you EINSTEIN and say that you are a genius.
+guru_3784b4|Now you must prove that you are worthy of that name... Answer these questions, and you shall have what you seek.
+guru_778967|Here we are again, my son! Let us see if the work has done you good.
+guru_b8973d|Good! Now, another question...
+monaco_1_ea9424|Great and wise father, I bring you a novice who asks to join our order.
+max_9c0804|Ahh... excellent cigars!
+kos_02c631|Here's what you wanted to know... from SUBU station there's a tunnel that leads to the sewers...
+max_ffc58a|From there, it's easy to get under the prison.
+max_847103|Ahh... just what we needed to refresh our memory!
+kos_40d49a|It's coming back to me now... the sumo arena is in the KINZA district.
+max_11e67c|Kid, do you take me for your babysitter? Try and work it out for yourself!
+max_bab806|Tell me, kid, what can we do for you?
+doug_c38ad0|Do you know how I can get to the SAKU-RAMBO monastery?
+doug_81e8c7|Where's the sumo arena?
+doug_eb67c0|Do you know how I can get under the prison?
+max_90214c|Of course we do... but you know we never give anything away for nothing...
+doug_9ff55c|OK, what do you want this time?
+kos_92c5b1|We feel like a smoke... bring us some cigars and you'll get your information.
+max_67f9a0|The sumo arena... hmm, let me think...
+max_bfbc50|It's no use... we'd need a good mug of beer to help us remember...
+kos_549e96|You could try going by mule...
+max_87a7ba|By mule? What a stupid idea!
+max_f0af65|Sure! Just take a taxi!
+kos_39babd|There are too many taxis in this adventure...
+max_43beec|Good boy! That's the spirit of a true adventurer!
+kos_e108b3|You have solved about %s % of "DOUG NUTS AND THE JINXED TEMPLE"
+max_6ae53b|Beat it, kid! We're busy!
+kos_ed5c40|Yeah, we're writing the game design for a new adventure...
+max_342eff|"THE SECRET OF APE ISLAND!" An original title, isn't it?
+doug_a51ec7|"THE SECRET OF APE ISLAND"? But they've already made that one!
+kos_2d8376|WHAT? They stole our idea?
+max_783245|I'm always telling you not to leave your disks lying around...
+doug_6a5c56|Listen... could you point out a certain Dr. Ki to me? I have a letter from him, asking me to meet him here...
+max_bef090|Do I know Dr. Ki? Of course I do... I created him!
+kos_dfcdcc|Actually, it was my idea...
+kos_47018b|NO! MINE!
+max_44fbc0|NO! MINE!
+doug_b8aeeb|I won't get anything useful out of these two...
+doug_2b1088|Brr... what a gloomy character! He looks like something out of a horror film...
+drki_5620d2|Leave me alone! I'm waiting for someone!
+drki_47e955|So you're Doug Nuts! Why didn't you say so before? Sit down. I have a business proposition for you.
+drki_e8161c|They tell me you're a clever thief...
+doug_a64374|I prefer to call myself an expert in the redistribution of capital...
+drki_0b89a5|I should tell you that I am a collector of sacred objects...
+drki_4c56c3|Yes, idols, votive statuettes and so on. My collection lacks one extremely rare piece... a jade Buddha of inestimable value!
+doug_d0ea71|And you'd like me to... ehm... borrow it for you?
+drki_181ff7|I see you've grasped the idea! But I warn you, it won't be easy...
+drki_4a0327|The Buddha is kept in the Shinto monastery of SAKU-RAMBO...
+drki_7ffdbb|Only followers are allowed in. What's more, the statuette is kept inside an impenetrable safe!
+doug_8deecc|Safes are my speciality! But what's in it for me?
+drki_1a5adb|Let's just say that if you refuse, I might feel like withdrawing the bail I paid to get you out of prison...
+doug_860ff9|OK! You've convinced me. I'll bring you the JADE BUDDHA!
+doug_5215e8|His face looks familiar... I must have seen it on some police wanted poster...
+barista_1446d4|What'll it be?
+doug_da162b|Give me a gut-twister!
+doug_93f656|I'd like a mug of beer.
+barista_e01442|Lemonade? Careful you don't get drunk!
+barista_46a97f|That's 1000 yen.
+barista_00b8f2|Are you sure? You don't look like someone who can hold his liquor...
+doug_8023de|Friend, who do you think you're talking to? I'm Doug Nuts, the greatest thief in all Tyoko!
+barista_7fe1dc|So you're the famous "Einstein" Nuts. I imagined you taller...
+doug_bc53c7|Listen, maybe you can help me... I'm looking for a certain Dr. Ki...
+doug_1cdf78|Never mind... I'll ask someone else.
+doug_03c9a0|It's a hatch, bolted shut.
+giocatore_841b80|Hey! What the devil do you think you're doing?
+doug_d90509|He looks very focused... this guy must be really good. He's won a whole load of balls!
+doug_90b28b|It's the machine for changing money into balls and balls into prizes. The prizes include cigars, key rings and other things.
+doug_8ca87c|Well, that would have been too much to ask...
+doug_06c009|Hey! Somebody left a ball behind! What luck!
+doug_483b6b|It's a pachinko machine. I've never had any luck with this game.
+doug_eac122|Wow, what a heap of balls! There must be at least 10,000 yen's worth!
+doug_736bd7|Hey! I won!
+doug_74eecc|Damn...! I lost!
+doug_7d5629|WOW! I hit the jackpot this time!
+doug_3431fd|"KAITEN-ZUSHI OPENING SOON"
+doug_4eb9a0|I can't do it. They slip away.
+doug_0d2c92|What lovely fish!
+doug_cc4e53|The fish are dead.
+monaco_2_35ea7d|Welcome to our humble abode, Mr. Nuts. My name is Shinpui Sukinai, which means "he who puts his fingers in his nose". Please, follow me.
+doug_23789f|Hello, Polly!
+uccello_291cd6|CRA... Polly yourself... CRA
+uccello_efb7da|Cra... without being distracted... cra.
+uccello_4921a1|Cra... not a single one... cra.
+monaco_1_d48b3f|Before you can join our order, you must prove yourself worthy of it.
+monaco_1_9cf587|Among a monk's virtues are patience and perseverance.
+monaco_1_92cdaf|To acquire these gifts, you must clear the Garden of Gentle Sleep of all its leaves, using this little stick.
+monaco_1_b887bb|Remember, even if the task becomes tedious, you must complete it without being distracted.
+monaco_1_731ddf|Very good... you have passed the test of holy patience... Now you are worthy of being admitted to the presence of the Elder.
+monaco_1_21584c|As I feared, you have not completed your task. Start again from the beginning, and this time make sure there is not a single one left!
+doug_405491|So this is the famous Hot Sushi, the most disreputable joint in all Tyoko!
+doug_4746da|Donna Fatale? Never heard of her! Probably some two-bit stripper.
+doug_a8ed6c|I'd like to swap this wrench.
+doug_e90b51|I'd like that big clay pot.
+doug_008bb3|I'd like that small clay pot.
+chan_250584|OK! The pot is yours!
+doug_bb6629|I'd like to swap this pot.
+chan_693a9e|OK! The wrench is yours!
+tassista_fc5b78|Here we are! That's 2500 yen.
+doug_3842c3|Ehm... I know you won't believe this, but I've just realised I left my wallet at home...
+doug_c464d3|2500? THAT'S ROBBERY! I can give you 1000 yen at most!
+doug_d6c7a3|Wait for me here. I'll go in and get the money, and I'll be right with you.
+tassista_7e8651|Who do you think you're kidding? Now I'll show you what I do to wise guys who try to get out of paying!
+tassista_44afaa|I'm not moving! Don't be too long about it.
+tassista_5ba144|WELL? WHERE'S MY MONEY?
+doug_8c71db|Oops! I almost forgot. I'll go back in and get it.
+doug_72cf99|"Big match tonight! Champion Buta Futotta takes on an unknown wrestler! 50,000¥ prize!" Buta Futotta? Where have I heard that name before?
+punk_bionda_abab1d|What people! Get yourself a job, you layabout!
+punk_ciuffo_729917|Hey! An invitation to the "DEAD MOUSE", the new club in the Tyoko sewers!
+punk_bionda_9aa58b|They tell me it's a real blast! We could drop by!
+punk_bionda_d78447|What's this stuff? It's no use to us!
+punk_ciuffo_da0449|We only shop at high-fashion boutiques!
+punk_bionda_4fef2b|Beans? Yuck! Eat them yourself!
+punk_ciuffo_6fbcee|Bah! It's probably just another rigged competition!
+punk_bionda_f93f07|Hey! Are you saying we stink?
+punk_ciuffo_963c8c|Get lost, or I'll make you eat that leaflet!
+punk_ciuffo_347c0e|Ask someone else. We already gave.
+doug_8fb722|You wouldn't have any live monkey brains, by any chance?
+cuoco_9756a0|I'm sorry, sir. Our last monkey ran off with the waiter...
+cuoco_c1ee49|It's very simple! Just guess the number of balls in the jar, and you're entitled to eat as much as you can!
+doug_6aafad|OK! I'll give it a try! There are 7153 balls!
+doug_2cd4ca|OK! I'll give it a try! There are 7154 balls!
+cuoco_8e9361|I'm sorry, kid. You're way off.
+cuoco_9465ec|What the devil! You guessed it! Kid, you're a real genius!
+doug_3021cd|They don't call me Doug "Einstein" Nuts for nothing!
+cuoco_75a163|Here's your prize. A voucher for a phenomenal feast, with the compliments of the house!
+uccello_f2efe9|CRA... OUOUMMMOUMMMOOOOO... CRA...
+doug_af5cae|It's a little figure of a sumo wrestler. This guy must be a fan.
+doug_3d4ab8|Are you sure you haven't taken a wrong turn? That's the third time we've passed that fast food place!
+tassista_43cc33|Sumo is my great passion! Are you a fan, too?
+doug_cb3fd0|No, it's too violent for me!
+tassista_aaa0b5|There's a big match tonight. My favourite wrestler is fighting, the great Buta Futotta!
+tassista_ad9abf|Unfortunately, I couldn't get a ticket... it's been sold out for weeks!
+tassista_976331|WHAT?! Sumo is a most noble sport! I was a good wrestler myself in my younger days.
+tassista_f1352e|Then I had to give it up after an accident...
+doug_7767b3|An accident?
+tassista_32c802|My opponent didn't make it. I'm afraid I got a little carried away...
+tassista_9a85be|Why do you keep looking at the meter? You're not short of cash, are you?
+doug_d7d956|The meter? I was just admiring your photos!
+doug_7b2ef3|It's literally covered in photos of Buta Futotta, the famous sumo wrestler.
+doug_fd86d7|It says 2000¥
+doug_28a8e9|It says 1000¥
+doug_aac355|It's a '79 Mitsushita. In spite of its age, it seems to be in good condition.
+doug_c1efd1|A rather sturdy fellow. I'd never want to get into a fight with a brute like that!
+tassista_f9c884|Depends. Can you pay?
+doug_534c34|Of course, who do you take me for? Someone fresh out of jail?
+doug_30c6e4|I'm afraid I'm temporarily broke... but I can write you an IOU...
+tassista_4d22f7|OK, OK! No need to get worked up. It wouldn't be the first time someone tried to pull a fast one. The last one was a great brute two metres tall...
+doug_7fc75e|Really? And how did it end?
+tassista_194684|I think he's still in hospital... thirty-four broken bones... concussion... 360 days to recover.
+doug_f3b5d8|Ha ha! Some people deserve it! Trying to cheat an honest worker...
+tassista_42ae10|Nothing doing! I only take cash.
+doug_3f9398|This is one of my favourite tricks... making a contact between the handset and the phone, to get a line without using a token!
+doug_883694|It's an old, abandoned food stand... Pity! I could really do with something to drink...
+doug_c30265|Just a heap of rubbish...
+passante_quiz_3157c8|Excuse me, sir. Can you tell me how many inhabitants there are in Tyoko?
+doug_267000|The population of Tyoko is %P
+doug_104d09|50 YEN? But it's worth at least 500!
+doug_695f10|It's a deal!
+narratore_c697d8|On a small island near Tyoko, our three friends come to their senses and find themselves in an uncomfortable position. It seems their troubles aren't over yet!
+drki_be1163|Well, well. I must congratulate you! You have succeeded in the task I gave you. Unfortunately, the reward won't be the one you were expecting!
+donna_811137|Does this mean I won't be dancing on Breadway?
+drki_ef08e9|I must say I underestimated you. I never thought that a chicken thief, a cheap nightclub hostess and a dim-witted ox would succeed where I failed.
+doug_15ed96|Chicken thief? You must be joking! Next to me, Arsène Lapin is an amateur!
+drki_f3309c|Unfortunately, you have now become dangerous. You know too much for me to let you go. But before I eliminate you, you will witness my triumph. Pity you won't be able to tell anyone about it!
+dino_e1ab3e|Don't worry, mister secret agent. We won't tell a soul!
+drki_460fe0|Ha! Ha! You can be sure of that, you poor idiot! But now go in, the time has come to savour my victory!
+narratore_05591d|In a disreputable part of Tyoko, a strange individual is prowling around the HOT SUSHI, a well-known haunt of the local underworld...
+drki_171592|Nothing but a load of junk.
+uomo_piazza_c63855|Hey, pal! This is a respectable place! We don't want any tramps!
+drki_96e539|It's a really stupid rubber mouse.
+drki_b236f4|It's my lucky charm.
+drki_75e67e|Bah! 100% synthetic rubbish!
+chan_48ff44|For this miselable fob I can give you a fine mouse in pulest latex lubber!
+chan_be5965|A beautiful tie like this for that ugly fob? Out of the question!
+chan_098b56|A lubber mouse! Just what I needed! I've just lun out of them! I can give you this tie in exchange!
+chan_09098a|Good molning, honoulable gentleman. What would you like? I have some beautiful goods! I sell and swap everything.
+drki_e03fcf|No, I'm just having a look.
+drki_c4b068|How much is that mouse?
+drki_2b40f9|How much is the tie?
+drki_b768fa|200 YEN FOR A RUBBER MOUSE? YOU'RE CRAZY!
+drki_e0b7d1|100 YEN FOR A SCRAP OF CLOTH? YOU'RE CRAZY!
+vecchio_socio_6f6d6e|HA! HA! You've fallen into my final trap!
+vecchio_socio_3e5e5e|Did you think that I, who devoted my life to protecting honest people from thieves, would let someone destroy my work?
+vecchio_socio_211743|Farewell, my dear partner! We'll meet again in HELL!
+drki_f45778|AT LAST! The secret book! I'll be rich! I'll be rich!
+drki_7bc585|As you may have realised, I am not an art collector at all, nor a retired producer of musicals, much less a secret agent.
+doug_879e40|You, a secret agent? Only an idiot could have believed that!
+drki_cf10e4|In fact, I am the owner of a safe company, NIPPON SAFES Inc. Or rather, I was the owner, before the company went bankrupt...
+donna_c8a086|NIPPON SAFES? Where have I heard that name before?
+drki_582746|NIPPON SAFES was once one of the most famous companies in the field of security systems. All the richest men in the world came to us to protect their treasures...
+doug_c24290|Hey! Of course! I learned all about you on my safe-cracking course! Those safes were impossible to crack!
+drki_1f31c0|Yes, exactly. And all thanks to my former partner, a true genius. Everything was going splendidly, until one day my partner disappeared, leaving me in a sea of trouble.
+drki_20b9ba|I never understood much about these things. I only took care of the administrative side. And so the business went to the dogs...
+donna_a7169b|But what does all this have to do with us?
+drki_142bd2|One day I found a letter. It was from my late partner. It said he had built an impenetrable safe, his final masterpiece. In it he kept his most precious possession...
+drki_c1faf5|...It was the book with all the secrets of his work! With that book, it would be possible to open every safe he ever built!
+doug_4989ee|WOW! If only my classmates knew about this!
+drki_3c9648|Imagine the value of that book! Every bank in the world, all the most precious treasures would be within reach of whoever owned it!
+drki_7259b8|So I decided to try to get hold of it. But it was no easy task. My partner had hidden the keys to this safe in three of his finest works...
+doug_2f4905|THE BUDDHA! That was his work!
+donna_e3a38d|The Emperor's safe! Now I understand...
+dino_7d42be|I don't get it... what does the secret service have to do with all this?
+drki_3122aa|I see that you two have understood. I used you to achieve my ends. And now the time has come to open the LAST SAFE!
+vecchio_socio_e866d0|Welcome, dear partner! I knew you would find the letter. I was aware of your plan to get rid of me and take over the company, and so I decided to have a little fun.
+vecchio_socio_45a7a6|I prepared this safe to put you to the test. If you have managed to get this far, it means you were smarter than me.
+vecchio_socio_c1e8f3|In spite of everything, I bear you no grudge. If someone must get hold of my secrets, it had better be my old partner.
+vecchio_socio_125282|With this book you can build impregnable safes, or lay your hands on the greatest treasures in the world. The choice is yours.
+poliziotto_magro_8ee182|Here we go again, Donna! We told you to give up the bottle number!
+donna_8175bb|And now I will perform the number that made me famous. THE BOTTLE NUMBER!
+barista_dba06d|Looking for something?
+drki_a6565e|Give me a "Cold Fusion".
+drki_ee585e|Information. Can you give me some?
+barista_6e9bfc|What the hell is that?
+drki_87892b|Ice, ice, ice and a drop of palladium.
+drki_d304a8|Never mind. Give me some information instead.
+drki_784e76|I'm looking for a very strong and very stupid man...
+drki_cfddff|I need someone bright, who knows his way around safes...
+barista_bf4583|I know an Italian boxer... his name is Dino "Dumbo" Fagioli.
+barista_a7ad05|There's a guy who "works" alone... his name is Nuts, Doug Nuts.
+barista_b12186|She's a real bombshell. But see for yourself... the show is about to start.
+donna_16c663|"KAITEN-ZUSHI OPENING SOON"
+dino_4de7f1|"KAITEN-ZUSHI OPENING SOON"
+dino_7f0acf|ALTRUISTIC, NAIVE, CLUMSY\nYOU'RE THE SUCKER TYPE
+donna_b95530|SCHEMING, VAIN, UNSCRUPULOUS\nYOU'RE THE SEXY TYPE
+doug_4f6c62|BRILLIANT, ENTERPRISING, OPPORTUNISTIC\nYOU'RE THE SMART TYPE
+donna_fe4862|HEY! HEEELP!
+donna_932a78|THE THINGS WE DO FOR MEN!
+narratore_1a0cb9|ASPHALT AS FAR AS THE EYE CAN SEE
+donna_113666|Nothing, I've changed my mind. I want to solve this adventure without any help.
+donna_a26cbd|How far have I got in the adventure?
+donna_77fa38|Excuse me, where can I buy tickets for the underground?
+donna_3b0186|EMPEROR HAYAWARA II "This life-size reproduction of our sovereign was made with laser scanning techniques, which reproduce every tiny detail"
+donna_cce4c3|"Big match tonight! Champion Buta Futotta takes on an unknown wrestler! 50,000¥ prize!"
+donna_511e96|It's empty.
+donna_b4f328|I'd like a ticket for the underground, please.
+donna_4b6230|Actually, I don't know...
+donna_04e75a|To KINZA station.
+donna_d8792b|To SUBU station.
+giornalaio_429b3a|Then come back when you've made up your mind.
+donna_0f0995|"MITSUSHITA CORPORATION" "To each according to his abilities, from each according to our needs"
+donna_5bcb65|"NINOK" The unmistakable brand!
+donna_071983|"DYNABYTE" Being ridiculous is our business.
+donna_89d725|OH, DOUG... I need help so badly. They told me you're a genius, an EINSTEIN, a LEONARDO DA VINCI, a PICO DELLA GIRANDOLA!
+doug_3ba031|"HIROSHIMA BEANS WITH MUSHROOMS" This coupon is good for one free tasting.
+doug_b2729e|"THE DEAD MOUSE" The place for really cool cats.
+doug_f2858b|"KAITEN-ZUSHI RESTAURANT" Opening soon. Grand opening competition.
+doug_f46690|"SENTO BATHS" Your nose deserves a treat too.
+doug_92399c|"Make a donation to the tennis elbow research fund"
+doug_78ade5|It's a guy handing out leaflets.
+doug_776925|Top-quality steel. It would even stand up to cannon fire...
+doug_b56fc9|Nothing, I've changed my mind. I want to solve this adventure without any help.
+doug_0f887d|How far have I got in the adventure?
+doug_bd5eca|"SUBU PACHINKO PARLOUR Come and win!"
+doug_0cc0cc|Excuse me, where can I buy tickets for the underground?
+doug_0f1e56|There's all sorts of junk!
+doug_1816b0|Excuse me, could you tell me the time?
+doug_d70942|I've known a lot of guys with the face of an idiot, but this one beats them all!
+doug_23c47d|Hey guys, got 100 yen?
+punk_ciuffo_4635ac|Hey, are you trying to steal our job?
+doug_9b2617|"GRAND OPENING COMPETITION Whoever guesses the number of balls in the jar will win a voucher for a colossal feast!"
+doug_17efd5|How much is a full meal?
+doug_c926eb|It's empty.
+doug_6cc60b|There's no dial tone. I'd need a token.
+doug_b94adc|Kilometres of asphalt lie between this place and the centre of Tyoko.
+doug_9e1d52|I'd like a ticket for the underground, please.
+doug_445200|Actually, I don't know...
+doug_fbeb33|To KINZA station.
+doug_b24d80|To SUBU station.
+doug_06b2d6|"MITSUSHITA CORPORATION" "To each according to his abilities, from each according to our needs"
+doug_853f08|"NINOK" The unmistakable brand!
+doug_301b3f|"DYNABYTE" Being ridiculous is our business.
+drki_d68969|I haven't got any change on me...

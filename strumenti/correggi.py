@@ -1,7 +1,34 @@
-"""Applica strumenti/lingue/correzioni.txt a gioco/lingue/{en,fr,de}.js. Si puo' ripetere quante volte si vuole.   python -I strumenti/correggi.py"""
+"""Applica strumenti/lingue/correzioni.txt e parlato.<lingua>.txt a gioco/lingue/{en,fr,de}.js. Si puo' ripetere quante volte si vuole.   python -I strumenti/correggi.py"""
 import json, os
 H = os.path.dirname(os.path.abspath(__file__)); G = os.path.join(H, '..', 'gioco')
 def leggi(f): t = open(f, encoding='utf8').read(); i = t.index('DATI=')+5 if f.endswith('dati.js') else t.index('LINGUA_TESTI=')+13; return t[:i], json.loads(t[i:].rstrip().rstrip(';'))
+def parlato(stanze, D, cod):
+    """lingue/parlato.<lingua>.txt: una battuta per codice di voce, in tutti i punti dove compare"""
+    f = os.path.join(H, 'lingue', f'parlato.{cod}.txt'); n = 0
+    if not os.path.exists(f): return 0
+    P = {}; t = open(os.path.join(G, 'voci', 'posti.js'), encoding='utf8').read(); i = t.index('.posti=')+7
+    for posto, codice in json.JSONDecoder().raw_decode(t[i:])[0].items(): P.setdefault(codice, []).append(posto)
+    for r in open(f, encoding='utf8'):
+        if not r.strip() or r[0] == '#': continue
+        codice, testo = r.rstrip('\n').split('|', 1)
+        for posto in P[codice]:
+            k, zona, nodo, parte = (posto.split('|')+['', ''])[:4]; S = D['stanze'][k]; W = stanze.setdefault(k, {}); n += 1
+            if not zona: W[nodo] = testo; continue
+            fatto = False
+            for i, z in enumerate(S['z']):
+                if fatto or (z['n'] != zona and zona != 'slide'): continue
+                Z = W.setdefault('z', {}); j = i if i in Z else str(i)
+                if nodo in ('esame', 'vignetta'):
+                    q = 'd' if nodo == 'esame' else 'st'
+                    if not z.get(q) or (q == 'st' and z['n'] != 'slide'): continue
+                    Z.setdefault(j, {})[q] = [testo] if isinstance(z[q], list) else testo; fatto = True; continue
+                for h, d in enumerate(z.get('dg') or []):
+                    if (d['n'] or '-') != nodo or fatto: continue
+                    g = Z[j]['dg'][h]; fatto = True
+                    if parte == 'd': g[0] = testo
+                    else: g[1][int(parte[1:])] = testo
+            if not fatto: raise SystemExit(f'{codice}: {posto} non trovato')
+    return n
 def applica(stanze, D, cod):
     """stanze: le traduzioni, con le zone per numero (testo o intero)"""
     n = 0
@@ -20,7 +47,7 @@ def applica(stanze, D, cod):
         g = w['dg'][next(j for j, d in enumerate(z['dg']) if (d['n'] or '-') == dg)]
         if q == '0': g[0] = testo
         else: g[1][int(q)-1] = testo
-    return n
+    return n+parlato(stanze, D, cod)
 if __name__ == '__main__':
     D = leggi(G+'/dati.js')[1]
     for cod in ('en', 'fr', 'de'):
