@@ -1115,7 +1115,7 @@
     [25, tr('Grande giro di controllo: via i punti in cui ci si bloccava'), tr('Avvio più rapido e salvataggi più sicuri'), tr('Traduzioni e aiuti corretti')],
     [25, tr('Sul telefono, frecce in tangenziale e fuori dal carcere'), tr('Niente più uscite per sbaglio toccando la strada')],
     [25, tr('La storia di questa riedizione, con il prima e dopo'), tr('La trama e i personaggi in un pulsante a parte'), tr('Il modulo per scriverci e questa cronistoria')],
-    [25, tr('In casa di Doug il televisore trasmette davvero il telegiornale'), tr('E c\'è una sorpresa nascosta: prova a guardare bene i suoi scaffali'), tr('Tende, cassetti e armadi, una volta aperti, restano aperti: si toccano subito le cose che ci sono dentro')]
+    [25, tr('In casa di Doug il televisore trasmette davvero il telegiornale'), tr('E c\'è una sorpresa nascosta: prova a guardare bene i suoi scaffali'), tr('Tende, cassetti e armadi, una volta aperti, restano aperti: si toccano subito le cose che ci sono dentro'), tr('Un indirizzo nuovo, nipponsafes.app, e un pulsante per condividere il gioco')]
   ], giorno = g => new Date(2026, 11, g).toLocaleDateString(LINGUA.cod, { day: 'numeric', month: 'long', year: 'numeric' });
   function cronistoria() {
     const L = versioni(), E = apriFinestra(tr('Cronistoria delle versioni'), tr('Versione attuale: {0}', L.length) + ' (' + giorno(L[L.length - 1][0]) + ')', [[tr('Indietro'), perche], [tr('Chiudi'), null, 1]]); E.className = 'racconto versioni'; E.parentNode.querySelector('.chiudi').focus({ focusVisible: false, preventScroll: true });
@@ -1138,9 +1138,19 @@
     const g = el('a', '', p(tr('Il progetto è aperto a tutti su GitHub:') + ' ')); g.href = DONA.codice; g.target = '_blank'; g.rel = 'noopener noreferrer'; g.textContent = DONA.codice.replace('https://', ''); g.style.cssText = 'color:inherit;overflow-wrap:anywhere';
     if (SCRIVI) { p(tr('Speriamo di far rivivere a tutti ricordi vecchi e nuovi. Per qualsiasi suggerimento o richiesta scrivici:')); const w = el('button', 'scrivi', E); w.textContent = '✉ ' + tr('Scrivici'); w.onclick = scrivici; } else { const s = p(tr('Speriamo di far rivivere a tutti ricordi vecchi e nuovi. Per qualsiasi suggerimento o richiesta scrivici:') + ' '), a = el('a', '', s); a.href = 'mailto:' + POSTA; a.textContent = POSTA; a.style.color = 'inherit'; } p(tr('Fabrizio e Andrea')).style.fontWeight = '700';
   }
+  /* condividere: sul telefono il foglio del sistema, sul computer una finestra. L'indirizzo porta la lingua, cosi' l'anteprima e' quella giusta */
+  const SITO = 'https://nipponsafes.app/', NELLA_LINGUA = { it: '', en: 'en/', fr: 'fr/', de: 'de/' }[LINGUA.cod], SCOPRI = { it: 'scopri/', en: 'en/discover/', fr: 'fr/decouvrir/', de: 'de/entdecken/' }[LINGUA.cod];
+  function condividi() {
+    const url = SITO + NELLA_LINGUA, testo = tr('Nippon Safes Inc., l\'avventura del 1992 con tre ladri e tre storie: si gioca gratis nel browser!'); if (navigator.share && conDito) { navigator.share({ title: 'Nippon Safes Inc.', text: testo, url }).catch(e => { if (e && e.name !== 'AbortError') finestraCondividi(url, testo); }); return; } finestraCondividi(url, testo);
+  }
+  function finestraCondividi(url, testo) {
+    const E = apriFinestra(tr('Condividi il gioco'), tr('Fai provare Nippon Safes Inc. a un amico: è gratis e si gioca nel browser.'), [[tr('Chiudi')]]), r = E.nextSibling; E.className = 'dona'; const q = encodeURIComponent, dove = el('p', '', E); dove.style.cssText = 'font-weight:700;user-select:all;overflow-wrap:anywhere'; dove.textContent = url;
+    const R = el('div', 'reti', E); for (const [n, u] of [['WhatsApp', 'https://wa.me/?text=' + q(testo + ' ' + url)], ['Facebook', 'https://www.facebook.com/sharer/sharer.php?u=' + q(url)], ['X', 'https://twitter.com/intent/tweet?text=' + q(testo) + '&url=' + q(url)], ['Telegram', 'https://t.me/share/url?url=' + q(url) + '&text=' + q(testo)], ['Email', 'mailto:?subject=' + q('Nippon Safes Inc.') + '&body=' + q(testo + '\n' + url)]]) { const a = el('a', '', R); a.href = u; a.target = '_blank'; a.rel = 'noopener noreferrer'; a.textContent = n; }
+    const c = document.createElement('button'); c.className = 'si'; c.textContent = tr('Copia il link'); r.prepend(c); c.onclick = async () => { let ok = false; try { await navigator.clipboard.writeText(url); ok = true; } catch (e) { const s = getSelection(); s.selectAllChildren(dove); try { ok = document.execCommand('copy'); } catch (f) { } } if (ok) c.textContent = tr('Link copiato.'); };
+  }
   function tastiComuni(B) {
     B(tr('Perché questa riedizione'), 'piano', perche);
-    B('♥ ' + tr('Sostieni il progetto'), 'piano cuore', sostieni);
+    B(tr('Condividi'), 'piano', condividi); B('♥ ' + tr('Sostieni il progetto'), 'piano cuore', sostieni);
     const bv = B('', 'piano', () => { imp.volume = imp.volume > .6 ? .35 : imp.volume > 0 ? 0 : .7; scrivi('ns_impostazioni', imp); volumi(); tv(); }), tv = () => { bv.textContent = imp.volume > .6 ? tr('Volume: alto') : imp.volume > 0 ? tr('Volume: basso') : tr('Volume: muto'); }; tv();
     tastiVoce(B);
     if (document.fullscreenEnabled) B(tr('Schermo intero'), 'piano', () => { document.fullscreenElement ? document.exitFullscreen() : aSchermoIntero(); });
@@ -1164,7 +1174,7 @@
     via();
   }
   function aSchermoIntero() { const p = document.documentElement.requestFullscreen && document.documentElement.requestFullscreen({ navigationUI: 'hide' }); if (p) p.then(() => tocco() && screen.orientation && screen.orientation.lock ? screen.orientation.lock('landscape') : 0).catch(() => {}); }
-  function piede(P) { const F = el('footer', '', P); F.append(tr('VERSIONE MODIFICATA, non ufficiale. Gioco originale e contenuti © 1992 Dynabyte Software, distribuito gratuitamente: ')); const L = el('a', '', F); L.href = 'LICENZA-ORIGINALE.txt'; L.target = '_blank'; L.rel = 'noopener'; L.style.color = 'inherit'; L.textContent = tr('licenza originale'); F.append('.'); const V = versioni(); el('div', 'versione', F).textContent = tr('Versione {0}', V.length) + ' · ' + giorno(V[V.length - 1][0]); }
+  function piede(P) { const F = el('footer', '', P); F.append(tr('VERSIONE MODIFICATA, non ufficiale. Gioco originale e contenuti © 1992 Dynabyte Software, distribuito gratuitamente: ')); const L = el('a', '', F); L.href = 'LICENZA-ORIGINALE.txt'; L.target = '_blank'; L.rel = 'noopener'; L.style.color = 'inherit'; L.textContent = tr('licenza originale'); F.append(' · '); const Q = el('a', '', F); Q.href = SCOPRI + (/^http/.test(location.protocol) ? '' : 'index.html'); Q.style.color = 'inherit'; Q.textContent = tr('Scopri il gioco'); const V = versioni(); el('div', 'versione', F).textContent = tr('Versione {0}', V.length) + ' · ' + giorno(V[V.length - 1][0]); }
   function apriMenu(titolo) {
     if (!prologoVisto()) { primaVolta(); return; }
     gioca = false; volumi(); chiudiAiuto(); lascia(); const M = $('menu'); M.className = 'aperto'; M.textContent = ''; const d = el('div', 'dentro', M), T = el('div', 'tre', el('div', 'logo', d)), P = el('div', 'pannello', d);

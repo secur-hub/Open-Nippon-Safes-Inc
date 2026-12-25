@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+Disallow: /prove/
+
+Sitemap: https://nipponsafes.app/sitemap.xml

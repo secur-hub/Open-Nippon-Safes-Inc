@@ -159,6 +159,15 @@ Sul telefono si finiva per aprirla e chiuderla senza riuscire a prendere niente.
 
 Sul telefono il cestino resta fuori vista a destra, e in mezzo alla strada c'era un'uscita invisibile del 1992 (50 × 20 punti): chi toccava a destra finiva in piazza. Ora per uscire si tocca il fondo della strada a sinistra del centro (`USCITE_LARGHE`, `plaza3/piazza`); toccando più a destra, o più in alto, ci si passa oltre (`stretta` e `vai` in `motore.js`). Vale per tutti e tre i personaggi. Prova in `prove/blocchi.js`.
 
+## Motori di ricerca e condivisioni
+
+- **`strumenti/pagine.js` scrive tutto** (testata di `gioco/index.html` fra i segni `<!-- pagina -->`, copie `en/`, `fr/`, `de/`, pagina "Scopri il gioco" in quattro lingue, `sitemap.xml`, `robots.txt`). **Dopo ogni modifica a `gioco/index.html`, o alle frasi del gioco usate lì, va rilanciato:** `node strumenti/pagine.js`. Le copie non si toccano a mano; `prove/pagine.js` avvisa se sono vecchie.
+- Le copie in lingua usano gli stessi file del gioco (`<base href="../">`) e gli stessi salvataggi. Vince sempre la lingua scelta nel menu, poi quella della pagina (`LINGUA_PAGINA`).
+- L'indirizzo che vale per i motori è `https://nipponsafes.app/` (`canonical`), anche sul vecchio `workers.dev`, che non rimanda al nuovo per non far perdere le partite salvate lì.
+- Anteprime 1200 × 630 e icone: `strumenti/anteprime.js` → `gioco/condividi/`. Sotto i 300 KB, altrimenti WhatsApp può non mostrarle.
+- Pulsante **Condividi** nel menu (`condividi` in `schermo.js`): foglio del sistema sul telefono, finestra con i collegamenti sul computer.
+- La dicitura "versione modificata, non ufficiale" resta nelle descrizioni e nelle pagine: la chiede la licenza del 1992.
+
 ## Donazioni
 
 - Pulsante "Sostieni il progetto" nei due menu (`sostieni` e `DONA` in `schermo.js`), in quattro lingue: spiega a che cosa serve e apre la pagina PayPal.Me del proprietario, nella lingua del gioco, oppure la pagina GitHub. La pagina PayPal "donate" non va usata: il conto non la accetta.
@@ -271,6 +280,7 @@ node gioco/prove/aiuti.js          ogni passo delle storie ha i suoi tre aiuti
 node gioco/prove/voci.js           ogni battuta trova il suo file; bocche e ritratti completi
 node gioco/prove/blocchi.js        fuori dalla strada giusta non si resta bloccati
 node gioco/prove/caso.js           mosse a caso con seme fisso: niente errori, sempre qualcosa da fare (parte 0/4, numero di mosse)
+node gioco/prove/pagine.js         pagine per i motori di ricerca e anteprime aggiornate
 node gioco/prove/pc.js             regole del gioco dentro il computer di Doug
 node gioco/prove/frecce.js         ogni freccia porta altrove e nessuna strada ne è senza
 LINGUA=en node -r ./gioco/prove/lingua.js gioco/prove/prova.js      (anche fr e de)
