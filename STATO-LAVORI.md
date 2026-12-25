@@ -160,7 +160,7 @@ La scena originale (la mano che disegna i tre protagonisti, poi loro che passegg
 
 ## Perché questa riedizione
 
-Pulsante nel menu iniziale e in quello di gioco (`perche()` in `schermo.js`), nelle quattro lingue: la storia raccontata dal proprietario, il restauro con Codex vicino all'originale, le voci, il grazie agli autori e all'Amiga, l'indirizzo per scrivere (`POSTA`), le donazioni.
+Pulsante nel menu iniziale e in quello di gioco (`perche()` in `schermo.js`), nelle quattro lingue: la storia raccontata dal proprietario, il restauro scena per scena con Claude Fable e Codex, vicino all'originale, il motore riscritto in JavaScript (nomi voluti dal proprietario), le voci, il grazie agli autori e all'Amiga, l'indirizzo per scrivere (`POSTA`), le donazioni.
 
 - **Autori** (manuale del 1992, Hall of Light, ScummVM): Paolo Costabel programmazione Amiga, Massimo Magnasciutti grafica e animazioni, Marco Caprelli musica ed effetti, Riccardo Ballarino e Sandro Carrara programmazione PC, Bruno Boz produzione.
 - **Numeri:** 1.148 battute, 96 minuti, oltre 69.000 caratteri di testo (contati dai file). I token o crediti spesi non sono scritti da nessuna parte nel deposito: si aggiungono se il proprietario li ricava dal conto ElevenLabs.
