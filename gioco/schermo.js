@@ -1276,7 +1276,7 @@
   }
   document.addEventListener('visibilitychange', () => { if (document.hidden) taci(); }); requestAnimationFrame(giro); corpiArrivati(); apriMenu();
   /* ?prova=doug: la stanza di Doug con la tenda aperta, per provare televisore e computer. Non salva nulla, quindi le partite vere restano come sono */
-  function provaDoug() { avvia(q => { q.prova = true; q.impostaPg('dough'); q.cambiaStanza('casadough'); const T = q.cerca('dispensa'); if (T && T.f.CLOSED) { delete T.f.CLOSED; q.esegui(T.c, T); } }); }
+  function provaDoug() { avvia(q => { q.prova = true; q.impostaPg('dough'); q.inv = ['KCASA']; q.cambiaStanza('casadough'); const T = q.cerca('dispensa'); if (T && T.f.CLOSED) { delete T.f.CLOSED; q.esegui(T.c, T); } }); }
   if (/[?&]prova=doug/.test(location.search)) apriFinestra(luogo('casadough'), tr('Una partita di prova: i tuoi salvataggi non cambiano.'), [[tr('Comincia'), provaDoug, true]]);
   if (/[?&]misura/.test(location.search)) {              // prova di fluidita': il risultato finisce nel registro del server
     provaStrada(); let n = 0, a = 0, peggio = 0, t0 = 0; setTimeout(() => { t0 = a = performance.now(); m.vai(60, 180); requestAnimationFrame(function f(t) { n++; peggio = Math.max(peggio, t - a); a = t; if (t - t0 < 6000) requestAnimationFrame(f); else fetch('risultato?fps=' + (n / (t - t0) * 1000).toFixed(1) + '&peggiore_ms=' + peggio.toFixed(0) + '&tela=' + tela.width + 'x' + tela.height); }); }, 2500);
