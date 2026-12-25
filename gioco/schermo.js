@@ -1115,7 +1115,7 @@
     [25, tr('Grande giro di controllo: via i punti in cui ci si bloccava'), tr('Avvio più rapido e salvataggi più sicuri'), tr('Traduzioni e aiuti corretti')],
     [25, tr('Sul telefono, frecce in tangenziale e fuori dal carcere'), tr('Niente più uscite per sbaglio toccando la strada')],
     [25, tr('La storia di questa riedizione, con il prima e dopo'), tr('La trama e i personaggi in un pulsante a parte'), tr('Il modulo per scriverci e questa cronistoria')],
-    [25, tr('In casa di Doug il televisore trasmette davvero il telegiornale'), tr('E c\'è una sorpresa nascosta: prova a guardare bene i suoi scaffali')]
+    [25, tr('In casa di Doug il televisore trasmette davvero il telegiornale'), tr('E c\'è una sorpresa nascosta: prova a guardare bene i suoi scaffali'), tr('Tende, cassetti e armadi, una volta aperti, restano aperti: si toccano subito le cose che ci sono dentro')]
   ], giorno = g => new Date(2026, 11, g).toLocaleDateString(LINGUA.cod, { day: 'numeric', month: 'long', year: 'numeric' });
   function cronistoria() {
     const L = versioni(), E = apriFinestra(tr('Cronistoria delle versioni'), tr('Versione attuale: {0}', L.length) + ' (' + giorno(L[L.length - 1][0]) + ')', [[tr('Indietro'), perche], [tr('Chiudi'), null, 1]]); E.className = 'racconto versioni'; E.parentNode.querySelector('.chiudi').focus({ focusVisible: false, preventScroll: true });

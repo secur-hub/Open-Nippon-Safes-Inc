@@ -149,6 +149,8 @@ Sul telefono si finiva per aprirla e chiuderla senza riuscire a prendere niente.
 - Comandi: i cinque tasti grandi della tastiera (tenendo premuto ripetono), un tocco sullo schermo gira il pezzo; frecce, spazio, P ed Esc sul computer. Si mette in pausa da solo se si apre una finestra o si cambia scheda.
 - Non tocca la partita: conserva solo il record (`ns_blocchi`). Vale solo nella storia di Doug, dietro la tenda.
 
+**Cose che si aprono.** Tende, cassetti, armadi, portadischi, cassapanche, cassetta degli attrezzi e della posta, una volta aperti, restano aperti finché si resta nella stanza (`contenitore` e `inerte` in `motore.js`): il tocco va a ciò che c'è dentro. Tornando nella stanza sono di nuovo chiusi e si riaprono con gli oggetti al loro posto (`allinea`). Le porte vere non cambiano. Prova in `prove/salva.js`.
+
 **Per provarli subito:** aggiungere `?prova=doug` all'indirizzo del sito. Apre la stanza di Doug con la tenda aperta, in una partita che non si salva (`m.prova`): le partite vere non cambiano. Riaprendo il link si riparte da capo.
 
 **Televisore.** Il telegiornale si guarda dentro lo schermo (`televisore` e `dipingiTv` in `schermo.js`): neve all'accensione, poi lo studio con l'annunciatore (ritratto, voce e labbra di prima), titolo che scorre e la torre in diretta; dopo la notizia, la sigla del telequiz. Con la grafica del 1992 resta il ritratto semplice. Testi e ordine non cambiano.

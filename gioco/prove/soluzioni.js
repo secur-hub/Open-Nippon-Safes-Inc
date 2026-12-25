@@ -450,7 +450,7 @@
       "resest: f residenza/D",
       "resint: u SOPRA1 quadropen/C; f katana/G; f uscita2/C"]},
     prologo: { finita: true, righe: [
-      "fogne: t exit/T; f piccone/G; f cassetta/D; f plastico/G; u PLASTIC metti/N; f telecomando/G; f pala/G; f cassetta/D; t exit/T; n TELE; f buco/D",
+      "fogne: t exit/T; f piccone/G; f cassetta/D; f plastico/G; u PLASTIC metti/N; f telecomando/G; f pala/G; t exit/T; n TELE; f buco/D",
       "plaza3: w losco; e losco/E; f llosco/S",
       "hotsushi: w; f chan/S|1,1; u CIONDOLO scambiatopo/S; u TOPO topocrava/S; f entrata/D",
       "night: f barsp/S|1,2",

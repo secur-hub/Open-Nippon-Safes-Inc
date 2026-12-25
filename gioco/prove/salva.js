@@ -24,6 +24,18 @@ prova('i salvataggi del prologo non si confondono con quelli delle storie', () =
   const T = require('./soluzioni.js');
   for (const chi of Object.keys(T)) { const m = new Motore(D); m.nuova(chi); let n = 0; G.gioca(m, T[chi].righe, () => { const s = m.salva(); if (s) { n++; assert.equal(Motore.delPrologo(JSON.parse(JSON.stringify(s))), chi === 'prologo', chi + ' in ' + m.nome); } }); assert(n > 3, chi + ': ' + n); }
 });
+prova('tende, cassetti e armadi: aperti restano aperti, si prende cio\' che c\'e\' dentro, e tornando si riaprono con le cose al loro posto', () => {
+  let n = 0; for (const k in D.stanze) { const [c, st] = k.split('/'), car = { dinoit: 'dino', donnait: 'donna', doughit: 'dough' }[c]; if (!car || st === 'test' || st === 'common') continue;
+    for (const { n: nome } of D.stanze[k].z.filter(z => z.t === 'DOOR')) {
+      const m = new Motore(D), entra = () => { m.cambiaStanza(st); G.avanti(m, () => 0); }; m.impostaPg(car); if (/salatest|corpohall/.test(st)) { m.globali.add('CONTROLLO'); if (st === 'salatest') m.globali.add('CONTAPALLE'); } entra(); if (m.nome !== k) continue; const P = m.cerca(nome); if (!P || !P.f.CLOSED || !m.contenitore(P)) continue; n++;
+      const dentro = (P.c || []).filter(q => q.c === 'ON').flatMap(q => q.a), vede = () => dentro.filter(q => { const z = m.cerca(q); return z && !z.f.REMOVE; }).join();
+      const apri = () => { const z = m.cerca(nome); assert([...G.punti(z)].some(([x, y]) => { const { prima } = m.naturale(x, y); return prima && prima.z === z && m.fai(z, x, y); }), k + ' ' + nome + ' non si apre'); G.avanti(m, () => 0); return z; };
+      const z = apri(); assert(!z.f.CLOSED, k + ' ' + nome + ' ancora chiuso'); const v = vede(); if (dentro.length) assert(v, k + ' ' + nome + ' vuoto');
+      for (const [x, y] of G.punti(z)) { const { prima, altre } = m.naturale(x, y); assert(![prima, ...altre].some(a => a && a.z === z), k + ' ' + nome + ' si richiude'); }
+      for (const q of v.split(',').filter(Boolean)) { const w = m.cerca(q), t = w.t === 'EXAMINE' ? 'EXAMINE' : 'GET'; assert([...G.punti(w)].some(([x, y]) => w.o ? m.colpisci({ o: w.o }, x, y) === w : m.azioni(x, y).some(a => a.z === w)), k + ' ' + q + ' (' + t + ') non si raggiunge'); }
+      if (dentro.length) { const altra = Object.keys(D.stanze).find(q => q.startsWith(c + '/') && q !== k && /plaza1$/.test(q)); m.cambiaStanza(altra.split('/')[1]); G.avanti(m, () => 0); entra(); if (m.nome === k && m.cerca(nome).f.CLOSED) { apri(); assert.equal(vede(), v, k + ' ' + nome + ' al ritorno'); } }
+    } } assert.equal(n, 18, 'provati ' + n);
+});
 let S = {}; try { S = require('./soluzioni.js'); } catch (e) { /* non ancora */ }
 for (const car in S) prova('partita di ' + car + ' salvata e ripresa a ogni mossa: si arriva allo stesso punto', () => {
   const a = new Motore(D); a.nuova(car); G.gioca(a, S[car].righe); let m = new Motore(D), salvate = 0; m.nuova(car); G.avanti(m, () => 0);

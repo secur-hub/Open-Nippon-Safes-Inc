@@ -351,6 +351,10 @@
       if (z.ic) this.metti(z.ic);
       z.f.REMOVE = 1; return true;
     }
+    /* tende, cassetti, armadi: una volta aperti restano aperti, e si toccano le cose che ci sono dentro (nel 1992 un secondo clic li richiudeva) */
+    contenitore(z) { return z.t === 'DOOR' && z.k === 'Z' && !z.loc && !z.f.LOCKED && /^(dispensa2?|cassetto\d|cont\d|arma\d|armadietto|cassapanca|cassetta|posta)$/.test(z.n); }
+    /* uscendo con l'anta aperta alcune stanze (armadi dell'imperatore, fogne) se ne ricordavano e la riapertura contava come una chiusura: niente oggetti. Prima di aprire si rimette il segno su "chiuso" (i comandi vanno dall'ultimo al primo: scatta il segno, poi appaiono le cose) */
+    allinea(z) { const T = (z.c || []).find(c => c.c === 'TOGGLE'), L = this.flagLocali(); if (!T) return; for (const [g, f] of T.a) { const o = !g && z.c.find(c => c.c === 'ON' && c.i && !c.i.g && c.i.f.some(q => q[0] === f)); if (o) { if (o.i.f.find(q => q[0] === f)[1]) L.delete(f); else L.add(f); } } }
     porta(z) { if (!z.f.LOCKED) z.f.CLOSED = z.f.CLOSED ? 0 : 1; }
     unisci(a, b) {
       if (!this.pronto() || a === b && this.inv.filter(o => o === a).length < 2) return null;
@@ -398,6 +402,7 @@
        perche' la loro zona e' tutta coperta da quella che vince */
     /* zone che non fanno niente: porte bloccate senza effetti (solo disegno) e coperture senza nome che impediscono di prendere cio' che sta sotto */
     inerte(z) { if (z.n === 'esterno' && this.nome === 'dinoit/museo' && !this.flagLocali().has('FINITO')) return true;      // l'uscita dopo i sarcofagi: prima portava fuori dallo schermo, senza ritorno
+      if (!z.f.CLOSED && this.contenitore(z)) return true;
       return !z.c && (z.t === 'DOOR' && !!z.f.LOCKED && !z.loc || z.t === 'GET' && !!z.f.FIXED && (!!z.f.NONAME || !z.l) || z.t === 'COMMAND'); }
     /* scale: nell'originale scattano solo se i piedi finiscono in una zona spesso minuscola. Qui si puo' cliccare tutta la scala disegnata */
     scale(x, y) {
@@ -478,7 +483,7 @@
       switch (z.t) {
         case 'EXAMINE': this.modale = { tipo: 'esame', zona: z, img: z.img && z.img !== 'yourself' ? this.trova(z.img) : null, testo: z.d || [], fatto: poi }; return;
         case 'SPEAK': this.dialogo(z, poi); return;
-        case 'DOOR': if (z.f.LOCKED && this.portaFatta === z) { this.portaFatta = null; return; } this.porta(z); break;
+        case 'DOOR': if (z.f.LOCKED && this.portaFatta === z) { this.portaFatta = null; return; } if (z.f.CLOSED && this.contenitore(z)) this.allinea(z); this.porta(z); break;
         case 'GET': fermo = !!z.f.FIXED && z.n !== 'radio'; if (!this.prendi(z)) return; break;
         case 'HEAR': { const n = z.so[0].toLowerCase().replace('.snd', ''), c = +(z.so[1] || 1), fr = Array.isArray(z.fr) ? z.fr[0] : 0; if (z.f.LOOPING) this.cicli.set(c, [n, fr]); else this.cicli.delete(c); this.ui.suono(n, c, !!z.f.LOOPING, fr); break; }
       }
