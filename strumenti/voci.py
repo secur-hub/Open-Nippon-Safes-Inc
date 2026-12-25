@@ -7,13 +7,14 @@ python -I strumenti/voci.py [passi] [chi ...] [secondi=N]      passi: ascolta au
   indici    -> gioco/voci/it.js e gioco/voci/posti.js
 Si puo' interrompere e rilanciare quando si vuole: rifa' solo le battute nuove o cambiate (suono o testo). Con secondi=N si ferma da solo e dice "continua".
 Le registrazioni finite da meno di 15 secondi aspettano il giro dopo. Precisione misurata sul suono (scoppi, sibilanti, chiusure): scarto mediano 6 ms, 86% entro 20 ms.
+python strumenti/voci.py en [passi] ...   lo stesso per l'inglese: registrazioni in voci/en/registrazioni, uscita in gioco/voci/en e en.js; pronuncia in inglese.py (serve pip install pocketsphinx, quindi senza -I se sta nell'utente)
 Bocca: coppie lettera+durata (0-9A-Za-z = 0-61 unita' da 20 ms). X riposo, M labbra chiuse, A, E = e i, O, U, F = f v, L = l n t d r, S = s z c g k."""
 import os, sys, time
 for _v in ('OPENBLAS_NUM_THREADS', 'MKL_NUM_THREADS', 'OMP_NUM_THREADS'): os.environ[_v] = '2'
 import re, json, hashlib, subprocess, unicodedata
 import numpy as np
 BASE = os.path.dirname(os.path.dirname(os.path.abspath(__file__))); VOCI = BASE+'/voci'; USCITA = BASE+'/gioco/voci'; LAV = BASE+'/prova-hd/labiale/tempi'
-SR = 48000; PRIMI = ['doug', 'dino', 'donna']; PASSO = .005; FINE = None
+SR = 48000; PRIMI = ['doug', 'dino', 'donna']; PASSO = .005; FINE = None; COD = 'it'; ALTRA = None      # ALTRA = il modulo di un'altra lingua
 
 # ---------- file ----------
 def leggi_json(f, senno=None):
@@ -107,7 +108,7 @@ def suoni(parola):
             if m: break
         f = m[0] if f is None else f; f = ''.join(c for c in f if c in FONEMI); out += (f[0] if doppia and f else '')+f; i = m.end()
     return out
-FONEMI = 'aeioujwmbpfvlLnNtdrsSzCGkg'
+FONEMI = 'aeioujwmbpfvlLnNtdrsSzCGkg'; VOCALI = 'aeioujw'
 FORMA = {**dict.fromkeys('mbp', 'M'), 'a': 'A', **dict.fromkeys('eij', 'E'), 'o': 'O', **dict.fromkeys('uw', 'U'), **dict.fromkeys('fv', 'F'), **dict.fromkeys('lnLNtdr', 'L'), **dict.fromkeys('szSCGkg', 'S'), '-': 'X'}
 def pezzi(recita):
     """testo recitato -> [(stacco, parola, [modi di dirla]) ...] e lo stacco finale. Stacco: 0 niente, 1 punteggiatura, 2 indicazione fra quadre, inizio o fine"""
@@ -115,7 +116,7 @@ def pezzi(recita):
     for t in re.findall(r"\[[^\]]*\]|[^\W_]+(?:['’][^\W_]+)*|[^\w\s]", recita):
         if t[0] == '[': s = 2
         elif t[0].isalnum():
-            k = t.lower().replace('’', "'"); q = [f for f in dict.fromkeys(suoni(d) for d in DETTI.get(k, [k])) if f]
+            k = t.lower().replace('’', "'"); q = ALTRA.modi(k) if ALTRA else [f for f in dict.fromkeys(suoni(d) for d in DETTI.get(k, [k])) if f]
             if q: out.append((s, t, q)); s = 0
         elif t not in "'’-": s = max(s, 1)
     return out, 2
@@ -171,8 +172,28 @@ def carica(f):
 def modello_iniziale():
     """partenza senza nulla di addestrato: si sa solo che le vocali sono forti e gravi, le s acute, le occlusive e i silenzi deboli"""
     m = np.zeros((STATI, 1, 39)); v = np.ones((STATI, 1, 39)); p = {**dict.fromkeys('aeo', (.8, .3)), **dict.fromkeys('iujw', (.4, .5)), **dict.fromkeys('mnN', (-.1, .9)), **dict.fromkeys('lLrvdbgG', (-.2, .5)), **dict.fromkeys('sSzC', (-.5, -2.)), 'f': (-1.2, -.8), **dict.fromkeys('ptk', (-1.6, -.2))}
-    for f, (a, b) in p.items(): i = FONEMI.index(f)*3; m[i:i+3, 0, 0] = a; m[i:i+3, 0, 1] = b
+    for f, (a, b) in (ALTRA.AVVIO if ALTRA else p).items(): i = FONEMI.index(f)*3; m[i:i+3, 0, 0] = a; m[i:i+3, 0, 1] = b
     m[ZITTO, 0, 0] = -3.5; v[ALTRO] = 3; return Modello(m, v, np.ones((STATI, 1)))
+def grezzo(c, stato):
+    """la battuta allineata dal riconoscitore gia' pronto dell'altra lingua, coi tempi contati dal taglio; si fa una volta sola"""
+    f = f'{LAV}/primo/{c}.json'; q = leggi_json(f)
+    if q.get('mp3') != stato[c]['mp3'] or q.get('testo') != REGIA[c]['recita']:
+        ffmpeg('-i', f'{VOCI}/registrazioni/{c}.mp3', '-f', 's16le', '-ac', '1', '-ar', '16000', f'{LAV}/tmp/p.s16'); x = np.fromfile(f'{LAV}/tmp/p.s16', '<i2')[int(stato[c]['da']*16000):int(stato[c]['a']*16000)]
+        q = dict(mp3=stato[c]['mp3'], testo=REGIA[c]['recita'], seg=ALTRA.primo(x, REGIA[c]['recita'])); scrivi_json(f, q)
+    return q['seg']
+def modello_pronto(codici, medie, chi, stato):
+    """partenza dal riconoscitore gia' pronto: media e varianza di ogni terzo di fonema"""
+    M = modello_iniziale(); V = [[] for i in range(STATI)]
+    for c in codici:
+        X = tratti(c, medie[chi[c]])
+        for f, a, b in grezzo(c, stato) or []:
+            i, j = int(a/PASSO), min(len(X), int(b/PASSO))
+            if f == '-': V[ZITTO].append(X[i:j]); continue
+            for k, y in enumerate(np.array_split(X[i:j], 3)): V[FONEMI.index(f)*3+k].append(y)
+    for s, L in enumerate(V):
+        x = np.concatenate(L) if L else np.zeros((0, 39))
+        if len(x) > 20: M.m[s, 0] = x.mean(0); M.v[s, 0] = np.maximum(x.var(0), .05)
+    return Modello(M.m, M.v, M.w)
 def conta(M, reti, medie, chi, passo=2):
     """un giro: allinea ogni battuta e raccoglie le somme per ricalcolare le miscele"""
     S, K, D = M.m.shape; n = np.zeros((S, K)); a = np.zeros((S*K, D)); b = np.zeros((S*K, D)); tot = quanti = 0
@@ -204,10 +225,10 @@ def modelli(codici, regia, stato, rifai=False):
     if rifai:
         for f in os.listdir(d) if os.path.isdir(d) else []: os.remove(f'{d}/{f}')
     def pronto(n, giri): return os.path.exists(f'{d}/{n}.npz') and int(carica(f'{d}/{n}.npz')[1]['giro']) >= giri
-    G = [1]*8+[2]*3+[4]*3+[8]*4
+    G = [1]*2+[2]*3+[4]*3+[8]*4 if ALTRA else [1]*8+[2]*3+[4]*3+[8]*4
     if not pronto('comune', len(G)):
         medie = {v: media_voce([c for c in comuni if chi[c] == v]) for v in {chi[c] for c in comuni}}
-        if not addestra('comune', {c: Rete(regia[c]['recita']) for c in comuni}, medie, chi, modello_iniziale(), G, .5): return False
+        if not addestra('comune', {c: Rete(regia[c]['recita']) for c in comuni}, medie, chi, modello_pronto(comuni, medie, chi, stato) if ALTRA else modello_iniziale(), G, .5): return False
     for v in voci:
         if pronto(v, 4): continue
         if tempo_finito(): return False
@@ -218,11 +239,12 @@ def modelli(codici, regia, stato, rifai=False):
 # ---------- allineamento e posizioni della bocca ----------
 # scarto sistematico dei confini, misurato sull'energia del suono (ms): inizio di una consonante dopo vocale, fine di una consonante. Le occlusive finiscono allo scoppio, non quando parte la voce
 INIZIO = {**dict.fromkeys('ptkbdg', 20), 'm': 10, **dict.fromkeys('nN', 15), **dict.fromkeys('sz', 25), **dict.fromkeys('SCG', 30), 'f': 18, 'v': 14}; FINALE = {**dict.fromkeys('ptk', -28), **dict.fromkeys('bdg', -16), **dict.fromkeys('sz', 7), **dict.fromkeys('SCG', 5)}
-def ritocca(s):
+def ritocca(s, inizio=None, finale=None):
+    inizio = INIZIO if inizio is None else inizio; finale = FINALE if finale is None else finale
     s = [list(z) for z in s]
     for x, y in zip(s, s[1:]):
         if '-' in x[0]+y[0] or '*' in x[0]+y[0]: continue
-        d = INIZIO.get(y[0], 0) if x[0] in 'aeioujw' else FINALE.get(x[0], 0); x[2] = y[1] = min(max(x[2]+d/1000, x[1]+.015), max(y[2]-.015, x[2]))
+        d = inizio.get(y[0], 0) if x[0] in VOCALI else finale.get(x[0], 0); x[2] = y[1] = min(max(x[2]+d/1000, x[1]+.015), max(y[2]-.015, x[2]))
     return s
 def allinea(R, X, M):
     """[(fonema, inizio, fine)] in secondi e, per ogni fonema, quanto somiglia a quello che si sente (0 = non c'e' suono piu' adatto)"""
@@ -238,9 +260,9 @@ def unisci(B):
     return out
 def bocca(segmenti, forte, durata):
     """fonemi a tempo -> posizioni leggibili a video, in unita' da 20 ms; forte = volume (dB sotto il massimo) ogni 5 ms"""
-    B = []
-    for f, a, b, *_ in segmenti:
-        if f not in '-*': B.append([FORMA[f], a, b]); continue
+    B = []; F = ALTRA.forme(segmenti) if ALTRA else None
+    for i, (f, a, b, *_) in enumerate(segmenti):
+        if f not in '-*': B += F[i] if ALTRA else [[FORMA[f], a, b]]; continue
         if b-a < (.1 if f == '*' else .3): B.append(['X', a, b]); continue
         p, q = (a+.08, b-.06) if f == '-' else (a, b)      # risate, sospiri, urla: la bocca segue il volume; il respiro piano resta riposo
         B.append(['X', a, p])
@@ -278,8 +300,12 @@ def bocche(codici, regia, stato, fatte):
     M = {}; medie = {}; fatti = 0
     for c in codici:
         v = regia[c]['chi']; f = f'{LAV}/modelli/{v}.npz'
-        if c not in stato or not os.path.exists(f): continue
-        chiave = impronta(repr((regia[c]['recita'], stato[c]['mp3'], os.path.getmtime(f), DETTI, INIZIO, FINALE, 3)).encode())
+        if c not in stato: continue
+        if ALTRA and not os.path.exists(f):                   # poche registrazioni, niente modelli: bastano i tempi del riconoscitore pronto
+            s = grezzo(c, stato)
+            if not s: print(c, 'non allineata: serve piu' + "' materiale o un testo piu' vicino a quello che si sente", flush=True); continue
+            s = ritocca(s, ALTRA.INIZIO_PRIMO, ALTRA.FINALE_PRIMO); x = tratti(c); n = stato[c]['a']-stato[c]['da']; fatte[c] = dict(chiave='primo', bocca=bocca(s, x[:, 0]*.58, n), fonemi=[[z[0], round(z[1], 3), round(z[2], 3), 0] for z in s], voto=0, peggio=0, altro=0); fatti += 1; continue
+        chiave = impronta(repr((regia[c]['recita'], stato[c]['mp3'], os.path.getmtime(f), [ALTRA.modi(w) for w in ALTRA.parole(regia[c]['recita'])]+[ALTRA.FORMA] if ALTRA else DETTI, INIZIO, FINALE, 3)).encode())
         if fatte.get(c, {}).get('chiave') == chiave: continue
         if tempo_finito(): return fatti, False
         if v not in M: m, d = carica(f); M = {v: m}; medie = {v: (d['media'], d['scarto'])}
@@ -290,11 +316,11 @@ def bocche(codici, regia, stato, fatte):
 # ---------- audio per il gioco ----------
 def audio(codici, regia, stato):
     """ogg Opus: volume attorno a -18 LUFS; meta' della differenza fra una battuta e le altre della stessa voce resta (da -4 a +3), colpi limitati sotto -1,5 dB"""
-    os.makedirs(USCITA+'/it', exist_ok=True); os.makedirs(LAV+'/tmp', exist_ok=True); rif = stato.setdefault('_volume', {}); V = {}
+    os.makedirs(USCITA+'/'+COD, exist_ok=True); os.makedirs(LAV+'/tmp', exist_ok=True); rif = stato.setdefault('_volume', {}); V = {}
     for c in codici:
         if c in stato: V.setdefault(regia[c]['chi'], []).append(stato[c]['lufs'])
     for v in V: rif.setdefault(v, round(float(np.median(V[v])), 2))
-    L = [c for c in codici if c in stato and (stato[c].get('ogg') != stato[c]['mp3'] or not os.path.exists(f'{USCITA}/it/{c}.ogg'))]; fatti = 0
+    L = [c for c in codici if c in stato and (stato[c].get('ogg') != stato[c]['mp3'] or not os.path.exists(f'{USCITA}/{COD}/{c}.ogg'))]; fatti = 0
     for i in range(0, len(L), 16):
         if tempo_finito(): break
         G = L[i:i+16]; A = []; B = []
@@ -303,16 +329,17 @@ def audio(codici, regia, stato):
             y = x*10**((meta-s['lufs'])/20); y = limita(y, .79)*10**(min(1.5, max(0, meta-volume(limita(y, .79))))/20); y = limita(y, .79); k = SR//200; y[:k] *= np.linspace(0, 1, k); k = SR//25; y[-k:] *= np.linspace(1, 0, k)
             y.astype('<f4').tofile(f'{LAV}/tmp/{j}.f32'); A += ['-f', 'f32le', '-ar', str(SR), '-ac', '1', '-i', f'{LAV}/tmp/{j}.f32']; B += ['-map', f'{j}:a', '-map_metadata', '-1', '-fflags', '+bitexact', '-c:a', 'libopus', '-b:a', '40k', '-application', 'audio', '-f', 'ogg', f'{LAV}/tmp/{j}.ogg']
         ffmpeg(*A, *B)
-        for j, c in enumerate(G): sposta(f'{LAV}/tmp/{j}.ogg', f'{USCITA}/it/{c}.ogg'); stato[c]['ogg'] = stato[c]['mp3']; fatti += 1
+        for j, c in enumerate(G): sposta(f'{LAV}/tmp/{j}.ogg', f'{USCITA}/{COD}/{c}.ogg'); stato[c]['ogg'] = stato[c]['mp3']; fatti += 1
     return fatti, len(L)-fatti
 
 # ---------- indici ----------
 def indici(codici, regia, stato, fatte):
-    J = lambda d: json.dumps(d, ensure_ascii=False, separators=(',', ':')); testa = '// generato da strumenti/voci.py: non modificare a mano\n'; p = leggi_json(VOCI+'/posti.json')
-    p['posti'] = {k.replace('donnait/casadough|dough|-#2|', 'donnait/casadough|dough|donna13|'): c for k, c in p['posti'].items()}      # il nodo senza nome del 1992 ora si chiama donna13 (prepara_dati.py)
-    K = [c for c in codici if c in fatte and stato.get(c, {}).get('ogg') == stato[c]['mp3'] and os.path.exists(f'{USCITA}/it/{c}.ogg')]
-    scrivi(USCITA+'/posti.js', testa+'(window.VOCI=window.VOCI||{}).posti='+J(p['posti']).replace('","', '",\n"')+';\nVOCI.varianti='+J(p['varianti'])+';\n')
-    scrivi(USCITA+'/it.js', testa+'(window.VOCI=window.VOCI||{}).it={\n'+',\n'.join(f'{J(c)}:[{stato[c]["a"]-stato[c]["da"]:.2f},"{fatte[c]["bocca"]}"]' for c in K)+'};\n')
+    J = lambda d: json.dumps(d, ensure_ascii=False, separators=(',', ':')); testa = '// generato da strumenti/voci.py: non modificare a mano\n'; p = {} if ALTRA else leggi_json(VOCI+'/posti.json')
+    if not ALTRA: p['posti'] = {k.replace('donnait/casadough|dough|-#2|', 'donnait/casadough|dough|donna13|'): c for k, c in p['posti'].items()}      # il nodo senza nome del 1992 ora si chiama donna13 (prepara_dati.py)
+    K = [c for c in codici if c in fatte and stato.get(c, {}).get('ogg') == stato[c]['mp3'] and os.path.exists(f'{USCITA}/{COD}/{c}.ogg')]
+    # l'inglese ha una traduzione sola per battuta (lingue/parlato.en.txt): niente varianti
+    if not ALTRA: scrivi(USCITA+'/posti.js', testa+'(window.VOCI=window.VOCI||{}).posti='+J(p['posti']).replace('","', '",\n"')+';\nVOCI.varianti='+J({l: v for l, v in p['varianti'].items() if l != 'en'})+';\n')
+    scrivi(USCITA+f'/{COD}.js', testa+f'(window.VOCI=window.VOCI||{{}}).{COD}='+'{\n'+',\n'.join(f'{J(c)}:[{stato[c]["a"]-stato[c]["da"]:.2f},"{fatte[c]["bocca"]}"]' for c in K)+'};\n')
     return len(K)
 def dubbi(codici, regia, fatte):
     """battute in cui il testo potrebbe non essere quello che si sente: voto basso rispetto alle altre della stessa voce, tratti lunghi senza testo, parole tirate"""
@@ -335,18 +362,34 @@ def dubbi(codici, regia, fatte):
             if q: righe.append(f'{c}\t{"; ".join(q)}\t{regia[c]["recita"]}')
     scrivi(LAV+'/dubbi.txt', '\n'.join(righe)+'\n'); return len(righe)
 
+REGIA = {}; ABBASTANZA = 300                                    # secondi di parlato sotto i quali l'altra lingua non addestra modelli suoi
+def lingua(cod):
+    """passa all'altra lingua: cartelle, fonemi e bocche"""
+    global COD, ALTRA, VOCI, LAV, FONEMI, VOCALI, FORMA, STATI, ZITTO, ALTRO, INIZIO, FINALE
+    sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); import inglese as m
+    COD = cod; ALTRA = m; VOCI += '/'+cod; LAV += '/'+cod; FONEMI, VOCALI, FORMA, INIZIO, FINALE = m.FONEMI, m.VOCALI, m.FORMA, m.INIZIO, m.FINALE; STATI = len(FONEMI)*3+2; ZITTO = STATI-2; ALTRO = STATI-1
+    os.makedirs(LAV+'/tmp', exist_ok=True); os.makedirs(VOCI+'/registrazioni', exist_ok=True)
+def regia_dal_copione():
+    """codice -> chi parla e testo da dire; voci/en/regia/regia.json, se c'e', ha la precedenza (li' stanno le indicazioni fra quadre)"""
+    R = {}
+    for r in open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'lingue', f'copione.{COD}.tsv'), encoding='utf8').read().split('\n')[1:]:
+        if r: c, chi, _, _, dire, _ = r.split('\t'); R[c] = dict(chi=chi, recita=dire)
+    return {**R, **leggi_json(VOCI+'/regia/regia.json')}
+
 if __name__ == '__main__':
     A = sys.argv[1:]; N = ['ascolta', 'audio', 'modelli', 'bocche', 'indici']; passi = [a for a in A if a in N] or N
     if os.name == 'nt': import ctypes; ctypes.windll.kernel32.SetPriorityClass(ctypes.c_void_p(-1), 0x4000)      # priorita' piu' bassa del gioco; la ereditano anche gli ffmpeg
     for a in A:
         if a.startswith('secondi='): FINE = time.time()+float(a[8:])
-    regia = leggi_json(VOCI+'/regia/regia.json'); stato = leggi_json(LAV+'/stato.json'); fatte = leggi_json(LAV+'/bocche.json')
+    if 'en' in A: lingua('en')
+    regia = REGIA = regia_dal_copione() if ALTRA else leggi_json(VOCI+'/regia/regia.json'); stato = leggi_json(LAV+'/stato.json'); fatte = leggi_json(LAV+'/bocche.json')
     presenti = {f[:-4] for f in os.listdir(VOCI+'/registrazioni') if f.endswith('.mp3') and time.time()-os.path.getmtime(f'{VOCI}/registrazioni/{f}') > 15}; ordine = lambda c: (PRIMI.index(regia[c]['chi']) if regia[c]['chi'] in PRIMI else 9, regia[c]['chi'])
     tutti = sorted((c for c in regia if c in presenti), key=ordine); chi = {a for a in A if a in {r['chi'] for r in regia.values()}}; codici = [c for c in tutti if not chi or regia[c]['chi'] in chi]; finito = True
     for p in passi:
         if p == 'ascolta': n, m = ascolta(codici, stato); finito = m == 0; print(f'ascoltate {n}, restano {m}', flush=True)
         if p == 'audio': n, m = audio(codici, regia, stato); finito = m == 0; print(f'audio {n}, restano {m}', flush=True)
         if p in ('ascolta', 'audio'): scrivi_json(LAV+'/stato.json', stato)
+        if p == 'modelli' and ALTRA and sum(stato[c]['a']-stato[c]['da'] for c in tutti if c in stato) < ABBASTANZA: print('poche registrazioni: uso il riconoscitore pronto', flush=True); continue
         if p == 'modelli': finito = modelli(tutti if not chi else [c for c in tutti if regia[c]['chi'] in chi | set(PRIMI)], regia, stato, 'rifai' in A)
         if p == 'bocche': n, finito = bocche(codici, regia, stato, fatte); scrivi_json(LAV+'/bocche.json', fatte); print(f'bocche {n}, da riascoltare {dubbi(tutti, regia, fatte)}', flush=True)
         if p == 'indici': print('battute negli indici:', indici(tutti, regia, stato, fatte), flush=True)
