@@ -1,4 +1,285 @@
 # Testo recitato inglese per le voci, con le indicazioni fra quadre: codice|testo
+annunciatore_08225b|[news bulletin, almost disappointed] The reasons for this insane act are unknown... [brightly] More details in our next bulletin...
+annunciatore_1ea6c6|[urgent news bulletin, relishing the drama] "LATEST NEWS! A man has climbed to the top of the TV tower in the Kinza district and is threatening to JUMP. [smoothly] More details in our next bulletin."
+annunciatore_23fd1c|[urgent news bulletin] ...SPECIAL BULLETIN! A man has climbed the Tyoko television tower [dramatically] and is threatening to jump.
+barista_00b8f2|[skeptical] Are you sure? [chuckles] You don't look like someone who can hold his liquor...
+barista_0c2794|[low, confidential] Hi, Donna. There's a guy sitting in the booth who was looking for you...
+barista_13f490|[exhales] I'm used to seeing you out of your clothes, Donna.
+barista_1446d4|[laid-back, bored] What'll it be?
+barista_46a97f|[deadpan] That's one thousand yen.
+barista_6e9bfc|[baffled] What the HELL is that?
+barista_76f25c|[deadpan] Sorry, but I'm out of ice.
+barista_7fe1dc|[unimpressed] So you're the famous "Einstein" Nuts. [dryly] I imagined you... TALLER...
+barista_a3a047|[low, wary] What do you want to know?
+barista_a7ad05|[low, confidential] There's a guy who "works" alone... his name is Nuts, Doug Nuts.
+barista_b12186|[low, admiring] She's a real BOMBSHELL. But see for yourself... the show is about to start.
+barista_bf4583|[low, confidential] I know an Italian boxer... [chuckles] his name is Dino "Dumbo" Fagioli.
+barista_da2295|[blank, puzzled] Doctor... Who?
+barista_dba06d|[low, laid-back] Looking for something?
+barista_e01442|[deadpan] Lemonade? [sarcastic] Careful you don't get drunk!
+barista_fc2fb3|[warmly, laid-back] Everything's OK, Donna.
+bemutsu_0dfc3d|[elderly, gallant, beaming] It was a PLEASURE! [hopeful] I hope to meet you again.
+bemutsu_cfdd3f|[elderly, delighted] What a HAPPY coincidence! You again, miss! Please, hop in. [fibbing cheerfully] I was JUST going in that direction.
+bemutsu_f3562a|[elderly, gallant, charmed] I NEVER refuse to help a beautiful lady in trouble. [eager] Hop in, miss!
+cameriera_1652a5|[hushed, quick] The Emperor's sword? It's in a SECRET crypt in the residence. Here, this is the key.
+cameriera_2e91bd|[startled, hushed] What HAPPENED?!
+cameriera_91eb7e|[tough, hushed] Don't thank me. You got me out of there, so now we're even. I don't like being in anyone's debt. [urgent] Now let's GO, before the alarm goes off.
+cassiera_590c15|[flat, bored] All right. Here you are: two hundred yen.
+cassiera_5bfdfd|[flat, bored, reciting] Certainly. Would you like to exchange it for something else, or would you rather have your money back?
+cassiera_aaf9f5|[flat, bored] All right. Here you are. [yawns] Goodbye.
+cassiera_ec5bcc|[flat, sleepy, shop clerk] Good morning, miss. What would you like?
+chan_09098a|[flattering, eager merchant] Good morning, honourable gentleman. What would you like? [showing off] I have some BEAUTIFUL goods! I sell and swap EVERYTHING.
+chan_098b56|[thrilled] A RUBBER mouse! Just what I needed! I've just run out of them! [generous] I can give you this tie in exchange!
+chan_1abc63|[flattering, eager merchant] Hello, honourable gentleman. Would you like to buy something?
+chan_250584|[delighted, closing the deal] OK! The pot is YOURS!
+chan_48ff44|[flattering, showman] For this miserable fob I can give you a fine mouse in the PUREST latex rubber!
+chan_693a9e|[delighted, closing the deal] OK! The wrench is YOURS!
+chan_6dd6f0|[flattering, charmed] Hello, PRETTY lady. Would you like to buy something?
+chan_7a34b4|[rubbing his hands, eager] VERY well. What would you like in exchange?
+chan_9c9e55|[delighted] OK! The Allen key is yours!
+chan_9e63db|[enthusiastic salesman] ONLY one hundred yen! Do you want it?
+chan_9f4c20|[enthusiastic salesman] ONLY two hundred yen! Do you want it?
+chan_a442d8|[slyly, generous] Never mind! If you have something that interests me, we can make an EXCHANGE!
+chan_be5965|[offended] A beautiful tie like THIS for that ugly fob? Out of the question!
+chan_e188f6|[disappointed, polite] All right, goodbye then.
+citofono_monastero_2cf922|[silky, impressed] ...The great sage of Shangri-La?
+citofono_monastero_2eb53f|[silky, receptionist] Do you have a reservation?
+citofono_monastero_400f8c|[solemn, mystical] Zen discipline gives us SUPERNATURAL powers...
+citofono_monastero_4bbf5f|[silky, sheepish] Although in this case we were helped by the closed-circuit camera and your photo in yesterday's paper...
+citofono_monastero_657ae7|[silky, serene, over an intercom] Good morning, Mister Nuts. What can we do for you?
+citofono_monastero_742613|[silky, curious] Is it from some monk of our order?
+citofono_monastero_7fa7c6|[silky, serene] Very well, Mister Nuts. Come on up.
+citofono_monastero_900b8a|[silky, serene, polite regret] I'm sorry for you, but our followers are all in EXCELLENT health...
+citofono_monastero_909b1e|[silky, serene regret] I'm sorry, but without a reservation you'll have to wait until one of our followers reaches the state of universal harmony with everything...
+citofono_monastero_aeaeec|[silky, hinting] Well... if you had a letter of introduction from someone veeery high up, we might be able to find you a place...
+citofono_monastero_b8ed3d|[silky, matter-of-fact] In other words, until he kicks the BUCKET.
+citofono_monastero_dac326|[slow, sarcastic] Bravo... bravo... nice try! [patronizing] Now get down to solving this adventure SERIOUSLY.
+citofono_monastero_fc2300|[hushed, awestruck] ...Andreotti?
+citofono_residenza_2fc786|[stern, exacting] It is ESSENTIAL to know the traditional method of making tea. The Emperor is VERY fussy about these things... [pointedly] Are you able to satisfy him?
+citofono_residenza_5d5531|[coldly, formal] The Emperor needs a new personal maid. [sternly] But a GREAT many qualifications are required...
+citofono_residenza_735a4a|[cold, formal] Yes? What do you want?
+citofono_residenza_8083b9|[astonished] You have a diploma from the famous Kinza school? [delighted] Congratulations! [warmly] Please, come in for an interview.
+citofono_residenza_d6375b|[icy, dismissive] Then I'm sorry. I don't think you're the right person.
+citofono_residenza_f10e35|[cold, curt] I'm sorry, visiting hours are over. Come back tomorrow.
+cuoco_10d47d|[festive, welcoming] Ah, you've come for the free tasting, haven't you? [grandly] Here, try the FABULOUS Hiroshima beans with mushrooms!
+cuoco_67c46e|[cheerful] Only two thousand yen.
+cuoco_75a163|[festive, grand] Here's your prize. A voucher for a PHENOMENAL feast, with the compliments of the house!
+cuoco_8e9361|[chuckles, sympathetic] I'm sorry, kid. You're WAY off.
+cuoco_9465ec|[stunned] What the DEVIL! You GUESSED it! [admiring] Kid, you're a real GENIUS!
+cuoco_9756a0|[mock grief] I'm sorry, sir. [sighs] Our LAST monkey ran off with the waiter...
+cuoco_c1ee49|[enthusiastic] It's VERY SIMPLE! Just guess the number of balls in the jar, [grandly] and you're entitled to eat as much as you can!
+dino_0145ad|[puzzled, guessing] Black.
+dino_01f76f|[bashful, modest] Oh... it was nothing! [innocently] That Mister Butotta isn't as strong as they say...
+dino_02219c|[concerned, misunderstanding] You've got a bad HEART? [comforting] I'm sure they can cure you! Modern medicine works MIRACLES...
+dino_022fd0|[thinking hard, innocently] Uh... I don't know, I've never met Mister Napoleon...
+dino_054a95|[curious, naive] There's a strange white powder inside... [guessing] maybe it's SUGAR...
+dino_054df9|[brilliant professor, crisp] There are five.
+dino_07cdfb|[brilliant professor, crisp] In fourteen eighty-nine.
+dino_08dcbb|[shy, polite] No, thanks. I was just having a look.
+dino_09917d|[cheerfully, polite] I'd like a ticket for the underground, please.
+dino_0bf1cb|[delighted, remembering] SURE! You're the gentleman who wanted a ticket for the UNDERGROUND!
+dino_0ef565|[brilliant professor, fast, crisp] Four thirds pi r cubed.
+dino_140f30|[reading slowly] "Ninok" The unmistakable brand!
+dino_14717f|[reading slowly] "Keep your city clean"
+dino_15a990|[tenderly, worried] What's happened to you, pretty lady? Why are you crying like that?
+dino_160081|[puzzled, guessing] Thirty-five.
+dino_173915|[slowly, naive] Uh... sure. [candidly] I've just been fired.
+dino_18935c|[reading slowly, baffled] It says "Cray emulator"
+dino_194556|[bashful, flattered] OH, don't mention it! [moved] You know... I had a mama once, too...
+dino_1b5b43|[sniffs, dazed] It doesn't smell of anything... [amazed, woozy] HEY! Where did those PINK ELEPHANTS come from?
+dino_1c399d|[curious, slowly] How much is that Allen key?
+dino_1c5d7d|[reading slowly, baffled] It says... "stimul data, number four three zero B"
+dino_1d5081|[confident, helpful] Leave it to me! You just have to pull HARD... [grunts]
+dino_1e44e6|[reading slowly, baffled] "Museum"... never heard of it. It must be a new SHOP...
+dino_26ea8f|[reading slowly] "The Dead Mouse" The place for really COOL cats.
+dino_271a1b|[enchanted] OOH! There are so MANY lovely things!
+dino_27ca38|[puzzled, guessing] A kilo of iron.
+dino_287b5b|[disappointed] It's empty.
+dino_28b665|[reading slowly, delighted] "Hiroshima BEANS... with mushrooms" [thrilled] This coupon is good for one FREE tasting.
+dino_290173|[reading slowly, with growing interest] "Big match tonight! Champion Buta Futotta takes on an unknown wrestler! FIFTY THOUSAND yen prize!"
+dino_297a5a|[amazed] Goodness, that's a PILE of money! [puzzled] Where could anyone find that much?
+dino_2a1765|[proudly] Dino FAGIOLI.
+dino_2c7de9|[cheerful, misunderstanding] Ah, I SEE! You came up to look at the view, didn't you?
+dino_2d6efe|[eager] A job? SURE! [candidly] Mister Y got very angry because I beat his champion, and he fired me... [curious] What is it?
+dino_2dea57|[relieved, grateful] Thank you, doctor! You won't regret it.
+dino_2f1c8c|[brilliant professor, crisp] There are seven.
+dino_30c357|[shocked] STEAL? But that's AGAINST the law!
+dino_30fa8f|[cheerfully] Hello. Can you take me to the TV tower?
+dino_31d6d4|[confused, giving up] Bah! Books... safes... secret agents... I didn't understand a THING!
+dino_3233e4|[confused, embarrassed] Ehm... only up to where you said "This is the standard contract"...
+dino_33b018|[brilliant professor, analytical] Interesting... a series of data on the experiments with the cerebral stimulator...
+dino_3413c5|[brilliant professor, crisp] There are eleven.
+dino_368bec|[puzzled] Of course... sumo! What did I say? [hopeful] But remember... you PROMISED to help me!
+dino_3811d1|[reading slowly, baffled] It says... "stimul data, number four three zero C"
+dino_387376|[brilliant professor, fast, crisp] One over four pi epsilon zero, times Q one Q two over r cubed.
+dino_3d4a11|[amazed, moved] REALLY? Oh, THANK you, sir! You're so kind! I don't know how to THANK you!
+dino_3e16f6|[relieved, completely reassured] AH! Thank GOODNESS! [innocently] I was afraid there might be some risk...
+dino_44bcd0|[amazed] What an ENORMOUS gong... you'd have to be HERCULES to ring it!
+dino_44d786|[thinking hard, puzzled] Ehm... the TIRED little man washes whiter?
+dino_489114|[admiring] WOW! What a beautiful CAR. [worried] Fancy leaving it unattended like that, with all the crooks there are around...
+dino_49465d|[thoughtful, slowly] It must be a statuette of a warrior, judging by that sharp spear.
+dino_4a05b8|[simply, satisfied] There you go.
+dino_4a79df|[shy, puzzled] Can you open the door for me? I'd like to come in...
+dino_4a8037|[reading slowly, curious] It says "Nippon Safes Incorporated copy"
+dino_4b0b24|[reading slowly, struggling] "Mitsushita Corporation" "To each according to his abilities, from each according to our needs"
+dino_4b92eb|[delighted, misunderstanding] Ah, so you're a PARACHUTIST!
+dino_4b9a13|[worried] Uh-oh!
+dino_4de7f1|[reading slowly] "Kaiten-Zushi opening soon"
+dino_4e6a44|[blankly, puzzled] Melted?... [innocently] I don't think so, I hardly ever use it...
+dino_4ef783|[embarrassed] Uh... can I have the SPARE question?
+dino_507682|[brilliant professor, crisp] It's a four-pin serial printer.
+dino_50fa3b|[brilliant professor, crisp] In twelve ninety-two.
+dino_521faf|[shy, respectful] Well... I'd like to enter the match with Mister Butotta. They told me to talk to you...
+dino_54970b|[slowly, observing] It's an alcohol thermometer.
+dino_54f2d8|[enlightened] Oh... THAT match! Why didn't you say so? [eager, completely wrong] Don't worry! I'll find you a ticket for the WRESTLING match, sir!
+dino_556ebb|[reading slowly, puzzled] "Dynabyte" Being ridiculous is our business.
+dino_55e4b6|[bravely, proudly] Of course! I'm not afraid of ANYTHING, [candidly] except looking at myself in the mirror...
+dino_5679ef|[pleased] It's a fennel bulb.
+dino_56ac32|[brilliant professor, fast, crisp] I'll take a guess... two point seven one eight two eight one eight two eight four five nine
+dino_56d444|[moved, sniffles] What a SAD story. [generous] Here... this is all I've got. It's not much, but I hope it helps...
+dino_599d68|[reading slowly, embarrassed] It says "Pornoshow, number sixteen"
+dino_5ad259|[tenderly, proudly] Here you are, pretty lady! With this money you can take care of your MOTHER...
+dino_5aec35|[admiring] With such an INTELLIGENT look, he must have been a great scientist.
+dino_5c03c1|[sure of himself, wrong] It's a FISHING trophy.
+dino_5e8216|[pointing, delighted] I'd like that ALLEN key.
+dino_5f2a14|[sudden joy] Ah... now I REMEMBER! [proudly] "The Sento man said yes!"
+dino_60aa15|[musing, slowly] Once, when I had indigestion from eating too many beans, I dreamt of something like that...
+dino_60c99f|[amazed] OOOH! You're a kind of double-oh... [puzzled] uh, what was it? [embarrassed] I don't have much of a memory for numbers...
+dino_629a79|[enchanted] BEAUTIFUL! They look like CHRISTMAS tree decorations!
+dino_62ba5e|[curious, excited] There's something SHINY in there...
+dino_6364fb|[puzzled, guessing] They're the same.
+dino_638a86|[brilliant professor, fast, crisp] Four pi r squared.
+dino_63dfa9|[remembering, relieved] Oh, YEAH! I forgot. [solemnly, saluting] You can count on me, sir. I'll carry out the mission in the name of HER MAJESTY!
+dino_666ed2|[cheerfully] Hey guys, got one hundred yen?
+dino_6682ce|[brilliant professor, crisp] In fourteen ninety-two.
+dino_66bc08|[brilliant professor, fast, crisp] Two thirds pi r cubed.
+dino_677631|[moved] What a SAD story! [encouraging] But you've got to be BRAVE. And besides, you're still young! You can always write ANOTHER one...
+dino_69df89|[thinking hard, dazed] That's strange... there's a kind of HOLE in my memory... I remember being tied to a weird chair, and then I found myself here... [puzzled] I wonder what happened to me!
+dino_69ec92|[reading slowly, puzzled] "Sento baths" Your nose deserves a treat too.
+dino_6c22f1|[reading slowly, struggling] "Mitsushita... Corporation". "To each... according to his abilities, from each... according to our needs" [hopeful] I wonder if they have a job for me...
+dino_6cf094|[in a trance, brilliant professor, rapid] ...Heisenberg's uncertainty principle says that delta x times delta pee is greater than or equal to aitch-bar over two...
+dino_6da332|[puzzled, guessing] Fifty-seven.
+dino_6de0f1|[reading slowly, struggling] "Handreoptis... the Sixth... of Egypt" [respectful] He must have been a VERY important pharaoh. [puzzled] I wonder why they embalmed him sitting on the throne...
+dino_72a772|[hungry, hopeful] How much is a FULL meal?
+dino_732563|[disgusted, naive] What a horrible DAUB! It must be the work of some UNKNOWN artist!
+dino_779558|[in a trance, brilliant professor, rapid] ...the theory of relativity says that, in an inertial frame of reference, a body travelling at speed v is shortened by the square root of one minus v squared over c squared...
+dino_77c2fe|[beaming with pride] Of COURSE! I finished THIRD GRADE! [eager] Don't worry, sir. I'll do just what you said!
+dino_7b8512|[in a trance, solemn professor] ...Murphy's first law says that a slice of bread ALWAYS lands buttered side down...
+dino_7bc49d|[proudly, naive] Nothing, I've changed my mind. I want to solve this adventure WITHOUT any help.
+dino_7ce129|[reading slowly, struggling with long words] Emperor Hayawara the Second "This life-size reproduction of our sovereign was made with laser scanning techniques, which reproduce every tiny detail"
+dino_7d42be|[baffled] I don't get it... what does the secret service have to do with all this?
+dino_7eb69e|[recognizing, pleased] It's the little man from the "Men at work" sign...
+dino_80369b|[thoughtful, respectful] This must be the bust of some famous man... surely a benefactor of humanity...
+dino_804705|[reading slowly, moved] "Make a donation to the tennis elbow research fund"
+dino_82c4c4|[brilliant professor, supremely confident] With MY intelligence, it'll be easy to write a program to find the access code.
+dino_85aba2|[confident, completely wrong] SURE! I have to go to Mister TYOKO, pick up a TOWER and take it to the parcels office...
+dino_85d0f5|[thinking hard, puzzled] Ehm... the man with the PINE cones said "enough"?
+dino_86ca7c|[puzzled, slowly] There's just one thing I don't understand... all this fuss over a BOOK... [innocently] couldn't he just buy it in a BOOKSHOP?!
+dino_883f11|[curious, hopeful] How far have I got in the adventure?
+dino_884b18|[reading slowly, hungry] "Kaiten-Zushi restaurant" Opening soon. Grand opening competition.
+dino_884bb0|[wailing, desperate] I'm INNOCEEEENT!
+dino_88983e|[blank, hesitant] Actually, I don't know...
+dino_88b8ae|[puzzled, checking] It's three quarters of an hour slow.
+dino_892e54|[shy, hopeful] I read that you're looking for volunteers for an experiment...
+dino_89f215|[brilliant professor, musing] I could write an adventure game... but maybe I'd better get on with solving THIS one!
+dino_8b31c3|[admiring] OOOH! What a POWERFUL physique. [sure of himself] I'm sure he always ate up all his MAMA'S beans, too!
+dino_8cda56|[brilliant professor, crisp] There are nine.
+dino_8dfde4|[curious] It's a block of plexiglass with SOMETHING inside...
+dino_8f29c1|[reading slowly, baffled] It says... "stimul data, number four three zero D"
+dino_8f2d36|[baffled] Uh? What PINE cones?
+dino_92f2b2|[brilliant professor, annoyed] It doesn't work! It must be a PIRATE copy... [lecturing] that's why you should ALWAYS buy the originals, especially when it's a beautiful, well-made game like THIS one...
+dino_9415ae|[puzzled, guessing] White.
+dino_95c19a|[thinking hard] Uh... it depends on the SCALES...
+dino_966299|[laughing at himself] Ah! Right! SILLY me... of course! A ticket for the match... [blank] uh... WHICH match?
+dino_9913d8|[sadly] Er... I'm afraid they fired me [sighs] without giving me my severance pay...
+dino_99446e|[proudly, misunderstanding] CERTAINLY! Everyone tells me I'm DISCREETLY dumb...
+dino_9a0de8|[thinking hard, puzzled] Ehm... the man with the CHIN said "boh"?
+dino_9a3ceb|[delighted, hungry] It's a can of BEAN soup...
+dino_9a466b|[yelp of pain] OUCH!
+dino_9b09cf|[cheerfully] To Kinza station.
+dino_9d86a2|[shocked] KILL yourself? But that's DANGEROUS! You could get HURT! [sadly] And why do you want to do such a terrible thing?
+dino_9eec2a|[scared, timid] Uh... is it dangerous?
+dino_9f7110|[reading slowly] "Queen... Raphaella Karras" I think she's the one who killed herself with an ASPIRIN. [sadly] You couldn't trust doctors in those days...
+dino_9ff9bf|[reading slowly, baffled] It says "COBOL compiler"
+dino_a0b23b|[innocently] But if you like, I can give you this ticket for tonight's SUMO match...
+dino_a0cb40|[overjoyed] SURE! Thank you very much, sir. [innocently] And enjoy the SUMO match tonight!
+dino_a21a8c|[innocently] One hundred and thirty-eight kilos. [worried] Why... do I have to go on a DIET?
+dino_a22954|[reading slowly, baffled] It says... "stimul data, number four three zero E"
+dino_a336a9|[pleading, tearful] Please, governor! Don't throw me OUT! [sniffles] If I don't have a job, they'll put me back in prison...
+dino_a45ffc|[goofy, polite] Excuse me, sir. What do I have to do to take part in the match with Mister Futotta?
+dino_a473df|[proud of his knowledge] It must be a statue of William HOTEL...
+dino_a75e2f|[puzzled, guessing] Friday.
+dino_a84cd2|[thinking hard] You're right... but where can we find a guy like that? [sudden idea] HEY! Just a MOMENT! I could give it a try!
+dino_a8c00f|[puzzled, counting] Uh... do you think one hundred yen will be enough?
+dino_ac194a|[shy, hopeful] I'd like to enter the sumo match and win the prize...
+dino_ac2630|[overjoyed, solemn promise] Thank you, your honour! I promise I'll stay OUT of trouble!
+dino_ad50fe|[shy, polite] Excuse me, could you tell me the time?
+dino_b05dd3|[curious] It's a guy handing out leaflets.
+dino_b1e43a|[lost] And what will we do now?
+dino_b34d73|[hungry, pleased] It's a pack of SPAGHETTI.
+dino_b3e8d6|[fondly] It's a little bag of BEAN seeds.
+dino_b824cf|[embarrassed, guilty] OOPS!
+dino_b8dd22|[brilliant professor, fast, crisp] Two pi r.
+dino_b9227e|[thinking hard, embarrassed] Uh... I don't know, I wasn't very good at GEOGRAPHY in nursery school...
+dino_b9276d|[reading slowly, struggling] "Fanfa... nophren... the Theban" [sadly] They only found HALF of this one...
+dino_b93bed|[musing] This must be the work of a DENTIST...
+dino_bfc892|[thinking hard, slowly] Right... I have to go to the "TOWER" hotel... [puzzled] and pick up a TV for Mister Eimin?
+dino_c28fa7|[moved] Now that's what I call a BROKEN heart...
+dino_c37c70|[brilliant professor, fast, crisp] One over four pi epsilon zero, times Q one Q two over r squared.
+dino_c3ccca|[reading slowly, delighted] "Hiroshima BEANS with mushrooms: a truly explosive charge"
+dino_c3ed27|[reading slowly, struggling] "Cheopippo... Baudeses... the Third" [enlightened] Now I know who they used as the model for the OBELISKS...
+dino_c4e2e8|[reading slowly, hopeful] "Jobs offered" Volunteers wanted for scientific experiment. Apply to Mitsushita Technologies.
+dino_c69735|[reading slowly, struggling] "Tutankraxis... the magnificent" [remembering] Oh, YES. He's the one who had pyramids built for his WHOLE family...
+dino_c73968|[brilliant professor, fast, crisp] One over four pi epsilon zero, times Q one Q two over r.
+dino_c7563b|[beaming with pride] I have a message for you from Mister Y...
+dino_c79cf7|[puzzled] But how do I get into the match? [doubtful] Do you think Mister Futotta will want to fight ME?
+dino_c8abba|[reading slowly] "Lucky Look" Beauty Salon. Subu district.
+dino_c8dd8e|[reading slowly, delighted] "AUTUMN SALES!" Come to the Tyoko department store!
+dino_c954ca|[thinking] Hot... Sushi... [sure of himself, wrong] it must be a FISH AND CHIP shop.
+dino_c9d91b|[sadly] I haven't got any change on me...
+dino_cbee25|[ashamed, naive] Mister Headmaster... I didn't know that helping people in trouble was a CRIME...
+dino_ce9118|[overjoyed] Thank you VERY much, sir.
+dino_cec13c|[thinking hard, worried] Uh... how long have I got to answer?
+dino_d1690e|[awestruck] Now this is a real work of art! What a steady HAND! What a sense of COLOUR! And as a portrait, it's a very good likeness!
+dino_d28bce|[concerned] That gentleman seems to be in trouble...
+dino_d65f64|[guessing, unsure] Uh... sixty-nine?
+dino_d740f6|[thinking hard] Perhaps the sculptor ran out of bronze after doing the NOSE...
+dino_d7592a|[delighted] THAT'S more like it! See? There was no need to kill yourself...
+dino_dadbc1|[puzzled, guessing] A kilo of feathers.
+dino_dba1b5|[ashamed, mumbling] I'm sorry... your lordship. I got locked in...
+dino_dd1d4c|[slowly, puzzled] The day before yesterday and after tomorrow.
+dino_dd9e9d|[puzzled, looking around] Uh... are you talking to me, sir?
+dino_de3d52|[shy, polite] Excuse me, where can I buy tickets for the underground?
+dino_e17a4d|[brilliant professor, crisp] It's an Oric One running the C P M operating system.
+dino_e1ab3e|[sincerely, naive] Don't worry, mister secret agent. [earnest] We won't tell a SOUL!
+dino_e24364|[loud burp, satisfied] BURP! What a FEAST! [puzzled] I wonder why the cook started CRYING after the twenty-fifth course...
+dino_e41a9e|[reading, delighted] "Hiroshima BEANS with mushrooms"
+dino_e5e7fd|[alarmed, naive] No, no! I'm FREE all day!
+dino_e6d408|[brilliant professor, pleasantly shocked] OOOH! What EXCITING pictures. [clinically] Pity they don't come across too well in eighty by twenty-five monochrome...
+dino_e6f55a|[sudden joy] OH! NOW I REMEMBER! [sorry] I'm afraid I didn't find a ticket for the WRESTLING match, sir.
+dino_e6f812|[simply] It's a fountain
+dino_e97a4b|[desperate, whining] I'm TOO THIN! If I don't put on at least TEN kilos, they won't let me in! [pouting] Is it my fault if I've got a SLENDER build?
+dino_ea5189|[innocently] Oh, yes! Mister secret agent forgot to tie them. [politely] But I didn't want to interrupt his story...
+dino_eaaf63|[brilliant professor, crisp] In seventeen eighty-nine.
+dino_eb2d59|[reading slowly, increasingly hungry] "Grand opening competition Whoever guesses the number of balls in the jar will win a voucher for a COLOSSAL feast!"
+dino_ebd7d9|[gulps] GULP! [bravely, trembling] It doesn't matter. I just HAVE to try. It's a matter of life or death!
+dino_eccc5f|[eager] A ticket? SURE! [proudly] Here you are!
+dino_edb23b|[hesitant] Well... in a manner of speaking...
+dino_ee9805|[baffled, thinking hard] Philanthropophagist?
+dino_f298ce|[friendly, helpful] Hello, sir! Do you need a HAND?
+dino_f2cca4|[enchanted] OOOH! What a FABULOUS jewel!
+dino_f460c8|[baffled, thinking hard] Uh... and you're saying that if I eat this piece of PAPER, I'll put on TEN kilos?
+dino_f52436|[thinking hard, embarrassed] Uh... I don't know, my CALENDAR has stopped...
+dino_f5624f|[eager, beaming] Don't worry, your honour! I'll be ever so CAREFUL!
+dino_f61154|[cheerfully] To Subu station.
+dino_f84305|[cheerfully, slowly] I'd like to swap this lighter.
+dino_fab6f8|[brilliant professor, fast, crisp] One over two pi epsilon zero, times Q one Q two over r.
+dino_faf4c7|[cheerfully] Hello! Are you Mister TOWER, the one who's supposed to give me a parcel?
+dino_fe2237|[scared, apologetic] Don't be angry, your excellency. [hopeful, naive] Maybe... we can GLUE them back together...
+direttore_carcere_05affc|[authoritative] Here's a letter of introduction. They're looking for a handyman at the museum. [warning] Go there... and try not to get into any more TROUBLE.
+direttore_carcere_a57ef6|[exasperated shout] GOVERNOR! [through clenched teeth] Go on, before I change my mind.
+direttore_carcere_c5d0a5|[authoritative, shuffling papers] Hmm... there's no previous record in our files... [puzzled, kindly] you look like a good man... How did you get yourself into this mess?
+direttore_carcere_e29a55|[correcting, annoyed] "GOVERNOR". [exhales, benevolent] All right, I want to give you a chance to redeem yourself.
 donna_001774|[politely, sultry] I'd like to visit the residence. Is that possible?
 donna_00b2b5|[intrigued] There are five strange holes...
 donna_020489|[admiring] What a beautiful kimono! I must remember to ask her where she bought it...
@@ -406,3 +687,464 @@ doug_fbeb33|[decisive] To Kinza station.
 doug_fd86d7|[worried] It says two thousand yen
 doug_fec49e|[puzzled] What do you mean?
 doug_ff290a|[exasperated] NOOO! You're NOT supposed to EAT it! [slowly, over-articulating] You go to the Kaiten-Zushi, and there they'll give you all the food you want. [sternly] Is that clear?
+drki_021898|[low, conspiratorial] You must break into "Mitsushita Technologies" and steal an extremely RARE element, kept in the armoured safe.
+drki_0b89a5|[refined, false dignity] I should tell you that I am a collector of sacred objects...
+drki_142bd2|[hushed, building suspense] One day I found a letter. It was from my late partner. It said he had built an IMPENETRABLE safe, his final masterpiece. [whispers] In it he kept his most precious possession...
+drki_14e52f|[slyly] ...but the Emperor has a weakness for beautiful women... [enticing, grand] If you can somehow get hold of that sword, I'll make you the new BANDA OSIRIS!
+drki_171592|[disdainful] Nothing but a load of JUNK.
+drki_17e7cf|[pretending to think] Hmm... I could telephone some of my friends. [slyly] But in return... I'd need a favour...
+drki_181ff7|[satisfied] I see you've grasped the idea! [warning] But I warn you, it won't be easy...
+drki_1a5adb|[silky, threatening] Let's just say that if you refuse, I might feel like withdrawing the bail I paid to get you out of prison...
+drki_1f31c0|[bitter, nostalgic] Yes, exactly. And all thanks to my former partner, a true GENIUS. Everything was going splendidly, until one day my partner disappeared, [resentful] leaving me in a SEA of trouble.
+drki_20b9ba|[defensive, sighing] I never understood much about these things. I only took care of the administrative side. [gloomy] And so the business went to the dogs...
+drki_242ce3|[pompous, enticing] I should tell you that I'm a retired producer of MUSICALS... but I still have many friends in the business, and I like to discover new talent...
+drki_27aadd|[satisfied, low voice] Very good. Here is what you will have to do...
+drki_2b40f9|[feigning indifference] How much is the tie?
+drki_3122aa|[triumphant villain] I see that YOU TWO have understood. I used you to achieve my ends. [building to a climax] And now the time has come... to open the LAST SAFE!
+drki_337c5e|[reverent whisper] It's an ancient samurai sword... [greedy] the KATANA SHINJUKU!
+drki_3c9648|[greedy, feverish] Imagine the VALUE of that book! Every bank in the world, all the most precious treasures would be within reach of whoever owned it!
+drki_460fe0|[evil laugh] HA! HA! You can be sure of that, you poor IDIOT! [gloating] But now go in, the time has come to savour my VICTORY!
+drki_47e955|[suddenly friendly] So YOU'RE Doug Nuts! Why didn't you say so before? Sit down. [low] I have a business proposition for you.
+drki_4a0327|[low, mysterious] The Buddha is kept in the Shinto monastery of Saku-Rambo...
+drki_4c56c3|[refined, then greedy] Yes, idols, votive statuettes and so on. My collection lacks one extremely rare piece... a JADE Buddha of INESTIMABLE value!
+drki_5620d2|[irritated growl] Leave me ALONE! I'm waiting for someone!
+drki_582746|[nostalgic, grand] Nippon Safes was once one of the most famous companies in the field of security systems. All the RICHEST men in the world came to us to protect their treasures...
+drki_5aeda9|[pleased] EXCELLENT! [low, businesslike] Once you've got the rare element, bring it to me at the Hot Sushi. I'll be waiting for you there.
+drki_7259b8|[scheming] So I decided to try to get hold of it. But it was no easy task. My partner had hidden the keys to this safe in THREE of his finest works...
+drki_75e67e|[disgusted] BAH! One HUNDRED PERCENT synthetic rubbish!
+drki_784e76|[low, precise] I'm looking for a very STRONG and very STUPID man...
+drki_7b49ad|[smooth, appraising] Are you Donna Fatale? I saw you dance. [flattering] You're good. It's a pity they didn't let you finish your number...
+drki_7bc585|[smug, unmasking himself] As you may have realised, I am not an art collector at ALL, nor a retired producer of musicals, [mocking] much less a secret agent.
+drki_7ffdbb|[low, grave] Only followers are allowed in. What's more, the statuette is kept inside an IMPENETRABLE safe!
+drki_864635|[smooth, secretive] Are you Mister Fagioli? I was at the match. It was very instructive... [enticing] Would you be interested in a job offer?
+drki_87892b|[deadpan, savoring each word] Ice, ice, ice and a DROP of palladium.
+drki_8f6526|[secretive, low voice] I see you've got the idea. I have been entrusted with a very delicate [whispers] and very dangerous mission. [flattering] But you look like a brave man to me...
+drki_96e539|[scornful] It's a really STUPID rubber mouse.
+drki_972b59|[secretive, low voice] It's a very DELICATE matter... Can I count on your discretion?
+drki_9ecaf2|[low, covetous] It's the ONLY one of its kind in the world, and it belongs to the Emperor. [annoyed] Naturally, he has no intention of selling it...
+drki_a6565e|[tough, growling] Give me a "Cold Fusion".
+drki_ac6486|[low, curious] What can you tell me about this Donna Fatale?
+drki_b236f4|[fond, a bit embarrassed] It's my lucky charm.
+drki_b768fa|[outraged] TWO HUNDRED YEN for a RUBBER MOUSE? You're CRAZY!
+drki_be1163|[villainous, slow clap] Well, well. I must CONGRATULATE you! You have succeeded in the task I gave you. [coldly] Unfortunately, the reward... won't be the one you were expecting!
+drki_c1faf5|[feverish] ...It was the BOOK with all the secrets of his work! With that BOOK, it would be possible to open EVERY safe he ever built!
+drki_c4b068|[feigning indifference] How much is that mouse?
+drki_c9c494|[hastily, dismissive] Never mind that! I've already seen enough. [low, intense] You see, antiques are my hobby, and there's one item I want more than anything else...
+drki_cf10e4|[proudly] In fact, I am the owner of a safe company, NIPPON SAFES INCORPORATED. [deflated] Or rather... I WAS the owner, before the company went bankrupt...
+drki_cfddff|[low, precise] I need someone bright, who knows his way around SAFES...
+drki_d304a8|[irritated] Never mind. [low] Give me some information instead.
+drki_d68969|[grudging, embarrassed] I haven't got any change on me...
+drki_db16c5|[smooth, flattering] What's a pretty girl like you doing in a place like this? You deserve a FAR better stage...
+drki_e03fcf|[dismissive] No, I'm just having a look.
+drki_e0b7d1|[outraged] One HUNDRED YEN for a scrap of CLOTH? You're CRAZY!
+drki_e5ab8e|[whispers, self-important] Very good. You see, I work for the SECRET service...
+drki_e8161c|[low, insinuating] They tell me you're a CLEVER thief...
+drki_ee585e|[low, secretive] Information. Can you give me some?
+drki_ef08e9|[contemptuous villain] I must say I underestimated you. I never thought that a chicken thief, a cheap nightclub hostess and a dim-witted ox [bitter] would succeed where I failed.
+drki_f3309c|[cold villain] Unfortunately, you have now become dangerous. You know too much for me to let you go. [gloating] But before I eliminate you, you will witness my TRIUMPH. [mocking] Pity you won't be able to tell anyone about it!
+drki_f45778|[ecstatic, manic] At LAST! The SECRET book! [laughing maniacally] I'll be RICH! I'LL BE RICH!
+drki_f86cc9|[smooth, patronizing] You forget that we secret agents have a LICENCE to steal, [dryly] like politicians...
+figaro_19727f|[confidently] Mais CERTAINEMENT! Your problem is the sticking-out ears, oui? I saw it at once!
+figaro_2e73fd|[boastful, name-dropping] You are lucky! You are talking to the PERSONAL beautician of Prince Charles of England...
+figaro_2fd78e|[gasps, dismayed] Oh LÀ LÀ! Mademoiselle, you are asking for a MIRACLE!
+figaro_40b215|[doubtful, dramatic] I can certainly improve your appearance, but to make you as BEAUTIFUL as that... c'est très difficile! [sighs, heroic] Anyway, je vais do my best...
+figaro_6bee85|[boastful] Je suis a GREAT expert in noses, mademoiselle! It was I who operated on Cyrano de Bergerac...
+figaro_6e3ece|[triumphant] ET VOILÀ! Mademoiselle is served! [candid] I must say that, although the raw material wasn't up to much, [proud] I have surpassed MYSELF! This is my chef-d'œuvre!
+figaro_871f54|[theatrically] Don't worry, mademoiselle! [disgusted] Figaro will cut that HORRIBLE appendage down to size!
+figaro_e3124b|[theatrically] STOP! Don't say a WORD, mademoiselle! Je sais, je sais. You have come pour le nez, n'est-ce pas? [disgusted] That UGLY big nose!
+geisha_399465|[delighted, businesslike] What a COINCIDENCE! I happen to run a tea school, in the Kinza district! Come and see me.
+geisha_5218f3|[graciously] Certainly, miss. What kind of tea are you interested in?
+geisha_52f4d3|[graciously, apologetic] I'm sorry, I left my watch at home.
+geisha_6d0246|[graciously, apologetic] I'm sorry, but I left my watch at home.
+geisha_cd2b94|[graciously, lecturing] There are one hundred and seventy-two different kinds of tea in the tradition of the Imperial household, each with its own preparation RITUAL. [sweetly pointed] Don't you know which one interests you?
+geisha_e13566|[graciously] We have a SPECIAL discount for those who take all the courses... [brightly, businesslike] For fifty thousand yen you'll become the most expert tea maker in all Tyoko!
+geisha_e65c19|[delighted, money in hand] An EXCELLENT choice! You won't regret it!
+geisha_ef4dfc|[solemnly, gracious] Congratulations, Miss Fatale! The art of making tea has no more secrets for you now!
+giocatore_841b80|[furious, feverish] HEY! What the DEVIL do you think you're doing?
+giocatore_ebd47a|[hushed, tense] Shh! Can't you see I'm PLAYING?
+giornalaio_15631b|[impatient, grumbling] Then come back when you've made up your mind.
+giornalaio_331ee0|[stingy, holding out his hand] ANOTHER fifty yen, please.
+giornalaio_3b4cbe|[outraged] HEY! This coin is a FAKE!
+giornalaio_429b3a|[impatient, grumbling] Then come back when you've made up your mind.
+giornalaio_77d1ae|[sighs, grudgingly] All right, make it one hundred yen. [curtly] Take it or leave it.
+giornalaio_ea2f1d|[scoffing] For that OLD comic? [stingily] I can give you fifty yen.
+giornalaio_f58a03|[curt, impatient] Where to?
+giornalaio_ffc022|[curt] That's one hundred yen.
+guardiano_02ec74|[furious] OUT of HERE! And don't let me see you AGAIN!
+guardiano_5850ee|[strangled scream] AAAGH! My precious SARCOPHAGI! [murderous] I'm going to KILL you...
+guardiano_77e42d|[sternly] Be very careful. [tenderly] They're extremely fragile. [sternly] I'll be back when you've finished.
+guardiano_d39d80|[gruff] Go downstairs and tidy up the sarcophagi. [threatening] And try not to do any more DAMAGE!
+guardiano_d3ded4|[thunderous rage] Get OUT of HERE before I kill you with my BARE HANDS!
+guardiano_db4400|[exhales, through clenched teeth] Oh, all right. Since the prison governor recommended you, I'll give you ANOTHER chance...
+guardiano_dde9bd|[pompous, sizing him up] So you're the new assistant? Good. [proudly] Some PRECIOUS works of art have arrived. Go up to the vault and take them out of their crates.
+guardiano_ee07d5|[furious, shouting] What have you DONE?! You WRETCH! [heartbroken] All these masterpieces... [sobbing] RUINED!
+guru_028a26|[storyteller, playing a proud samurai] "I am stronger than the BLUE samurai", said the red samurai.
+guru_226dad|[storyteller, playing a calm boatman] "That is true", replied the boatman, "but since I had to go UPSTREAM, I worked twice as hard".
+guru_245868|[storyteller, serene] One day, the monk Matsugami was bottling some rice wine.
+guru_2759aa|[storyteller, playing a calm samurai] "I am stronger than the BLACK samurai", said the blue samurai.
+guru_2b4300|[mystical] But Buddha is inscrutable, and perhaps you have been CHOSEN to fulfil a design of the Supreme Spirit...
+guru_2c367a|[mystical, slow] A billion years ago, the Forbidden City was two fifths as old as time will be in a billion years from now.
+guru_2d6b1d|[pleased] Correct. [amused, storyteller] Oddly enough, on the way home the peasant met a MANDARIN (the official, not the fruit), who stole his last mandarin [chuckles] (the fruit, not the official)...
+guru_3784b4|[challenging, serene] Now you must PROVE that you are worthy of that name... Answer these questions, and you shall have what you seek.
+guru_383ae2|[challenging, serene] How old is the Forbidden City TODAY?
+guru_46cc55|[storyteller, serene] At the second temple, the temple of the Adult Buddha, he left half of the remaining mandarins plus half a mandarin.
+guru_4bcb78|[storyteller, serene] He kept the last mandarin for the journey home. [challenging] How many mandarins were there?
+guru_4db9b7|[grave] But first you must pass the HARDEST test. [amused] Many call you EINSTEIN and say that you are a genius.
+guru_4ecfee|[storyteller, serene] When he realised his mistake, he poured some of the liquid from the holy water back into the wine, so that the wine container was just as full as before.
+guru_5fb809|[challenging, serene] Tell me, at this point, was there more wine in the water, or more water in the wine?
+guru_69416f|[serenely] Correct. Nevertheless, the meditation ceremony was [chuckles] MERRIER than usual that time...
+guru_6d934e|[storyteller, serene] When he reached the first temple, the temple of the Child Buddha, he left half of his mandarins plus half a mandarin as an offering.
+guru_72c36f|[storyteller, amused] By mistake, he poured some of the wine into the container of HOLY water for the meditation ceremony.
+guru_778967|[warmly] Here we are again, my son! Let us see if the work has done you good.
+guru_79a51f|[serene, proud] Good, my son. You have passed this test, too. Now Zen has no more secrets for you. Go to your cell and practise your new mental powers.
+guru_84f425|[storyteller, serene] When they reached the shore, he asked the merchant for twenty yen. [playing an indignant merchant] "TWENTY yen?" said the merchant. "But the fare is TEN yen!"
+guru_858069|[storyteller, playing a cunning merchant] "Oh, no!" replied the merchant. "You charged me double when you were going against the current. This time the current was with you, so I'll only pay you HALF."
+guru_8e325e|[storyteller, serene] When at LAST he reached the final temple, the temple of the Elder Buddha, he offered the monks half of the mandarins he had left plus half a mandarin.
+guru_93cfba|[storyteller, serene] After a while the merchant returned, and the boatman took him back. "That will be ten yen", said the boatman.
+guru_98456a|[storyteller, serene] A peasant went on a pilgrimage to the three temples of Shangri-La. He took some mandarins with him [chuckles] (the FRUIT, not the officials).
+guru_9f0c43|[pleased] Correct. In fact, in that case the boatman would have earned only twenty yen.
+guru_a62907|[serene, all-knowing] Yes... I knew he would come. Leave us, brother.
+guru_ad1b10|[pleased] Correct. [amused, storyteller] After his victory, he signed a big advertising contract with a TOOTHPICK company, and with the proceeds he founded "Mitsushita Incorporated".
+guru_aff3d4|[storyteller, serene] A boatman was ferrying a merchant across a river.
+guru_b2f1fa|[challenging, serene] If there had been no current, would the boatman have worked JUST as hard to ferry the merchant?
+guru_b8973d|[pleased] Good! Now, another question...
+guru_be1f50|[mystical, slow] The Forbidden City is half as old as time.
+guru_be26f0|[storyteller, playing a menacing samurai] "I am stronger than BOTH of you", said the black samurai.
+guru_c3dc9e|[kindly] My son... you are not yet ready for our order. [sighs] Go back to Brother Shinpui.
+guru_cfd7a8|[serene, grave] I know you, my son. I know why you have come, and I know that your conscience is stained by MANY crimes.
+guru_e059f6|[pleased] Correct. [thoughtful] It is further proof that the BIG BANG theory is right...
+guru_ee3e85|[storyteller, solemn] One day, three samurai challenged one another to a duel.
+guru_fb278c|[storyteller, serene] One of them was lying. Blue samurai NEVER lie. [challenging] Who won the duel?
+hotdog_5eef56|[tired, cheerful vendor] That's four hundred and fifty yen!
+hotdog_c88f26|[tired, sighing] I'm sorry, but I've run out of mustard.
+imperatore_15719a|[suspicious, growing anger] WHAT? The REAL Susy Yong would NEVER forget the words of her most famous song!
+imperatore_307da6|[passionate, trembling] I have so many things to tell you! I've dreamt of you night after night, I haven't slept for MONTHS. [tenderly] But now... you are here...
+imperatore_36ec8d|[begging, desperate] I BEG you! Don't disappoint me! I'll give you ANYTHING you want, if you'll sing for me!
+imperatore_37cc1d|[suspicious, thundering] What do you MEAN? Would you refuse the EMPEROR your hand?
+imperatore_3fa581|[overwhelmed with joy] SUSY! MY LOVE! You've COME at last! [passionate] Now I'll NEVER let you go away again...
+imperatore_410832|[begging, adoring] I BEG you! Sing me a song! [dreamily] Ever since I heard you sing "O Bella Ciao", I've been in love with you!
+imperatore_438e23|[wary] Who is it? [gasps, ecstatic] OHHH! It CAN'T BE! MY DREAM IS COMING TRUE!
+imperatore_46ae9b|[falsely sweet] But of COURSE! Think about it as long as you like! [sternly] But until you've made up your mind, you will stay LOCKED in the residence. [gleeful] In the meantime, I'll see to the wedding preparations!
+imperatore_6d1497|[stunned, trembling] That voice... so it IS you! [overjoyed] MY LOVE! Come in, QUICKLY!
+imperatore_7cd624|[hopeful whisper] Who is it?... [shouting, crying] NO! It ISN'T YOU! Go AWAY! LEAVE ME ALONE!
+imperatore_8b7493|[generous, grand] Is that ALL? Of course, no problem! There! With this, your friend will find EVERY door open!
+imperatore_98ece0|[furious, heartbroken] GET OUT OF HERE, IMPOSTOR! [voice breaking] And NEVER again try to take advantage of a DESPERATE man's love!
+imperatore_ac8acb|[thundering] Don't call me HIGHNESS!... [tenderly, trembling] To you I shall be... Puci Puci, [shy giggle] and you will be my kitten!
+imperatore_d50b6a|[adoring, grand] This is NOTHING! [dreamily] As my future wife, you will have EVERYTHING a woman could wish for...
+imperatore_dbbfe0|[ecstatic] WONDERFUL! What a VOICE! What FEELING! [swooning] YOU are the woman of my life!
+imperatore_dcb502|[bitter] Who is it? That IMPOSTOR again? [shouting] GO AWAY!
+imperatore_f7cf4a|[adoring, breathless] You're BEAUTIFUL! You're a RARE flower! [sighs dreamily] Your eyes... are black pearls...
+karaoke_39f070|[cheerful machine voice] "Intelligent Karaoke. Insert the disc you want to play."
+karaoke_684c9f|[cheerful machine voice] "Hello, I'm your INTELLIGENT Karaoke. Are you ready to learn to sing? [excited] Let's begin!"
+karaoke_97fb5f|[cheerful machine voice, singing] La...la...la ohohohhh... ohohoho...
+karaoke_98048f|[offended machine voice] "What the HELL is this stuff? [indignant] Do you take me for a stupid COMPUTER?"
+kos_02c631|[satisfied, puffing a cigar] Here's what you wanted to know... [confidential] from Subu station there's a TUNNEL that leads to the sewers...
+kos_2d8376|[shocked] WHAT? They STOLE our idea?
+kos_39babd|[grumbling critic] There are too many TAXIS in this adventure...
+kos_40d49a|[suddenly remembering, tipsy] It's coming back to me now... the sumo arena is in the Kinza district.
+kos_47018b|[childish shouting] NO! MINE!
+kos_549e96|[pensive, absurdly serious] You could try going by MULE...
+kos_8e244c|[suspicious] Are you pulling our leg? What are you after with all this sweet talk?
+kos_92c5b1|[slyly, bargaining] We feel like a SMOKE... bring us some CIGARS and you'll get your information.
+kos_9a7fab|[defensive] It may not seem much to you, but to US it's a lot...
+kos_9c3000|[fussy, annoyed] Go back to whoever sold them to you and tell him to put MUSTARD on them, or there's no tip!
+kos_a6f7c4|[piqued] Have you got a BETTER idea?
+kos_aafcf4|[flustered] No, NO, you've got it all wrong! We were talking about HOT DOGS! [coaxing] If you go and buy them for us, we'll give you a GOOD tip!
+kos_b3e835_00|[pitying, amused] You have solved about... ZERO percent of "Donna Fatale and the last serenade"!
+kos_b3e835_05|[pitying, amused] You have solved about... FIVE percent of "Donna Fatale and the last serenade"!
+kos_b3e835_10|[pitying, amused] You have solved about... TEN percent of "Donna Fatale and the last serenade"!
+kos_b3e835_100|[ecstatic, applauding] You have solved about... ONE HUNDRED percent of "Donna Fatale and the last serenade"!
+kos_b3e835_105|[ecstatic, applauding] You have solved about... ONE HUNDRED AND FIVE percent of "Donna Fatale and the last serenade"!
+kos_b3e835_15|[pitying, amused] You have solved about... FIFTEEN percent of "Donna Fatale and the last serenade"!
+kos_b3e835_20|[encouraging, a bit skeptical] You have solved about... TWENTY percent of "Donna Fatale and the last serenade"!
+kos_b3e835_25|[encouraging, a bit skeptical] You have solved about... TWENTY-FIVE percent of "Donna Fatale and the last serenade"!
+kos_b3e835_30|[encouraging, a bit skeptical] You have solved about... THIRTY percent of "Donna Fatale and the last serenade"!
+kos_b3e835_35|[encouraging, a bit skeptical] You have solved about... THIRTY-FIVE percent of "Donna Fatale and the last serenade"!
+kos_b3e835_40|[encouraging, a bit skeptical] You have solved about... FORTY percent of "Donna Fatale and the last serenade"!
+kos_b3e835_45|[encouraging, a bit skeptical] You have solved about... FORTY-FIVE percent of "Donna Fatale and the last serenade"!
+kos_b3e835_50|[impressed] You have solved about... FIFTY percent of "Donna Fatale and the last serenade"!
+kos_b3e835_55|[impressed] You have solved about... FIFTY-FIVE percent of "Donna Fatale and the last serenade"!
+kos_b3e835_60|[impressed] You have solved about... SIXTY percent of "Donna Fatale and the last serenade"!
+kos_b3e835_65|[impressed] You have solved about... SIXTY-FIVE percent of "Donna Fatale and the last serenade"!
+kos_b3e835_70|[excited, admiring] You have solved about... SEVENTY percent of "Donna Fatale and the last serenade"!
+kos_b3e835_75|[excited, admiring] You have solved about... SEVENTY-FIVE percent of "Donna Fatale and the last serenade"!
+kos_b3e835_80|[excited, admiring] You have solved about... EIGHTY percent of "Donna Fatale and the last serenade"!
+kos_b3e835_85|[excited, admiring] You have solved about... EIGHTY-FIVE percent of "Donna Fatale and the last serenade"!
+kos_b3e835_90|[excited, admiring] You have solved about... NINETY percent of "Donna Fatale and the last serenade"!
+kos_b3e835_95|[excited, admiring] You have solved about... NINETY-FIVE percent of "Donna Fatale and the last serenade"!
+kos_dfcdcc|[piqued] Actually, it was MY idea...
+kos_e108b3_00|[pitying, amused] You have solved about... ZERO percent of "Doug Nuts and the jinxed temple"!
+kos_e108b3_05|[pitying, amused] You have solved about... FIVE percent of "Doug Nuts and the jinxed temple"!
+kos_e108b3_10|[pitying, amused] You have solved about... TEN percent of "Doug Nuts and the jinxed temple"!
+kos_e108b3_100|[ecstatic, applauding] You have solved about... ONE HUNDRED percent of "Doug Nuts and the jinxed temple"!
+kos_e108b3_15|[pitying, amused] You have solved about... FIFTEEN percent of "Doug Nuts and the jinxed temple"!
+kos_e108b3_20|[encouraging, a bit skeptical] You have solved about... TWENTY percent of "Doug Nuts and the jinxed temple"!
+kos_e108b3_25|[encouraging, a bit skeptical] You have solved about... TWENTY-FIVE percent of "Doug Nuts and the jinxed temple"!
+kos_e108b3_30|[encouraging, a bit skeptical] You have solved about... THIRTY percent of "Doug Nuts and the jinxed temple"!
+kos_e108b3_35|[encouraging, a bit skeptical] You have solved about... THIRTY-FIVE percent of "Doug Nuts and the jinxed temple"!
+kos_e108b3_40|[encouraging, a bit skeptical] You have solved about... FORTY percent of "Doug Nuts and the jinxed temple"!
+kos_e108b3_45|[encouraging, a bit skeptical] You have solved about... FORTY-FIVE percent of "Doug Nuts and the jinxed temple"!
+kos_e108b3_50|[impressed] You have solved about... FIFTY percent of "Doug Nuts and the jinxed temple"!
+kos_e108b3_55|[impressed] You have solved about... FIFTY-FIVE percent of "Doug Nuts and the jinxed temple"!
+kos_e108b3_60|[impressed] You have solved about... SIXTY percent of "Doug Nuts and the jinxed temple"!
+kos_e108b3_65|[impressed] You have solved about... SIXTY-FIVE percent of "Doug Nuts and the jinxed temple"!
+kos_e108b3_70|[excited, admiring] You have solved about... SEVENTY percent of "Doug Nuts and the jinxed temple"!
+kos_e108b3_75|[excited, admiring] You have solved about... SEVENTY-FIVE percent of "Doug Nuts and the jinxed temple"!
+kos_e108b3_80|[excited, admiring] You have solved about... EIGHTY percent of "Doug Nuts and the jinxed temple"!
+kos_e108b3_85|[excited, admiring] You have solved about... EIGHTY-FIVE percent of "Doug Nuts and the jinxed temple"!
+kos_e108b3_90|[excited, admiring] You have solved about... NINETY percent of "Doug Nuts and the jinxed temple"!
+kos_e108b3_95|[excited, admiring] You have solved about... NINETY-FIVE percent of "Doug Nuts and the jinxed temple"!
+kos_e3c4d2|[slyly] But we could pay you for a little SERVICE...
+kos_ed5c40|[self-important] Yeah, we're writing the GAME DESIGN for a new adventure...
+kos_f23adf|[starving, whining] We were STARVING to death!
+kos_f29e2e_00|[pitying, amused] You have solved about... ZERO percent of "Dino Fagioli in search of the lost intelligence"!
+kos_f29e2e_05|[pitying, amused] You have solved about... FIVE percent of "Dino Fagioli in search of the lost intelligence"!
+kos_f29e2e_10|[pitying, amused] You have solved about... TEN percent of "Dino Fagioli in search of the lost intelligence"!
+kos_f29e2e_100|[ecstatic, applauding] You have solved about... ONE HUNDRED percent of "Dino Fagioli in search of the lost intelligence"!
+kos_f29e2e_15|[pitying, amused] You have solved about... FIFTEEN percent of "Dino Fagioli in search of the lost intelligence"!
+kos_f29e2e_20|[encouraging, a bit skeptical] You have solved about... TWENTY percent of "Dino Fagioli in search of the lost intelligence"!
+kos_f29e2e_25|[encouraging, a bit skeptical] You have solved about... TWENTY-FIVE percent of "Dino Fagioli in search of the lost intelligence"!
+kos_f29e2e_30|[encouraging, a bit skeptical] You have solved about... THIRTY percent of "Dino Fagioli in search of the lost intelligence"!
+kos_f29e2e_35|[encouraging, a bit skeptical] You have solved about... THIRTY-FIVE percent of "Dino Fagioli in search of the lost intelligence"!
+kos_f29e2e_40|[encouraging, a bit skeptical] You have solved about... FORTY percent of "Dino Fagioli in search of the lost intelligence"!
+kos_f29e2e_45|[encouraging, a bit skeptical] You have solved about... FORTY-FIVE percent of "Dino Fagioli in search of the lost intelligence"!
+kos_f29e2e_50|[impressed] You have solved about... FIFTY percent of "Dino Fagioli in search of the lost intelligence"!
+kos_f29e2e_55|[impressed] You have solved about... FIFTY-FIVE percent of "Dino Fagioli in search of the lost intelligence"!
+kos_f29e2e_60|[impressed] You have solved about... SIXTY percent of "Dino Fagioli in search of the lost intelligence"!
+kos_f29e2e_65|[impressed] You have solved about... SIXTY-FIVE percent of "Dino Fagioli in search of the lost intelligence"!
+kos_f29e2e_70|[excited, admiring] You have solved about... SEVENTY percent of "Dino Fagioli in search of the lost intelligence"!
+kos_f29e2e_75|[excited, admiring] You have solved about... SEVENTY-FIVE percent of "Dino Fagioli in search of the lost intelligence"!
+kos_f29e2e_80|[excited, admiring] You have solved about... EIGHTY percent of "Dino Fagioli in search of the lost intelligence"!
+kos_f29e2e_85|[excited, admiring] You have solved about... EIGHTY-FIVE percent of "Dino Fagioli in search of the lost intelligence"!
+kos_f29e2e_90|[excited, admiring] You have solved about... NINETY percent of "Dino Fagioli in search of the lost intelligence"!
+kos_f29e2e_95|[excited, admiring] You have solved about... NINETY-FIVE percent of "Dino Fagioli in search of the lost intelligence"!
+kos_f662ae|[straining to remember] It's on the tip of my tongue.
+losco_187e57|[hushed] Psst... hey, pal!
+losco_32365f|[sighs, defeated] Wait... I'll write it down for you. [doubtful] You CAN read... can't you?
+losco_76228d|[muttering, exasperated] If idiots could FLY, this one would be an AIRSHIP.
+losco_813087|[low, furtive] Then listen to what you've got to do. Go to the top of the TV tower. They'll give you a parcel.
+losco_970a73|[low, furtive] Bring it to me at the "Eimin" hotel... and I'll give you FIVE THOUSAND yen. [warning] But mind you... DON'T try to open it!
+losco_9793f5|[hushed, beckoning] Yes, YOU! [sweetly] You look like a smart guy. [whispers] How would you like to earn some money?
+losco_a5408c|[exasperated] NOOO! [slowly, over-articulating] You have to go to the top of the Tyoko TV TOWER. You'll find a PARCEL there. Bring it to me... at the "EIMIN" hotel. [through clenched teeth] GOT IT?
+losco_ad084f|[surprised, fake sweetness] Hey! That's very KIND of you! [lying smoothly] You see... the door seems to be stuck...
+max_0575b3|[hearty, applauding] Good girl! That's the spirit of a TRUE adventurer!
+max_11e67c|[annoyed] Kid, do you take me for your BABYSITTER? [dismissively] Try and work it out for yourself!
+max_2e6598|[jovial, flirty] Tell me, baby, what can we do for you?
+max_342eff|[grandly, proud] "THE SECRET OF APE ISLAND!" [smug] An ORIGINAL title, isn't it?
+max_3a7274|[jovially] Tell me, friend, what can we do for you?
+max_43beec|[hearty, applauding] Good boy! That's the spirit of a TRUE adventurer!
+max_44fbc0|[childish shouting] NO! MINE!
+max_4d663b|[outraged] HEY! Wait a MINUTE! We told you WITH mustard!
+max_5fa8ef|[laughing] A LOAN? [solemnly] Our motto is "Money lent is money LOST".
+max_67f9a0|[pretending to think] The sumo arena... hmm, let me think...
+max_6ae53b|[brusque] BEAT it, kid! We're BUSY!
+max_783245|[scolding] I'm ALWAYS telling you not to leave your disks lying around...
+max_847103|[drinks, blissful sigh] AHH... just what we needed to refresh our memory!
+max_87a7ba|[scornful laugh] By MULE? What a STUPID idea!
+max_90214c|[slyly] Of COURSE we do... but you know we NEVER give anything away for nothing...
+max_9c0804|[inhales, blissful] Ahh... EXCELLENT cigars!
+max_aad071|[jovially, mouth full] Anyway, here's your GENEROUS tip! [smugly] And they say we're stingy!
+max_bab806|[jovially] Tell me, kid, what can we do for you?
+max_bef090|[boastful] Do I know Doctor Ki? Of COURSE I do... I created him!
+max_bfbc50|[sighs, hinting] It's no use... we'd need a good mug of BEER to help us remember...
+max_c21399|[grudgingly generous] Here you are! Five hundred yen for two hot dogs. [insistent] And whatever you do, don't forget the MUSTARD!
+max_cb60c6|[hearty, applauding] Good for you, young man! That's the spirit of a TRUE adventurer!
+max_cf8619|[impatient, hungry] At LAST! Where have you BEEN?
+max_ecea90|[suggestive, dreamy] We want something HOT to satisfy our appetites...
+max_f0af65|[obviously, smug] SURE! Just take a TAXI!
+max_f16bcb|[offended] YOURS? You mean MINE!
+max_ffc58a|[casually, satisfied] From there, it's easy to get under the prison.
+mister_y_1fc897|[booming mob boss, admiring] Well, well. That's what I call a REAL man, capisce? There aren't many guys who can ring my GONG. [curious] What did you wanna tell me, picciotto?
+mister_y_1febc9|[belly laugh] HA HA! I LIKE you, picciotto! All muscle and NO brain! [approving] You're perfect for this job.
+mister_y_a0e5c3|[mob boss, decisive] OK! I'm gonna give you a chance. Go to the arena and tell 'em the SENTO man said yes.
+mister_y_d62acc|[booming mob boss, incredulous] You wanna fight FUTOTTA, the champion?! [roaring laugh] HA HA! Kid, you got PINE CONES for brains!
+monaco_1_03f205|[grave, skeptical] Let us go and check...
+monaco_1_21584c|[grave, sighing] As I feared, you have not completed your task. Start again from the BEGINNING, and this time make sure there is not a single ONE left!
+monaco_1_731ddf|[solemn, approving] Very good... you have passed the test of holy patience... Now you are worthy of being admitted to the presence of the ELDER.
+monaco_1_92cdaf|[solemn, deadpan] To acquire these gifts, you must clear the Garden of Gentle Sleep of ALL its leaves, using this little stick.
+monaco_1_9cf587|[grave, solemn] Among a monk's virtues are patience and PERSEVERANCE.
+monaco_1_ac323e|[grave, disappointed] I told you NOT to let yourself be distracted. [stern] Go on, back to work.
+monaco_1_b887bb|[grave warning] Remember, even if the task becomes tedious, you must complete it WITHOUT being distracted.
+monaco_1_bb621e|[grave, measured] So, have you finished the task I gave you?
+monaco_1_d48b3f|[grave, solemn] Before you can join our order, you must prove yourself WORTHY of it.
+monaco_1_ea9424|[deep reverence] Great and wise father, I bring you a novice who asks to join our order.
+monaco_2_35ea7d|[slow, soft, humble] Welcome to our humble abode, Mister Nuts. My name is Shinpui Sukinai... [proudly serene] which means "he who puts his fingers in his NOSE". Please, follow me.
+narratore_05591d|[hushed, noir narrator] In a disreputable part of Tyoko, a STRANGE individual is prowling around the Hot Sushi, a well-known haunt of the local underworld...
+narratore_0f86be|[solemnly] Who could forget the crazy "Bloody Revenge of the Terrible Twin BEARS"...
+narratore_165ad4|[compassionate narrator] POOR Dino Fagioli, arrested for attempted car theft, is summoned by the prison governor.
+narratore_183c88|[documentary narrator, insinuating] The Sento baths are a typical local institution. Businessmen like to meet here to talk, far from PRYING ears...
+narratore_1a0cb9|[epic, solemn narrator] ASPHALT as far as the EYE can SEE
+narratore_289f95|[solemn, true-crime narrator] Max M., drunkard and crook. He used to be a computer graphics artist and video game designer...
+narratore_2c6ede|[solemnly, ironic] He MIRACULOUSLY put together the program for this adventure...
+narratore_4de48a|[warm, epic storyteller] Let's leave our three heroes to meditate on this affair. As always, GOOD has triumphed, and the treasures of the world are safe from the clutches of evildoers... [ominous] for NOW! For at this very moment... in some dark dungeon of a ruined castle, a SHADY character is plotting against humanity... [warmly, smiling] but we'll tell you that story another time. [grandly] THE END
+narratore_50bc3d|[gravely] After serving time in prison for planting a VIRUS in the Tyoko police network...
+narratore_54f2ad|[gravely, deadpan] ...the LOONY shoot 'em up "Stink Them Away!"...
+narratore_6111b8|[hushed, awestruck narrator] The inside of the IMPERIAL residence! Only a few lucky mortals have access to this FORBIDDEN place!
+narratore_66dab4|[solemn, ironic narrator] Tyoko prison, a COMPULSORY stop for any self-respecting crook.
+narratore_896b28|[compassionate narrator] Dino Fagioli, a former boxer of Italian origin, has been fired AGAIN and is wandering around town looking for work...
+narratore_8c2626|[deadpan, solemn] ...starting from the COBOL listing of a "Tower of Hanoi" program, copied from an OLD computer magazine.
+narratore_8eefcd|[pitying, solemn] ...he has been reduced to giving out information about this video GAME...
+narratore_92d66f|[solemn documentary narrator] Mitsushita Technologies is the subsidiary of Mitsushita Incorporated that deals with advanced technology. [grandly] Many AMAZING inventions were born in these laboratories, from the PORTABLE grand piano... [deadpan] to the digital nose-picker...
+narratore_93ff11|[solemn, ironic narrator] Tyoko prison. An inmate, having paid his debt to society, returns to freedom, [ironic] ready for a new, HONEST life...
+narratore_956e3c|[solemnly, dramatic] ...before he fell from GRACE because of a series of games in DUBIOUS taste...
+narratore_a4ab93|[pitying, solemn] Now, to survive, he sells information about the puzzles in this adventure.
+narratore_a69ae8|[solemn documentary narrator] The Tyoko Museum is one of the most famous in the world. It houses such treasures as the ROCKING sphinx of Tutankhamen, [deadpan] Van Grog's ear... and Columbus's egg.
+narratore_aa28ef|[disgusted] ...and worst of all, the OBSCENE "Nippon Safes Incorporated", [horrified] which many still remember with HORROR...
+narratore_b59cbe|[solemn, true-crime narrator] Kos, known as "the PROFESSOR" because he has a degree in physics...
+narratore_c00334|[confidential, amused] ...but don't forget to buy him a drink of rice wine FIRST.
+narratore_c543e4|[encouraging, solemn] Tell him your problems, and perhaps he'll be able to help you...
+narratore_c697d8|[suspenseful narrator] On a small island near Tyoko, our three friends come to their senses and find themselves in an UNCOMFORTABLE position. [ominous] It seems their troubles aren't over yet!
+narratore_c7ec30|[gravely, scandalized] ...a degree he slyly EXTORTED from the Chancellor of the university.
+narratore_e27753|[ominous, grand narrator] Here are the headquarters of Doug "Einstein" Nuts, the place where the EVIL GENIUS works out his DIABOLICAL plans!
+narratore_e8188a|[hushed, suspenseful narrator] Somewhere in the Tyoko sewers, a man is about to carry out his CRIMINAL plan...
+narratore_e9b0c2|[deadpan, casual] ...and in his spare time he keeps the books for the Japanese MAFIA.
+narratore_e9c142|[enchanted documentary narrator] Amid the skyscrapers of Tyoko, a large park surrounds the Emperor's residence. This place seems to have remained outside of TIME, with its traditional architecture in stark contrast to the city's modern buildings...
+narratore_fcea78|[documentary narrator, advertising tone] The "Eternal Rest", one of Tyoko's famous hotels. The city's housing shortage has favoured the rise of these great hotels, [deadpan] with COMFORTABLE rooms... measuring one metre by two...
+omino_sumo_33f6ef|[brusque] Really? What is it?
+omino_sumo_71b722|[brisk, satisfied] Good. That's all settled. CONGRATULATIONS! You're a sumo wrestler now. [casually] By the way... how much do you weigh?
+omino_sumo_7fa3fa|[skeptical] So Mister Y thinks you're up to the match, eh? [grudgingly] All right.
+omino_sumo_8c0356|[rapid legal reading, breathless] You also sign over the exclusive rights to your image, for promotional use, for a period of twelve years. [gasps for air] All clear?
+omino_sumo_8c1fd4|[irritated] What on earth are you TALKING about? Has your brain MELTED?
+omino_sumo_96c934|[barking] Exactly! YOUR DEATH! [resigned] Anyway, if you really want to commit suicide, go to the Sento baths in the Subu district. You'll find MISTER Y there. He's the one who organises the matches.
+omino_sumo_b0befb|[clears throat, rapid legal reading] Here. This is the standard contract for hiring a professional wrestler. By signing it, you agree to pay your manager nineteen percent of your winnings.
+omino_sumo_bb8f56|[incredulous] You want to fight the champion? You're CRAZY! He'll MASSACRE you!
+omino_sumo_cacd2a|[in disbelief] Only one hundred and thirty-eight kilos?! [horrified] But that's TERRIBLE! [angry] A sumo wrestler has to weigh at least one hundred and FIFTY!
+omino_sumo_d9df5a|[barking orders] You've GOT to fatten up, or you won't be able to fight the match!
+omino_sumo_ebc1aa|[exasperated sigh] Never MIND. Sign here.
+passante_5739fd|[condescending, pleased with himself] Here, my good man! Buy yourself a COFFEE!
+pazza_1_308bf5|[breathless, hurried] Sorry, but I'm in a HURRY!
+pazza_1_a9558b|[indignant] Well, REALLY! [theatrically] A beautiful woman can't even take a walk any more without being pestered by some DANDY!
+pazza_2_a6b2a0|[disdainfully] No hablo sua lingua, senora!
+pazza_2_b101b8|[haughtily] No tiengo dinero, hombre! [dismissively] Hasta la vista.
+pazza_3_6ef320|[explosive, shouting] I'm NOT buying ANYTHING! I'm NOT buying ANYTHING!
+poliziotto_grosso_58216c|[gloating] Well... WELL! It's Doug "Einstein" Nuts... the explosives ARTIST.
+poliziotto_grosso_c291b6|[gleeful shout] SAY 'CHEESE', DOUG!
+poliziotto_magro_121d70|[smug, ironic] I hope you've got a GOOD explanation for the judge...
+poliziotto_magro_68fb6b|[bossy, shouting] MOVE ALONG! MOVE ALONG!
+poliziotto_magro_8ee182|[mocking, scolding] Here we go again, Donna! We TOLD you to give up the BOTTLE number!
+poliziotto_magro_eb113f|[teasing, laughing] We've got a present for you, BABY!
+portiere_0a525e|[bored, coldly] I'm sorry, but we're full. With tonight's match, there isn't a single free room in the WHOLE of Tyoko.
+portiere_122965|[stiff, unyielding] I'm sorry, but I have STRICT orders...
+portiere_1879e5|[annoyed, icy] What is this, a JOKE? I'm not married!
+portiere_22ea38|[bored, answering the phone] "Eternal Rest" hotel, good morning.
+portiere_34727e|[bored, coldly] I'm sorry, miss, but only guests can go up.
+portiere_726e36|[sighs, reluctant] All right. I'll see that he gets it...
+portiere_74e7df|[shocked] WHAT?! [panicking, shouting] MY MITSUSHINO FIFTY? [crying] I HAVEN'T FINISHED PAYING FOR IT YET!
+portiere_9ee08e|[outraged] Another NUTCASE! People like you should be LOCKED up!
+portiere_afceb7|[bored] Certainly, here you are.
+portiere_e63eb2|[bored, coldly] I'm sorry... [sighs] but Mister Futotta doesn't want to be disturbed.
+portiere_f0b207|[weary, dignified] I'm sorry for you, but I don't desire anything that a WOMAN could give me... [delicately] if you know what I mean...
+portiere_f6a2ba|[bored, professional] Yes, miss. How can I help you?
+professore_0b8eef|[solemn, lecturing] ...to a level HIGHER than that of any other human being. [flatly] Are you ready?
+professore_4a7279|[explosive triumph] EUREKA! It seems that Minsk's theory is CONFIRMED. [solemn again] Now we will give you the IQ test.
+professore_5af104|[weary examiner, deadpan] What colour was Napoleon's white horse?
+professore_6914c6|[weary examiner] What is the formula for Coulomb attraction?
+professore_6e7309|[weary examiner] Which weighs more, a kilo of iron or a kilo of feathers?
+professore_7541bf|[weary, solemn] We'll ask you some simple questions. Try to answer CORRECTLY.
+professore_890aa3|[weary examiner] What is the value of E, the base of natural logarithms?
+professore_98fbca|[weary examiner] What is five times seven?
+professore_ae8754|[weary examiner] In what year did Columbus discover America?
+professore_efa79e|[wearily, lecturing] It is based on Minsk's theory, [sighs] according to which an individual's IQ is closely linked to the electrical conductivity of his neuronal synapses.
+professore_f8ff03|[weary examiner] What day is it today?
+punk_bionda_26dfb8|[contemptuous] Get LOST, can't you see we're BUSY?!
+punk_bionda_4fef2b|[bored] Beans? [disgusted] YUCK! Eat them YOURSELF!
+punk_bionda_9aa58b|[excited] They tell me it's a real BLAST! [eagerly] We could drop by!
+punk_bionda_a64b59|[aggressive, bored] HEY, are you trying to steal our JOB?
+punk_bionda_abab1d|[contemptuously] What PEOPLE! [shouting] Get yourself a job, you LAYABOUT!
+punk_bionda_d78447|[bored, disgusted] What's this stuff? It's no USE to us!
+punk_bionda_f93f07|[offended, aggressive] HEY! Are you saying we STINK?
+punk_ciuffo_347c0e|[bored, dismissive punk] Ask someone else. We already gave.
+punk_ciuffo_4635ac|[sulky, bored punk] Hey, are you trying to steal our job?
+punk_ciuffo_6fbcee|[sulky, dismissive punk] BAH! It's probably just another RIGGED competition!
+punk_ciuffo_729917|[pleasantly surprised punk] Hey! An INVITATION to the "Dead Mouse", the NEW club in the Tyoko sewers!
+punk_ciuffo_963c8c|[menacing punk] Get LOST, or I'll make you EAT that leaflet!
+punk_ciuffo_da0449|[snooty punk] We only shop at HIGH-FASHION boutiques!
+punk_strada_07d7cb|[snarling, hurried] Leave me ALONE! I'm in a HURRY!
+robot_07f84d|[robotic voice, in pain] "OW! My MAGNETOSCOPIC SENSORS!"
+robot_4d24c1|[flat robotic voice] "Visual recognition FAILED. You have fifteen seconds to leave the room."
+scienziato_06dce5|[clinically polite] I'm sorry, but your IQ, although lower than that of a MOUSE, is not low enough for our purposes. [briskly] Goodbye.
+scienziato_0884e0|[shouting, anxious] HOW do you FEEL? Say SOMETHING!
+scienziato_08c3c8|[thoughtful, disappointed] Hmm... the increase in conductivity doesn't seem to be stable... We'd better keep the subject under observation for a few days...
+scienziato_171eef|[brisk examiner] What is your name?
+scienziato_3a565b|[brisk, cheerful] Before using you in our experiments, we'll have to give you a little TEST...
+scienziato_4c65c8|[cheerfully, enthusiastic] Good morning. Are you the volunteer? CONGRATULATIONS! You're really BRAVE. [grandly] If our experiment succeeds, you'll go down in HISTORY!
+scienziato_60aaba|[brisk examiner] What is the volume of a sphere?
+scienziato_652d81|[excited] Good! You are the IDEAL subject for our experiments. Come, everything is ready. All we needed was a guinea pig... [nervously] ehm, I mean a VOLUNTEER.
+scienziato_751fb0|[clinically sorry] I'm sorry, but the test shows that you have NO central nervous system. Even our science can do nothing for such a HOPELESS case...
+scienziato_a297fd|[enthusiastic, rapid] Now we will give you a SHOCK treatment, which we hope will raise the conductivity of your neuronal circuits...
+scienziato_a45656|[astonished] WELL, WELL! That's CORRECT!
+scienziato_ba39ec|[hopeful] There is SOME improvement, but we're not at the ideal level yet. [cheerfully sinister] Let's try REPEATING the treatment...
+scienziato_e12669|[brisk examiner] What is the value of E, the base of natural logarithms?
+scienziato_e44847|[brisk examiner] How many planets are there in the solar system?
+scienziato_e7b9f9|[proudly presenting] What you see here is a CEREBRAL STIMULATOR that uses electromagnetic impulses.
+scienziato_e8114a|[cheerfully] Not at ALL! The probability of causing a neuronal current overload, and so of destroying the brain, is less than SEVENTY PERCENT!
+scienziato_f97271|[cheerful, eager] Follow me, please.
+secondo_137859|[laughing, teasing] Hey, "doc"! Your visit was SHORTER than usual this time! [mock offended] What's the matter, don't you like your dear old Tyoko prison any more?
+secondo_215413|[chuckling] You mean see you SOON!
+secondo_529ccf|[kindly] Don't take it so hard! [playfully] All great artists are misunderstood...
+secondo_8ce8f1|[warmly, laughing] Hey, Donna! In trouble again? [teasing] Don't tell me you did the BOTTLE number again!
+secondo_cb6e51|[teasing] What is it? Forgotten something? Don't worry, you'll pick it up NEXT time! [giggles] Hee hee!
+secondo_d3d592|[sorry, formal] Sorry, but I can ONLY use the telephone for official business.
+secondo_d5128d|[mocking] What is it? [laughs] Do you have to rob some HENHOUSE?
+secondo_defe15|[stung, blustering] How DARE you! You're lucky I can't leave my post, or else...
+segretaria_6a487e|[bright, exact, receptionist] So you're here about the advertisement, right? Wait just a moment. Professor Buoz will be here immediately.
+segretario_01316a|[mournful] He stays shut up in his room, sighing... [urgent whisper] but please, don't tell ANYONE! If word got out, there would be a SCANDAL...
+segretario_20d59d|[grief-stricken] ALAS... our beloved sovereign is gravely ill... [sighs] with an illness that is IMPOSSIBLE to cure...
+segretario_44a86d|[funereal, courtly] Here, these are the keys to the entrance. If you have any problems, come to me.
+segretario_463a29|[funereal, courtly] You will take the place of the old maid. Your duties are very simple: [delicately] you must INDULGE the Emperor... whatever he asks of you.
+segretario_4c55a6|[mournful, gossipy whisper] It's an unpleasant story... she tried to STEAL a precious sword belonging to the Emperor...
+segretario_8ecefa|[mournful] She's in PRISON now. But the sword was never found. [pointedly] I hope we won't have any such problems with you...
+segretario_c34f86|[scandalized whisper] It is... LOVE! [mournfully, slowly] The Emperor has fallen madly in love with a pop singer. [sighs] He doesn't eat, he doesn't sleep, and he won't see anyone.
+segretario_ccd833|[panicked, trembling] I must FIND her! The Emperor will be FURIOUS if he finds out she's run away!
+segretario_d71e76|[funereal, courtly, very slow] Good morning, miss. My name is Hajime Mashita, and I am the Emperor's private secretary.
+signor_mitsu_042b27|[smooth, polite, over an intercom] Good morning, sir. May I help you?
+signor_mitsu_2f09ae|[smooth, polite regret] I'm sorry, but I can't let you in without an appointment... SECURITY reasons...
+signor_mitsu_3e64ac|[smooth, suddenly welcoming] AH... you're a VOLUNTEER... [silky] Please, come in.
+signor_mitsu_423e1d|[smooth, polite] Do you have an appointment?
+suicida_28f7c8|[exasperated] No! I WANT to KILL myself, is that CLEAR?
+suicida_31b186|[gloomy, distracted] A parcel? No, no. [sighs] I'm here for a different reason...
+suicida_4473b9|[wounded, sobbing] But the Tyoko Network TURNED IT DOWN! [sniffles] Two years of hard work thrown in the BIN!
+suicida_4e3b60|[excited, proudly] A true MASTERPIECE, believe me! [dreamily] A story of intrigue, human conflict, sex, drugs [sighs] and weary billionaires.
+suicida_82c6c0|[gloomy] Not exactly... [sighs] I want to jump off.
+suicida_98b14c|[inspired, brightening] Hey... you're RIGHT! [excited] I was just thinking of a story about three people: a smart thief, a SEXY girl and a big IDIOT...
+suicida_a2fd99|[inspired, glowing] I could call it smart, sexy and SUCKER...
+suicida_b54c6a|[sighs deeply, gloomy] HEART trouble...
+suicida_fe4188|[annoyed, then proud] No, no. You don't understand. "Heart Trouble" is the title of the thirty-two thousand seven hundred and sixty-eight-episode SOAP opera I wrote.
+tassista_0ce3a2|[gruff, indifferent] Then I'm sorry, but you'll have to WALK.
+tassista_100762|[gruff] No, we're there.
+tassista_194684|[softly menacing] I think he's still in hospital... thirty-four BROKEN bones... concussion... [dark chuckle] three hundred and sixty days to recover.
+tassista_32c802|[casually chilling] My opponent... didn't make it. [chuckles] I'm afraid I got a little carried away...
+tassista_42ae10|[gruff, final] Nothing doing! I ONLY take cash.
+tassista_43cc33|[lighting up, passionate] Sumo is my GREAT passion! [hopeful] Are you a fan, too?
+tassista_44afaa|[low, menacing] I'm not moving! Don't be too long about it.
+tassista_4d22f7|[gruff, calming down] OK, OK! No need to get worked up. [storytelling, ominous] It wouldn't be the first time someone tried to pull a fast one. The last one was a great brute two metres tall...
+tassista_54faac|[gruff, relaxed] A few minutes. Relax and enjoy the view.
+tassista_5ba144|[roaring] WELL? WHERE'S MY MONEY?
+tassista_7e8651|[menacing] Who do you think you're kidding? [roaring] Now I'll show you what I do to WISE GUYS who try to get out of paying!
+tassista_8d2a46|[gruff] Sure! If you've got the MONEY...
+tassista_94c9fe|[scoffing] One HUNDRED yen? The most you'll get with that is a ticket for the UNDERGROUND.
+tassista_976331|[deeply offended] WHAT?! Sumo is a MOST NOBLE sport! [proudly] I was a GOOD wrestler myself in my younger days.
+tassista_9a85be|[suspicious, low] Why do you keep looking at the METER? [menacing] You're not short of cash... are you?
+tassista_a40960|[moved, sniffling] I'll be grateful to you for the REST of my life! How can I ever repay you?
+tassista_aaa0b5|[excited] There's a BIG match tonight. My favourite wrestler is fighting, the great BUTA FUTOTTA!
+tassista_ad9abf|[heartbroken] Unfortunately, I couldn't get a ticket... [sighs] it's been sold out for WEEKS!
+tassista_b8b148|[overjoyed] To the monastery? I'd take you to the NORTH POLE, if you like! [proudly] You can ask ANYTHING of your friend "Killer" Cab!
+tassista_e6874b|[menacing growl] YOU AGAIN? Wasn't the last LESSON enough? [incredulous] You don't think I'd trust you after what happened, do you?
+tassista_f1352e|[nostalgic, casual] Then I had to give it up after an accident...
+tassista_f80a8b|[amazed, crying with joy] HEY! It's a ticket for tonight's match! You're a LIFESAVER! I'd already given up hope of seeing it!
+tassista_f9c884|[gruff, wary] Depends. Can you pay?
+tassista_fc5b78|[gruff, cheerful] Here we are! That's two thousand five hundred yen.
+uccello_291cd6|[squawking parrot voice, high-pitched] CRA... POLLY YOURSELF... CRA
+uccello_4921a1|[squawking parrot voice, high-pitched, mocking] CRA... not a single ONE... CRA.
+uccello_efb7da|[squawking parrot voice, high-pitched, mocking] CRA... WITHOUT being distracted... CRA.
+uccello_f2efe9|[squawking parrot voice, high-pitched, chanting] CRA... ouoummmoummmooooo... CRA...
+uomo_guanti_46c4ec|[martial, precise, station attendant] You can get them at the newsstand just opposite, miss.
+uomo_guanti_c75d1b|[martial, precise, station attendant] You can get them at the newsstand just opposite, sir.
+uomo_piazza_c63855|[haughty bouncer] HEY, pal! This is a RESPECTABLE place! [disgusted] We don't want any TRAMPS!
+vecchio_socio_125282|[deep, slow, solemn] With this book you can build IMPREGNABLE safes, or lay your hands on the greatest TREASURES in the world. [ominous] The choice... is yours.
+vecchio_socio_211743|[deep, triumphant] Farewell... my DEAR partner! [laughs] We'll meet again in HELL!
+vecchio_socio_3e5e5e|[deep, slow, indignant] Did you think that I, who devoted my LIFE to protecting honest people from thieves, would let someone DESTROY my work?
+vecchio_socio_45a7a6|[deep, slow, measured] I prepared this safe to put you to the TEST. If you have managed to get this far, it means you were smarter than me.
+vecchio_socio_6f6d6e|[deep, slow, triumphant laugh] Ha! Ha! You've fallen into my FINAL trap!
+vecchio_socio_c1e8f3|[deep, slow, falsely kind] In spite of everything, I bear you no grudge. If someone must get hold of my secrets, it had better be my OLD partner.
+vecchio_socio_e866d0|[deep, slow, ironic] Welcome... dear partner! I knew you would find the letter. I was aware of your plan to get rid of me and take over the company, [amused] and so I decided to have a little FUN.

@@ -181,9 +181,14 @@ def grezzo(c, stato):
     """la battuta allineata dal riconoscitore gia' pronto dell'altra lingua, coi tempi contati dal taglio; si fa una volta sola"""
     f = f'{LAV}/primo/{c}.json'; q = leggi_json(f)
     if q.get('mp3') != stato[c]['mp3'] or q.get('testo') != REGIA[c]['recita'] or q.get('v') != 2:
-        ffmpeg('-i', f'{VOCI}/registrazioni/{c}.mp3', '-f', 's16le', '-ac', '1', '-ar', '16000', f'{LAV}/tmp/p.s16'); x = np.fromfile(f'{LAV}/tmp/p.s16', '<i2')[int(stato[c]['da']*16000):int(stato[c]['a']*16000)]
+        ffmpeg('-i', f'{VOCI}/registrazioni/{c}.mp3', '-f', 's16le', '-ac', '1', '-ar', '16000', f'{LAV}/tmp/{c}.s16'); x = np.fromfile(f'{LAV}/tmp/{c}.s16', '<i2')[int(stato[c]['da']*16000):int(stato[c]['a']*16000)]
         q = dict(v=2, mp3=stato[c]['mp3'], testo=REGIA[c]['recita'], seg=ALTRA.primo(x, REGIA[c]['recita'], guida(c, stato), stato[c]['da'])); scrivi_json(f, q)
     return q['seg']
+def grezzi(codici, stato):
+    """tutti insieme, un processo per core: e' il passo piu' lento"""
+    from multiprocessing import get_context
+    if len(codici) > 8 and hasattr(os, 'fork'):
+        with get_context('fork').Pool(min(4, os.cpu_count() or 1)) as P: P.starmap(grezzo, [(c, stato) for c in codici], 4)
 def modello_pronto(codici, medie, chi, stato):
     """partenza dal riconoscitore gia' pronto: media e varianza di ogni terzo di fonema"""
     M = modello_iniziale(); V = [[] for i in range(STATI)]
@@ -416,6 +421,7 @@ if __name__ == '__main__':
         if p == 'audio': n, m = audio(codici, regia, stato); finito = m == 0; print(f'audio {n}, restano {m}', flush=True)
         if p in ('ascolta', 'audio') and ALTRA: TEMPI = salva_tempi(regia, stato)
         if p in ('ascolta', 'audio'): scrivi_json(LAV+'/stato.json', stato)
+        if p == 'modelli' and ALTRA: grezzi([c for c in tutti if c in stato], stato)
         if p == 'modelli' and ALTRA and sum(stato[c]['a']-stato[c]['da'] for c in tutti if c in stato) < ABBASTANZA: print('poche registrazioni: uso il riconoscitore pronto', flush=True); continue
         if p == 'modelli': finito = modelli(tutti if not chi else [c for c in tutti if regia[c]['chi'] in chi | set(PRIMI)], regia, stato, 'rifai' in A)
         if p == 'bocche': n, finito = bocche(codici, regia, stato, fatte); scrivi_json(LAV+'/bocche.json', fatte); print(f'bocche {n}, da riascoltare {dubbi(tutti, regia, fatte)}', flush=True)

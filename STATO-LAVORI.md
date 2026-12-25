@@ -123,6 +123,7 @@ Revisione generale del gioco, poi corretto quasi tutto quello che è emerso.
 - Radio di Doug su un lettore già sbloccato. Sfondi vivi, traffico e scoppi ripartono se il telefono spegne la grafica 3D. Le immagini perse per la rete si richiedono da capo; quelle delle stanze lontane si liberano (`sfoltisci`).
 
 **Avvio e salvataggi**
+- Le versioni nuove non cancellano le partite: stanno nel browser del giocatore. Provato il 25 dicembre 2026 con 766 salvataggi creati da due versioni vecchie: stessa stanza e stessa borsa.
 
 - `hd/ossa.js` e `hd/vivo.js` (8,6 MB su 12) arrivano dopo il menu (`IN_ARRIVO` in `index.html`); la stanza li aspetta al massimo 6 secondi, poi si gioca con i disegni fermi. Intanto c'è una barra; se un file manca dopo tre tentativi compare "Riprova".
 - Accanto all'automatico resta una riserva: il punto prima di entrare nella stanza (`ns_riserva_<personaggio>`). Finita la storia, automatico e riserva si cancellano.
@@ -238,7 +239,7 @@ Pulsante nel menu iniziale e in quello di gioco (`perche()` in `schermo.js`), ne
 - Dal menu: *Voci: alte / basse / spente* e *Testo dei dialoghi: sì / no*. Il menu appare solo nelle lingue registrate.
 - Restano solo testo tre punti: le battute col punteggio di Kos in versione generica, sostituite dalle 64 frasi.
 
-### Voci in inglese: Doug e Donna registrati (407 battute), da approvare; mancano gli altri personaggi
+### Voci in inglese: tutte registrate (1.149 battute), da ascoltare e poi accendere
 
 Deciso il 25 dicembre 2026: prima i testi e il copione, poi una prova piccola (un dialogo tra Doug e Donna), poi il resto. Nessun credito ElevenLabs ancora speso.
 
@@ -252,13 +253,14 @@ Deciso il 25 dicembre 2026: prima i testi e il copione, poi una prova piccola (u
   - *Precisione* su 160 frasi vere segnate a mano (campione TIMIT di NLTK, solo come metro, non è nel deposito; ritocchi tarati su metà delle voci e misurati sull'altra metà): scarto mediano 9,7 ms col riconoscitore pronto (77% entro 20 ms), 8,6 ms coi nostri modelli (78%). È parlato letto e tranquillo: con voci recitate, urla e risate va ricontrollato.
   - L'italiano non cambia: stesse uscite di prima, confrontate su tutti i testi.
 - **Come si fa quando arrivano le voci:** `pip install pocketsphinx numpy`; mp3 in `voci/en/registrazioni/<codice>.mp3`; indicazioni fra parentesi quadre, se servono, in `voci/en/regia/regia.json` (altrimenti il testo viene dal copione); `python strumenti/voci.py en`; poi `node gioco/prove/voci.js en`. Scrive `gioco/voci/en/*.ogg` e `gioco/voci/en.js`. Per accendere le voci: in `gioco/index.html` cambiare `/^(it)$/` in `/^(it|en)$/` e lanciare `node strumenti/pagine.js`. Provato su una copia del gioco, con audio finto. Parola nuova nei testi: `python strumenti/inglese.py dizionario <cmudict.dict>`.
-- **Doug e Donna registrati tutti (25 dicembre 2026), col sì del proprietario:** 407 battute, circa 28 minuti, voci "Nippon Doug" e "Nippon Donna" del conto ElevenLabs, modello `eleven_v4`, `language_code` en, stabilità 0,5. Il proprietario le ascolta sulla pagina privata del copione e segna quelle da rifare. **Non sono ancora nel gioco:** si accendono quando ci sono tutti i personaggi, o quando lo decide il proprietario. Gli mp3 non sono nel deposito: si riscaricano dalla cronologia del conto (`/v1/history`).
+- **Tutti i personaggi registrati (25 dicembre 2026), col sì del proprietario:** 1.149 battute, circa 89 minuti, le stesse voci italiane del conto ElevenLabs (`eleven_v4`, `language_code` en, stabilità 0,5). Il proprietario le ascolta sulla pagina privata del copione e segna quelle da rifare. **Non sono ancora nel gioco:** si accendono col suo sì (vedi "Come si fa": copiare `gioco/voci/en/` e `en.js`, cambiare `index.html`, `pagine.js`; peso circa 29 MB, si scarica solo la battuta che serve). Gli mp3 non sono nel deposito: si riscaricano dalla cronologia del conto (`/v1/history`).
 - **Nel deposito:** testi recitati in `strumenti/lingue/regia.en.txt` (letti da `voci.py en`; le parole devono restare quelle del copione), tempi delle parole in `strumenti/lingue/tempi.en.txt` (non si possono riscaricare: non cancellarli). `donna_89d725` è la stessa registrazione di `donna_787b1d`.
-- **Controlli:** 98,5% delle vocali cade nella parola giusta secondo i tempi di ElevenLabs; dove i nostri modelli escono dai tempi (74 battute) `voci.py` usa da solo il riconoscitore guidato; nessuna indicazione letta ad alta voce, secondo i tempi delle lettere. L'orecchio del proprietario resta il controllo vero.
+- **Controlli:** 98,3% delle vocali cade nella parola giusta secondo i tempi di ElevenLabs; dove i nostri modelli escono dai tempi (166 battute) `voci.py` usa da solo il riconoscitore guidato; `gioco/prove/voci.js en` passa su una copia del gioco (1.313 punti su 1.316 con voce). L'orecchio del proprietario resta il controllo vero.
 - **Registrare sempre con `/v1/text-to-speech/<voce>/with-timestamps`** (stesso prezzo): dà anche il tempo di ogni lettera, da salvare in `voci/en/tempi/<codice>.json` come `{"lettere": [[carattere, inizio, fine], ...]}`. Con quella guida `inglese.py` riconosce una frasetta alla volta e non si perde su risate, sussurri e urla. Senza guida il riconoscitore pronto riesce su 112 frasi di prova su 160.
-- **Crediti:** circa 0,44 per carattere, indicazioni comprese. Spesi finora per l'inglese 14.158; ne restano circa 59.950 fino al 24 gennaio 2027. Per le altre 742 battute se ne stimano circa 30.000, più i rifacimenti.
+- **Crediti:** spesi per l'inglese 39.777 in tutto; ne restano 34.335 fino al 24 gennaio 2027 (circa 0,4 per carattere, indicazioni comprese).
 - **Indicazioni di recitazione:** quelle italiane, fra quadre, si rileggono dalla cronologia del conto ElevenLabs (`/v1/history`, campo `dialogue`): corrispondono esattamente per 948 battute su 1.149. Vanno riportate sul testo inglese in `voci/en/regia/regia.json`.
-- **Mancano:** l'approvazione di Doug e Donna, gli altri personaggi, i programmi degli effetti di citofoni e radio (sul computer del proprietario).
+- **Citofoni, radio e robot non hanno effetti:** confrontando le registrazioni italiane pulite con quelle nel gioco sono uguali, quindi in inglese non manca niente e il computer del proprietario non serve. Voci di poliziotto grosso e secondo monaco: "Direttore del museo" e "Figaro", come in italiano. `giornalaio_429b3a` è la stessa registrazione di `giornalaio_15631b`.
+- **Mancano:** l'ascolto del proprietario, i rifacimenti, l'accensione nel gioco.
 
 ### Dubbi da riascoltare
 - "Doug" suona "Dag" quasi sempre: per ora lasciato così.

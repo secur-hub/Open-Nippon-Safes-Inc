@@ -18,7 +18,7 @@ AVVIO = {**dict.fromkeys('aqAoWYeREOX', (.8, .3)), **dict.fromkeys('xiIUuwy', (.
 # parole del gioco che il dizionario non ha, o che qui si dicono in un altro modo (francese di Figaro, spagnolo, nomi). Piu' modi separati da /
 NOSTRE = {k.strip(): [x.strip() for x in v.split('/')] for k, v in (r.split('=') for r in """aaagh=AA G/AA|aitch=EY1 CH|armoured=AA R M ER D|arsène=AA R S EH N|baudeses=B AW D EY Z EH S/B OW D IY Z IY Z|beetleman=B IY T AH0 L M AE N|bergerac=B EH R ZH ER AE K|boh=B OW|boudini=B UW D IY N IY|breadway=B R EH D W EY|
 brr=B R ER/B ER|buoz=B W OW Z/B UW OW Z|buta=B UW T AH0|butotta=B UW T OW T AH0|capisce=K AH0 P IH SH/K AH0 P IY SH EY|certainement=S ER T EH N M AA N|cga=S IY JH IY EY|cheopippo=K IY OW P IH P OW|coulomb=K UW L AA M|cra=K R AA|d'œuvre=D ER V R AH0/D ER V|difficile=D IH F IH S IY L|dinero=D IH N EH R OW|
-dynabyte=D AY N AH0 B AY T|ehm=EH M/AH M|eimin=EY M IH N/AY M IH N|elettra=EH L EH T R AH0|fagioli=F AH0 JH OW L IY|fanfanophren=F AE N F AE N AH0 F R EH N|fatale=F AH0 T AA L|favoured=F EY V ER D|flavoured=F L EY V ER D|futotta=F UW T OW T AH0/F UW T AA T AH0|futotta's=F UW T OW T AH0 Z/F UW T AA T AH0 Z|girandola=JH IH R AE N D OW L AH0/JH IH R AH0 N D OW L AH0|
+dynabyte=D AY N AH0 B AY T|ehm=EH M/AH M|eimin=EY M IH N/AY M IH N|elettra=EH L EH T R AH0|fagioli=F AH0 JH OW L IY|fanfa=F AE N F AE|nophren=N AH0 F R EH N|fanfanophren=F AE N F AE N AH0 F R EH N|fatale=F AH0 T AA L|favoured=F EY V ER D|flavoured=F L EY V ER D|futotta=F UW T OW T AH0/F UW T AA T AH0|futotta's=F UW T OW T AH0 Z/F UW T AA T AH0 Z|girandola=JH IH R AE N D OW L AH0/JH IH R AH0 N D OW L AH0|
 grog's=G R AA G Z|hablo=AA B L OW|handreoptis=HH AE N D R IY AA P T IH S|hayawara=HH AY AH0 W AA R AH0|hayo=HH AY OW|heeelp=HH EH L P|heisenberg's=HH AY Z AH0 N B ER G Z|hollywould=HH AA L IY W UH D|inestimable=IH N EH S T IH M AH0 B AH0 L|innoceeeent=IH N AH0 S EH N T/IH N AH0 S IY N T|jinxed=JH IH NG K S T|
 josko=Y AO S K OW/JH AA S K OW|kaiten=K AY T EH N|kinza=K IH N Z AH0|kos=K AA S/K AO S|layabout=L EY AH0 B AW T|loburano=L OW B ER AA N OW|looove=L AH1 V|là=L AA|magilla=M AH0 G IH L AH0|magnetoscopic=M AE G N IY T OW S K AA P IH K/M AE G N EH T AH0 S K AA P IH K|margherita=M AA R G ER IY T AH0|mashita=M AH0 SH IY T AH0|
 matsugami=M AA T S UW G AA M IY|minsk's=M IH N S K S|mitsushino=M IH T S UW SH IY N OW|mitsushita=M IH T S UW SH IY T AH0/M IH T S UW SH T AH0|n'est=N EH/N EH S|ninok=N IH N AA K/N IY N OW K|nooo=N OW|nutcase=N AH1 T K EY S|obelisks=AA B AH0 L IH S K S|ohhh=OW|ohohohhh=OW HH OW HH OW|ohohoho=OW HH OW HH OW HH OW|
@@ -49,6 +49,8 @@ def dizionario(cmu):
     W = set()
     for r in open(H+'/lingue/copione.en.tsv', encoding='utf8').read().split('\n')[1:]:
         if r: W |= {w.lower().replace('’', "'") for w in parole(r.split('\t')[4])}
+    for r in open(H+'/lingue/regia.en.txt', encoding='utf8').read().split('\n'):      # la recitazione puo' spezzare le parole
+        if r and r[0] != '#': W |= {w.lower().replace('’', "'") for w in parole(r.split('|', 1)[1])}
     manca = sorted(w for w in W if w not in NOSTRE and w not in D)
     if manca: raise SystemExit('senza pronuncia: '+' '.join(manca))
     with open(DIZ, 'w', encoding='utf8', newline='\n') as h:
