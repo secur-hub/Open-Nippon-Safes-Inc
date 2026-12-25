@@ -327,3 +327,11 @@ Nippon Safes Inc., l'avventura del 1992 con tre ladri e tre storie: si gioca gra
 Scopri il gioco|About the game|Découvrir le jeu|Über das Spiel
 Un indirizzo nuovo, nipponsafes.app, e un pulsante per condividere il gioco|A new address, nipponsafes.app, and a button to share the game|Une nouvelle adresse, nipponsafes.app, et un bouton pour partager le jeu|Eine neue Adresse, nipponsafes.app, und eine Schaltfläche zum Teilen des Spiels
 Sistemata la scena dell'arresto di Dino, con il motore e la sirena della camionetta|The scene of Dino's arrest has been fixed, now with the police van's engine and siren|La scène de l'arrestation de Dino a été corrigée, avec le moteur et la sirène du fourgon|Die Szene mit Dinos Verhaftung wurde verbessert, jetzt mit Motor und Sirene des Polizeiwagens
+Statistiche anonime|Anonymous statistics|Statistiques anonymes|Anonyme Statistik
+Per capire se il gioco piace e dove ci si blocca contiamo i minuti di gioco, il personaggio, la lingua, il tipo di schermo e l'ultima stanza. Niente nomi, niente cookie, niente che dica chi sei.|To see whether people enjoy the game and where they get stuck, we count minutes played, character, language, type of screen and last room. No names, no cookies, nothing that says who you are.|Pour savoir si le jeu plaît et où l'on se bloque, nous comptons les minutes de jeu, le personnage, la langue, le type d'écran et la dernière pièce. Pas de noms, pas de cookies, rien qui dise qui vous êtes.|Um zu sehen, ob das Spiel gefällt und wo man hängen bleibt, zählen wir Spielminuten, Figur, Sprache, Bildschirmtyp und den letzten Raum. Keine Namen, keine Cookies, nichts, was verrät, wer du bist.
+Adesso sono attive.|They are on now.|Elles sont activées.|Sie ist jetzt eingeschaltet.
+Adesso sono spente.|They are off now.|Elles sont désactivées.|Sie ist jetzt ausgeschaltet.
+Disattiva|Turn off|Désactiver|Ausschalten
+Attiva|Turn on|Activer|Einschalten
+Contiamo i minuti di gioco in modo anonimo:|We count minutes played anonymously:|Nous comptons les minutes de jeu de façon anonyme :|Wir zählen die Spielminuten anonym:
+che cosa e come disattivarlo|what we count and how to turn it off|ce que nous comptons et comment le désactiver|was wir zählen und wie man es ausschaltet

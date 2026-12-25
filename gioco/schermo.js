@@ -705,7 +705,7 @@
     cambioStanza() { stanzeViste++; sfoltisci(true); const n = sonoro(); if (n) ambientazione(n); else chiudiAmbiente(); preparaPassi(); preparaVari(); guasti.clear(); chiudiScelte(); lascia(); svelto = false; salvaDopo = 3; const qui = m.nome; setTimeout(() => { if (m && m.nome === qui && conVoci() && cx) for (const z of m.stanza.z.filter(z => z.dg && z.dg[0] && z.dg[0].t !== 'NULL').slice(0, 7)) Voce.prepara(battuta(z.n + '|' + z.dg[0].n + '|d')); }, 1500); },      // le prime parole di chi e' qui si caricano prima: partono anche con la rete lenta
     oggetto(o, preso) { if (preso) { nuovo = o; if (!borsaAperta()) $('b_borsa').classList.add('chiama'); breve(/\dY$/.test(o) ? 'moneta' : /SPORT|DIVA|KINZA|SUBU|TOZAIKU|AUTOGRAFO|PRISON|TIOKO/.test(o) ? 'carta' : 'preso'); } else if (/\dY$/.test(o)) breve('moneta', .4); if (mano === o && m && !m.ha(o)) lascia(); borsaDaRifare = true; },
     speciale(n) { console.info('effetto originale non ancora rifatto:', n); },
-    finita(c) { const l = new Set(finiti()); l.add(c); scrivi('ns_finiti', [...l]); scrivi('ns_auto_' + c, null); scrivi('ns_riserva_' + c, null); },
+    finita(c) { if (seduta) contaInvia(true); seduta = null; const l = new Set(finiti()); l.add(c); scrivi('ns_finiti', [...l]); scrivi('ns_auto_' + c, null); scrivi('ns_riserva_' + c, null); },
     fine(c) { ferma(); if (c === 'intro') { scrivi('ns_prologo', 1); scrivi('ns_auto_prologo', null); } apriMenu(c === 'intro' ? tr('Ora scegli con chi giocare.') : c ? tr('Hai concluso la storia di {0}!', CHI[c][0]) : tr('Fine. Grazie per aver giocato!')); }
   };
   let nuovo = null, borsaDaRifare = true, salvaDopo = 0;
@@ -1186,7 +1186,25 @@
     via();
   }
   function aSchermoIntero() { const p = document.documentElement.requestFullscreen && document.documentElement.requestFullscreen({ navigationUI: 'hide' }); if (p) p.then(() => tocco() && screen.orientation && screen.orientation.lock ? screen.orientation.lock('landscape') : 0).catch(() => {}); }
-  function piede(P) { const F = el('footer', '', P); F.append(tr('VERSIONE MODIFICATA, non ufficiale. Gioco originale e contenuti © 1992 Dynabyte Software, distribuito gratuitamente: ')); const L = el('a', '', F); L.href = 'LICENZA-ORIGINALE.txt'; L.target = '_blank'; L.rel = 'noopener'; L.style.color = 'inherit'; L.textContent = tr('licenza originale'); F.append(' · '); const Q = el('a', '', F); Q.href = SCOPRI + (/^http/.test(location.protocol) ? '' : 'index.html'); Q.style.color = 'inherit'; Q.textContent = tr('Scopri il gioco'); const V = versioni(); el('div', 'versione', F).textContent = tr('Versione {0}', V.length) + ' · ' + giorno(V[V.length - 1][0]); }
+  /* quanto si gioca: ogni pochi minuti e quando si esce il gioco manda minuti, personaggio, lingua, tipo di schermo e stanza (strumenti/numeri). Niente cookie, nomi o codici che restano sul dispositivo.
+     Solo dal sito; si spegne dal menu, ed e' gia' spento per chi ha chiesto al browser di non essere seguito */
+  const CONTA = ['nipponsafes.app', 'nippon-safes.faraone-fabrizio.workers.dev'].includes(location.hostname) && 'https://nippon-numeri.faraone-fabrizio.workers.dev/';
+  const contaSi = () => imp.numeri !== undefined ? imp.numeri : !(navigator.globalPrivacyControl || navigator.doNotTrack === '1'); let seduta = null, toccato = 0;
+  function contaInvia(fine) {
+    const q = seduta; if (!q || !CONTA || !contaSi() || q.secondi < 20 || q.secondi === q.inviati && !fine) return; q.inviati = q.secondi;
+    try { fetch(CONTA, { method: 'POST', mode: 'no-cors', credentials: 'omit', keepalive: true, headers: { 'Content-Type': 'text/plain' }, body: JSON.stringify({ id: q.id, chi: q.chi, prologo: q.prologo, lingua: LINGUA.cod, telefono: conDito, secondi: q.secondi, stanza: q.stanza, fine: !!fine }) }).catch(() => {}); } catch (e) { /* il gioco va avanti lo stesso */ }
+  }
+  function contaPasso() {
+    if (!CONTA || !contaSi() || !gioca || document.hidden || !m || !m.stanza || m.prova || m.strada || m.finita || performance.now() - toccato > 120000) return;
+    const stanza = m.nome.split('/').pop().toLowerCase(), prologo = !!Motore.delPrologo({ stanza: m.nome, locali: m.locali }), chi = m.car; if (!/^[a-z0-9_]{1,24}$/.test(stanza) || !/^(dino|donna|dough|drki)$/.test(chi)) return;
+    if (!seduta || seduta.prologo !== prologo || !prologo && seduta.chi !== chi) { contaInvia(); if (!crypto.randomUUID) return; seduta = { id: crypto.randomUUID(), chi, prologo, secondi: 0, inviati: 0, stanza }; }
+    seduta.stanza = stanza; seduta.secondi += 5; if (seduta.secondi - seduta.inviati >= 180) contaInvia();
+  }
+  if (CONTA) { setInterval(contaPasso, 5000); for (const e of ['pointerdown', 'keydown']) document.addEventListener(e, () => { toccato = performance.now(); }, true); document.addEventListener('visibilitychange', () => { if (document.hidden) contaInvia(); }); window.addEventListener('pagehide', () => contaInvia()); }
+  function numeri() {
+    const si = contaSi(); apriFinestra(tr('Statistiche anonime'), tr('Per capire se il gioco piace e dove ci si blocca contiamo i minuti di gioco, il personaggio, la lingua, il tipo di schermo e l\'ultima stanza. Niente nomi, niente cookie, niente che dica chi sei.') + ' ' + (si ? tr('Adesso sono attive.') : tr('Adesso sono spente.')), [[si ? tr('Disattiva') : tr('Attiva'), () => { imp.numeri = !si; if (si) seduta = null; scrivi('ns_impostazioni', imp); numeri(); }], [tr('Chiudi'), null, 1]]);
+  }
+  function piede(P) { const F = el('footer', '', P); F.append(tr('VERSIONE MODIFICATA, non ufficiale. Gioco originale e contenuti © 1992 Dynabyte Software, distribuito gratuitamente: ')); const L = el('a', '', F); L.href = 'LICENZA-ORIGINALE.txt'; L.target = '_blank'; L.rel = 'noopener'; L.style.color = 'inherit'; L.textContent = tr('licenza originale'); F.append(' · '); const Q = el('a', '', F); Q.href = SCOPRI + (/^http/.test(location.protocol) ? '' : 'index.html'); Q.style.color = 'inherit'; Q.textContent = tr('Scopri il gioco'); if (CONTA) { const N = el('div', '', F); N.append(tr('Contiamo i minuti di gioco in modo anonimo:') + ' '); const a = el('a', '', N); a.href = '#'; a.style.color = 'inherit'; a.textContent = tr('che cosa e come disattivarlo'); a.onclick = e => { e.preventDefault(); numeri(); }; } const V = versioni(); el('div', 'versione', F).textContent = tr('Versione {0}', V.length) + ' · ' + giorno(V[V.length - 1][0]); }
   function apriMenu(titolo) {
     if (!prologoVisto()) { primaVolta(); return; }
     gioca = false; volumi(); chiudiAiuto(); lascia(); const M = $('menu'); M.className = 'aperto'; M.textContent = ''; const d = el('div', 'dentro', M), T = el('div', 'tre', el('div', 'logo', d)), P = el('div', 'pannello', d);

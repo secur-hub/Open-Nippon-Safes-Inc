@@ -176,6 +176,14 @@ Sul telefono il cestino resta fuori vista a destra, e in mezzo alla strada c'era
 - Nel 1992 l'agente che salta giù dal furgone era un disegno a parte (`police`, pose 2 e 3), più grande, sopra quelli già a terra: per un attimo sembravano tre. Con la grafica nuova quel disegno non si mostra (`sostituita`) e ogni agente fa un solo salto dal portellone al suo posto (`scende`, chiamata da `pattuglia`), uno dopo l'altro. Tempi, testi e ordine della scena non cambiano; con la grafica del 1992 resta com'era.
 - Vignetta della camionetta (`prologob`): motore, scossoni e sirena finché resta aperta (`guardaCamionetta`), file `audio/amb_furgone.ogg`, prodotto da `python3 -I strumenti/ambienti.py <uscita> x furgone`.
 
+## Quanto si gioca: contatore anonimo
+
+- Nel gioco (`contaPasso`, `contaInvia`, `numeri` in `schermo.js`): dopo 20 secondi di gioco vero, poi ogni 3 minuti e quando si esce, manda minuti, personaggio (o prologo), lingua, telefono o computer, ultima stanza e fine della storia. Conta solo a pagina visibile e con un tocco negli ultimi 2 minuti. Mai dal disco, dai collegamenti `?prova=` o in locale.
+- **Resta anonimo:** niente nomi, cookie, indirizzi di rete o codici che restano sul dispositivo. Il codice della seduta nasce a caso ogni volta. Non aggiungere altri dati senza chiederlo al proprietario e senza aggiornare il testo di `numeri()` nelle quattro lingue. Si spegne in fondo al menu; è già spento per chi ha chiesto al browser di non essere seguito.
+- Servizio Cloudflare a parte, `nippon-numeri` (`strumenti/numeri/numeri.js`): archivio in un oggetto durevole con SQLite (classe `Numeri`, migrazione `v1`), righe cancellate dopo 400 giorni. Non si aggiorna con il push: va ripubblicato. Collegamenti: `NUMERI` (oggetto durevole), `SITO` (indirizzi del gioco separati da spazio), `ARCHIVIO` = `tutti` (`prova` per i collaudi, archivio separato), freni `FRENO` 30 e `PORTA` 6 al minuto, segreto `PAROLA`. Ripubblicando, conservare il segreto (`keep_bindings: ["secret_text"]`) e non ripetere la migrazione.
+- I numeri si leggono su https://nippon-numeri.faraone-fabrizio.workers.dev con la password `PAROLA`, scelta dal proprietario su Cloudflare: **mai scriverla qui o in chat**.
+- Le visite (paesi, provenienza) si vedono invece in Cloudflare, Web Analytics.
+
 ## Motori di ricerca e condivisioni
 
 - **`strumenti/pagine.js` scrive tutto** (testata di `gioco/index.html` fra i segni `<!-- pagina -->`, copie `en/`, `fr/`, `de/`, pagina "Scopri il gioco" in quattro lingue, `sitemap.xml`, `robots.txt`). **Dopo ogni modifica a `gioco/index.html`, o alle frasi del gioco usate lì, va rilanciato:** `node strumenti/pagine.js`. Le copie non si toccano a mano; `prove/pagine.js` avvisa se sono vecchie.
