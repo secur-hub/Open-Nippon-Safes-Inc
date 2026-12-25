@@ -71,10 +71,9 @@ def forme(seg):
 
 # ---------- primo allineamento ----------
 _dec = {}
-def primo(x16, testo, tutti=None):
+def _riconosci(x16, W, tutti=None):
     """x16 = suono a 16 kHz, interi a 16 bit. Ritorna [(fonema, inizio, fine)] in secondi, '-' = silenzio; None se non riesce"""
     import tempfile, pocketsphinx as ps
-    W = [w.lower().replace('’', "'") for w in parole(testo)]
     if not W or len(x16) < 3200: return None
     f = tempfile.NamedTemporaryFile('w', suffix='.dict', delete=False, encoding='utf8')
     with f:
@@ -86,15 +85,52 @@ def primo(x16, testo, tutti=None):
         d.start_utt(); d.process_raw(b, full_utt=True); d.end_utt()
         if d.hyp() is None: return None
         # il modo di dire scelto distingue la vocale debole (x) da quella piena (A), che il modello di partenza non separa
-        scelte = [(s.word) for s in d.seg()]; d.set_alignment(); d.start_utt(); d.process_raw(b, full_utt=True); d.end_utt(); out = []; inv = {v: k for k, v in n.items()}; p = .01
+        if sum(s.word[0] == 'w' for s in d.seg()) != len(W): return None      # si e' perso per strada: ritornerebbe silenzi al posto delle parole
+        d.set_alignment(); d.start_utt(); d.process_raw(b, full_utt=True); d.end_utt(); out = []; inv = {v: k for k, v in n.items()}; p = .01
         for w in d.get_alignment():
             m = re.match(r'(w\d+)(?:\((\d+)\))?$', w.name); L = (tutti or modi)(inv[m[1]])[int(m[2] or 1)-1] if m else None
             for i, q in enumerate(w): out.append((L[i] if L else '-', q.start*p, (q.start+q.duration)*p))
         return out
     try:
-        for largo in (dict(beam=1e-80, wbeam=1e-60, pbeam=1e-80), dict(beam=0, wbeam=0, pbeam=0, maxhmmpf=-1)):      # la ricerca stretta e' piu' veloce, quella larga riesce quasi sempre
-            try: return prova(**largo)
-            except RuntimeError: pass
+        for largo in (dict(beam=1e-80, wbeam=1e-60, pbeam=1e-80), dict(beam=0, wbeam=0, pbeam=0, maxhmmpf=-1), dict(beam=0, wbeam=0, pbeam=0, maxhmmpf=-1, lw=1., silprob=.1, fillprob=.05)):      # la ricerca stretta e' piu' veloce, quella larga riesce quasi sempre
+            try: r = prova(**largo)
+            except RuntimeError: r = None
+            if r: return r
         return None
     finally: os.unlink(f.name)
+def tempi_parole(testo, lettere):
+    """lettere = [[carattere, inizio, fine], ...] come li da' ElevenLabs (with-timestamps), testo compreso di indicazioni fra quadre -> [[parola, inizio, fine]]"""
+    s = ''.join(z[0] for z in lettere)
+    if len(s) != len(lettere): return None
+    s = re.sub(r'\[[^\]]*\]', lambda m: ' '*len(m[0]), s); out = [[m[0].lower().replace('’', "'"), lettere[m.start()][1], lettere[m.end()-1][2]] for m in re.finditer(r"[^\W_]+(?:['’][^\W_]+)*", s)]
+    return out if [z[0] for z in out] == [w.lower().replace('’', "'") for w in parole(testo)] else None
+def primo(x16, testo, lettere=None, da=0, tutti=None):
+    """x16 = suono a 16 kHz, interi a 16 bit. Ritorna [(fonema, inizio, fine)] in secondi, '-' = silenzio; None se non riesce.
+       Con i tempi delle lettere (da = secondi tagliati in testa) si riconosce una frasetta alla volta; dove il riconoscitore si perde, i suoni si dividono il tempo della parola"""
+    T = tempi_parole(testo, lettere) if lettere else None
+    if not T: return _riconosci(x16, [w.lower().replace('’', "'") for w in parole(testo)], tutti)
+    n = len(x16)/16000; T = [[w, min(max(a-da, 0), n), min(max(b-da, 0), n)] for w, a, b in T]; out = []
+    def pezzo(G, da, a):
+        r = _riconosci(x16[int(da*16000):int(a*16000)], [g[0] for g in G], tutti)
+        if r:
+            r = [(f, x+da, min(y+da, a)) for f, x, y in r]; suoni = [z for z in r if z[0] != '-']
+            if abs(suoni[0][1]-G[0][1]) < .25 and abs(suoni[-1][2]-G[-1][2]) < .35: return r      # d'accordo con la guida
+        if len(G) > 1:                                        # si riprova a meta', tagliando nello stacco piu' largo
+            k = max(range(1, len(G)), key=lambda i: (G[i][1]-G[i-1][2], -abs(i-len(G)/2))); m = (G[k-1][2]+G[k][1])/2; return pezzo(G[:k], da, m)+pezzo(G[k:], m, a)
+        w, x, y = G[0]; m = (tutti or modi)(w)[0]; L = [1.6 if c in VOCALI else 1 for c in m]; y = max(y, min(a, x+.03*len(m))); r = [('-', da, x)]; u = x
+        for c, l in zip(m, L): r.append((c, u, u+(y-x)*l/sum(L))); u = r[-1][2]
+        return r+[('-', u, a)]
+    G = [[T[0]]]
+    for p, q in zip(T, T[1:]):
+        if q[1]-p[2] > .12: G.append([])
+        G[-1].append(q)
+    da_ = 0
+    for i, g in enumerate(G):
+        a = (g[-1][2]+G[i+1][0][1])/2 if i+1 < len(G) else n; out += pezzo(g, da_, a); da_ = a
+    r = []
+    for f, x, y in out:
+        if y-x < 1e-6: continue
+        if r and f == r[-1][0] == '-': r[-1] = ('-', r[-1][1], y)
+        else: r.append((f, x, y))
+    return r
 if __name__ == '__main__' and sys.argv[1:2] == ['dizionario']: print(dizionario(sys.argv[2]), 'parole')

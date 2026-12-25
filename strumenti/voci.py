@@ -177,9 +177,9 @@ def modello_iniziale():
 def grezzo(c, stato):
     """la battuta allineata dal riconoscitore gia' pronto dell'altra lingua, coi tempi contati dal taglio; si fa una volta sola"""
     f = f'{LAV}/primo/{c}.json'; q = leggi_json(f)
-    if q.get('mp3') != stato[c]['mp3'] or q.get('testo') != REGIA[c]['recita']:
+    if q.get('mp3') != stato[c]['mp3'] or q.get('testo') != REGIA[c]['recita'] or q.get('v') != 2:
         ffmpeg('-i', f'{VOCI}/registrazioni/{c}.mp3', '-f', 's16le', '-ac', '1', '-ar', '16000', f'{LAV}/tmp/p.s16'); x = np.fromfile(f'{LAV}/tmp/p.s16', '<i2')[int(stato[c]['da']*16000):int(stato[c]['a']*16000)]
-        q = dict(mp3=stato[c]['mp3'], testo=REGIA[c]['recita'], seg=ALTRA.primo(x, REGIA[c]['recita'])); scrivi_json(f, q)
+        q = dict(v=2, mp3=stato[c]['mp3'], testo=REGIA[c]['recita'], seg=ALTRA.primo(x, REGIA[c]['recita'], leggi_json(f'{VOCI}/tempi/{c}.json').get('lettere'), stato[c]['da'])); scrivi_json(f, q)
     return q['seg']
 def modello_pronto(codici, medie, chi, stato):
     """partenza dal riconoscitore gia' pronto: media e varianza di ogni terzo di fonema"""
