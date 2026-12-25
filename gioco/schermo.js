@@ -1070,11 +1070,35 @@
       if (!E.isConnected) return; if (ok) { apriFinestra(tr('Messaggio inviato. Grazie!'), '', [[tr('Chiudi'), null, 1]]); return; } prova = ''; if (w !== null) turnstile.reset(w); via.disabled = false; guasto();
     };
   }
+  /* le versioni: giorno di dicembre 2026 (ora italiana) e cambiamenti principali. La prossima si aggiunge in fondo: il numero attuale, qui e nel menu, si aggiorna da solo */
+  const versioni = () => [
+    [23, tr('Le tre storie complete, con gli enigmi del 1992'), tr('Sfondi, personaggi e oggetti ridisegnati'), tr('Comandi con un clic, aiuti e salvataggi')],
+    [23, tr('Logo e menu nuovi, con i tre personaggi'), tr('Parchi, piazza, taxi, pacinko e casa di Doug ridisegnati'), tr('Salvataggi corretti')],
+    [23, tr('Personaggi con movimenti e gesti naturali'), tr('Una luce diversa in ogni stanza'), tr('Tutte le storie si completano, con prove automatiche')],
+    [24, tr('Musiche ed effetti rifatti'), tr('Acqua, fiamme, insegne ed esplosione animate'), tr('Vignette a tutto schermo ridisegnate')],
+    [24, tr('Suoni veri e ambienti che non si ripetono'), tr('Passi a tempo, diversi secondo il pavimento'), tr('Comandi per il telefono')],
+    [24, tr('Inglese, francese e tedesco, dalle traduzioni originali'), tr('Il gioco parte nella lingua del tuo dispositivo')],
+    [24, tr('Uscite con la freccia e le parole giuste'), tr('Fontana e alberi in movimento, Max e Kos che conversano'), tr('Il disco del 1925 alla radio di Doug')],
+    [24, tr('Metro, passanti e cieli più naturali'), tr('Quattro musiche nuove'), tr('Donna balla a tempo con la musica')],
+    [24, tr('Traffico nelle strade di Subo'), tr('Palline vere al pacinko'), tr('Luce viva nel bar e nelle lampade')],
+    [24, tr('I personaggi parlano, con voci italiane'), tr('Le labbra seguono le parole'), tr('Sul telefono, scena a tutto schermo e borsa a scomparsa')],
+    [24, tr('Suono affidabile su iPhone, anche tornando nel gioco'), tr('Una X per chiudere ogni finestra')],
+    [24, tr('La cassetta degli attrezzi vista da vicino'), tr('Il nuovo spettacolo di Donna, con le luci di scena'), tr('Caricando una partita la musica riparte')],
+    [24, tr('Titoli dopo il prologo più svelti'), tr('Un salvataggio tutto per il prologo'), tr('Il pulsante per le donazioni libere')],
+    [25, tr('Grande giro di controllo: via i punti in cui ci si bloccava'), tr('Avvio più rapido e salvataggi più sicuri'), tr('Traduzioni e aiuti corretti')],
+    [25, tr('Sul telefono, frecce in tangenziale e fuori dal carcere'), tr('Niente più uscite per sbaglio toccando la strada')],
+    [25, tr('La storia di questa riedizione, con il prima e dopo'), tr('La trama e i personaggi in un pulsante a parte'), tr('Il modulo per scriverci e questa cronistoria')]
+  ], giorno = g => new Date(2026, 11, g).toLocaleDateString(LINGUA.cod, { day: 'numeric', month: 'long', year: 'numeric' });
+  function cronistoria() {
+    const L = versioni(), E = apriFinestra(tr('Cronistoria delle versioni'), tr('Versione attuale: {0}', L.length) + ' (' + giorno(L[L.length - 1][0]) + ')', [[tr('Indietro'), perche], [tr('Chiudi'), null, 1]]); E.className = 'racconto versioni'; E.parentNode.querySelector('.chiudi').focus({ focusVisible: false, preventScroll: true });
+    L.forEach(([g, ...novita], i) => { el('h4', '', E).textContent = tr('Versione {0}', i + 1); el('small', '', E).textContent = giorno(g); const u = el('ul', '', E); for (const t of novita) el('li', '', u).textContent = t; });
+  }
   function perche() {
     const E = apriFinestra(tr('Perché questa riedizione'), '', [['♥ ' + tr('Sostieni il progetto'), sostieni], [tr('Chiudi'), null, 1]]), h = t => { el('h4', '', E).textContent = t; }, p = t => { const e = el('p', '', E); e.textContent = t; return e; }, righe = (c, R) => { const L = el('div', c, E); for (const [a, b] of R) { el('b', '', L).textContent = a; el('span', '', L).textContent = b; } }, num = n => n.toLocaleString(LINGUA.cod, { useGrouping: 'always' });
     E.className = 'racconto'; E.parentNode.querySelector('.chiudi').focus({ focusVisible: false, preventScroll: true });
     h(tr('Una scatola piena di dischetti')); p(tr('Mi chiamo Fabrizio e negli anni \'90 ero un appassionato di avventure grafiche. Una bella mattina dell\'Epifania arrivò una bella scatola con tanti dischetti: era Nippon Safes Inc. per Amiga.')); p(tr('Ci ha fatto perdere ore e ore, a me e al mio amico Andrea, appassionati in quegli anni di giochi come Monkey Island. Ci è rimasto nel cuore.'));
-    h(tr('Gli stessi enigmi, la stessa atmosfera')); p(tr('Così abbiamo pensato di usare le ultime tecnologie di intelligenza artificiale per una riedizione da gustare ai giorni nostri, senza togliere nulla al lavoro degli autori originali: stessi enigmi, stesse ambientazioni, stessa storia.')); p(tr('Tutte le scene e i personaggi sono passati prima da Claude Fable, sincronizzato con Codex di OpenAI, e sono stati restaurati scena per scena restando il più vicino possibile all\'originale, per non perdere l\'atmosfera del gioco del 1992.')); p(tr('Il motore del gioco è stato riscritto in JavaScript da Claude Fable.')); p(tr('Abbiamo anche corretto alcuni piccoli errori dell\'originale, migliorato le animazioni, come lo spettacolo all\'Hot Sushi, e dato vita ai fondali, con le nuvole che si muovono nel cielo.'));
+    h(tr('Gli stessi enigmi, la stessa atmosfera')); p(tr('Così abbiamo pensato di usare le ultime tecnologie di intelligenza artificiale per una riedizione da gustare ai giorni nostri, senza togliere nulla al lavoro degli autori originali: stessi enigmi, stesse ambientazioni, stessa storia.')); p(tr('Tutte le scene e i personaggi sono passati prima da Claude Fable, sincronizzato con Codex di OpenAI, e sono stati restaurati scena per scena restando il più vicino possibile all\'originale, per non perdere l\'atmosfera del gioco del 1992.')); p(tr('Il motore del gioco è stato riscritto in JavaScript da Claude Fable.')); p(tr('L\'intelligenza artificiale ha reso il lavoro più facile, ma non lo ha fatto da sola: ci sono volute ore e ore di lavoro e di correzioni a strati, un passaggio dopo l\'altro, aggiungendo novità e togliendo errori.'));
+    const cr = el('button', 'scrivi', E); cr.textContent = tr('Cronistoria delle versioni'); cr.onclick = cronistoria; p(tr('Abbiamo anche corretto alcuni piccoli errori dell\'originale, migliorato le animazioni, come lo spettacolo all\'Hot Sushi, e dato vita ai fondali, con le nuvole che si muovono nel cielo.'));
     h(tr('Prima e dopo')); p(tr('Trascina il cursore: a sinistra il disegno del 1992, a destra quello di oggi.')); for (const f of ['resest', 'via1', 'casadough']) {
       const c = el('div', 'confronto', E), g = (u, k) => { const i = el('img', k, c); i.alt = ''; i.loading = 'lazy'; i.src = u; }; g('hd/' + f + '.webp', 'oggi'); g('orig/sfondi_' + f + '.png', 'ieri'); el('b', 'ieri', c).textContent = '1992'; el('b', 'oggi', c).textContent = tr('Oggi'); el('i', '', c); const r = el('input', '', c); r.type = 'range'; r.min = 0; r.max = 100; r.step = .5; r.value = 50; r.setAttribute('aria-label', tr('Prima e dopo')); r.oninput = () => c.style.setProperty('--qui', r.value + '%');
     }
@@ -1112,7 +1136,7 @@
     via();
   }
   function aSchermoIntero() { const p = document.documentElement.requestFullscreen && document.documentElement.requestFullscreen({ navigationUI: 'hide' }); if (p) p.then(() => tocco() && screen.orientation && screen.orientation.lock ? screen.orientation.lock('landscape') : 0).catch(() => {}); }
-  function piede(P) { const F = el('footer', '', P); F.append(tr('VERSIONE MODIFICATA, non ufficiale. Gioco originale e contenuti © 1992 Dynabyte Software, distribuito gratuitamente: ')); const L = el('a', '', F); L.href = 'LICENZA-ORIGINALE.txt'; L.target = '_blank'; L.rel = 'noopener'; L.style.color = 'inherit'; L.textContent = tr('licenza originale'); F.append('.'); }
+  function piede(P) { const F = el('footer', '', P); F.append(tr('VERSIONE MODIFICATA, non ufficiale. Gioco originale e contenuti © 1992 Dynabyte Software, distribuito gratuitamente: ')); const L = el('a', '', F); L.href = 'LICENZA-ORIGINALE.txt'; L.target = '_blank'; L.rel = 'noopener'; L.style.color = 'inherit'; L.textContent = tr('licenza originale'); F.append('.'); const V = versioni(); el('div', 'versione', F).textContent = tr('Versione {0}', V.length) + ' · ' + giorno(V[V.length - 1][0]); }
   function apriMenu(titolo) {
     if (!prologoVisto()) { primaVolta(); return; }
     gioca = false; volumi(); chiudiAiuto(); lascia(); const M = $('menu'); M.className = 'aperto'; M.textContent = ''; const d = el('div', 'dentro', M), T = el('div', 'tre', el('div', 'logo', d)), P = el('div', 'pannello', d);

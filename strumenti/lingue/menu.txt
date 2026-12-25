@@ -244,3 +244,53 @@ Una chicca: alla radio di Doug suona un vero disco giapponese del 1925, «Kōjō
 Tutte le scene e i personaggi sono passati prima da Claude Fable, sincronizzato con Codex di OpenAI, e sono stati restaurati scena per scena restando il più vicino possibile all'originale, per non perdere l'atmosfera del gioco del 1992.|All the scenes and characters went first through Claude Fable, working in sync with OpenAI's Codex, and were restored scene by scene, as close as possible to the original, so as not to lose the atmosphere of the 1992 game.|Toutes les scènes et tous les personnages sont d'abord passés par Claude Fable, synchronisé avec Codex d'OpenAI, et ont été restaurés scène par scène en restant le plus près possible de l'original, pour ne pas perdre l'atmosphère du jeu de 1992.|Alle Szenen und Figuren gingen zuerst durch Claude Fable, abgestimmt mit Codex von OpenAI, und wurden Szene für Szene so nah wie möglich am Original restauriert, damit die Atmosphäre des Spiels von 1992 nicht verloren geht.
 Il motore del gioco è stato riscritto in JavaScript da Claude Fable.|The game engine was rewritten in JavaScript by Claude Fable.|Le moteur du jeu a été réécrit en JavaScript par Claude Fable.|Die Spiel-Engine wurde von Claude Fable in JavaScript neu geschrieben.
 La trama|The story|L'histoire|Die Geschichte
+L'intelligenza artificiale ha reso il lavoro più facile, ma non lo ha fatto da sola: ci sono volute ore e ore di lavoro e di correzioni a strati, un passaggio dopo l'altro, aggiungendo novità e togliendo errori.|Artificial intelligence made the work easier, but it didn't do it alone: it took hours and hours of work and debugging in layers, one pass after another, adding new features and removing mistakes.|L'intelligence artificielle a facilité le travail, mais elle ne l'a pas fait toute seule : il a fallu des heures et des heures de travail et de corrections par couches, un passage après l'autre, en ajoutant des nouveautés et en éliminant les erreurs.|Die künstliche Intelligenz hat die Arbeit erleichtert, aber sie hat sie nicht allein gemacht: Es brauchte viele Stunden Arbeit und Fehlersuche in Schichten, Durchgang für Durchgang, mit neuen Ideen und Korrekturen.
+Cronistoria delle versioni|Version history|Historique des versions|Versionsgeschichte
+Versione {0}|Version {0}|Version {0}|Version {0}
+Versione attuale: {0}|Current version: {0}|Version actuelle : {0}|Aktuelle Version: {0}
+Le tre storie complete, con gli enigmi del 1992|The three complete stories, with the 1992 puzzles|Les trois histoires complètes, avec les énigmes de 1992|Die drei vollständigen Geschichten mit den Rätseln von 1992
+Sfondi, personaggi e oggetti ridisegnati|Backdrops, characters and objects redrawn|Décors, personnages et objets redessinés|Hintergründe, Figuren und Gegenstände neu gezeichnet
+Comandi con un clic, aiuti e salvataggi|One-click controls, hints and saved games|Commandes en un clic, aides et sauvegardes|Steuerung mit einem Klick, Hilfen und Spielstände
+Logo e menu nuovi, con i tre personaggi|New logo and menu, with the three characters|Nouveau logo et nouveau menu, avec les trois personnages|Neues Logo und Menü mit den drei Figuren
+Parchi, piazza, taxi, pacinko e casa di Doug ridisegnati|Parks, square, taxi, pachinko and Doug's house redrawn|Parcs, place, taxi, pachinko et maison de Doug redessinés|Parks, Platz, Taxi, Pachinko und Dougs Wohnung neu gezeichnet
+Salvataggi corretti|Saved games fixed|Sauvegardes corrigées|Spielstände korrigiert
+Personaggi con movimenti e gesti naturali|Characters with natural movements and gestures|Personnages aux mouvements et aux gestes naturels|Figuren mit natürlichen Bewegungen und Gesten
+Una luce diversa in ogni stanza|Different lighting in every room|Une lumière différente dans chaque pièce|Eigenes Licht in jedem Raum
+Tutte le storie si completano, con prove automatiche|All the stories can be completed, checked by automatic tests|Toutes les histoires se terminent, avec des tests automatiques|Alle Geschichten lassen sich abschließen, automatisch geprüft
+Musiche ed effetti rifatti|Music and effects remade|Musiques et effets refaits|Musik und Effekte neu gemacht
+Acqua, fiamme, insegne ed esplosione animate|Animated water, flames, signs and explosion|Eau, flammes, enseignes et explosion animées|Wasser, Flammen, Leuchtschilder und Explosion animiert
+Vignette a tutto schermo ridisegnate|Full-screen pictures redrawn|Images plein écran redessinées|Vollbildszenen neu gezeichnet
+Suoni veri e ambienti che non si ripetono|Real sounds and ambiences that never repeat|De vrais sons et des ambiances qui ne se répètent pas|Echte Klänge und Klangkulissen ohne Wiederholung
+Passi a tempo, diversi secondo il pavimento|Footsteps in time, different on each floor|Des pas en rythme, différents selon le sol|Schritte im Takt, je nach Boden verschieden
+Comandi per il telefono|Phone controls|Commandes pour téléphone|Steuerung für das Handy
+Inglese, francese e tedesco, dalle traduzioni originali|English, French and German, from the original translations|Anglais, français et allemand, d'après les traductions originales|Englisch, Französisch und Deutsch nach den Originalübersetzungen
+Il gioco parte nella lingua del tuo dispositivo|The game starts in your device's language|Le jeu démarre dans la langue de ton appareil|Das Spiel startet in der Sprache Deines Geräts
+Uscite con la freccia e le parole giuste|Exits with an arrow and the right words|Sorties avec une flèche et les bons mots|Ausgänge mit Pfeil und passenden Worten
+Fontana e alberi in movimento, Max e Kos che conversano|Moving fountain and trees, Max and Kos chatting|Fontaine et arbres en mouvement, Max et Kos qui discutent|Bewegter Brunnen und Bäume, Max und Kos im Gespräch
+Il disco del 1925 alla radio di Doug|The 1925 record on Doug's radio|Le disque de 1925 à la radio de Doug|Die Schallplatte von 1925 in Dougs Radio
+Metro, passanti e cieli più naturali|More natural metro, passers-by and skies|Métro, passants et ciels plus naturels|U-Bahn, Passanten und Himmel natürlicher
+Quattro musiche nuove|Four new pieces of music|Quatre nouvelles musiques|Vier neue Musikstücke
+Donna balla a tempo con la musica|Donna dances in time with the music|Donna danse au rythme de la musique|Donna tanzt im Takt der Musik
+Traffico nelle strade di Subo|Traffic in the streets of Subo|De la circulation dans les rues de Subo|Verkehr in den Straßen von Subo
+Palline vere al pacinko|Real balls in the pachinko parlour|De vraies billes au pachinko|Echte Kugeln im Pachinko
+Luce viva nel bar e nelle lampade|Living light in the bar and the lamps|Une lumière vivante au bar et dans les lampes|Lebendiges Licht in der Bar und in den Lampen
+I personaggi parlano, con voci italiane|The characters speak, with Italian voices|Les personnages parlent, avec des voix italiennes|Die Figuren sprechen, mit italienischen Stimmen
+Le labbra seguono le parole|Lips follow the words|Les lèvres suivent les paroles|Die Lippen folgen den Worten
+Sul telefono, scena a tutto schermo e borsa a scomparsa|On phones, full-screen scene and a bag that slides away|Sur téléphone, scène en plein écran et sac escamotable|Auf dem Handy Szene im Vollbild und ausblendbare Tasche
+Suono affidabile su iPhone, anche tornando nel gioco|Reliable sound on iPhone, even when returning to the game|Un son fiable sur iPhone, même en revenant dans le jeu|Zuverlässiger Ton auf dem iPhone, auch bei der Rückkehr ins Spiel
+Una X per chiudere ogni finestra|An X to close every window|Une croix pour fermer chaque fenêtre|Ein X zum Schließen jedes Fensters
+La cassetta degli attrezzi vista da vicino|The toolbox seen up close|La boîte à outils vue de près|Der Werkzeugkasten aus der Nähe
+Il nuovo spettacolo di Donna, con le luci di scena|Donna's new show, with stage lights|Le nouveau spectacle de Donna, avec les lumières de scène|Donnas neue Show mit Bühnenlicht
+Caricando una partita la musica riparte|The music starts again when you load a game|La musique repart quand on charge une partie|Beim Laden eines Spielstands läuft die Musik weiter
+Titoli dopo il prologo più svelti|Quicker titles after the prologue|Un générique plus rapide après le prologue|Flotterer Vorspann nach dem Prolog
+Un salvataggio tutto per il prologo|A saved game just for the prologue|Une sauvegarde réservée au prologue|Ein eigener Spielstand für den Prolog
+Il pulsante per le donazioni libere|The button for voluntary donations|Le bouton pour les dons libres|Der Knopf für freiwillige Spenden
+Grande giro di controllo: via i punti in cui ci si bloccava|The big check-up: no more places where you got stuck|Le grand contrôle : plus d'endroits où l'on restait bloqué|Die große Überprüfung: keine Stellen mehr, an denen man festhing
+Avvio più rapido e salvataggi più sicuri|Faster start and safer saved games|Démarrage plus rapide et sauvegardes plus sûres|Schnellerer Start und sicherere Spielstände
+Traduzioni e aiuti corretti|Translations and hints corrected|Traductions et aides corrigées|Übersetzungen und Hilfen korrigiert
+Sul telefono, frecce in tangenziale e fuori dal carcere|On phones, arrows on the ring road and outside the prison|Sur téléphone, des flèches sur la rocade et devant la prison|Auf dem Handy Pfeile auf der Umgehungsstraße und vor dem Gefängnis
+Niente più uscite per sbaglio toccando la strada|No more leaving by mistake when you tap the road|Plus de sorties par erreur en touchant la route|Kein versehentliches Verlassen mehr beim Tippen auf die Straße
+La storia di questa riedizione, con il prima e dopo|The story of this new edition, with the before and after|L'histoire de cette réédition, avec l'avant et après|Die Geschichte dieser Neuauflage mit Vorher und Nachher
+La trama e i personaggi in un pulsante a parte|The story and characters under their own button|L'histoire et les personnages dans un bouton à part|Handlung und Figuren hinter einem eigenen Knopf
+Il modulo per scriverci e questa cronistoria|The form to write to us and this history|Le formulaire pour nous écrire et cet historique|Das Kontaktformular und diese Versionsgeschichte
+Indietro|Back|Retour|Zurück

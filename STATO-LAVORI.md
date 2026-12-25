@@ -1,6 +1,6 @@
 # Stato dei lavori
 
-Quaderno di lavoro del rifacimento: che cosa è stato fatto, come funziona ogni parte, con quali strumenti, come si prova e che cosa manca. Serve a chi riprende il lavoro. Aggiornato al **24 dicembre 2026**.
+Quaderno di lavoro del rifacimento: che cosa è stato fatto, come funziona ogni parte, con quali strumenti, come si prova e che cosa manca. Serve a chi riprende il lavoro. Aggiornato al **25 dicembre 2026**.
 
 Per giocare basta il [README](README.md). **Attenzione: qui e nelle prove ci sono anticipazioni sugli enigmi.**
 
@@ -167,6 +167,7 @@ Pulsante nel menu iniziale e in quello di gioco (`perche()` in `schermo.js`), ne
 - Se cambiano le voci, aggiornare i numeri in `perche()`.
 - **Musiche e suoni:** musiche rifatte sulle melodie del 1992; rumori e ambienti da raccolte di pubblico dominio o a uso libero (fonti nel README); il disco del 1925 nella radio di Doug.
 - **Prossimi passi** scritti nella pagina: altre lingue, altri dialoghi parlati, errori da togliere, esperienza di gioco, forse un'app negli store, sempre gratuita. C'è anche il collegamento a GitHub.
+- **Cronistoria delle versioni** (`cronistoria()`): elenco in `versioni()`, 16 versioni ricavate dalle pubblicazioni su GitHub e raggruppate. I numeri sono stati dati a posteriori. **A ogni novità importante si aggiunge una versione in fondo**, con le traduzioni: il numero attuale, nel menu e nella finestra, si aggiorna da solo.
 - **Prima e dopo:** tre scene (castello, strada, casa di Doug) con un cursore fra il disegno del 1992 (`orig/sfondi_*`) e quello nuovo (`hd/`).
 - **Modulo "Scrivici": acceso** (solo sul sito; nel gioco scaricato resta il collegamento alla posta). `scrivici()` in `schermo.js` spedisce al servizio Cloudflare separato `nippon-contatto` (sorgente `strumenti/contatto/contatto.js`), che controlla l'antibot Turnstile (widget "Nippon safes"), frena chi insiste e manda una email al proprietario senza conservare niente. `CHIAVE` è quella pubblica; quella segreta sta solo in `TURNSTILE_SECRET` del servizio, mai nel deposito.
   L'email arriva solo se l'indirizzo di destinazione è confermato in Email Routing di Cloudflare: **da verificare con un messaggio vero**. Il servizio non fa parte della pubblicazione automatica: se si cambia il sorgente va ripubblicato a parte, conservando la chiave segreta (`keep_bindings`).
