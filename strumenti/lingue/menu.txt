@@ -56,7 +56,6 @@ Grandi Magazzini|Department store|Grands Magasins|Kaufhaus
 Grotta|Cave|Grotte|Grotte
 Hai concluso la storia di {0}!|You've finished {0}'s story!|Tu as terminé l'histoire de {0} !|Du hast die Geschichte von {0} beendet!
 Hai già una partita con {0}|You already have a game with {0}|Tu as déjà une partie avec {0}|Du hast schon ein Spiel mit {0}
-Ho capito|Got it|Compris|Verstanden
 Hotel|Hotel|Hôtel|Hotel
 I comandi|Controls|Les commandes|Steuerung
 Il dottor Ki|Doctor Ki|Le docteur Ki|Doktor Ki
@@ -244,3 +243,4 @@ Il progetto è aperto a tutti su GitHub:|The project is open to everyone on GitH
 Una chicca: alla radio di Doug suona un vero disco giapponese del 1925, «Kōjō no Tsuki» (La luna sul castello in rovina), cantato da Yoshie Fujiwara e conservato su archive.org.|A little gem: Doug's radio plays a real Japanese record from 1925, “Kōjō no Tsuki” (The Moon over the Ruined Castle), sung by Yoshie Fujiwara and preserved on archive.org.|Une petite perle : la radio de Doug passe un vrai disque japonais de 1925, « Kōjō no Tsuki » (La lune sur le château en ruine), chanté par Yoshie Fujiwara et conservé sur archive.org.|Ein kleines Juwel: In Dougs Radio läuft eine echte japanische Schallplatte von 1925, „Kōjō no Tsuki“ (Der Mond über der Burgruine), gesungen von Yoshie Fujiwara und auf archive.org bewahrt.
 Tutte le scene e i personaggi sono passati prima da Claude Fable, sincronizzato con Codex di OpenAI, e sono stati restaurati scena per scena restando il più vicino possibile all'originale, per non perdere l'atmosfera del gioco del 1992.|All the scenes and characters went first through Claude Fable, working in sync with OpenAI's Codex, and were restored scene by scene, as close as possible to the original, so as not to lose the atmosphere of the 1992 game.|Toutes les scènes et tous les personnages sont d'abord passés par Claude Fable, synchronisé avec Codex d'OpenAI, et ont été restaurés scène par scène en restant le plus près possible de l'original, pour ne pas perdre l'atmosphère du jeu de 1992.|Alle Szenen und Figuren gingen zuerst durch Claude Fable, abgestimmt mit Codex von OpenAI, und wurden Szene für Szene so nah wie möglich am Original restauriert, damit die Atmosphäre des Spiels von 1992 nicht verloren geht.
 Il motore del gioco è stato riscritto in JavaScript da Claude Fable.|The game engine was rewritten in JavaScript by Claude Fable.|Le moteur du jeu a été réécrit en JavaScript par Claude Fable.|Die Spiel-Engine wurde von Claude Fable in JavaScript neu geschrieben.
+La trama|The story|L'histoire|Die Geschichte

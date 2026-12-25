@@ -787,7 +787,7 @@
     const f = el('div', 'foglio', v), rifai = () => {
       f.textContent = ''; el('h3', '', f).textContent = tr('Aiuto'); const n = p ? Math.min(p.testi.length, visti[p.id] || 1) : 0; if (p && visti[p.id] !== n) { visti[p.id] = n; scrivi('ns_aiuti', visti); }
       if (p) for (const t of p.testi.slice(0, n)) el('p', '', f).textContent = t; else el('p', '', f).textContent = m.strada ? tr('Questa è solo una prova della strada: gli aiuti ci sono nelle storie complete.') : tr('Qui non c\'è niente da risolvere: goditi la scena.');
-      const r = el('div', 'bottoni', f), ok = el('button', n && n < p.testi.length ? '' : 'si', r); ok.textContent = tr('Ho capito'); ok.onclick = chiudiAiuto;
+      const r = el('div', 'bottoni', f), ok = el('button', n && n < p.testi.length ? '' : 'si', r); ok.textContent = tr('Chiudi'); ok.onclick = chiudiAiuto;
       if (n && n < p.testi.length) { const b = el('button', 'si', null); r.prepend(b); b.textContent = n === p.testi.length - 1 ? tr('Un ultimo indizio') : tr('Dimmi di più'); b.onclick = () => { breve('tocco', .4); visti[p.id] = n + 1; scrivi('ns_aiuti', visti); rifai(); }; b.focus({ focusVisible: false }); } else ok.focus({ focusVisible: false });
     }; rifai(); breve('tocco', .4);
   }
@@ -1020,7 +1020,7 @@
       voce(L, x && x.s ? x : null, tr('Posto {0}', n)).onclick = () => x && x.s ? apriFinestra(tr('Sovrascrivere?'), tr('Nel posto {0} c\'è già {1}, {2}, {3}.', n, diChi(x.s), luogo(x.s.stanza), quando(x.quando)), [[tr('Scegli un altro posto'), () => apriSalva(s, dopo), 1], [tr('Sovrascrivi'), fatto]]) : fatto(); }
   }
   function riparti(x) {
-    try { const q = new Motore(D); q.carica(x.s); if (!q.stanza || q.errore) throw new Error(q.errore || 'senza stanza'); } catch (e) { console.warn('salvataggio', e.message); apriFinestra(tr('Carica una partita'), tr('Questo salvataggio è rovinato e non si può aprire. Provane un altro.'), [[tr('Ho capito'), null, 1]]); return; }
+    try { const q = new Motore(D); q.carica(x.s); if (!q.stanza || q.errore) throw new Error(q.errore || 'senza stanza'); } catch (e) { console.warn('salvataggio', e.message); apriFinestra(tr('Carica una partita'), tr('Questo salvataggio è rovinato e non si può aprire. Provane un altro.'), [[tr('Chiudi'), null, 1]]); return; }
     avvia(q => q.carica(x.s));
   }
   function apriCarica() {
@@ -1042,12 +1042,12 @@
     gioca = false; chiudiAiuto(); lascia(); const M = $('menu'); M.className = 'aperto prima'; M.textContent = ''; const d = el('div', 'dentro', M), T = el('div', 'tre', el('div', 'logo', d)), P = el('div', 'pannello', d); el('h1', '', T).textContent = 'Nippon Safes Inc.';
     const r = el('div', 'riga', P), B = (t, c, f) => { const b = el('button', c, r); b.textContent = t; b.onclick = f; return b; }, aperta = m && m.stanza && !m.finita, x = leggi('ns_auto_prologo'), da = () => avvia(q => q.nuova('prologo')); B(aperta || x ? tr('Riprendi il prologo') : tr('Comincia'), 'grosso', () => { if (aperta) riprendi(); else if (x) riparti(x); else da(); });
     if (aperta || x) B(tr('Ricomincia da capo'), 'piano', da); if (posti().length) B(tr('Carica una partita'), 'piano', () => apriCarica());
-    B(tr('Come si gioca'), 'piano', () => comeSiGioca()); tastiComuni(B); lingue(P); el('p', 'dice', P).textContent = tr('Si parte dal prologo. Poi scegli con chi giocare: Dough, Donna o Dino.'); piede(P);
+    B(tr('Come si gioca'), 'piano', () => comeSiGioca()); B(tr('La trama'), 'piano', trama); tastiComuni(B); lingue(P); el('p', 'dice', P).textContent = tr('Si parte dal prologo. Poi scegli con chi giocare: Dough, Donna o Dino.'); piede(P);
   }
   /* donazioni libere: il gioco resta gratis (la licenza vieta di farlo pagare). La pagina PayPal si apre nella lingua del gioco */
   const DONA = { conto: 'https://www.paypal.com/paypalme/faraonetrip', paese: { it: 'it_IT', en: 'en_GB', fr: 'fr_FR', de: 'de_DE' }, codice: 'https://github.com/secur-hub/Open-Nippon-Safes-Inc' };
   function sostieni() {
-    const E = apriFinestra(tr('Sostieni il progetto'), tr('Il gioco è gratis e resta gratis: si gioca qui e si scarica liberamente da GitHub.'), [[tr('Ho capito')]]), r = E.nextSibling; E.className = 'dona';
+    const E = apriFinestra(tr('Sostieni il progetto'), tr('Il gioco è gratis e resta gratis: si gioca qui e si scarica liberamente da GitHub.'), [[tr('Chiudi')]]), r = E.nextSibling; E.className = 'dona';
     el('p', '', E).textContent = tr('Se ti piace, chiunque può aiutarci con una donazione libera. Serve a:'); const L = el('ul', '', E); for (const t of [tr('portare avanti la riscrittura del gioco'), tr('tradurre i dialoghi nelle altre lingue, anche con le voci'), tr('migliorare grafica, suoni e comandi')]) el('li', '', L).textContent = t;
     el('p', 'nota', E).textContent = tr('La donazione è volontaria: non compra il gioco e non sblocca niente. Il progetto non è ufficiale; il gioco originale e i suoi contenuti restano © 1992 Dynabyte Software.');
     const via = (t, u, c) => { const a = document.createElement('a'); a.className = c; a.textContent = t; a.href = u; a.target = '_blank'; a.rel = 'noopener noreferrer'; r.insertBefore(a, r.lastChild); };
@@ -1067,11 +1067,11 @@
       if (testo.value.trim().length < 3) { dico.textContent = tr('Scrivi prima il messaggio.'); testo.focus(); return; } if (posta.value.trim() && !/^[a-z0-9._%+-]+@[a-z0-9-]+(\.[a-z0-9-]+)+$/i.test(posta.value.trim())) { dico.textContent = tr('L\'indirizzo email non sembra giusto.'); posta.focus(); return; }
       if (!prova) { if (manca) guasto(); else dico.textContent = tr('Aspetta un attimo: il controllo antibot non ha ancora finito.'); return; } via.disabled = true; dico.textContent = tr('Invio in corso...'); let ok = false;
       try { ok = (await fetch(SCRIVI.dove, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ nome: nome.value, email: posta.value.trim(), testo: testo.value, lingua: LINGUA.cod, sito: trappola.value, prova }) })).ok; } catch { }
-      if (!E.isConnected) return; if (ok) { apriFinestra(tr('Messaggio inviato. Grazie!'), '', [[tr('Ho capito'), null, 1]]); return; } prova = ''; if (w !== null) turnstile.reset(w); via.disabled = false; guasto();
+      if (!E.isConnected) return; if (ok) { apriFinestra(tr('Messaggio inviato. Grazie!'), '', [[tr('Chiudi'), null, 1]]); return; } prova = ''; if (w !== null) turnstile.reset(w); via.disabled = false; guasto();
     };
   }
   function perche() {
-    const E = apriFinestra(tr('Perché questa riedizione'), '', [['♥ ' + tr('Sostieni il progetto'), sostieni], [tr('Ho capito'), null, 1]]), h = t => { el('h4', '', E).textContent = t; }, p = t => { const e = el('p', '', E); e.textContent = t; return e; }, righe = (c, R) => { const L = el('div', c, E); for (const [a, b] of R) { el('b', '', L).textContent = a; el('span', '', L).textContent = b; } }, num = n => n.toLocaleString(LINGUA.cod, { useGrouping: 'always' });
+    const E = apriFinestra(tr('Perché questa riedizione'), '', [['♥ ' + tr('Sostieni il progetto'), sostieni], [tr('Chiudi'), null, 1]]), h = t => { el('h4', '', E).textContent = t; }, p = t => { const e = el('p', '', E); e.textContent = t; return e; }, righe = (c, R) => { const L = el('div', c, E); for (const [a, b] of R) { el('b', '', L).textContent = a; el('span', '', L).textContent = b; } }, num = n => n.toLocaleString(LINGUA.cod, { useGrouping: 'always' });
     E.className = 'racconto'; E.parentNode.querySelector('.chiudi').focus({ focusVisible: false, preventScroll: true });
     h(tr('Una scatola piena di dischetti')); p(tr('Mi chiamo Fabrizio e negli anni \'90 ero un appassionato di avventure grafiche. Una bella mattina dell\'Epifania arrivò una bella scatola con tanti dischetti: era Nippon Safes Inc. per Amiga.')); p(tr('Ci ha fatto perdere ore e ore, a me e al mio amico Andrea, appassionati in quegli anni di giochi come Monkey Island. Ci è rimasto nel cuore.'));
     h(tr('Gli stessi enigmi, la stessa atmosfera')); p(tr('Così abbiamo pensato di usare le ultime tecnologie di intelligenza artificiale per una riedizione da gustare ai giorni nostri, senza togliere nulla al lavoro degli autori originali: stessi enigmi, stesse ambientazioni, stessa storia.')); p(tr('Tutte le scene e i personaggi sono passati prima da Claude Fable, sincronizzato con Codex di OpenAI, e sono stati restaurati scena per scena restando il più vicino possibile all\'originale, per non perdere l\'atmosfera del gioco del 1992.')); p(tr('Il motore del gioco è stato riscritto in JavaScript da Claude Fable.')); p(tr('Abbiamo anche corretto alcuni piccoli errori dell\'originale, migliorato le animazioni, come lo spettacolo all\'Hot Sushi, e dato vita ai fondali, con le nuvole che si muovono nel cielo.'));
@@ -1120,7 +1120,7 @@
     const r = el('div', 'riga', P), ultime = automatici(), s = ultime[0], B = (t, c, f) => { const b = el('button', c, r); b.textContent = t; b.onclick = f; return b; };
     const aperta = m && m.stanza && !m.finita && !m.strada; if (aperta) B(tr('Riprendi'), 'grosso', riprendi); else if (s) B(tr('Continua: {0}, {1}', diChi(s.s), luogo(s.s.stanza)), 'grosso', () => riparti(s));
     if (['dino', 'donna', 'dough'].every(p => F.includes(p))) B(tr('Il gran finale'), 'grosso', () => avvia(q => q.nuova('drki')));
-    B(tr('Carica una partita'), 'piano', () => apriCarica()); B(tr('Prologo'), 'piano', () => avvia(q => q.nuova('prologo'))).title = tr('Prologo e introduzione'); B(tr('Come si gioca'), 'piano', () => comeSiGioca());
+    B(tr('Carica una partita'), 'piano', () => apriCarica()); B(tr('Prologo'), 'piano', () => avvia(q => q.nuova('prologo'))).title = tr('Prologo e introduzione'); B(tr('Come si gioca'), 'piano', () => comeSiGioca()); B(tr('La trama'), 'piano', trama);
     const bg = B('', 'piano', () => { cambiaGrafica(); tg(); }), tg = () => { bg.textContent = imp.hd ? tr('Grafica: nuova') : tr('Grafica: 1992'); }; tg();
     tastiComuni(B); lingue(P);
     const dice = el('p', 'dice', P); dice.textContent = frase;
@@ -1134,11 +1134,15 @@
     piede(P);
   }
   function comeSiGioca() {
-    const E = apriFinestra(tr('Come si gioca'), '', [[tr('Ho capito'), null, 1]]), foglio = E.parentNode; E.className = 'racconto'; foglio.querySelector('.chiudi').focus({ focusVisible: false, preventScroll: true });      // il fuoco sta in cima: con "Ho capito" iPhone scorreva fino in fondo
-   
-    const figura = (c, w, h, dis) => { const t = el('canvas', c, E.ultimo || E); t.width = w; t.height = h; const q = t.getContext('2d'); q.imageSmoothingQuality = 'high'; return dis(q); }, foto = (q, f, sx, sy, sw, sh) => { const i = img('hd/' + f), fa = () => q.drawImage(i, sx * i.naturalWidth, sy * i.naturalHeight, sw * i.naturalWidth, sh * i.naturalHeight, 0, 0, q.canvas.width, q.canvas.height); pronta(i) ? fa() : i.addEventListener('load', fa, { once: true }); };
+    const E = apriFinestra(tr('Come si gioca'), '', [[tr('Chiudi'), null, 1]]), foglio = E.parentNode; E.className = 'racconto'; foglio.querySelector('.chiudi').focus({ focusVisible: false, preventScroll: true });      // il fuoco sta in cima: con il pulsante in fondo iPhone scorreva fino in fondo
     el('h4', '', E).textContent = tr('I comandi'); const L = el('div', 'comandi', E);
     for (const [a, b] of conDito ? [[tr('Tocca'), tr('cammina o agisci; due tocchi per fare in fretta')], [tr('Tieni premuto'), tr('esamina una cosa o un oggetto della borsa')], [tr('Scorri il dito'), tr('sulla scena: sposti la vista, oppure leggi i nomi delle cose se la vedi intera')], [tr('Frecce'), tr('in tangenziale e fuori dal carcere, quando cammini: toccale per andare da quella parte')], [tr('Trascina'), tr('un oggetto dalla borsa sulla scena o su un altro oggetto, per usarlo')], [tr('Aiuto'), tr('un indizio')], [tr('Salva'), tr('quattro posti a tua scelta; il gioco salva anche da solo')]] : [[tr('Clic'), tr('cammina o agisci; doppio clic per fare in fretta')], [tr('Clic destro'), tr('esamina')], [tr('Trascina'), tr('un oggetto dalla borsa sulla scena o su un altro oggetto, per usarlo')], ['H', tr('un indizio')], ['F1', tr('grafica nuova o del 1992')], [tr('Salva'), tr('quattro posti a tua scelta; il gioco salva anche da solo')]]) { el('b', '', L).textContent = a; el('span', '', L).textContent = b; }
+    el('p', '', E).textContent = tr('Lo scopo: guida ognuno dei tre fino in fondo alla sua storia. Si svolgono nella stessa città e negli stessi giorni, perciò si incrociano di continuo. Puoi giocarle nell\'ordine che vuoi; quando le hai finite tutte e tre, si apre il gran finale. Parla con tutti, raccogli quello che puoi e prova a combinarlo.');
+    foglio.scrollTop = 0; requestAnimationFrame(() => { foglio.scrollTop = 0; });
+  }
+  function trama() {
+    const E = apriFinestra(tr('La trama'), '', [[tr('Chiudi'), null, 1]]), foglio = E.parentNode; E.className = 'racconto'; foglio.querySelector('.chiudi').focus({ focusVisible: false, preventScroll: true });
+    const figura = (c, w, h, dis) => { const t = el('canvas', c, E.ultimo || E); t.width = w; t.height = h; const q = t.getContext('2d'); q.imageSmoothingQuality = 'high'; return dis(q); }, foto = (q, f, sx, sy, sw, sh) => { const i = img('hd/' + f), fa = () => q.drawImage(i, sx * i.naturalWidth, sy * i.naturalHeight, sw * i.naturalWidth, sh * i.naturalHeight, 0, 0, q.canvas.width, q.canvas.height); pronta(i) ? fa() : i.addEventListener('load', fa, { once: true }); };
     figura('veduta', 1280, 430, q => foto(q, 'resest.webp', 0, .1, .93, .5));
     el('p', '', E).textContent = tr('Siamo a Tioko, metropoli giapponese piena di luci, sushi bar, monasteri e guai. Tre ladruncoli sfortunati si ritrovano fuori dal carcere quasi nello stesso momento, con pochi spiccioli in tasca e un solo indirizzo che conta: l\'Hot Sushi, il locale dove si trovano gli affari sbagliati.');
     const chi = (nome, testo, f, ...r) => { const c = el('div', 'tipo', E); E.ultimo = c; figura('', 300, 340, q => foto(q, f, ...r)); E.ultimo = null; const d = el('div', '', c); el('b', '', d).textContent = nome; el('span', '', d).textContent = testo; };
@@ -1146,7 +1150,6 @@
     chi('Donna Fatale', tr('La ballerina. Sogna i grandi teatri e per ora finisce dentro per il suo numero della bottiglia. Le promettono un provino vero, ma prima serve una katana che appartiene nientemeno che all\'imperatore.'), 'menu.webp', .660, .397, .143, .278);
     chi('Dino Fagioli', tr('L\'ex pugile. Buono come il pane, forte come un toro e non proprio una volpe. Vorrebbe solo un lavoro onesto, ma è convinto di aiutare chi in realtà lo mette nei pasticci.'), 'menu.webp', .814, .397, .143, .278);
     chi(tr('Il dottor Ki'), tr('Occhiali scuri, impermeabile e poche spiegazioni. Che cosa vuole davvero? Lo scopri strada facendo.'), 'drki_talk.webp', .02, .0, .86, .96);
-    el('p', '', E).textContent = tr('Lo scopo: guida ognuno dei tre fino in fondo alla sua storia. Si svolgono nella stessa città e negli stessi giorni, perciò si incrociano di continuo. Puoi giocarle nell\'ordine che vuoi; quando le hai finite tutte e tre, si apre il gran finale. Parla con tutti, raccogli quello che puoi e prova a combinarlo.');
     foglio.scrollTop = 0; requestAnimationFrame(() => { foglio.scrollTop = 0; });
   }
   function riprendi() { $('menu').className = ''; gioca = true; ultimo = 0; volumi(); }

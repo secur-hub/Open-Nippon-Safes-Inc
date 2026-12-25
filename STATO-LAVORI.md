@@ -87,7 +87,7 @@ JavaScript senza dipendenze e senza passaggi di costruzione: si apre `gioco/inde
 - **Voci e labbra:** vedi sotto.
 - **Telefono:** vedi sotto.
 - **Sito di prova** collegato a questo deposito.
-- **Suono su iPhone:** vedi sotto. **Finestre:** tutte hanno una X in alto a destra che resta visibile scorrendo; "Come si gioca" si apre dall'inizio (prima il fuoco andava su "Ho capito", in fondo).
+- **Suono su iPhone:** vedi sotto. **Finestre:** tutte hanno una X in alto a destra che resta visibile scorrendo; "Come si gioca" si apre dall'inizio (prima il fuoco andava sul pulsante in fondo, che ora si chiama "Chiudi") e contiene solo comandi e scopo; luogo e personaggi stanno nel pulsante "La trama" (`trama()`).
 - **Cassetta degli attrezzi del prologo** e **spettacolo di Donna**: rifatti, vedi sotto.
 
 ## Giro di controllo (24 dicembre 2026)
