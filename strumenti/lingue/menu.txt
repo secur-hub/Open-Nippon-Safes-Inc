@@ -315,3 +315,4 @@ Edizione straordinaria|Breaking news|Édition spéciale|Sondersendung
 In diretta|Live|En direct|Live
 In casa di Doug il televisore trasmette davvero il telegiornale|The television in Doug's house really shows the news|Chez Doug, la télévision diffuse vraiment le journal|In Dougs Wohnung zeigt der Fernseher wirklich die Nachrichten
 E c'è una sorpresa nascosta: prova a guardare bene i suoi scaffali|And there is a hidden surprise: take a good look at his shelves|Et il y a une surprise cachée : regarde bien ses étagères|Und es gibt eine versteckte Überraschung: Sieh Dir seine Regale genau an
+Una partita di prova: i tuoi salvataggi non cambiano.|A test game: your saved games stay as they are.|Une partie d'essai : tes sauvegardes ne changent pas.|Ein Testspiel: Deine Spielstände bleiben unverändert.
