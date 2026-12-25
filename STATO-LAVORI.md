@@ -170,6 +170,7 @@ Sul telefono il cestino resta fuori vista a destra, e in mezzo alla strada c'era
 - Le copie in lingua usano gli stessi file del gioco (`<base href="../">`) e gli stessi salvataggi. Vince sempre la lingua scelta nel menu, poi quella della pagina (`LINGUA_PAGINA`).
 - L'indirizzo che vale per i motori è `https://nipponsafes.app/` (`canonical`), anche sul vecchio `workers.dev`, che non rimanda al nuovo per non far perdere le partite salvate lì.
 - Anteprime 1200 × 630 e icone: `strumenti/anteprime.js` → `gioco/condividi/`. Sotto i 300 KB, altrimenti WhatsApp può non mostrarle.
+- In cima a `README.md` c'è il collegamento grande a `nipponsafes.app`, con le tre lingue: va lasciato lì, sopra l'avviso di versione modificata.
 - Pulsante **Condividi** nel menu (`condividi` in `schermo.js`): foglio del sistema sul telefono, finestra con i collegamenti sul computer.
 - La dicitura "versione modificata, non ufficiale" resta nelle descrizioni e nelle pagine: la chiede la licenza del 1992.
 

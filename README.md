@@ -1,11 +1,21 @@
 # Open Nippon Safes Inc
 
-![Nippon Safes Inc.: Dough Nuts, Donna Fatale e Dino Fagioli](immagini/logo.webp)
+<div align="center">
+
+<a href="https://nipponsafes.app"><img src="immagini/logo.webp" alt="Nippon Safes Inc.: Dough Nuts, Donna Fatale e Dino Fagioli"></a>
+
+# ▶ [GIOCA ORA: nipponsafes.app](https://nipponsafes.app)
+
+**Sempre l'ultima versione, gratis, su telefono e computer. Niente da scaricare.**
+
+**Play now, free, in your browser:** [English](https://nipponsafes.app/en/) · [Français](https://nipponsafes.app/fr/) · [Deutsch](https://nipponsafes.app/de/)
+
+</div>
 
 > **ATTENZIONE: questa è una VERSIONE MODIFICATA** di *Nippon Safes Inc.* (Amiga, versione italiana 1.0).
 > **NOTICE: this is a MODIFIED VERSION** of the original game. It is not an official release and is not endorsed by Dynabyte.
 
-Rifacimento amatoriale e gratuito per Windows di *Nippon Safes Inc.*, l'avventura grafica di Dynabyte Software (1992): stessa storia e stessi enigmi, con immagini ridisegnate in alta risoluzione e comandi più moderni.
+Rifacimento amatoriale e gratuito, da giocare nel browser, di *Nippon Safes Inc.*, l'avventura grafica di Dynabyte Software (1992): stessa storia e stessi enigmi, con immagini ridisegnate in alta risoluzione e comandi più moderni.
 
 **Stato: lavori in corso.** Le tre storie si possono finire; qualche dettaglio usa ancora la grafica originale e la colonna sonora rifatta è in prova.
 
@@ -29,6 +39,10 @@ Rifacimento amatoriale e gratuito per Windows di *Nippon Safes Inc.*, l'avventur
 *In English: the game starts in your browser's language (Italian, English, French or German); you can change it from the menu.*
 
 ## Come si gioca
+
+**Il modo più semplice: apri [nipponsafes.app](https://nipponsafes.app).** Trovi sempre l'ultima versione.
+
+Per giocare senza rete, dal proprio computer:
 
 1. Scarica il progetto (Code → Download ZIP) ed estrailo.
 2. Su Windows apri `gioco/Gioca.cmd` (usa Microsoft Edge). In alternativa apri `gioco/index.html` in un browser.
