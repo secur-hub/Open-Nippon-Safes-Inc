@@ -28,7 +28,10 @@
   /* dove fermarsi per non coprire chi si ha davanti (sfondo/zona, ai piedi) */
   const LUOGHI = /^(residenza|portares|museo|top|radio)$/;       // posti segnati come oggetti fissi: il clic ci va davanti
   /* davanti alla residenza la strada per la piazza era un angolino di 20 punti sotto l'uscita del parco: si clicca tutta la strada disegnata */
-  const USCITE_LARGHE = { 'resest/via2': [252, 173, 320, 200] };
+  const USCITE_LARGHE = { 'resest/via2': [252, 173, 320, 200], 'plaza3/piazza': [134, 185, 180, 201] };
+  /* davanti al museo l'uscita per la piazza e' una fascia larga e invisibile in mezzo alla strada: chi voleva andare a destra, verso il cestino, ci finiva dentro.
+     Per uscire si tocca il fondo della strada a sinistra (USCITE_LARGHE); il resto della fascia si attraversa */
+  const stretta = (m, z) => !!m.stanza && m.stanza.bg === 'plaza3' && z.n === 'piazza' && !!z.loc;
   const ACCANTO = { 'hotsushi/chan': [56, 150], 'hotsushi/bottega': [56, 150], 'caveau/cubo': [262, 150] };
   /* scale come si vedono nel disegno (sfondo/zona): solo per il clic, lo scatto resta quello originale */
   const SCALE = { 'museum/salita': [2, 116, 36, 200], 'museum/discesa': [0, 12, 36, 92], 'market/salita': [84, 152, 132, 178], 'market/discesa': [186, 108, 230, 142] };
@@ -393,7 +396,7 @@
     /* azioni possibili a mani vuote in un punto; non dice mai che serve un oggetto */
     azioni(x, y) {
       const r = [], sopra = this.colpisci(null, x, y);
-      for (const t of ['SPEAK', 'GET', 'DOOR']) { const z = this.colpisci(t, x, y); if (z && !this.inerte(z)) r.push({ t, z }); }
+      for (const t of ['SPEAK', 'GET', 'DOOR']) { const z = this.colpisci(t, x, y); if (z && !this.inerte(z) && !stretta(this, z)) r.push({ t, z }); }
       if (sopra && sopra.t === 'COMMAND' && !this.inerte(sopra)) r.push({ t: 'COMMAND', z: sopra });
       const e = this.colpisci('EXAMINE', x, y); if (e) r.push({ t: 'EXAMINE', z: e });
       return r;
@@ -453,9 +456,9 @@
       return z ? this.fai(z, p.x + (p.w >> 1), p.y + (p.h >> 1)) : false;
     }
     /* scritta da mostrare sotto il puntatore a mani vuote */
-    indica(x, y) { const a = this.naturale(x, y).prima; if (a && !a.z.f.NONAME && a.z.l) return { l: a.z.l, a };
+    indica(x, y) { const a = this.naturale(x, y).prima; if (a && !a.z.f.NONAME && a.z.l) return { l: a.z.l, a }; if (this.stanza.bg === 'plaza3' && this.colpisci(null, x, y) === this.cerca('piazza')) return null;
       const z = this.elenco().find(z => !z.f.REMOVE && !z.f.NONAME && z.l && z.r && !z.o && z.t !== 'MERGE' && z.t !== 'TRAP' && x > z.r[0] && x < z.r[2] && y > z.r[1] && y < z.r[3]), l = z ? z.l : this.etichetta(null, x, y); return l ? { l } : null; }
-    vai(x, y) { if (this.pronto()) { this.tornello(x, y); this.camminaVerso(x, y); } }
+    vai(x, y) { if (this.pronto()) { const u = this.cerca('piazza'); if (u && stretta(this, u) && !u.f.REMOVE) { const [a, b] = this.calpestabile(x | 0, y | 0); if (a > u.r[0] && a < u.r[2] && b > u.r[1]) { y = Math.max(b, 193); x = x < 170 ? u.r[0] - 6 : u.r[2] + 12; } } this.tornello(x, y); this.camminaVerso(x, y); } }
     /* nella metro la banchina e l'uscita sono due pavimenti staccati: chi clicca dall'altra parte sbatte contro il tornello, e lo si dice */
     tornello(x, y) {
       if (this.stanza.bg !== 'metro' || !this.ui.tornello || !this.visibile(this.pg)) return; const p = this.pg, a = this.suolo(p.x + (p.w >> 1), p.y + p.h), b = this.suolo(Math.round(x), Math.min(199, Math.max(128, Math.round(y)))); if (a && b && a[2] !== b[2]) this.ui.tornello();
@@ -538,8 +541,8 @@
       const P = s.map(k => [k % 320, k / 320 | 0]), va = (a, b) => { let [x, y] = a; while (x !== b[0] || y !== b[1]) { const u = x + Math.max(-2, Math.min(2, b[0] - x)), v = y + Math.max(-2, Math.min(2, b[1] - y)); if (!this.libero(u, y) || !this.libero(u, v)) return false; x = u; y = v; } return true; };
       const r = []; let i = 0; while (i < P.length - 1) { let j = P.length - 1; while (j > i + 1 && !va(P[i], P[j])) j -= Math.max(1, (j - i) >> 4); r.push(P[j]); i = j; } return r;
     }
-    camminaVerso(tx, ty) {
-      const p = this.pg; if (!this.visibile(p)) return; const mw = p.w >> 1; tx |= 0; ty |= 0;
+    /* dove si finisce toccando un punto: li', o sul pavimento piu' vicino in orizzontale o verticale */
+    calpestabile(tx, ty) {
       if (!this.libero(tx, ty)) {
         let d = 1e9, m = null; const F = (n, x, y) => { if (n < d) { d = n; m = [x, y]; } };
         for (let x = tx + 1; x < 320; x++) if (this.libero(x, ty)) { F(x - tx, x, ty); break; }
@@ -548,6 +551,11 @@
         for (let y = ty + 1; y < 200; y++) if (this.libero(tx, y)) { F(y - ty, tx, y); break; }
         if (m) { tx = m[0]; ty = m[1]; }
       }
+      return [tx, ty];
+    }
+    camminaVerso(tx, ty) {
+      const p = this.pg; if (!this.visibile(p)) return; const mw = p.w >> 1; tx |= 0; ty |= 0;
+      [tx, ty] = this.calpestabile(tx, ty);
       const T = [tx - mw, ty - p.h], q = this.provaDiretto(tx, ty), D = (a, b) => (a[0] - b[0]) ** 2 + (a[1] - b[1]) ** 2;
       let strada;
       if (q === 1) strada = [T];

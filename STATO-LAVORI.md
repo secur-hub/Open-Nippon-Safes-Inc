@@ -155,6 +155,10 @@ Sul telefono si finiva per aprirla e chiuderla senza riuscire a prendere niente.
 
 **Televisore.** Il telegiornale si guarda dentro lo schermo (`televisore` e `dipingiTv` in `schermo.js`): neve all'accensione, poi lo studio con l'annunciatore (ritratto, voce e labbra di prima), titolo che scorre e la torre in diretta; dopo la notizia, la sigla del telequiz. Con la grafica del 1992 resta il ritratto semplice. Testi e ordine non cambiano.
 
+## Davanti al museo: il cestino
+
+Sul telefono il cestino resta fuori vista a destra, e in mezzo alla strada c'era un'uscita invisibile del 1992 (50 × 20 punti): chi toccava a destra finiva in piazza. Ora per uscire si tocca il fondo della strada a sinistra del centro (`USCITE_LARGHE`, `plaza3/piazza`); toccando più a destra, o più in alto, ci si passa oltre (`stretta` e `vai` in `motore.js`). Vale per tutti e tre i personaggi. Prova in `prove/blocchi.js`.
+
 ## Donazioni
 
 - Pulsante "Sostieni il progetto" nei due menu (`sostieni` e `DONA` in `schermo.js`), in quattro lingue: spiega a che cosa serve e apre la pagina PayPal.Me del proprietario, nella lingua del gioco, oppure la pagina GitHub. La pagina PayPal "donate" non va usata: il conto non la accetta.

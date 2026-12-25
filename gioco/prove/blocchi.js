@@ -41,3 +41,12 @@ prova('borsa gia\' piena di doppioni (vecchi salvataggi): si libera da sola, alt
 prova('i suoni continui ripartono dopo il caricamento', () => {
   const [m] = fino('dino', m => m.nome === 'dinoit/labo1' && m.pronto()); passi(m, 60); const s = m.salva(), L = []; assert(s.cicli && s.cicli.length, 'nessun suono continuo'); const n = new Motore(D, { suono: (n, c, l) => l && L.push(n) }); n.carica(JSON.parse(JSON.stringify(s))); assert.deepEqual(L, s.cicli.map(c => c[1][0]));
 });
+prova('davanti al museo: toccando a destra o in alto non si finisce nella piazza, il cestino si raggiunge e l\'uscita funziona', () => {
+  const [d] = fino('dino', (m, l) => m.nome === 'dinoit/estmuseo' && /piazza/.test(l) && m.pronto()), DINO = JSON.stringify(d.salva());      // Dino dopo la scenetta iniziale, che lo porta da sola nel museo
+  for (const [car, st] of [['dough', 'endtgz'], ['donna', 'endtgz'], ['dino', 'estmuseo']]) {
+    const nuovo = () => { const m = new Motore(D); if (car === 'dino') m.carica(JSON.parse(DINO)); else { m.impostaPg(car); m.cambiaStanza(st); } G.avanti(m, () => 0); return m; }, tocca = (m, x, y) => { const { prima: a } = m.naturale(x, y); if (a) m.fai(a.z, x, y); else m.vai(x, y); let n = 0; while (n++ < 900 && m.nome.endsWith('/' + st) && !m.modale) m.passoGioco(); };
+    for (let y = 100; y < 200; y += 9) for (let x = 100; x < 318; x += 9) { if (y > 185 && x > 134 && x < 180) continue; const m = nuovo(), { prima: a } = m.naturale(x, y); if (a && a.t !== 'EXAMINE') continue; tocca(m, x, y); assert(!m.nome.endsWith('/via1'), car + ': toccando ' + x + ',' + y + ' si cambia stanza: ' + m.nome); }
+    let m = nuovo(); tocca(m, 193, 194); assert(m.pg.x + (m.pg.w >> 1) > 200, car + ' non passa oltre'); tocca(m, 302, 162); assert(m.modale && m.modale.tipo === 'esame', car + ': cestino'); assert(m.pg.x + (m.pg.w >> 1) > 260, car + ' lontano dal cestino');
+    m = nuovo(); tocca(m, 160, 192); assert(m.nome.endsWith('/via1'), car + ': uscita');
+  }
+});
