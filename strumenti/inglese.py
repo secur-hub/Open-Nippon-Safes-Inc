@@ -104,11 +104,11 @@ def tempi_parole(testo, lettere):
     if len(s) != len(lettere): return None
     s = re.sub(r'\[[^\]]*\]', lambda m: ' '*len(m[0]), s); out = [[m[0].lower().replace('’', "'"), lettere[m.start()][1], lettere[m.end()-1][2]] for m in re.finditer(r"[^\W_]+(?:['’][^\W_]+)*", s)]
     return out if [z[0] for z in out] == [w.lower().replace('’', "'") for w in parole(testo)] else None
-def primo(x16, testo, lettere=None, da=0, tutti=None):
+def primo(x16, testo, tempi=None, da=0, tutti=None):
     """x16 = suono a 16 kHz, interi a 16 bit. Ritorna [(fonema, inizio, fine)] in secondi, '-' = silenzio; None se non riesce.
-       Con i tempi delle lettere (da = secondi tagliati in testa) si riconosce una frasetta alla volta; dove il riconoscitore si perde, i suoni si dividono il tempo della parola"""
-    T = tempi_parole(testo, lettere) if lettere else None
-    if not T: return _riconosci(x16, [w.lower().replace('’', "'") for w in parole(testo)], tutti)
+       Con i tempi delle parole [(inizio, fine)] (da = secondi tagliati in testa) si riconosce una frasetta alla volta; dove il riconoscitore si perde, i suoni si dividono il tempo della parola"""
+    W = [w.lower().replace('’', "'") for w in parole(testo)]; T = [(w, a, b) for w, (a, b) in zip(W, tempi)] if tempi and len(tempi) == len(W) else None
+    if not T: return _riconosci(x16, W, tutti)
     n = len(x16)/16000; T = [[w, min(max(a-da, 0), n), min(max(b-da, 0), n)] for w, a, b in T]; out = []
     def pezzo(G, da, a):
         r = _riconosci(x16[int(da*16000):int(a*16000)], [g[0] for g in G], tutti)

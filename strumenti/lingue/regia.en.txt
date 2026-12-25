@@ -1,11 +1,408 @@
-# Testo recitato inglese, con le indicazioni fra quadre: codice|testo. Prova Doug-Donna; da riportare in voci/en/regia/regia.json
-donna_60c7ab|[softly, seductively] Excuse me... the door was open, so I came in... Are you... Mister Nuts?
-doug_f2c6bf|[formal, professional] In person. What can I do for you, miss... [hesitates] er...
-donna_595e60|[seductively] My stage name is... Donna Fatale. [mischievously] But cute boys like you... [whispers] can call me Donna.
-doug_7f1cfc|[shocked] DONNA FATALE? Aren't you the one who does the strip... [gulps, embarrassed] ehm... who works at the Hot Sushi?
+# Testo recitato inglese per le voci, con le indicazioni fra quadre: codice|testo
+donna_001774|[politely, sultry] I'd like to visit the residence. Is that possible?
+donna_00b2b5|[intrigued] There are five strange holes...
+donna_020489|[admiring] What a beautiful kimono! I must remember to ask her where she bought it...
+donna_03274c|[scolding, amused] I knew it! You men are ALL the same!
+donna_036262|[triumphantly, elegant] I've decided to take ALL your courses. [grandly] Here's the money.
+donna_039610|[singing, sultry] La...la...la ohohohhh... ohohoho...
+donna_04e75a|[breezily] To Kinza station.
+donna_05ae4b|[hesitant] In a way... [quickly] she's in JAIL! [casually] All you have to do is help her get out! [pleading, breathy] Oh, please, tell me you'll help me!
+donna_071983|[reading, amused] "Dynabyte" Being ridiculous is our business.
+donna_0ad927|[playfully, sultry] But I've got a little present for you, too... [giggles] with the compliments of Puci Puci!
 donna_0ae5a3|[offended, scoffing] OH! That DUMP! Luckily, I've left that place. [proudly] Now I have a job at the Imperial residence. [purring] But why don't you just call me Donna?
-doug_bfc98e|[intrigued] At the residence, you say... very interesting. [casually] And do you know... the Emperor?
-donna_ff1c9c|[mischievously] Puci Puci and I are... VEEERY close friends.
-doug_1675e0|[bewildered] Puci... Puci?
+donna_0bc9dd|[annoyed diva] Oh, those old-fashioned prudes! Every time I'm about to do that number, it's the same old story...
+donna_0eac9c|[sighs, pouting] OK! But you'll have to give me the money. I'm broke...
+donna_0f0995|[reading, bored] "Mitsushita Corporation" "To each according to his abilities, from each according to our needs"
+donna_1022d9|[disgusted] It's a heap of rubbish...
+donna_10c415|[fake panic, shouting] There's a BOMB in the hotel!
+donna_11179c|[curious, amused] It's a karaoke, one of those machines for learning to sing.
+donna_113666|[proudly, sultry] Nothing, I've changed my mind. I want to solve this adventure without any help.
+donna_12b304|[casually] Two hot dogs without mustard, please.
+donna_16c663|[reading] "Kaiten-Zushi opening soon"
+donna_17eb39|[politely, sultry] Excuse me, do you have the time?
+donna_1ad8bf|[sighs, discouraged] With all these rooms, how will I ever find Futotta's?
+donna_1bc463|[exhausted, relieved] ABOUT time! I'll never touch another drop of hot water in my life!
+donna_1cf6a9|[suspicious, teasing] What kind of service?
+donna_1e2b68|[curious, gossipy] What happened to the old maid?
+donna_1f405a|[hesitant, embarrassed] Ehm... I don't know... the kind the Emperor drinks...
+donna_29f270|[annoyed, muttering] Just my luck to pick one who isn't into women...
+donna_2c6d15|[shocked, then embarrassed] FIFTY THOUSAND yen? Ehm... thank you. I'll think about it.
+donna_2cab96|[amused, giggles] Puci Puci? What a CUTE nickname! [gracious] It's a great honour for me!
+donna_31bafb|[coaxing, sweet] Well, since we've known each other for so long, I was wondering if you could lend me a LITTLE money...
+donna_3419f5|[reading, amused] Magilla, solves the problem of unwanted hair at the root, one hundred and fifty yen
+donna_359d0e|[confused] Surgery?
+donna_35bc50|[curious, whispering] Why has the Emperor barricaded himself in his room?
+donna_35e838|[casually] It's a fountain.
+donna_36a2c8|[nervous, stalling] Well... I'm too excited... right now I can't even remember the words...
+donna_37b267|[theatrically, adoring] My HERO! How can I ever thank you?
+donna_37d4c6|[mischievously, aside] As for satisfying him, I'd know what to do... [sighs] but I've never been any good at making tea. The only thing I can cook is hot water...
+donna_395549|[reading a newspaper] "...great expectations for the sumo match between champion Buta Futotta and an unknown challenger."
+donna_39f3d9|[fondly, musing] It's my friend Secondo. He's a good man, I've known him since the FIRST time they arrested me. [sympathetic] In all these years, he's never managed to get a promotion...
+donna_3a2d27|[casually] Two hot dogs with mustard, please.
+donna_3a56b2|[muttering, irritated] This guy is getting on my NERVES...
+donna_3ab7fd|[breezily] To Tozaiku station.
+donna_3abb24|[sweetly, scheming] I'd like to leave a message for Mister Futotta... Do you have a pen and paper, please?
+donna_3b0186|[reading, bored] Emperor Hayawara the Second. "This life-size reproduction of our sovereign was made with laser scanning techniques, [teasing] which reproduce EVERY tiny detail"
+donna_4145c0|[dismayed, compassionate] Oh! I'm so sorry! What illness is it?
+donna_436d46|[conspiratorial] I'll take care of that. In the meantime, you train for the match. [intense] Remember: you simply MUST win, [sniffles] to save my mama.
+donna_43e6a9|[reading, sultry commercial voice] Vice, the smart bomb of CHARM, two hundred yen. [purring] That's the one I use.
+donna_46173a|[breezily] I'd like Susy Yong's latest hit.
+donna_4794f4|[playfully, striking a pose] Hey, Josko! Can you see me in Banda Osiris's clothes?
+donna_49e552|[curious] Such as?
+donna_4aa28c|[curious] There's a CD-ROM inside.
+donna_4b6230|[hesitant] Actually, I don't know...
+donna_4fc31c|[sobbing theatrically] Sniff... sniff... it's my poor mama. [crying] She's very ill, and I haven't got the money for her treatment...
+donna_511e96|[disappointed] It's empty.
+donna_52ad42|[hopeful, sweet] About that job as a maid... do you think a diploma from the ancient Kinza tea school might help?
+donna_52d141|[shocked, exaggerated innocence] Don't worry! I went to nursery school with the Sisters of the Blessed Angelico! It would NEVER cross my mind to do such a shameful thing!
+donna_52f2fd|[whispers, a bit creeped out] Slot number one two seven... this must be it.
+donna_595e60|[seductively] My stage name is... Donna Fatale. [mischievously] But cute boys like you... [whispers] can call me Donna.
+donna_5bcb65|[reading, connoisseur] "Ninok" The unmistakable brand!
+donna_5df1a1|[impressed] It's the autograph of Susy Yong, the famous singer.
+donna_5e6a65|[frustrated] There's no point going up until I know which room is Futotta's!
+donna_60c7ab|[softly, seductively] Excuse me... the door was open, so I came in... Are you... Mister Nuts?
+donna_62ab27|[sweetly] Thank you very much. There. [innocently] Shall I leave it with you?
+donna_63d5f2|[reading, sultry] Hot Red, the lipstick for professionals of love, fifty yen
+donna_670101|[reading, shudders] "Prison"
+donna_6806c6|[sweetly] I'd like to exchange this compact disc. Is that possible?
+donna_6a2c53|[purring] You're a treasure... [seductively] How can I EVER repay you?
+donna_6a7e40|[thrilled] Really? Could you get me an audition for a MUSICAL? [dreamily] I've always dreamt of becoming a HollyWould star.
+donna_6bd204|[seductively] Hello, handsome! Looking for company?
+donna_6c044f|[panicking, making excuses] Well... actually... [coughs] my voice isn't at its best...
+donna_6e01fe|[irritated] Stop talking NONSENSE! [firmly] I'm here because I want to look like the woman in this photo!
+donna_6ee594|[reading, interested] "Lucky Look" Beauty Salon. Subu district.
+donna_705d53|[bashful, flattered] Your Highness, you're making me blush!
+donna_709c9f|[musing, a bit envious] It's a poster with a picture of Susy Yong.
+donna_7206f3|[charmed, purring] How KIND of you! And they say that chivalry is dead...
+donna_72f772|[panicking, stammering] Well... I... really, I have to think it over...
+donna_730554|[reading, disgusted] Stinky, for the sporting woman, seventy yen
+donna_735c62|[satisfied] The little bottle is full now.
+donna_7408dc|[shocked, compassionate] What a HORRIBLE end! It's really dreadful!
+donna_764c82|[breezy, sultry] I have to run now. Goodbye, sweetheart! [blows a kiss] And thank you so much!
+donna_76c171|[musing, impressed] Top-quality steel. It would even stand up to cannon fire...
+donna_76c4a6|[warmly, sultry] Hi, Josko. All quiet?
+donna_77c5d7|[seductively, amused] In the flesh... and lipstick! [purring] How's it going, handsome?
+donna_77fa38|[softly, sultry] Excuse me, where can I buy tickets for the underground?
+donna_787b1d|[pleading, breathy] OH, DOUG... I need help SO badly. [flattering, growing] They told me you're a GENIUS, an Einstein, a Leonardo da Vinci... a PICO DELLA GIRANDOLA!
+donna_78f0d8|[confidential, sultry] You see... I'm looking for a sword, the Katana Shinjuku, and a certain person has it... [delicately] Unfortunately, this person isn't able to get about...
+donna_797d4b|[reading, mock horror] The BLOODY revenge of the terrible twin bears... [flatly] point nine five yen
+donna_79f9ea|[theatrically, moved] You'd do that for me? You're an angel! [grandly] A true... philanthropophagist!
+donna_7ad4c7|[reading, amused] Mitsushita coloured pencils, the only lemon-flavoured ones
+donna_7b079f|[reading a newspaper, increasingly interested] "The city's hotels are fully booked, so much so that even the champion has had to make do with the "Eternal Rest" hotel in the Tozaiku district..."
+donna_7b5f24|[sighs, disgusted] Every time I come back to this place, it looks WORSE than when I left it...
+donna_7eb98c|[reading, interested] "Female staff wanted" Apply within.
+donna_811137|[heartbroken, pouting] Does this mean I won't be dancing on BREADWAY?
+donna_8175bb|[grandly, stage announcer, sultry] And now I will perform the number that made me FAMOUS. [dramatic pause, seductively] The BOTTLE number!
+donna_869042|[reading, skeptical] How to get rich with video games, Max and Kos, twenty-nine point nine nine yen
+donna_86cc8a|[outraged] FIFTY measly yen? [sarcastic] Are you sure you don't have Scottish blood?
+donna_88de25|[ecstatic, dreaming] WOW! I can already see myself at the top of an ENDLESS staircase, wearing nothing but ostrich feathers! [determined] I'll do ANYTHING to find that sword, mister!
+donna_893a0a|[eager, seductive] I'd do ANYTHING to make it in show business! [whispers] Would you like me to show you my number at your place?
+donna_89d725|[pleading, breathy] OH, DOUG... I need help SO badly. [flattering, growing] They told me you're a GENIUS, an Einstein, a Leonardo da Vinci... a PICO DELLA GIRANDOLA!
+donna_8d36a3|[seductively] But we'll meet again... [whispers] you and I have SO much in common...
+donna_8d63a5|[casually, clearly] "Tyoko"
+donna_8e1fe3|[disgusted, shudders] What a HORRIBLE place! I really hope I NEVER set foot in there again...
+donna_9122d5|[bashful, breathy] Your Highness, I'm embarrassed...
+donna_9190df|[sweetly] I'd like to exchange this perfume. Is that possible?
+donna_9256b1|[reading, purring] Dark Lady, the nail polish for pussycats in love, fifty yen
+donna_932a78|[groaning, long-suffering] The things we do for MEN!
+donna_937549|[smugly, satisfied] And that's him taken care of!
+donna_94c15b|[sarcastic, theatrical] I LOOOVE bracelets!
+donna_96e395|[reading, sarcastic] "Last Food" What a FITTING name!
+donna_971b23|[sighs, sultry] I wish I could stay longer, but I have to get back to the residence... [amused] Puci Puci worries if I'm late.
+donna_9738fb|[exhausted, groaning] WHEW! That guy could do with a good DIET! [winces] I'm bruised ALL over...
+donna_99db4a|[warmly, sultry] Thank you VERY much! You've been VERY kind.
+donna_9b86d0|[sniffles, slyly] Well... maybe there is a way... [softly] look at that poster...
+donna_9cc2f1|[reading] "Subu pachinko parlour Come and win!"
+donna_9dbf38|[urgent] Quick, UNTIE us!
+donna_9eed5a|[singing, sultry] La... la... la... ohoohoo oohohhho
+donna_9f1977|[politely, sultry] I'd like to take a course in making tea...
+donna_9feb04|[fake alarm, urgent] They're stealing your MOPED!
+donna_a26cbd|[curious, sultry] How far have I got in the adventure?
+donna_a36ce0|[weary, sighing] Kilometres of asphalt lie between this place and the centre of Tyoko.
+donna_a7169b|[impatient] But what does all this have to do with US?
+donna_a8c096|[suspicious, musing] Where have I seen that guy before?
+donna_ab837f|[innocently, sultry] Could you tell me which room Mister Futotta is in?
+donna_abe606|[sighs, philosophical] Well... I guess I was never meant to sing on Breadway. [coyly] In the meantime, I still have to make up my mind about a CERTAIN marriage proposal...
+donna_abefdd|[sweetly] I'd rather have a refund, if you don't mind.
+donna_acd321|[softly, sultry] Please, could you give me a lift to the prison?
+donna_b1d6c0|[admiring, breathy] What a NOBLE idea! You're a kind of ROBIN GOOD! [purring] Then I'm sure you'll help me!
+donna_b440cf|[flattering, seductive] If only there were someone as big and STRONG as you, as good and generous as you, and as brave as you, [pleading] who could win that match, my mama could be cured!
+donna_b4456c|[reading, curious] "Ancient Kinza Tea School, a thousand and one ways to make tea"
+donna_b4a77e|[whispers, impatient] There's that idiot! Let's hope he won!
+donna_b4f328|[sweetly] I'd like a ticket for the underground, please.
+donna_b652eb|[horrified, wailing] Oh no! My PERM! My hair COLOUR! What a DISASTER!
 donna_b6f981|[giggles, sultry] Yes, that's what I call the Emperor. [whispers] He loves it, but he doesn't want people to know...
+donna_b752b8|[delicately, coy] I don't want to offend you, but they told me that you... how can I put it... [whispers] have some EXPERIENCE with these things...
+donna_b90cf2|[delighted, admiring herself] HEY! Not bad at ALL! [mischievously] I'm sure the Emperor won't notice the difference!
+donna_bce567|[reading, bored] "Keep your city clean"
+donna_bdb407|[coaxing, purring] Puci Puci... may I ask you a favour? [innocently] A VERY dear friend of mine needs a little letter of introduction...
+donna_c02723|[curious] There's all sorts of junk!
+donna_c36878|[pleading, seductive] I beg you! If you let me through, I'm willing to satisfy your every desire... [whispers] if you know what I mean...
+donna_c431d2|[reading a list, increasingly baffled] Jasmine tea... lemon tea... cherry tea... Margherita tea... Neapolitan tea... Four Seasons tea... [incredulous] HAM AND MUSHROOM tea... FOUR CHEESE tea...
+donna_c6452b|[softly, seductively] Mister Futotta? I'm one of your BIGGEST fans. [breathy] May I come in for a moment? I need to talk to you...
+donna_c6bfd2|[wary] How much would it cost to learn ALL one hundred and seventy-two ways?
+donna_c739e1|[nostalgic, sultry] It's an empty bottle of the famous Vice perfume.
+donna_c8a086|[puzzled] Nippon Safes? Where have I heard that name before?
+donna_cb127f|[confident, sultry] A letter? But of COURSE! Puci Puci would never refuse me a little favour like that.
+donna_cbfc8b|[enchanted] What a beautiful view! The park of the residence is a real PARADISE!
+donna_cc1bce|[tearful] Thank you, sir. You're so kind. [sniffles] But for my mama I need fifty thousand yen. [crying] It's a VERY complicated operation...
+donna_cce4c3|[reading, increasingly interested] "Big match tonight! Champion Buta Futotta takes on an unknown wrestler! [greedy whisper] FIFTY THOUSAND yen prize!"
+donna_cd7908|[coyly, hesitant] Well... it's rather embarrassing... It would mean breaking the law, just a little... [breezily] a mere trifle...
+donna_ce33d0|[amused] It's got the hotel's phone number on it: six nine, six nine, six nine
+donna_ce76a7|[flattering, coy] Don't be so modest! You're a real CHAMPION! I knew it the moment I saw you... [hurried] Now I must run to my mama and give her the good news! Goodbye, and thank you again!
+donna_d01f70|[outraged] Yes! It's an absolute SCANDAL! Instead of arresting criminals, they pick on an ARTIST like me!
+donna_d50d72|[delighted, affectionate] Thank you so MUCH, Puci Puci!
+donna_d60c29|[whispers, sly] My message is in pigeonhole one two seven.
+donna_d6ad1a|[whispers] This must be the Emperor's room.
+donna_d73f30|[politely, sultry] No, thanks! I was just having a look.
+donna_d8792b|[breezily] To Subu station.
+donna_dabf98|[annoyed] There's no dial tone. [sighs] I'd need a token.
+donna_db2b81|[pleading, weary] Could you call me a taxi, please? [disgusted] I don't want to stay here a second LONGER...
+donna_dcfa8d|[alarmed, aside] Future... WIFE? [whispers] That wasn't part of the plan...
+donna_dde305|[whispers] Don't worry! I won't say a word. [scheming, sultry] And who knows, I may even find a cure for our sovereign...
+donna_de93ac|[whispers, incredulous] I've known a lot of guys with the face of an idiot, but this one beats them ALL!
+donna_dee09f|[casually] It's a telephone.
+donna_e1bccf|[reading, bored] Mitsushita digital watches with solid crystal display
+donna_e3a38d|[sudden realization] The EMPEROR'S safe! Now I understand...
+donna_e437a4|[interested, polite] I read that you're looking for staff... What kind of job is it?
+donna_e67b75|[reading, bored] Mitsushita pens, the only cube-shaped pens
+donna_e9c241|[breathless, hopeful] Do you really mean it? [dreamily] Do you think I could dance on Breadway?
+donna_eb39c8|[disappointed, polite] I'm afraid not... Thank you anyway, I'll come back when I've found out.
+donna_eb5eff|[reading] Hot dogs special... with mustard: two hundred and fifty yen, without mustard: two hundred and twenty-five yen
+donna_eb5f7b|[interested] It's Susy Yong's latest hit.
+donna_ec2a81|[disappointed] There's only a piece of paper... [worried] What can have happened to the katana?
+donna_edf99b|[politely, curious] Could you direct me to a good tea school?
+donna_efe4ae|[theatrically, passionate] OH! MY HERO! MY SAVIOUR! [seductively] Let me thank you...
+donna_f065af|[fondly, amused] Josko the barman. Before working here he was a Xeroks technician. [chuckles] He's such a rock 'n' roll fan that they call him LITTLE TONER.
+donna_f21ca1|[reading] Taxi service
+donna_f2c560|[purring, flattering] Boys, have I ever told you how CUTE you are?
+donna_f4503f|[outraged] What are you talking about?! There's NOTHING wrong with my nose!
+donna_f94742|[pleading, breathy] Please, I'm a GREAT admirer of the champion. I'd do ANYTHING to meet him...
+donna_f95b75|[fake alarm, theatrical] Hurry home! Your wife is CHEATING on you!
+donna_f9781a|[casually] It's the lift.
+donna_f9c2b1|[pleading, sultry] Please, could you give me a lift into town?
+donna_fa274d|[seductively] I'd like a room, please.
+donna_fdf1b7|[scheming whisper] Maybe I could talk that big idiot into winning the fifty thousand yen for me...
+donna_fe4862|[screaming for help] HEY! HEEELP!
+donna_ff1c9c|[mischievously] Puci Puci and I are... VEEERY close friends.
+doug_008bb3|[interested] I'd like that SMALL clay pot.
+doug_0134ce|[reading aloud, bureaucratic] "We will inform you promptly as soon as new supplies arrive. Yours sincerely, Loburano Chan, Managing Director, Mitsushita unlimited"
+doug_024ac0|[uncertain] Twelve and a half.
+doug_024e77|[bashful, flattered] Oh... it was nothing!
+doug_026eca|[wry, musing] I planned this job to move on to a BETTER life, [dryly] not to the next one!
+doug_03c9a0|[inspecting] It's a hatch, bolted shut.
+doug_06b2d6|[reading aloud, slowly, then amused] "Mitsushita Corporation" "To each according to his abilities, from each according to OUR needs"
+doug_06c009|[delighted] Hey! Somebody left a ball behind! What LUCK!
+doug_08e22f|[thoughtful] This is... er... let's see... [frustrated] darn it! I can't remember what the heck this thing is!
+doug_0aa0a5|[irritated, precise] But this is a ticket for the UNDERGROUND! I meant a ticket for tonight's match!
+doug_0bb175|[proudly, eager] Certainly! I've picked up every last leaf!
+doug_0bde3e|[showing off, rapid technical list] It's my hundred megahertz eighty-five eighty-six. Thirty-two megabytes of RAM, a seven hundred gigabyte optical hard disk... super CGA card... [shrugging] It's fine for playing Tetris, [affectionately] but for SERIOUS work I still use my Z X eighty-one...
+doug_0cc0cc|[politely] Excuse me, where can I buy tickets for the underground?
+doug_0d2c92|[pleased] What lovely fish!
+doug_0d9298|[bored] The usual TV quiz with Mike O-Hayo-San. [sighs] Better turn it off.
+doug_0e0890|[taken aback] A reservation?
+doug_0e5f91|[tired] Not now. I'm too tired. [self-important] This little trick takes a GREAT mental effort.
+doug_0f1e56|[curious] There's all sorts of junk!
+doug_0f887d|[curious, hopeful] How far have I got in the adventure?
+doug_104d09|[indignant] FIFTY yen? But it's worth at least five HUNDRED!
+doug_107885|[politely, casually] Well, I'd really love to see that match. [coaxing] Could you get me a ticket?
+doug_10854d|[wary, musing] Something tells me I should find a safe place first...
+doug_15ed96|[deeply offended] CHICKEN thief? You must be joking! [boastful] Next to me, Arsène Lapin is an AMATEUR!
+doug_1675e0|[bewildered] Puci... Puci?
+doug_17efd5|[politely] How much is a full meal?
+doug_1816b0|[politely] Excuse me, could you tell me the time?
+doug_1c1fdf|[deadpan] Well, not THAT high up...
+doug_1cd6d8|[proudly] It's my SONIC superdrill! It can go through even the hardest steel. [sighs, deflated] Unfortunately, the batteries only last two seconds...
+doug_1cdf78|[sighs, dismissive] Never mind... I'll ask someone else.
+doug_1f357b|[calmly] So what's the problem?
+doug_20f68a|[thoughtful] The red samurai.
+doug_212d25|[worried] But isn't there any other way to get in?
+doug_23789f|[playfully] Hello, Polly!
+doug_23c47d|[casually, trying his luck] Hey guys, got one hundred yen?
+doug_28a8e9|[casually] It says one thousand yen
+doug_2a035e|[thoughtful] More water in the wine.
+doug_2a8e51|[idly curious] Let's see if there's anything interesting on...
+doug_2b1088|[shudders] Brr... what a GLOOMY character! He looks like something out of a horror film...
+doug_2cd4ca|[eager, very confident] OK! I'll give it a try! There are seven thousand one hundred and fifty-FOUR balls!
+doug_2e7c3c|[startled shout] WHAT the...!
+doug_2edffb|[hesitant, thoughtful] A jailbreak? Hmm... it's not really my field, [confident] but I think I can do it...
+doug_2f4905|[stunned realization] The Buddha! That was HIS work!
+doug_2f76e9|[politely] No, thanks. I was just having a look.
+doug_301b3f|[reading aloud, deadpan] "Dynabyte" Being ridiculous is our business.
+doug_3021cd|[smug, triumphant] They don't call me Doug "Einstein" Nuts for NOTHING!
+doug_309351|[smitten] Goodbye... [amused] and thank "Puci Puci" for me!
+doug_30c6e4|[embarrassed, dignified] I'm afraid I'm temporarily broke... but I can write you an I O U...
+doug_30f7b1|[triumphant] There are seven thousand one hundred and fifty-four of them!
+doug_3431fd|[reading aloud] "Kaiten-Zushi opening soon"
+doug_359346|[puzzled] And how do I get there?
+doug_35d57d|[alarmed] How do you know my name?
+doug_37f163|[flattered, false modesty] Well... let's not exaggerate. Let's just say I get by. [professional] What's the problem?
+doug_3842c3|[nervous laugh] Ehm... I know you won't believe this, but... [gulps] I've just realised I left my wallet at home...
+doug_3a11a3|[reasoning, sure] No, he'd have worked harder.
+doug_3ba031|[reading aloud] "Hiroshima beans with mushrooms" [interested] This coupon is good for one free tasting.
+doug_3d3fba|[hinting, impatient] HIGHER up... HIGHER up...
+doug_3d4ab8|[suspicious] Are you sure you haven't taken a wrong turn? [annoyed] That's the THIRD time we've passed that fast food place!
+doug_3e7df7|[reading aloud] Taxi service
+doug_3f9398|[smugly, confidential] This is one of my favourite tricks... making a contact between the handset and the phone, to get a line without using a token!
+doug_405491|[intrigued, wary] So this is the famous Hot Sushi, the MOST disreputable joint in all Tyoko!
+doug_40e7c1|[flatly] It's a parking meter.
+doug_416190|[chanting deeply, meditating] Ouoummmoummmooooo...
+doug_4312c4|[calling out] Are you free?
+doug_439bfb|[embarrassed] Uh... could you say that again? I didn't quite get it.
+doug_445200|[hesitant] Actually, I don't know...
+doug_4645f7|[overjoyed] The letter of introduction! [admiring] You're wonderful! I knew I could count on you.
+doug_46811f|[pleased, quietly] It's the explosive I ordered.
+doug_4746da|[dismissive] Donna Fatale? Never heard of her! [snooty] Probably some two-bit stripper.
+doug_483b6b|[sighs] It's a pachinko machine. I've NEVER had any luck with this game.
+doug_48dcd8|[lecturing, precise] Monetary surgery. It means removing money from where there is too much of it [listing quickly] (banks, museums, plumbers' houses) [lecturing] and redistributing it where there is a shortage... [slyly] my pockets.
+doug_4989ee|[awestruck] WOW! If only my classmates knew about this!
+doug_49b69a|[encouraging] Cheer up! [slyly] Maybe I can help you!
+doug_4a809d|[cheerfully] Here! It's a voucher for a FREE lunch at the Kaiten-Zushi!
+doug_4eb9a0|[frustrated] I can't do it. They slip away.
+doug_4f929d|[methodical, checking a list] Let's see... explosive... remote control for the detonator... [satisfied] OK! I haven't forgotten anything.
+doug_50a802|[guessing, precise] Seven billion years.
+doug_517646|[guessing] Twenty-three.
+doug_5215e8|[suspicious, musing] His face looks familiar... I must have seen it on some police wanted poster...
+doug_531e94|[exasperated scream] AAAGH! [exhales, forcing calm] OK... let's try to stay calm...
+doug_534726|[cautious] It's a pot full of boiling water.
+doug_534c34|[offended] Of course, who do you take me for? [dryly] Someone fresh out of jail?
+doug_53aa43|[reading aloud, mock advertising voice] "Autumn sales!" Come to the Tyoko department store!
+doug_5430f3|[puzzled] Sacred objects?
+doug_5446f8|[proudly nostalgic] It's my diploma from the Elettra School for Thieves. I took the course in safes and alarm systems. [smugly] Passed with FULL marks.
+doug_56a4e0|[sniffs, pleasantly surprised] It smells of jasmine... Tyoko's sewers are the CLEANEST in the world!
+doug_56dbf7|[shouting] WRESTLING! Not SUMO! [confused] Ehm... what am I saying?
+doug_575bb6|[reading aloud] "Hiroshima beans with mushrooms"
+doug_5bc980|[flustered, breathless] WHEW! I'd say you already have! [composing himself] But maybe you could do me a little favour...
+doug_613c62|[hinting] No, from someone higher up...
+doug_627ed0|[solemn, fake humility] I'd like to join your order...
+doug_631b3a|[seizing the chance, friendly] Could you give me a ride to the Saku-Rambo monastery?
+doug_6353b1|[reasoning, sure] Yes, just as hard.
+doug_68fbca|[primly] A lemonade, please.
+doug_695f10|[quickly, satisfied] It's a deal!
+doug_6a5c56|[politely, patient] Listen... could you point out a certain Doctor Ki to me? [confidential] I have a letter from him, asking me to meet him here...
+doug_6aafad|[eager, confident] OK! I'll give it a try! There are seven thousand one hundred and fifty-THREE balls!
 doug_6c49fb|[politely] I see... it must be a fascinating job. But let's get back to business. What can I do for you?
+doug_6cc60b|[annoyed] There's no dial tone. [musing] I'd need a token.
+doug_6e09bb|[breathless, smitten] WHEW! What a fascinating girl. So innocent and naive... [puffing up, proudly] she needs a man like ME by her side!
+doug_6e3df5|[whispers, urgent] I've come to free you. [slyly] But first you have to tell me where you hid the Katana Shinjuku.
+doug_6f4204|[confident] The black samurai.
+doug_70328c|[interested] I'd like that wrench.
+doug_714b66|[patiently, over-articulating] Do you remember... I asked you for a ticket... for tonight's sumo match, the one with Buta Futotta... [hopeful] You didn't happen to find one, did you?
+doug_72cf99|[reading aloud, dramatic] "Big match tonight! Champion Buta Futotta takes on an unknown wrestler! Fifty thousand yen prize!" [puzzled] Buta Futotta? Where have I heard that name before?
+doug_736bd7|[thrilled] Hey! I WON!
+doug_742cf2|[haughty] Boy, call me a taxi. I'm in a GREAT hurry.
+doug_74eecc|[annoyed] Damn...! I LOST!
+doug_770aa4|[reading aloud, disappointed] "Unfortunately, the high-powered explosive you ordered is temporarily out of stock."
+doug_7767b3|[wary] An accident?
+doug_776925|[expert appraisal] Top-quality steel. [impressed] It would even stand up to CANNON fire...
+doug_78ade5|[musing] It's a guy handing out leaflets.
+doug_79703f|[politely, hesitant] Ehm... excuse me, sir. Could you take me to the Saku-Rambo monastery?
+doug_7af255|[reading aloud, primly approving] "Keep your city clean"
+doug_7b2ef3|[impressed] It's literally COVERED in photos of Buta Futotta, the famous sumo wrestler.
+doug_7d5629|[thrilled] WOW! I hit the jackpot this time!
+doug_7d72a9|[reading aloud, lowering his voice] "I will be waiting for you at the "Hot Sushi" with further details. Doctor Ki"
+doug_7f1cfc|[shocked] DONNA FATALE? Aren't you the one who does the strip... [gulps, embarrassed] ehm... who works at the Hot Sushi?
+doug_7fc75e|[uneasy] Really? [gulps] And... how did it end?
+doug_8023de|[offended, boastful] Friend, who do you think you're talking to? I'm Doug Nuts, the GREATEST thief in all Tyoko!
+doug_803349|[reading aloud, formal] "Dear customer, please find enclosed the detonator you requested."
+doug_81e8c7|[businesslike] Where's the sumo arena?
+doug_847820|[reasoning, doubtful] No, he'd have worked less.
+doug_853f08|[reading aloud, connoisseur] "Ninok" The unmistakable brand!
+doug_85bf81|[caught off guard, nervous] Ehm... not yet. I was just relaxing for a moment.
+doug_860ff9|[hastily convinced] OK! You've convinced me. [confident] I'll bring you the JADE BUDDHA!
+doug_879e40|[scornful] You... a secret AGENT? [mocking] Only an IDIOT could have believed that!
+doug_883694|[observing] It's an old, abandoned food stand... [sighs] Pity! I could really do with something to drink...
+doug_8c231f|[rapid, extremely precise] Two billion, three million, seven hundred and sixty-three thousand, five hundred and twelve years, seven months, twelve days... and three hours.
+doug_8c71db|[startled, nervous] Oops! I almost forgot. [hurried] I'll go back in and get it.
+doug_8ca87c|[sighs, disappointed] Well, that would have been too much to ask...
+doug_8deecc|[boastful] Safes are my SPECIALITY! [shrewdly] But... what's in it for me?
+doug_8ea95c|[proudly] It's my X-ray detector. It lets me see through ANY wall... [deflated] pity that the radiation it gives off sets off EVERY alarm within one hundred miles...
+doug_8fb722|[mischievously] You wouldn't have any live monkey brains, by any chance?
+doug_90b28b|[explaining, precise] It's the machine for changing money into balls and balls into prizes. The prizes include cigars, key rings and other things.
+doug_92399c|[reading aloud, dryly] "Make a donation to the tennis elbow research fund"
+doug_93612e|[sarcastic, looking down his nose] The service in this hotel leaves MUCH to be desired...
+doug_93c601|[thoughtful] More wine in the water.
+doug_93f656|[cheerfully] I'd like a mug of beer.
+doug_94c34c|[confident, polished] I have a letter of introduction here...
+doug_950f96|[proudly] In all modesty, I must admit I'm an ARTIST when it comes to monetary surgery!
+doug_951084|[takes a deep breath, determined] I'm ready.
+doug_953f3c|[smugly] I don't know about you, but I'm going back to my old line of work. [slyly] Now that Nippon Safes is bankrupt, I expect business to pick up!
+doug_959754|[reading aloud] "Tyoko"
+doug_9b217a|[slowly, proud of his logic] As much water in the wine as wine in the water.
+doug_9b2617|[reading aloud, with growing interest] "Grand opening competition Whoever guesses the number of balls in the jar will win a voucher for a colossal feast!"
+doug_9e1d52|[cheerfully polite] I'd like a ticket for the underground, please.
+doug_9f6efb|[casually, slyly] You said you know the Emperor... Could you possibly get me a letter of introduction?
+doug_9ff55c|[resigned, wry] OK, what do you want THIS time?
+doug_a51ec7|[skeptical] "The secret of Ape Island"? [amused] But they've already made that one!
+doug_a64374|[offended, polished] I prefer to call myself an expert in the redistribution of capital...
+doug_a8ed6c|[bargaining, sly] I'd like to swap this wrench.
+doug_a96422|[nervous, pretending innocence] Ehm... has one of your followers, by any chance, reached the state of universal harmony with everything?
+doug_aac355|[expert appraisal] It's a seventy-nine Mitsushita. In spite of its age, it seems to be in good condition.
+doug_af121b|[concerned, polite] Did she have an accident?
+doug_af5cae|[observing, shrewd] It's a little figure of a sumo wrestler. This guy must be a fan.
+doug_b00204|[haughty, offended] Your irony doesn't touch me, my good man! I'll leave you to your work. [icily] See you NEVER!
+doug_b038aa|[delighted, amazed] WOW! Better than Boudini! [proudly] If I don't make it as a thief, I can always take up conjuring...
+doug_b24d80|[decisive] To Subu station.
+doug_b2729e|[reading aloud, amused] "The Dead Mouse" The place for really cool cats.
+doug_b3f303|[thoughtful, precise] Three and a half billion years.
+doug_b56fc9|[proudly] Nothing, I've changed my mind. I want to solve this adventure without any help.
+doug_b8aeeb|[sighs, giving up] I won't get ANYTHING useful out of these two...
+doug_b94adc|[weary, sighing] Kilometres of asphalt lie between this place and the centre of Tyoko.
+doug_bb6629|[bargaining, sly] I'd like to swap this pot.
+doug_bc53c7|[confidential] Listen, maybe you can help me... I'm looking for a certain Doctor Ki...
+doug_bd5eca|[reading aloud] "Subu pachinko parlour Come and win!"
+doug_bfc98e|[intrigued] At the residence, you say... very interesting. [casually] And do you know... the Emperor?
+doug_c01a87|[hesitant] The blue samurai.
+doug_c1efd1|[whispers, intimidated] A rather... sturdy fellow. [gulps] I'd NEVER want to get into a fight with a brute like that!
+doug_c24290|[sudden realization, excited] Hey! Of COURSE! [admiring] I learned all about you on my safe-cracking course! Those safes were IMPOSSIBLE to crack!
+doug_c30265|[disappointed] Just a heap of rubbish...
+doug_c38ad0|[politely] Do you know how I can get to the Saku-Rambo monastery?
+doug_c464d3|[outraged] Two thousand five hundred? That's ROBBERY! [haggling] I can give you one thousand yen at most!
+doug_c4f58b|[reading aloud, wincing] "Prison"
+doug_c5166e|[flatly] It's a fountain.
+doug_c926eb|[disappointed] It's empty.
+doug_ca1018|[losing patience] TONIGHT'S sumo match! The one with the FIFTY THOUSAND YEN prize! The one with BUTA FUTOTTA! [through clenched teeth] Got it?
+doug_ca5eed|[wry, musing] Secondo, the warder, is on duty at the gate today as well. I wouldn't want to be in his shoes... [chuckles] at least I get OUT of this place now and then!
+doug_cacbff|[delighted, surprised] DONNA!
+doug_cb3fd0|[prim, disapproving] No, it's too VIOLENT for me!
+doug_cbcf18|[fake enthusiasm] Of course! I NEVER miss a match!
+doug_cc4e53|[mournful, a bit guilty] The fish are dead.
+doug_ce7619|[astonished, annoyed] Hey! Your hands are FREE! Why didn't you say so BEFORE?!
+doug_d01aba|[dreamily, smitten] She called me sweetheart...
+doug_d0ea71|[slyly, delicately] And you'd like me to... ehm... borrow it for you?
+doug_d2df11|[amused, musing] It's an old issue of "Beetleman".
+doug_d47ca4|[reading aloud, increasingly interested] "I am willing to pay you very well, but the utmost discretion is essential."
+doug_d60ba3|[anxious] Will it take much longer?
+doug_d67a03|[overjoyed] PERFECT! I'd given up hope! [businesslike] And now, as I promised, I'll help you put on weight.
+doug_d6c7a3|[overly innocent, hurried] Wait for me here. I'll go in and get the money, and I'll be right with you.
+doug_d70942|[whispers, incredulous] I've known a lot of guys with the face of an idiot, but this one beats them ALL!
+doug_d7d956|[panicking, nervous laugh] The meter? I was just admiring your photos!
+doug_d90509|[whispers, admiring] He looks very focused... this guy must be REALLY good. He's won a whole load of balls!
+doug_da162b|[tough-guy voice] Give me a gut-TWISTER!
+doug_da64a0|[curious, eager] How do I enter the competition?
+doug_daeb7e|[cheerfully] Hey there, do you remember me?
+doug_dbf261|[reading aloud, intrigued] "Mister Nuts, you are probably wondering who paid your bail."
+doug_dd613b|[shrewdly] How much will you give me for this comic?
+doug_dd67c0|[grateful, solemn] Thanks, sister! You don't know what this means to me.
+doug_e3a9a6|[confident] Fifteen.
+doug_e3fa49|[ironic, fond] It's my second home, [wry] where I spend my holidays...
+doug_e6567a|[friendly] Hello, friend! Do you work here?
+doug_e6ba63|[innocently casual] You wouldn't happen to have a spare jade Buddha, would you?
+doug_e7da3c|[reading aloud] "Lucky Look" Beauty Salon. Subu district.
+doug_e90b51|[interested] I'd like that BIG clay pot.
+doug_eac122|[greedy, amazed] Wow, what a HEAP of balls! There must be at least ten thousand yen's worth!
+doug_eb67c0|[lowering his voice] Do you know how I can get under the prison?
+doug_f03b97|[sighs, regretful] Yeah! With that book I could have been RICH!
+doug_f0fe54|[polite small talk] Are you a sumo fan?
+doug_f18b63|[reading aloud, mysterious] "My name is not important. All you need to know is that I require your assistance for a very delicate job."
+doug_f2858b|[reading aloud] "Kaiten-Zushi restaurant" Opening soon. [interested] Grand opening competition.
+doug_f2c6bf|[formal, professional] In person. What can I do for you, miss... [hesitates] er...
+doug_f3b5d8|[nervous laugh] Ha ha! Some people DESERVE it! [gulps] Trying to cheat an honest worker...
+doug_f46690|[reading aloud, amused] "Sento baths" Your nose deserves a treat too.
+doug_f7b858|[pompous] On the contrary! Unfortunately, duty calls. [self-important] I've just received an IMPORTANT assignment.
+doug_f877c6|[proudly] Just great! I met that person. [confidential] The sword is still in the residence, and with this key you should find it easily!
+doug_fa19ba|[desperate, shouting] SUMO! [voice cracking] SUMO!
+doug_fbeb33|[decisive] To Kinza station.
+doug_fd86d7|[worried] It says two thousand yen
+doug_fec49e|[puzzled] What do you mean?
+doug_ff290a|[exasperated] NOOO! You're NOT supposed to EAT it! [slowly, over-articulating] You go to the Kaiten-Zushi, and there they'll give you all the food you want. [sternly] Is that clear?
