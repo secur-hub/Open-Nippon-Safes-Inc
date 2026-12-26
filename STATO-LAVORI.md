@@ -154,6 +154,16 @@ Sul telefono si finiva per aprirla e chiuderla senza riuscire a prendere niente.
 - Finché dentro resta qualcosa, toccare la cassetta aperta la fa guardare invece di chiuderla. Si esce con la X, toccando fuori o con Esc. Vuota, si apre e si chiude come prima.
 - Il disegno è `gioco/hd/cassetta_dentro.webp`, fatto da `strumenti/disegni/cassetta.html` (`node strumenti/disegni/cassetta.js` lo rifà). Gli oggetti sono figure a parte.
 
+## Primo minuto sul telefono (versione 32)
+
+Sul sito dal 26 dicembre 2026, chiesta dal proprietario dopo i primi numeri: 16 partite da telefono duravano in media 2 minuti, 12 da computer 25.
+
+- **Attesa dopo Comincia** (rete simulata da 10 megabit: da 7-8 secondi a meno di 2): `anticipa()` in `schermo.js` scarica la prima stanza con precedenza mentre si guarda il menu (non con il risparmio dati). In `index.html` i due file pesanti arrivano uno per volta: prima `ossa.js`, poi `vivo.js`; `IN_ARRIVO` conta solo `ossa`, e non si aspetta se sta parlando il narratore. Se serve attendere si vede "Sto preparando la scena…" con la barra (`#arrivo`).
+- **Primo consiglio** ("Scorri il dito…"): esce quando il narratore ha finito e resta finché non si scorre o si cammina (`invito`).
+- **Inquadratura iniziale in verticale:** `AVVIO` dice fin dove deve vedersi a destra la prima stanza; solo quella delle fogne.
+- **Invito all'Aiuto** nella prima stanza: da 35 a 30 secondi.
+- Da riguardare nei numeri fra qualche giorno: durata da telefono e partite ferme nelle fogne, versione 32 contro le precedenti.
+
 ## Camminata verso il fondo e uscite in basso (versione 31)
 
 Sul sito dal 26 dicembre 2026, col sì del proprietario.

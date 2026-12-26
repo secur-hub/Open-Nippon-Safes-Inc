@@ -31,6 +31,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 /* la freccia delle uscite */
 #freccia{position:absolute;width:2.7em;height:2.7em;margin:-1.35em;pointer-events:none;opacity:0;transition:opacity .15s;z-index:4;filter:drop-shadow(0 .12em .1em #0009)}#freccia.si{opacity:1}#freccia svg{display:block;width:100%;height:100%;animation:spinge .85s cubic-bezier(.45,0,.4,1) infinite alternate}#freccia path{fill:var(--oro);stroke:var(--ink);stroke-width:2;stroke-linejoin:round}
 #freccia.dx{rotate:90deg}#freccia.giu{rotate:180deg}#freccia.sx{rotate:-90deg}@keyframes spinge{from{transform:translateY(12%) scale(.94)}to{transform:translateY(-14%)}}
+#arrivo{position:absolute;inset:0;z-index:5;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.8em;color:#fff6e0;font-weight:700;text-align:center;opacity:0;visibility:hidden;pointer-events:none}#palco.carica #arrivo{opacity:1;visibility:visible;transition:opacity .25s .5s,visibility 0s .5s}#arrivo p{margin:0;padding:0 1em}#arrivo i{display:block;width:min(15em,60%);height:5px;border-radius:3px;background:#fff6e033;overflow:hidden}#arrivo b{display:block;height:100%;width:0;background:#eeb13a;transition:width .3s}
 #avviso{position:absolute;left:50%;bottom:5%;transform:translateX(-50%);background:var(--ink);padding:.3em .9em;border-radius:6px;opacity:0;transition:opacity .25s;pointer-events:none;z-index:6}#avviso.si{opacity:1}
 /* scelta fra piu' azioni */
 .scelte{position:absolute;display:grid;gap:3px;transform:translate(-50%,-50%);z-index:8}

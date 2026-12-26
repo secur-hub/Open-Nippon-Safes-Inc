@@ -20,7 +20,7 @@
   /* il telefono ha poca memoria: le immagini non piu' usate da otto stanze si lasciano andare. Quelle perse per la rete si richiedono da capo */
   let stanzeViste = 0; function sfoltisci(tutte) { for (const p in cache) if (cache[p]._rotta || tutte && conDito && cache[p]._uso < stanzeViste - 8) { delete cache[p]; decodificate.delete(p); } }
   addEventListener('online', () => { sfoltisci(); mostrata = ''; });
-  function img(p) { let i = cache[p]; if (i) i._uso = stanzeViste; if (!i) { i = cache[p] = new Image(); i._uso = stanzeViste; let prove = 0; const u = p + (HD.v ? '?' + HD.v : ''); i.onerror = () => { if (prove++ < 4 && dalSito) { setTimeout(() => { i.src = u + (HD.v ? '&' : '?') + 'r=' + prove; }, 400 * prove * prove); return; } i._rotta = true; console.warn('immagine mancante', p); }; i.src = u; } return i; }
+  function img(p, presto) { let i = cache[p]; if (i) i._uso = stanzeViste; if (!i) { i = cache[p] = new Image(); if (presto) i.fetchPriority = 'high'; i._uso = stanzeViste; let prove = 0; const u = p + (HD.v ? '?' + HD.v : ''); i.onerror = () => { if (prove++ < 4 && dalSito) { setTimeout(() => { i.src = u + (HD.v ? '&' : '?') + 'r=' + prove; }, 400 * prove * prove); return; } i._rotta = true; console.warn('immagine mancante', p); }; i.src = u; } return i; }
   const pronta = i => i.complete && i.naturalWidth > 0;
   const base = c => c.split('/')[1];
   const hdStanza = () => imp.hd && m && m.stanza && HD.stanze[m.stanza.disk + '/' + m.stanza.bg];
@@ -382,13 +382,13 @@
   const decodificate = new Set(); let mostrata = '', attesaDa = 0, chieste = '', lista = [];
   function servono(S, scena) {                          // scena: sfondo, maschere e figure; altrimenti ritratti e schede da vicino
     const H = imp.hd && HD.stanze[S.disk + '/' + S.bg], l = new Set(), metti = (c, n, zona) => { const q = S.disk + '/' + S.bg + '/' + zona, h = imp.hd && (HD[q] || HD[c] || HD[n]); if (h && h.f) l.add('hd/' + h.f); else if (c && D.immagini[c]) l.add('orig/' + D.immagini[c][0]); };
-    const trova = n => D.immagini[S.disk + '/' + n] ? S.disk + '/' + n : m.trova(n);
+    const trova = n => D.immagini[S.disk + '/' + n] ? S.disk + '/' + n : m ? m.trova(n) : null;
     if (scena) {
       if (S.bg === 'pacinko' && imp.hd && HD.pezzi) { l.add('hd/' + HD.pezzi.f); for (const n of ['chiodo_0', 'chiodo_1', 'chiodo_2', 'chiodo_3', 'chiodo_4', 'chiodo_5', 'lancio', 'vinto', 'cascata']) prepara('ev_' + n + '.ogg'); }
       if (S.bg === 'night' && imp.hd && HD.barista) l.add('hd/' + HD.barista.f); if (S.bg === 'night' && imp.hd && typeof Scheletro !== 'undefined') Scheletro.prepara(); if (S.bg === 'intsushi' && imp.hd && HD.dialogo) l.add('hd/' + HD.dialogo.f);
       const M = D.maschere[S.disk + '/' + (S.mask || S.bg)] || D.maschere[S.disk + '/' + S.bg], b = trova(S.bg + '.bkgnd');
       if (H) l.add('hd/' + H.bg); else if (b) l.add('orig/' + D.immagini[b][0]);
-      for (let i = 0; i < 3; i++) if (M && M.livelli[i]) l.add(H ? 'hd/' + nomeMaschera(H, S, S === m.stanza ? m.nome : '') + i + '.webp' : 'orig/' + M.img + '_' + i + '.png');
+      for (let i = 0; i < 3; i++) if (M && M.livelli[i]) l.add(H ? 'hd/' + nomeMaschera(H, S, m && S === m.stanza ? m.nome : '') + i + '.webp' : 'orig/' + M.img + '_' + i + '.png');
     }
     const C = HD.cicli && HD.cicli[S.disk + '/' + S.bg]; if (scena && !H && C) l.add('hd/' + C.f);
     if (!scena) for (const z of S.z) for (const d of [z.loc, ...(z.c || []).map(q => q.c === 'LOCATION' && q.a[0])]) if (d && /\.slide\./i.test(d)) { const n = d.toLowerCase().split('.')[0], v = imp.hd && HD.vignette && HD.vignette[n]; if (v) l.add('hd/' + v); else metti(trova(n), '', ''); }
@@ -396,14 +396,20 @@
     return l;
   }
   function bocche(v) { const L = imp.hd && Voce.lingua && HD.labbra, B = L && L[v]; return !B ? [] : B.come ? [...new Set(B.come.flatMap(q => bocche(q[0])))] : B.f ? ['hd/' + B.f] : []; }      // i fogli delle labbra: pronti prima che il ritratto parli
-  function carica(p) {                                  // vero quando l'immagine si puo' disegnare senza attese (o manca del tutto)
-    if (decodificate.has(p)) return true; const i = img(p); if (!i._chiesta) { i._chiesta = true; const f = () => decodificate.add(p), poi = () => setTimeout(f, 300); if (pronta(i)) poi(); else i.addEventListener('load', poi, { once: true });   // a finestra nascosta decode() resta in sospeso: basta che sia arrivata
+  function carica(p, presto) {                                  // vero quando l'immagine si puo' disegnare senza attese (o manca del tutto)
+    if (decodificate.has(p)) return true; const i = img(p, presto); if (!i._chiesta) { i._chiesta = true; const f = () => decodificate.add(p), poi = () => setTimeout(f, 300); if (pronta(i)) poi(); else i.addEventListener('load', poi, { once: true });   // a finestra nascosta decode() resta in sospeso: basta che sia arrivata
       const prova = n => i.decode().then(f, () => { if (pronta(i) || n > 2) f(); else setTimeout(() => { i.src = i.src; prova(n + 1); }, 150 * n); }); prova(1); } return false;
+  }
+  /* mentre si guarda il menu arriva gia' la prima stanza: chi preme Comincia non deve aspettare */
+  let anticipata = false; function anticipa() {
+    if (anticipata || navigator.connection && navigator.connection.saveData) return; anticipata = true; const S = D.stanze['doughit/' + Motore.INIZI.prologo.split('.')[0]], h = imp.hd && HD.dough; if (!S) return;
+    const L = [...servono(S, true), ...(h ? ['hd/' + h.f] : [])]; let n = L.length; window.PRIMA_SCENA = n > 0; const meno = () => { if (!--n) dispatchEvent(new Event('scena')); };
+    for (const p of L) { carica(p, true); const i = img(p); if (i.complete) setTimeout(meno, 0); else { i.addEventListener('load', meno, { once: true }); i.addEventListener('error', meno, { once: true }); } }
   }
   function stanzaPronta(ora) {
     const c = m.nome + '|' + imp.hd + '|' + m.pg.img; if (c === mostrata) return true;
     if (c !== chieste) { chieste = c; attesaDa = ora; lista = [...servono(m.stanza, true)]; const h = imp.hd && HD[m.pg.img], o = D.immagini[m.pg.chiave || 'disk0/' + m.pg.img]; if (h) lista.push('hd/' + h.f); else if (o) lista.push('orig/' + o[0]); }
-    const manca = lista.filter(p => !carica(p)).length || imp.hd && window.IN_ARRIVO > 0 && ora - attesaDa < 6000; if (manca && ora - attesaDa < 15000) { palco.classList.add('carica'); return false; }
+    const mancano = lista.filter(p => !carica(p, true)).length, corpi = imp.hd && window.IN_ARRIVO > 0 && !(m.modale && m.modale.tipo === 'commento') ? 1 : 0, manca = mancano || corpi && ora - attesaDa < 6000; if (manca && ora - attesaDa < 15000) { const A = $('arrivo'); A.firstChild.textContent = tr('Sto preparando la scena…'); A.lastChild.firstChild.style.width = Math.round(100 * (1 - (mancano + corpi) / (lista.length + 1))) + '%'; palco.classList.add('carica'); return false; }
     const altra = !mostrata.startsWith(m.nome + '|'); mostrata = c; palco.classList.remove('carica'); if (altra && !(m.pausa && m.pausa.tipo === 'dissolve')) { palco.classList.remove('entra'); void palco.offsetWidth; palco.classList.add('entra'); }
     const S = m.stanza; setTimeout(() => {              // con calma: ritratti e schede di qui, poi le stanze vicine
       if (!m || m.stanza !== S) return; for (const p of servono(S, false)) carica(p); const v = mioVolto(); if (v) { const h = imp.hd && (HD[v] || HD[base(v)]); carica(h ? 'hd/' + h.f : 'orig/' + D.immagini[v][0]); for (const f of bocche(v)) carica(f); }
@@ -826,7 +832,7 @@
     if (!m || !gioca || document.hidden || aiutoAperto() || m.strada) return; const p = AIUTI.passo(m), id = p && p.id; if (id !== passoVisto) { passoVisto = id; secondi = 0; aVuoto = 0; $('b_aiuto').classList.remove('chiama'); return; }
     /* nella prima stanza chi e' nuovo non sa ancora che l'Aiuto c'e', e molti chiudevano dopo un minuto: li' l'invito arriva presto (contando solo il tempo in cui si puo' giocare) */
     const prima = m.nome === 'doughit/fogne' && /^prologo/.test(id); if (prima && (m.modale || finestra())) return;
-    if (id && (++secondi === (prima ? invitato ? 60 : 35 : 240) || aVuoto >= 4) && !$('b_aiuto').classList.contains('chiama')) { aVuoto = 0; if (prima) invitato = true; $('b_aiuto').classList.add('chiama'); $('b_borsa').classList.add('chiama'); avviso(tr('Bloccato? Premi Aiuto.'), prima ? 6000 : 0); }
+    if (id && (++secondi === (prima ? invitato ? 60 : 30 : 240) || aVuoto >= 4) && !$('b_aiuto').classList.contains('chiama')) { aVuoto = 0; if (prima) invitato = true; $('b_aiuto').classList.add('chiama'); $('b_borsa').classList.add('chiama'); avviso(tr('Bloccato? Premi Aiuto.'), prima ? 6000 : 0); }
   }, 1000);
   /* la freccia che indica da che parte si va: sta sul bordo dell'uscita e spinge in quella direzione */
   function puntaFreccia(F, u, z) {
@@ -1166,7 +1172,7 @@
     gioca = false; chiudiAiuto(); lascia(); const M = $('menu'); M.className = 'aperto prima'; M.textContent = ''; const d = el('div', 'dentro', M), T = el('div', 'tre', el('div', 'logo', d)), P = el('div', 'pannello', d); el('h1', '', T).textContent = 'Nippon Safes Inc.';
     const r = el('div', 'riga', P), B = (t, c, f) => { const b = el('button', c, r); b.textContent = t; b.onclick = f; return b; }, aperta = m && m.stanza && !m.finita, x = leggi('ns_auto_prologo'), da = () => { tieni('prologo'); avvia(q => q.nuova('prologo')); }; B(aperta || x ? tr('Riprendi il prologo') : tr('Comincia'), 'grosso', () => { if (aperta) riprendi(); else if (x) riparti(x); else da(); });
     if (aperta || x) B(tr('Ricomincia da capo'), 'piano', da); if (posti().length) B(tr('Carica una partita'), 'piano', () => apriCarica());
-    B(tr('Come si gioca'), 'piano', () => comeSiGioca()); B(tr('La trama'), 'piano', trama); tastiComuni(B); lingue(P); el('p', 'dice', P).textContent = tr('Si parte dal prologo. Poi scegli con chi giocare: Dough, Donna o Dino.'); piede(P);
+    B(tr('Come si gioca'), 'piano', () => comeSiGioca()); B(tr('La trama'), 'piano', trama); tastiComuni(B); lingue(P); el('p', 'dice', P).textContent = tr('Si parte dal prologo. Poi scegli con chi giocare: Dough, Donna o Dino.'); piede(P); if (!x) anticipa();
   }
   /* donazioni libere: il gioco resta gratis (la licenza vieta di farlo pagare). La pagina PayPal si apre nella lingua del gioco */
   const DONA = { conto: 'https://www.paypal.com/paypalme/faraonetrip', paese: { it: 'it_IT', en: 'en_GB', fr: 'fr_FR', de: 'de_DE' }, codice: 'https://github.com/secur-hub/Open-Nippon-Safes-Inc' };
@@ -1226,7 +1232,8 @@
     [26, tr('Le cose piccole si guardano da vicino, e l\'asfalto si vede una volta sola')],
     [26, tr('Chiedere un passaggio in tangenziale è più facile')],
     [26, tr('Il ballo di Donna al night è tutto disegnato: movimenti, giravolte e passi nuovi')],
-    [26, tr('Personaggi che camminano meglio verso il fondo e verso chi guarda, e non si chinano più davanti alle uscite')]
+    [26, tr('Personaggi che camminano meglio verso il fondo e verso chi guarda, e non si chinano più davanti alle uscite')],
+    [26, tr('Sul telefono la prima scena arriva prima, si vede quanto manca e il primo consiglio si legge bene')]
   ], giorno = g => new Date(2026, 11, g).toLocaleDateString(LINGUA.cod, { day: 'numeric', month: 'long', year: 'numeric' });
   function cronistoria() {
     const L = versioni(), E = apriFinestra(tr('Cronistoria delle versioni'), tr('Versione attuale: {0}', L.length) + ' (' + giorno(L[L.length - 1][0]) + ')', [[tr('Indietro'), perche], [tr('Chiudi'), null, 1]]); E.className = 'racconto versioni'; E.parentNode.querySelector('.chiudi').focus({ focusVisible: false, preventScroll: true });
@@ -1374,7 +1381,10 @@
     vista.x = asse(vista.x, 320, vista.W); vista.y = asse(vista.y, 200, vista.H); vista.X = p(vista.W / 2 - vista.x * z); vista.Y = p(vista.H / 2 - vista.y * z);
     const t = 'translate(' + vista.X + 'px,' + vista.Y + 'px)' + (Math.abs(vista.s - 1) > .0005 ? ' scale(' + vista.s.toFixed(4) + ')' : ''); if (t !== vista.t) { vista.t = t; mondo.style.transform = t; }
   }
+  let invito = 0; const AVVIO = { 'doughit/fogne': 284 };      // la prima stanza in verticale: fin dove deve vedersi a destra
+  const basta = () => { invito = 0; if ($('avviso').textContent === tr('Scorri il dito sulla scena per guardarti intorno.')) $('avviso').classList.remove('si'); };
   function trascinaVista(v) {
+    if (invito) basta();
     const d = dito, z = vista.k * vista.s, x = d.px === undefined ? d.cx : d.px, y = d.px === undefined ? d.cy : d.py, ora = performance.now(), dt = Math.max(4, ora - (d.po || ora - 16)), a = (x - v.clientX) / z, b = (y - v.clientY) / z;
     vista.x += a; vista.y += b; vista.vx = vista.vx * .5 + a / dt * .5; vista.vy = vista.vy * .5 + b / dt * .5; vista.quando = ora; d.px = v.clientX; d.py = v.clientY; d.po = ora; vista.libera = true; applica();
   }
@@ -1383,7 +1393,10 @@
     if (m.cammino && m.cammino !== vista.cammino) vista.libera = false; vista.cammino = m.cammino;
     /* senza protagonista (primi piani, scene di racconto; a volte e' solo parcheggiato fuori scena), durante uno scoppio e davanti al museo nel prologo si vede tutta la scena */
     vista.solo = nuova ? (c && !m.bloccato ? 0 : 9e3) : c && !m.bloccato ? 0 : vista.solo + dt; const intera = Math.min(1, vista.W / (320 * vista.k), vista.H / (200 * vista.k)), S = vista.solo > 500 ? intera : 1;
-    if (nuova) { vista.nome = m.nome; vista.libera = false; vista.vx = vista.vy = 0; vista.s = S; vista.x = p.x + p.w / 2; vista.y = p.y + p.h / 2; applica(); if (S === 1 && scorre() && conDito && !leggi('ns_vista')) { scrivi('ns_vista', 1); avviso(tr('Scorri il dito sulla scena per guardarti intorno.')); } return; }
+    if (nuova) { vista.nome = m.nome; vista.libera = false; vista.vx = vista.vy = 0; vista.s = S; vista.x = p.x + p.w / 2; vista.y = p.y + p.h / 2; if (AVVIO[m.nome] && S === 1 && !m.cammino) { const mezza = vista.W / vista.k / 2; vista.x = Math.max(vista.x, Math.min(AVVIO[m.nome] - mezza, vista.x - 18 + mezza)); vista.libera = true; }
+      applica(); invito = S === 1 && scorre() && conDito && !leggi('ns_vista') ? 1 : 0; return; }
+    /* a chi gioca la prima volta col telefono in verticale: il consiglio esce quando il narratore ha finito e resta finche' non si scorre o si cammina */
+    if (invito === 1 && m.pronto() && !finestra()) { invito = 2; scrivi('ns_vista', 1); avviso(tr('Scorri il dito sulla scena per guardarti intorno.'), 6e5); } else if (invito === 2 && (m.cammino || !scorre())) basta();
     vista.s = Math.abs(S - vista.s) < .002 ? S : vista.s + (S - vista.s) * piano;
     if (!m.modale) {
       const q = punta && punta.sopra && !m.bloccato && scorre() && (trascino ? trascino.mosso : dito ? dito.mosso && mano : !conDito) ? palco.getBoundingClientRect() : null;     // con un oggetto in mano, o col mouse: vicino al bordo la vista scorre
