@@ -169,6 +169,10 @@
   };
   const NUMERI = { palco: ['ancheggio', 'onde', 'sale', 'discesa', 'giro', 'saluto'], finale: ['onde', 'sale', 'discesa'] };
   const ANCA = 32.75, VITA = 7.6, SUOLA = 30.3, COSCIA = 11.4, POLSO = 6.3;           // altezza dell'anca, dall'anca alla vita, dall'attaccatura della gamba alla suola e al ginocchio, dal gomito al polso
+  /* di fronte Donna balla con fotogrammi disegnati (hd/ballo_fronte.webp: 16 pose, 6 passaggi l'una, in tondo). Finche' il foglio non e' arrivato balla il corpo a pezzi.
+     PASSI: a che posa si arriva su ogni tempo; si puo' andare anche all'indietro, quindi le stesse pose danno frasi diverse */
+  const FOGLIO = { w: 232, h: 300, colonne: 12, passi: 6, n: 96, alta: 288, piedi: 294 }, PASSI = [[0, 2.6, 5, 6.4, 8.4, 10, 12.2, 14.3, 16], [0, 3.2, 5.3, 7, 9.3, 7, 5.2, 7, 9.3, 7, 5.2, 7, 9.3, 10.4, 12.4, 14.4, 16], [0, 3.2, 5, 3.6, 5.2, 7.4, 9.6, 12.8, 16], [0, 3.4, 5.4, 7.2, 9.4, 11, 9, 7, 5.2, 7, 9.3, 7, 5.2, 8, 10.6, 13.6, 16]], GIRO = PASSI.reduce((a, p) => a + p.length - 1, 0);
+  let fogli = null; const fronte = () => { if (!fogli && typeof Image !== 'undefined') { fogli = new Image(); fogli.src = 'hd/ballo_fronte.webp' + (window.HD && HD.v ? '?' + HD.v : ''); } return fogli && fogli.complete && fogli.naturalWidth ? fogli : null; };
   class Ballo {
     constructor() {
       this.n = 'ballo'; this.a = new Attore('donna'); this.t = 0; this.battuta = 1.92; this.e = 0; this.via = 0; this.phi = 0; this.giro = null; this.ultimo = -99; this.dietro = false; this.tempo = -1; this.molle = {}; this.parla = 0; this.colpo = 0; this.q = { x: 0, pl: -2.7, pr: 2.7, giu: 0, spalle: 0, capo: 0, h: 0, b: [[13, 6, 0], [13, 6, 0]] }; this.vede = 'F'; this.prima = ''; this.sfuma = 9;
@@ -214,7 +218,18 @@
       if (u < 1 && this.prima) metti(this.prima, Math.min(1, 2 - 2 * u)); metti(this.vede, u < 1 && this.prima ? Math.min(1, 2 * u) : 1);
       return { tela: T, sx: 0, sy: 0, w: W, h: H, piedi, centro: W / 2 };
     }
+    /* la posa di adesso, da 0 a 16: su ogni tempo il corpo arriva e si ferma un attimo */
+    passo() {
+      let b = ((this.t / this.battuta * 4) % GIRO + GIRO) % GIRO, i = 0; while (b >= PASSI[i].length - 1) b -= PASSI[i++].length - 1; const P = PASSI[i], n = Math.floor(b), u = b - n, p = misto(P[n], P[n + 1], misto(u, liscio(u), .55)), v = Math.max(clamp(this.via, 0, 1), 1 - clamp(this.e, 0, 1)); if (v < .05 || this.riposo === undefined) this.riposo = p < 8 ? 0 : 16; return misto(p, this.riposo, liscio(v));
+    }
+    fotogramma(I, s, luce, z, W, H) {
+      const T = this.tavola || (this.tavola = document.createElement('canvas')); if (T.width !== W || T.height !== H) { T.width = W; T.height = H; } const o = T.getContext('2d'), F = FOGLIO, i = Math.round(this.passo() * F.passi) % F.n, r = 62 * s * z / F.alta, piedi = H - 3 * s * z; o.globalCompositeOperation = 'source-over'; o.clearRect(0, 0, W, H); o.imageSmoothingQuality = 'high';
+      o.drawImage(I, i % F.colonne * F.w, Math.floor(i / F.colonne) * F.h, F.w, F.h, W / 2 - F.w / 2 * r, piedi - F.piedi * r, F.w * r, F.h * r);
+      const g = o.createLinearGradient(0, piedi, 0, piedi - 34 * s * z), c = q => 'rgb(' + luce.b.map((l, j) => Math.round(255 * Math.min(1, misto(l, luce.a[j], q)))) + ')'; g.addColorStop(0, c(0)); g.addColorStop(1, c(1)); o.fillStyle = g; o.globalCompositeOperation = 'multiply'; const q = this.copia || (this.copia = document.createElement('canvas')); if (q.width !== W || q.height !== H) { q.width = W; q.height = H; } const e = q.getContext('2d'); e.globalCompositeOperation = 'copy'; e.drawImage(T, 0, 0); o.fillRect(0, 0, W, H); o.globalCompositeOperation = 'destination-in'; o.drawImage(q, 0, 0);
+      return { tela: T, sx: 0, sy: 0, w: W, h: H, piedi, centro: W / 2 };
+    }
     figura(C, posa, s, luce, z, W, H) {
+      if (posa === 'F') { const I = fronte(); if (I) return this.fotogramma(I, s, luce, z, W, H); }
       if (tela.width < W || tela.height < H) { tela.width = Math.max(W, tela.width); tela.height = Math.max(H, tela.height); }
       const q = this.q, hx = q.x, mezzo = (q.pl + q.pr) / 2, hy = ANCA - Math.max(-.2, q.giu), as = -Math.atan((hx - mezzo) / ANCA) * 1.15, au = q.spalle; vertici.length = 0;
       const su = (x, y, a, dx, dy) => [x + dx * Math.cos(a) - dy * Math.sin(a), y + dx * Math.sin(a) + dy * Math.cos(a)], rigido = (nome, x, y, a, largo) => pelle(C, nome, t => [x + t * Math.sin(a), y - t * Math.cos(a), a], largo, largo ? 24 : 1, largo ? 14 : 1);

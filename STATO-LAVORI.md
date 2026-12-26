@@ -156,6 +156,7 @@ Sul telefono si finiva per aprirla e chiuderla senza riuscire a prendere niente.
 
 ## Spettacolo di Donna
 
+- **IN PROVA, non sul sito (26 dicembre 2026), ramo `ballo-disegnato`.** Di fronte Donna balla con fotogrammi disegnati: tavola di 16 pose fatta dal proprietario con ChatGPT, 96 fotogrammi in `gioco/hd/ballo_fronte.webp` (`strumenti/ballo_disegnato.py`), `PASSI` e `fotogramma` in `scheletro.js`. Girata e di spalle usa ancora il corpo a pezzi: mancano le tavole del giro e di spalle. Aspetta il sì del proprietario prima di passare su `main`.
 - **RIFATTO e approvato dal proprietario (26 dicembre 2026), versione 23, sul sito.** Prima tutto il numero piegava un solo dipinto e Donna si deformava. Ora **nessun dipinto viene piegato o stirato**: testa, busto, gonna, omero, avambraccio e gambe sono pezzi rigidi che ruotano sulle articolazioni. La strada dei filmati con l'AI è stata scartata: l'API video di ElevenLabs chiede il piano Pro e i crediti non bastano.
 - **Pezzi**: nella tavola `ballo` di `gioco/hd/ossa.js`, fatti da `python3 strumenti/ballo_pezzi.py` a partire dalle parti già dipinte (si può rilanciare; va rilanciato dopo `strumenti/scena.py`).
 - **Seconda versione (26 dicembre 2026)**, dopo "ancora un po' scattoso e poco reale": il movimento è una curva continua, non più molle da una posa all'altra.
