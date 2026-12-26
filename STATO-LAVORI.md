@@ -163,7 +163,7 @@ Sul sito dal 26 dicembre 2026, su richiesta e col sì del proprietario.
 - **Orologio** (`gioco/gloria.js`, memoria `ns_tempi`): un secondo alla volta, solo a gioco aperto, fermo dopo due minuti senza toccare niente. Ogni salvataggio porta la sua `corsa`: ricaricare non fa tornare indietro il tempo. Le partite cominciate prima della 34 non hanno orologio: la storia va rigiocata.
 - **Servizio** `nippon-gloria` (`strumenti/gloria/gloria.js`), a parte come gli altri: oggetto durevole con SQLite (classe `Gloria`, migrazione `v1` già fatta: non ripeterla), collegamenti `GLORIA`, `SITO`, freni `FRENO` 40 e `PORTA` 8 al minuto. Non si aggiorna con il push. Conserva nome, paese, tempi, giorno e un codice casuale del dispositivo; **mai l'indirizzo di rete**. `?prove` usa un archivio separato.
 - Contro i furbi: tempi sotto il minimo possibile rifiutati (240, 240, 170 secondi), nomi con indirizzi o parolacce rifiutati, un posto per dispositivo. I tempi li conta il dispositivo: chi sa programmare può falsificarli, e si tolgono a mano.
-- **Gestione**: https://nippon-gloria.faraone-fabrizio.workers.dev, per togliere un nome. Si accende quando il proprietario crea il segreto `PAROLA` in quel servizio (mai scriverlo qui o in chat). Ripubblicando, `keep_bindings: ["secret_text"]`.
+- **Gestione**: https://nippon-gloria.faraone-fabrizio.workers.dev, per togliere un nome. Accesa dal 26 dicembre 2026: il proprietario ha creato il segreto `PAROLA` in quel servizio (mai scriverlo qui o in chat); è una copia separata da quella di `nippon-numeri`. Ripubblicando, `keep_bindings: ["secret_text"]`.
 - Bandiere in `gioco/bandiere.woff2`, perché Windows non le ha. Prove: `node gioco/prove/gloria.js`.
 
 ## Aiuti contati (versione 33)
