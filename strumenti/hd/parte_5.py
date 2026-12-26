@@ -37,7 +37,7 @@ for n in ('siepel','sieper'): HD['disk4/'+n]={'f':'disk4_siepe.webp','c':[0]}
 ritaglio('disk4/siepe',[P2],[rett(618,616,960,742)],(112,130),6)
 ritaglio('disk4/sieped',[GA],[[(640,700),(934,700),(936,830),(1040,992),(520,992),(636,830)]],(112,130),8)
 fo=RI.copy(); pil=cv2.resize(RI[684:792,760:824],(64,92),interpolation=cv2.INTER_AREA); fo[684:700,760:824]=P4[684:700,760:824]; fo[700:792,760:824]=pil     # il pilastro resta sotto la siepe di dietro
-ritaglio('disk4/fontana',[fo],[[(536,700),(1050,700),(1050,852),(536,852)]],(112,130),6)
+ritaglio('disk4/fontana',[fo],[[(536,700),(1050,700),(1050,852),(536,852)]],(112,130),6)      # poi va passata UNA volta in strumenti/disegni/fontana.py (toglie il riquadro attorno alla colonnina)
 ritaglio('disk4/galleria',[GA],[[(340,190),(1240,190),(1240,700),(340,700)]],(112,70),16)
 rs=sopra(RI,P4,rett(560,692,1030,760),4); ritaglio('disk4/ristorante',[rs],[[(320,190),(1210,190),(1210,704),(990,704),(990,741),(600,741),(600,704),(320,704)]],(92,51),6)
 ritaglio('disk4/endsiepel',[FI],[[(-20,580),(480,580),(480,1012),(-20,1012)]],(32,130),16)
