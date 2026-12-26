@@ -172,14 +172,16 @@
   /* di fronte Donna balla con fotogrammi disegnati (hd/ballo_fronte.webp: 16 pose, 6 passaggi l'una, in tondo). Finche' il foglio non e' arrivato balla il corpo a pezzi.
      PASSI: a che posa si arriva su ogni tempo; si puo' andare anche all'indietro, quindi le stesse pose danno frasi diverse */
   const FOGLIO = { w: 232, h: 300, colonne: 12, passi: 6, n: 96, alta: 288, piedi: 294 }, PASSI = [[0, 2.6, 5, 6.4, 8.4, 10, 12.2, 14.3, 16], [0, 3.2, 5.3, 7, 9.3, 7, 5.2, 7, 9.3, 7, 5.2, 7, 9.3, 10.4, 12.4, 14.4, 16], [0, 3.2, 5, 3.6, 5.2, 7.4, 9.6, 12.8, 16], [0, 3.4, 5.4, 7.2, 9.4, 11, 9, 7, 5.2, 7, 9.3, 7, 5.2, 8, 10.6, 13.6, 16]], GIRO = PASSI.reduce((a, p) => a + p.length - 1, 0);
-  let fogli = null; const fronte = () => { if (!fogli && typeof Image !== 'undefined') { fogli = new Image(); fogli.src = 'hd/ballo_fronte.webp' + (window.HD && HD.v ? '?' + HD.v : ''); } return fogli && fogli.complete && fogli.naturalWidth ? fogli : null; };
+  /* il giro su se stessa (hd/ballo_giro.webp): 48 viste ogni 7,5 gradi, poi due passaggi da 8 fotogrammi dal ballo (pose 3 e 12) alle braccia lungo i fianchi */
+  const GIRATA = { w: 150, h: 300, colonne: 16, viste: 48 };
+  let fogli = null; const fronte = () => { if (!fogli && typeof Image !== 'undefined') fogli = ['fronte', 'giro'].map(n => { const i = new Image(); i.src = 'hd/ballo_' + n + '.webp' + (window.HD && HD.v ? '?' + HD.v : ''); return i; }); return fogli && fogli.every(i => i.complete && i.naturalWidth) ? fogli : null; };
   class Ballo {
     constructor() {
       this.n = 'ballo'; this.a = new Attore('donna'); this.t = 0; this.battuta = 1.92; this.e = 0; this.via = 0; this.phi = 0; this.giro = null; this.ultimo = -99; this.dietro = false; this.tempo = -1; this.molle = {}; this.parla = 0; this.colpo = 0; this.q = { x: 0, pl: -2.7, pr: 2.7, giu: 0, spalle: 0, capo: 0, h: 0, b: [[13, 6, 0], [13, 6, 0]] }; this.vede = 'F'; this.prima = ''; this.sfuma = 9;
     }
     /* molla: insegue la meta superandola appena. w = prontezza, z = smorzamento */
     m(n, meta, w, z, dt) { const q = this.molle[n] || (this.molle[n] = [meta, 0]), N = Math.max(1, Math.ceil(dt * 120)), h = dt / N; for (let i = 0; i < N; i++) { q[1] += ((meta - q[0]) * w * w - 2 * z * w * q[1]) * h; q[0] += q[1] * h; } return q[0]; }
-    volta(meta, dura) { this.giro = { da: this.phi, a: meta, t: this.via < .5 ? -.15 : 0, dura }; }      // prima scendono le braccia, poi gira il corpo
+    volta(meta, dura) { this.giro = { da: this.phi, a: meta, t: this.via < .5 ? fronte() ? -.24 : -.15 : 0, dura }; }      // prima scendono le braccia, poi gira il corpo
     piroetta() { if (!this.giro && this.e > .5 && this.t - this.ultimo > 7) { this.ultimo = this.t; this.volta(this.phi + 2 * PI, this.battuta * .55); } }
     /* dove si vede il piede i (0, 1), girando insieme al corpo */
     orma(i) { const a = this.q.pl, b = this.q.pr, c = (a + b) / 2; return c + ((i ? b : a) - c) * Math.cos(this.phi); }
@@ -212,6 +214,11 @@
     disegna(s, luce, scala, vista) {
       const C = vista === 'fronte' || vista === 'spalle' ? corpo('ballo') : null; if (!C || !C.parti.sopraF) return this.a.disegna(s, luce, scala, vista);
       const z = scala || 1, W = Math.ceil(88 * s * z), H = Math.ceil(90 * s * z), piedi = H - 3 * s * z, T = this.foglio || (this.foglio = document.createElement('canvas')); if (T.width !== W || T.height !== H) { T.width = W; T.height = H; } const o = T.getContext('2d'); o.setTransform(1, 0, 0, 1, 0, 0); o.clearRect(0, 0, W, H);
+      if (fronte()) {                                       // con i fogli disegnati: di fronte balla, girando si vede il giro, ferma di spalle balla ancora il corpo a pezzi
+        const g = ((this.phi / PI * 180) % 360 + 360) % 360, che = g < 6 || g > 354 ? 'F' : !this.giro && Math.abs(g - 180) < 3 && this.via < .5 ? 'B' : 'G', ora = this.t * 1000; if (che !== this.strato) { this.strato0 = this.strato; this.strato = che; this.cambia = ora; }
+        const u = this.strato0 === 'B' || this.strato === 'B' ? clamp((ora - this.cambia) / 160, 0, 1) : 1, uno = (q, alfa) => { const d = this.figura(C, q === 'G' ? g : q, s, luce, z, W, H); o.globalAlpha = alfa; o.drawImage(d.tela, d.sx, d.sy, d.w, d.h, W / 2 - d.centro, piedi - d.piedi, d.w, d.h); o.globalAlpha = 1; };
+        if (u < 1) uno(this.strato0, Math.min(1, 2 - 2 * u)); uno(this.strato, Math.min(1, 2 * u)); return { tela: T, sx: 0, sy: 0, w: W, h: H, piedi, centro: W / 2 };
+      }
       const u = clamp(this.sfuma / .1, 0, 1), a = this.phi, metti = (p, alfa) => {     // mentre gira, ogni dipinto si stringe quanto basta per incontrare quello dopo
         const lato = p === 'd' || p === 's', d = lato ? this.a.disegna(s, luce, scala, 'lato') : this.figura(C, p, s, luce, z, W, H); if (!d) return; const giusto = { F: 0, D: 45, d: 90, B: 180, s: 270, S: 315 }[p] * PI / 180, k = 1 - .2 * Math.pow(Math.sin(clamp(Math.abs(Math.atan2(Math.sin(a - giusto), Math.cos(a - giusto))), 0, PI / 2)), 2);
         o.save(); o.globalAlpha = alfa; o.translate(W / 2 + (lato ? (this.q.pl + this.q.pr) / 2 * s * z : 0), 0); o.scale(p === 's' ? -k : k, 1); o.drawImage(d.tela, d.sx, d.sy, d.w, d.h, -d.centro, piedi - d.piedi, d.w, d.h); o.restore(); };
@@ -220,16 +227,20 @@
     }
     /* la posa di adesso, da 0 a 16: su ogni tempo il corpo arriva e si ferma un attimo */
     passo() {
-      let b = ((this.t / this.battuta * 4) % GIRO + GIRO) % GIRO, i = 0; while (b >= PASSI[i].length - 1) b -= PASSI[i++].length - 1; const P = PASSI[i], n = Math.floor(b), u = b - n, p = misto(P[n], P[n + 1], misto(u, liscio(u), .55)), v = Math.max(clamp(this.via, 0, 1), 1 - clamp(this.e, 0, 1)); if (v < .05 || this.riposo === undefined) this.riposo = p < 8 ? 0 : 16; return misto(p, this.riposo, liscio(v));
+      let b = ((this.t / this.battuta * 4) % GIRO + GIRO) % GIRO, i = 0; while (b >= PASSI[i].length - 1) b -= PASSI[i++].length - 1; const P = PASSI[i], n = Math.floor(b), u = b - n, p = misto(P[n], P[n + 1], misto(u, liscio(u), .55)), v = Math.max(clamp(this.via, 0, 1), 1 - clamp(this.e, 0, 1)); if (this.via < .05 && this.e > .95 || this.riposo === undefined) this.riposo = p < 7.5 ? 3 : 12; return misto(p, this.riposo, liscio(clamp(v / .55, 0, 1)));
     }
-    fotogramma(I, s, luce, z, W, H) {
-      const T = this.tavola || (this.tavola = document.createElement('canvas')); if (T.width !== W || T.height !== H) { T.width = W; T.height = H; } const o = T.getContext('2d'), F = FOGLIO, i = Math.round(this.passo() * F.passi) % F.n, r = 62 * s * z / F.alta, piedi = H - 3 * s * z; o.globalCompositeOperation = 'source-over'; o.clearRect(0, 0, W, H); o.imageSmoothingQuality = 'high';
-      o.drawImage(I, i % F.colonne * F.w, Math.floor(i / F.colonne) * F.h, F.w, F.h, W / 2 - F.w / 2 * r, piedi - F.piedi * r, F.w * r, F.h * r);
-      const g = o.createLinearGradient(0, piedi, 0, piedi - 34 * s * z), c = q => 'rgb(' + luce.b.map((l, j) => Math.round(255 * Math.min(1, misto(l, luce.a[j], q)))) + ')'; g.addColorStop(0, c(0)); g.addColorStop(1, c(1)); o.fillStyle = g; o.globalCompositeOperation = 'multiply'; const q = this.copia || (this.copia = document.createElement('canvas')); if (q.width !== W || q.height !== H) { q.width = W; q.height = H; } const e = q.getContext('2d'); e.globalCompositeOperation = 'copy'; e.drawImage(T, 0, 0); o.fillRect(0, 0, W, H); o.globalCompositeOperation = 'destination-in'; o.drawImage(q, 0, 0);
+    /* gira: di quanti gradi si vede girata; senza, il ballo di fronte (e quando si ferma, le braccia che scendono) */
+    fotogramma(I, s, luce, z, W, H, gira) {
+      const T = this.tavola || (this.tavola = document.createElement('canvas')); if (T.width !== W || T.height !== H) { T.width = W; T.height = H; } const o = T.getContext('2d'), P = this.passo(), v = Math.max(clamp(this.via, 0, 1), 1 - clamp(this.e, 0, 1)), giu = clamp((v - .5) / .45, 0, 1), F = gira === undefined && !giu ? FOGLIO : GIRATA;
+      const i = gira !== undefined ? Math.round(gira / 7.5) % 48 : giu ? 48 + (this.riposo === 12 ? 8 : 0) + Math.round(giu * 7) : Math.round(P * F.passi) % F.n, r = 62 * s * z / FOGLIO.alta, piedi = H - 3 * s * z; o.globalCompositeOperation = 'source-over'; o.clearRect(0, 0, W, H); o.imageSmoothingQuality = 'high';
+      o.drawImage(I[F === FOGLIO ? 0 : 1], i % F.colonne * F.w, Math.floor(i / F.colonne) * F.h, F.w, F.h, W / 2 - F.w / 2 * r, piedi - FOGLIO.piedi * r, F.w * r, F.h * r);
+      const g = o.createLinearGradient(0, piedi, 0, piedi - 34 * s * z), piu = Math.max(1, ...luce.a, ...luce.b), c = (q, f) => 'rgb(' + luce.b.map((l, j) => Math.round(255 * f * misto(l, luce.a[j], q) / piu)) + ')'; g.addColorStop(0, c(0, luce.piedi || 1)); g.addColorStop(.3, c(.3, 1)); g.addColorStop(1, c(1, 1)); o.fillStyle = g; o.globalCompositeOperation = 'multiply'; const q = this.copia || (this.copia = document.createElement('canvas')); if (q.width !== W || q.height !== H) { q.width = W; q.height = H; } const e = q.getContext('2d'); e.globalCompositeOperation = 'copy'; e.drawImage(T, 0, 0); o.fillRect(0, 0, W, H); o.globalCompositeOperation = 'destination-in'; o.drawImage(q, 0, 0);
+      if (piu > 1.01) { e.drawImage(T, 0, 0); o.globalCompositeOperation = 'lighter'; o.globalAlpha = Math.min(1, piu - 1); o.drawImage(q, 0, 0); o.globalAlpha = 1; } o.globalCompositeOperation = 'source-over';      // la luce del palco puo' superare il colore dipinto, come sul corpo a pezzi
       return { tela: T, sx: 0, sy: 0, w: W, h: H, piedi, centro: W / 2 };
     }
     figura(C, posa, s, luce, z, W, H) {
       if (posa === 'F') { const I = fronte(); if (I) return this.fotogramma(I, s, luce, z, W, H); }
+      if (typeof posa === 'number') return this.fotogramma(fronte(), s, luce, z, W, H, posa);
       if (tela.width < W || tela.height < H) { tela.width = Math.max(W, tela.width); tela.height = Math.max(H, tela.height); }
       const q = this.q, hx = q.x, mezzo = (q.pl + q.pr) / 2, hy = ANCA - Math.max(-.2, q.giu), as = -Math.atan((hx - mezzo) / ANCA) * 1.15, au = q.spalle; vertici.length = 0;
       const su = (x, y, a, dx, dy) => [x + dx * Math.cos(a) - dy * Math.sin(a), y + dx * Math.sin(a) + dy * Math.cos(a)], rigido = (nome, x, y, a, largo) => pelle(C, nome, t => [x + t * Math.sin(a), y - t * Math.cos(a), a], largo, largo ? 24 : 1, largo ? 14 : 1);

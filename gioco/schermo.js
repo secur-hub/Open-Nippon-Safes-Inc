@@ -452,7 +452,7 @@
     for (const a of L) { if ((a.n === 'donna' || a.n === 'balla') && ballo.W && ballo.W.vivo > .3) continue;      // chi balla ha le sue luci
                                                           // ogni figura e' un piano dritto alla profondita' dei suoi piedi
       const io = a.yourself && vita.chi === a.img, x0 = io ? vita.x : a.x, y0 = io ? vita.y : a.y, piede = Math.min(215, y0 + a.h), z = piede > 119 ? F / (piede - 20) : 2.83, dz = z - 2.35, v = Math.sign(dz) || 1; if (Math.abs(dz) < .02) continue;
-      g.save(); g.beginPath(); g.rect((x0 - 4) * k, (y0 - 6) * k, (a.w + 8) * k, (a.h + 12) * k); g.clip();
+      g.save(); g.beginPath(); g.rect((x0 - 4) * k, (y0 - 6) * k, (a.w + 8) * k, (a.h + (ballo.W && ballo.W.stanza === m.nome && ballo.W.vivo > .02 ? 5 : 12)) * k); g.clip();      // durante il numero le luci del sipario non sbordano su chi balla
       for (let r = -5; r <= 4; r++) { const n = Math.max(4, Math.floor(26 * Math.cos(r * U) + .5)); for (let id = 0; id < n; id++) { const h = trito(id + 2, r + 11); if (h < .3) continue; const lo = id / n * 2 * Math.PI + giro, c = Math.cos(r * U), dx = Math.sin(lo) * c, dy = Math.sin(r * U), d = Math.cos(lo) * c; if (d * v < .08) continue;
         const l = dz / d, X = 160 + (.634 + dx * l) * F / z, Y = 20 - (-.0755 + dy * l) * F / z, R = Math.min(9, Math.max(1.3, .24 * U * l * F / z * 1.5)); if (X < x0 - 8 || X > x0 + a.w + 8 || Y < y0 - 8 || Y > piede + 8) continue;
         g.globalAlpha = Math.min(.62, .62 * (.55 + .45 * Math.sin(t * .9 + h * 40)) / (.6 + l * .5)); g.drawImage(chiazza, (X - R) * k, (Y - R) * k, 2 * R * k, 2 * R * k); } }
