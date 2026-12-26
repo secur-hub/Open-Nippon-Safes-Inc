@@ -1,26 +1,38 @@
 """Il ballo di Donna visto di fronte: dalla tavola di 16 pose (disegni/ballo_fronte.png, fondo blu) al foglio di 96 fotogrammi gioco/hd/ballo_fronte.webp.
    python3 strumenti/ballo_disegnato.py      (vuole opencv-python-headless)
 Il corpo passa da una posa all'altra seguendo il movimento dei punti; braccia e mani sono staccate e girano su spalla, gomito, polso e dita (tabella G, misurata a mano sulla tavola).
-Il giro (disegni/ballo_giro.png, 16 viste) diventa gioco/hd/ballo_giro.webp: 48 fotogrammi ogni 7,5 gradi, poi 8 + 8 dal ballo (pose 3 e 12) alle braccia lungo i fianchi.
+I passi di profilo (disegni/ballo_passi.png) diventano gioco/hd/ballo_passi.webp: 16 pose x 4. Il giro (disegni/ballo_giro.png, 16 viste) diventa gioco/hd/ballo_giro.webp: 48 fotogrammi ogni 7,5 gradi, poi 8 + 8 dal ballo (pose 3 e 12) alle braccia lungo i fianchi.
 Una tavola nuova vuole una tabella G nuova. Il ballo (PASSI, FOGLIO) sta in gioco/scheletro.js"""
 import os,cv2,numpy as np
 from PIL import Image
 QUI=os.path.dirname(os.path.abspath(__file__))
-def colori(I,forza):                      # capelli rossi e verde del vestito come nel resto del gioco
-    r=np.array(I).astype(np.float32); h=cv2.cvtColor(r[...,:3].astype(np.uint8),cv2.COLOR_RGB2HSV).astype(np.float32); H=(h[...,0]+20)%180-20
-    c=np.clip((12-H)/3,0,1)*np.clip((h[...,1]-90)/40,0,1)*np.clip((200-h[...,2])/50,0,1)*forza; v=np.clip((H-35)/8,0,1)*np.clip((95-H)/8,0,1)*np.clip((h[...,1]-50)/30,0,1)
-    r[...,:3]*=1+c[...,None]*np.float32([.05,-.26,-.2])+v[...,None]*np.float32([.1,.06,-.1]); return Image.fromarray(r.clip(0,255).astype(np.uint8),'RGBA')
+def tinte(f):                              # f: figura premoltiplicata BGRA -> colori pieni e tinta (da -20 a 160)
+    r=(f[...,:3]/np.maximum(f[...,3:],1)*255).clip(0,255).astype(np.float32); h=cv2.cvtColor(r.astype(np.uint8),cv2.COLOR_BGR2HSV).astype(np.float32); return r,(h[...,0]+20)%180-20,h
+def maschera(f):                           # i capelli: il pezzo rosso piu' grande sopra la vita
+    r,H,h=tinte(f); m=((f[...,3]>150)&(H<14)&(h[...,1]>125)&(r[...,1]<.52*r[...,2])&(h[...,2]<235)).astype(np.uint8); m[235:]=0
+    m=cv2.morphologyEx(m,cv2.MORPH_OPEN,np.ones((5,5))); n,E,st,c=cv2.connectedComponentsWithStats(m); m=(E==1+np.argmax(st[1:,4])).astype(np.uint8); return cv2.morphologyEx(m,cv2.MORPH_CLOSE,np.ones((9,9)))
+def sinistra(f): return np.where(f[40:135,:,3]>128)[1].min()      # di fronte, il bordo sinistro della chioma e' quello della figura sopra le spalle
+ROSSO,VERDE=np.float32([22,33,110]),np.float32([38,88,33])             # BGR: i colori di Donna nel resto del gioco
+def capelli(f,largo=0,centro=None):        # stessa misura e stesso rosso in tutte le tavole. largo: larghezza voluta; centro: il punto fermo (senza: il bordo della fronte, figura girata a destra)
+    m=maschera(f); ys,xs=np.where(m); r,H,h=tinte(f); med=np.median(r[(m>0)&(h[...,2]<190)],0)
+    w=np.clip((13-H)/3,0,1)*np.clip((h[...,1]-90)/40,0,1)*np.clip((215-h[...,2])/45,0,1)*np.clip((250-np.arange(len(f))[:,None])/20,0,1); w*=cv2.GaussianBlur(cv2.dilate(m,np.ones((25,25))).astype(np.float32),(0,0),5)
+    v=np.clip((H-35)/8,0,1)*np.clip((95-H)/8,0,1)*np.clip((h[...,1]-50)/30,0,1); g=f.copy(); g[...,:3]*=(1+w[...,None]*((ROSSO/med).clip(.6,1.5)-1))*(1+v[...,None]*((VERDE/np.median(r[(v>.9)&(f[...,3]>200)],0)).clip(.6,1.5)-1)); g[...,:3]=np.minimum(g[...,:3],g[...,3:])
+    if not largo: return g
+    c=xs.max() if centro is None else centro; k=largo/(c-(xs.min() if centro is None else sinistra(f))); Y,X=np.mgrid[0:f.shape[0],0:f.shape[1]].astype(np.float32); p=np.clip((225-Y)/60,0,1); p=p*p*(3-2*p); lato=np.clip((c-X)/30,0,1); return cv2.remap(g,(X+(c-X)*(1-1/k)*p*lato).astype(np.float32),Y,cv2.INTER_CUBIC,borderMode=cv2.BORDER_CONSTANT).clip(0,255)
 K=2; CW0,CH0=260,310
-def tavola(nome,alta=0):                 # ritaglia le 16 figure, toglie il blu, le mette coi piedi nello stesso punto (e alte uguali, se si chiede)
+def tavola(nome,alta=0,fisso=None):                 # ritaglia le 16 figure, toglie il blu, le mette coi piedi nello stesso punto (e alte uguali, se si chiede)
     a=cv2.imread(QUI+'/disegni/'+nome).astype(np.float32); H,W=a.shape[:2]; b,g,r=a[...,0],a[...,1],a[...,2]; ex=b-np.maximum(r,g); bg=np.median(a[:8].reshape(-1,3),0); al=np.clip(1-(ex-12)/(bg[0]-max(bg[1],bg[2])-60),0,1); al[al<.06]=0
     F=(a-bg*(1-al[...,None]))/np.maximum(al[...,None],.05); F=np.clip(F,0,255); F[...,0]=np.minimum(F[...,0],np.maximum(F[...,1],F[...,2])+6); P=np.dstack([F*al[...,None],al*255])
     n,E,st,ce=cv2.connectedComponentsWithStats((al>.4).astype(np.uint8)); I=[i for i in range(1,n) if st[i,4]>6000]; assert len(I)==16; I.sort(key=lambda i:(round(ce[i][1]/(H/4)-.5),ce[i][0])); Q=[]
     for i in I:
-        x,y,w,h,_=st[i]; m=E==i; yy,xx=np.where(m); piedi=yy>y+h-14; cx=(xx[piedi].min()+xx[piedi].max())/2; by=y+h; z=alta/h if alta else 1; solo=P*cv2.dilate(m.astype(np.uint8),np.ones((5,5)))[...,None]
+        x,y,w,h,_=st[i]; posto=len(Q); m=E==i; yy,xx=np.where(m); piedi=yy>y+h-14; cx=(xx[piedi].min()+xx[piedi].max())/2; by=y+h; cx=fisso+(posto%4)*W/4 if fisso else cx; z=alta/h if alta else 1; solo=P*cv2.dilate(m.astype(np.uint8),np.ones((5,5)))[...,None]
         if alta: Q.append(cv2.warpAffine(solo,np.float32([[K*z,0,K*(CW0/2-cx*z)],[0,K*z,K*(CH0-6-by*z)]]),(CW0*K,CH0*K),flags=cv2.INTER_CUBIC).clip(0,255))
         else: Q.append(cv2.resize(cv2.warpAffine(solo,np.float32([[1,0,CW0/2-cx],[0,1,CH0-6-by]]),(CW0,CH0),flags=cv2.INTER_CUBIC),None,fx=K,fy=K,interpolation=cv2.INTER_CUBIC).clip(0,255))
     return np.array(Q).astype(np.uint8).astype(np.float32)
 Q=tavola('ballo_fronte.png'); n,CH,CW=Q.shape[:3]
+def davanti(f):                            # di fronte: si pareggia il lato lungo della chioma, lasciandole un quarto del suo movimento
+    L=263-sinistra(f); return capelli(f,78+.25*(L-78),263)
+Q=np.array([davanti(f) for f in Q])
 G='''107,80 86,109 106,130 120,124|156,80 178,108 159,130 147,124
 107,80 89,110 108,131 122,125|154,80 177,110 162,130 149,124
 107,82 86,115 90,130 115,138|156,82 178,120 179,131 161,143
@@ -65,7 +77,7 @@ def piega(im,da,a):                     # porta il braccio dai giunti da ai giun
     P/=P.sum(0); return cv2.remap(im,(XX*P).sum(0).astype(np.float32),(YY*P).sum(0).astype(np.float32),cv2.INTER_LINEAR)
 dis=cv2.DISOpticalFlow_create(cv2.DISOPTICAL_FLOW_PRESET_MEDIUM); dis.setFinestScale(0); dis.setVariationalRefinementIterations(10); gr=lambda q:cv2.cvtColor((q[...,:3]+(255-q[...,3:])*np.float32([.9,.1,.1])).clip(0,255).astype(np.uint8),cv2.COLOR_BGR2GRAY)
 def sopra(a,b): return b+a*(1-b[...,3:]/255)
-import sys; SOLO='giro' in sys.argv      # 'giro': rifa' solo il secondo foglio
+import sys; SOLO='giro' in sys.argv      # 'giro': rifa' solo il giro e i passi
 if not SOLO:
     C=[stacca(i) for i in range(n)]; N=6; T=[]
     for i in range(n):
@@ -80,14 +92,18 @@ if not SOLO:
 if not SOLO:
     LX,LY=232,300; o=Image.new('RGBA',(12*LX,8*LY))
     for i in range(96): o.paste(Image.fromarray(T[i][...,[2,1,0,3]].copy(),'RGBa').resize((260,310),Image.LANCZOS).convert('RGBA').crop((14,10,246,310)),(i%12*LX,i//12*LY))
-    colori(o,.6).save(QUI+'/../gioco/hd/ballo_fronte.webp',quality=70,method=6,alpha_quality=85)
+    o.save(QUI+'/../gioco/hd/ballo_fronte.webp',quality=70,method=6,alpha_quality=85)
 
 # ---- il giro
-V=tavola('ballo_giro.png',288); GRADI=[0,20,43,84,96,125,152,178,184,206,236,264,276,312,338,360]; w=lambda s,fl,k:cv2.remap(s,X-fl[...,0]*k,Y-fl[...,1]*k,cv2.INTER_LINEAR); R=[]
+V=tavola('ballo_giro.png',288); V=[davanti(V[0])]+[capelli(V[i],l) for i,l in ((1,0),(2,122),(3,122),(4,120),(5,117),(6,119),(7,127))]
+V=np.array(V+[f[:,::-1] for f in V[7:0:-1]]); GRADI=[0,20,43,84,96,125,152,180,187.5,208,235,264,276,317,340,360]      # la seconda meta' e' la prima allo specchio: cosi' da destra e da sinistra Donna e' identica
+def moto(p,q):                             # movimento dei punti da p a q, reso morbido: niente strappi fra una parte e l'altra
+    f=dis.calc(gr(p),gr(q),None); a=(p[...,3:]>60).astype(np.float32)+.02; return cv2.GaussianBlur(f*a,(0,0),7)/cv2.GaussianBlur(a,(0,0),7)[...,None]
+w=lambda s,fl,k:cv2.remap(s,X-fl[...,0]*k,Y-fl[...,1]*k,cv2.INTER_LINEAR); R=[]
 for i in range(48):
-    g=i*7.5; j=max(q for q in range(15) if GRADI[q]<=g); t=(g-GRADI[j])/(GRADI[j+1]-GRADI[j]); p,q=V[j],V[(j+1)%15 if j==14 else j+1]
+    g=i*7.5; j=max(q for q in range(15) if GRADI[q]<=g); t=(g-GRADI[j])/(GRADI[j+1]-GRADI[j]); p,q=V[j],V[(j+1)%15]
     if t<.02: R.append(p); continue
-    u,v=dis.calc(gr(p),gr(q),None),dis.calc(gr(q),gr(p),None); f=float(t>=.5); R.append(w(p,u,t)*(1-f)+w(q,v,1-t)*f)
+    u,v=moto(p,q),moto(q,p); f=float(t>=.5); R.append(w(p,u,t)*(1-f)+w(q,v,1-t)*f)
 fianchi=np.array([[[103.8,83],[98,131],[90.2,167],[90,186]],[[158.2,83],[165,131],[171.8,167],[172,186]]])*K; g0=Q.copy(); Q=np.concatenate([Q,V[:1]]); J=np.concatenate([J,fianchi[None]]); (c1,b1)=stacca(16)
 for da in (3,12):
     c0,b0=stacca(da); u,v=dis.calc(gr(c0),gr(c1),None),dis.calc(gr(c1),gr(c0),None)
@@ -97,4 +113,13 @@ for da in (3,12):
         R.append(Q[da] if h==0 else V[0] if h==7 else o)
 R=np.array(R).clip(0,255).astype(np.uint8); LW=150; o=Image.new('RGBA',(16*LW,4*300))
 for i in range(64): o.paste(Image.fromarray(R[i][...,[2,1,0,3]].copy(),'RGBa').resize((260,310),Image.LANCZOS).convert('RGBA').crop((130-LW//2,10,130+LW//2,310)),(i%16*LW,i//16*300))
-colori(o,1).save(QUI+'/../gioco/hd/ballo_giro.webp',quality=70,method=6,alpha_quality=85)
+o.save(QUI+'/../gioco/hd/ballo_giro.webp',quality=70,method=6,alpha_quality=85)
+
+# ---- i passi di profilo: 16 pose, 4 passaggi l'una; ogni posa resta al suo posto rispetto al corpo
+P=np.array([capelli(f,122) for f in tavola('ballo_passi.png',288,151)]); R=[]
+for i in range(16):
+    p,q=P[i],P[(i+1)%16]; u,v=moto(p,q),moto(q,p)
+    for t in (0,.25,.5,.75): R.append(p if not t else w(p,u,t) if t<.5 else w(q,v,1-t))
+LW=170; o=Image.new('RGBA',(16*LW,4*300))
+for i in range(64): o.paste(Image.fromarray(R[i].clip(0,255).astype(np.uint8)[...,[2,1,0,3]].copy(),'RGBa').resize((260,310),Image.LANCZOS).convert('RGBA').crop((130-LW//2,10,130+LW//2,310)),(i%16*LW,i//16*300))
+o.save(QUI+'/../gioco/hd/ballo_passi.webp',quality=70,method=6,alpha_quality=85)

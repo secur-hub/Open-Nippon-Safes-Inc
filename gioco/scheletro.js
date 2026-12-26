@@ -174,7 +174,9 @@
   const FOGLIO = { w: 232, h: 300, colonne: 12, passi: 6, n: 96, alta: 288, piedi: 294 }, PASSI = [[0, 2.6, 5, 6.4, 8.4, 10, 12.2, 14.3, 16], [0, 3.2, 5.3, 7, 9.3, 7, 5.2, 7, 9.3, 7, 5.2, 7, 9.3, 10.4, 12.4, 14.4, 16], [0, 3.2, 5, 3.6, 5.2, 7.4, 9.6, 12.8, 16], [0, 3.4, 5.4, 7.2, 9.4, 11, 9, 7, 5.2, 7, 9.3, 7, 5.2, 8, 10.6, 13.6, 16]], GIRO = PASSI.reduce((a, p) => a + p.length - 1, 0);
   /* il giro su se stessa (hd/ballo_giro.webp): 48 viste ogni 7,5 gradi, poi due passaggi da 8 fotogrammi dal ballo (pose 3 e 12) alle braccia lungo i fianchi */
   const GIRATA = { w: 150, h: 300, colonne: 16, viste: 48 };
-  let fogli = null; const fronte = () => { if (!fogli && typeof Image !== 'undefined') fogli = ['fronte', 'giro'].map(n => { const i = new Image(); i.src = 'hd/ballo_' + n + '.webp' + (window.HD && HD.v ? '?' + HD.v : ''); return i; }); return fogli && fogli.every(i => i.complete && i.naturalWidth) ? fogli : null; };
+  /* i passi di profilo, verso destra (hd/ballo_passi.webp: 16 pose x 4). STRADA: quanta strada ha fatto il piede che appoggia, posa per posa, in unita' di scena: cosi' non scivola */
+  const PASSO = { w: 170, h: 300, colonne: 16, n: 64 }, STRADA = [0, 3.6, 7, 9.1, 10.6, 11.7, 15.3, 17.6, 18.9, 20.8, 23.3, 25.4, 26.7, 31.7, 33.9, 36.4, 41.3];
+  let fogli = null; const fronte = () => { if (!fogli && typeof Image !== 'undefined') fogli = ['fronte', 'giro', 'passi'].map(n => { const i = new Image(); i.src = 'hd/ballo_' + n + '.webp' + (window.HD && HD.v ? '?' + HD.v : ''); return i; }); return fogli && fogli.every(i => i.complete && i.naturalWidth) ? fogli : null; };
   class Ballo {
     constructor() {
       this.n = 'ballo'; this.a = new Attore('donna'); this.t = 0; this.battuta = 1.92; this.e = 0; this.via = 0; this.phi = 0; this.giro = null; this.ultimo = -99; this.dietro = false; this.tempo = -1; this.molle = {}; this.parla = 0; this.colpo = 0; this.q = { x: 0, pl: -2.7, pr: 2.7, giu: 0, spalle: 0, capo: 0, h: 0, b: [[13, 6, 0], [13, 6, 0]] }; this.vede = 'F'; this.prima = ''; this.sfuma = 9;
@@ -182,11 +184,13 @@
     /* molla: insegue la meta superandola appena. w = prontezza, z = smorzamento */
     m(n, meta, w, z, dt) { const q = this.molle[n] || (this.molle[n] = [meta, 0]), N = Math.max(1, Math.ceil(dt * 120)), h = dt / N; for (let i = 0; i < N; i++) { q[1] += ((meta - q[0]) * w * w - 2 * z * w * q[1]) * h; q[0] += q[1] * h; } return q[0]; }
     volta(meta, dura) { this.giro = { da: this.phi, a: meta, t: this.via < .5 ? fronte() ? -.24 : -.15 : 0, dura }; }      // prima scendono le braccia, poi gira il corpo
+    /* la strada fatta diventa la posa della camminata, da 0 a 16 */
+    orma16(d) { d = ((d % STRADA[16]) + STRADA[16]) % STRADA[16]; let i = 0; while (d >= STRADA[i + 1]) i++; return i + (d - STRADA[i]) / (STRADA[i + 1] - STRADA[i]); }
     piroetta() { if (!this.giro && this.e > .5 && this.t - this.ultimo > 7) { this.ultimo = this.t; this.volta(this.phi + 2 * PI, this.battuta * .55); } }
     /* dove si vede il piede i (0, 1), girando insieme al corpo */
     orma(i) { const a = this.q.pl, b = this.q.pr, c = (a + b) / 2; return c + ((i ? b : a) - c) * Math.cos(this.phi); }
     /* arriva camminando di profilo: il corpo si apre verso la sala da quella parte */
-    apri(lato) { this.phi = this.dietro ? PI - lato * PI * .5 : lato * PI * .5; this.vede = this.quale(); this.sfuma = 9; this.volta(this.dietro ? PI : 0, .46); }
+    apri(lato) { this.phi = this.dietro ? PI - lato * PI * .5 : lato * PI * .5; this.vede = this.quale(); this.sfuma = 9; this.volta(this.dietro ? PI : 0, .46); if (fronte()) { const p = this.orma16(this.strada || 0); this.giro.t = -.2; this.chiude = { p, a: p < 8 ? 0 : 16, lato }; } }
     /* prima di camminare si gira di profilo; quando ha finito dice di si' */
     esci(lato) { if (this.uscita !== lato) { this.uscita = lato; const q = lato * PI * .5; this.volta(q + Math.round((this.phi - q) / (2 * PI)) * 2 * PI, .34); this.giro.resta = true; } return !this.giro; }
     /* un piede: sta a sinistra (-1) o a destra (1) per quattro tempi, e in mezzo si alza e si sposta */
@@ -195,10 +199,10 @@
     posa(L, n) { const f = FRASI[L[((Math.floor(n / 4) % L.length) + L.length) % L.length]]; return f[((n % 4) + 4) % 4]; }
     curva(L, u, f) { const n = Math.floor(u), k = u - n, [a, b, c, d] = [-1, 0, 1, 2].map(i => f(this.posa(L, n + i))), k2 = k * k, k3 = k2 * k, r = .42; return b + r * (c - a) * k + (3 * (c - b) - 2 * r * (c - a) - r * (d - b)) * k2 + (2 * (b - c) + r * (c - a) + r * (d - b)) * k3; }
     muovi(dt, avanzo, S) {
-      S = S || {}; dt = Math.min(dt, .1); this.t += dt; if (S.musica > 0) { const B = this.battuta, fuori = (((S.musica - this.t) % B) + 1.5 * B) % B - B / 2; this.t = Math.max(0, this.t + fuori * (1 - Math.exp(-dt / .8))); }      // si rimette a tempo con la musica che si sente, piano piano
+      S = S || {}; dt = Math.min(dt, .1); this.t += dt; if (S.lato) { this.strada = (this.strada || 0) + avanzo; this.chiude = null; } else if (!this.giro || this.giro.t >= 0) { this.chiude = null; this.strada = 0; } if (S.musica > 0) { const B = this.battuta, fuori = (((S.musica - this.t) % B) + 1.5 * B) % B - B / 2; this.t = Math.max(0, this.t + fuori * (1 - Math.exp(-dt / .8))); }      // si rimette a tempo con la musica che si sente, piano piano
       this.a.ozio = 0; this.a.muovi(dt, avanzo, S); const T = this.battuta / 4, L = NUMERI[S.numero || 'palco'], b = this.t / T, c = Math.floor(b + .3), q = this.q;
       if (c !== this.tempo) { this.tempo = c; this.colpo = 1; if (!(c & 1) && this.posa(L, c / 2)[3] && !S.lato) this.piroetta(); } this.colpo *= Math.exp(-dt / .16);
-      if (!!S.dietro !== this.dietro) { this.dietro = !!S.dietro; this.volta(Math.round((this.phi + (this.dietro ? PI : -PI)) / PI) * PI, this.battuta * .33); }
+      if (!!S.dietro !== this.dietro) { this.dietro = !!S.dietro; const g = this.dietro ? PI : 0, c = this.chiude && this.giro ? this.giro.t : null; this.volta(g + Math.round((this.phi - g) / (2 * PI)) * 2 * PI, this.battuta * .33); if (c !== null && c < 0) this.giro.t = c; }      // per la via piu' corta; se sta ancora riunendo i piedi, prima finisce
       if (this.giro) { const g = this.giro; g.t += dt; const u = clamp(g.t / g.dura, 0, 1); this.phi = misto(g.da, g.a, liscio(u) * .6 + u * .4); if (u >= 1) { if (!g.resta) this.phi = this.dietro ? PI : 0; this.giro = null; } }
       if (!this.giro && !S.lato && this.uscita && !S.esce) { const g = Math.round(this.phi / PI / 2) * 2 * PI + (this.dietro ? PI : 0); if (Math.abs(this.phi - g) > .1) this.volta(g, .4); this.uscita = 0; } if (S.lato) this.uscita = 0;
       this.e = this.m('e', S.ferma ? .12 : S.lato ? .4 : 1, 5, 1, dt); const lato = S.lato || S.esce; this.via = this.m('via', lato || this.giro ? 1 : 0, lato || this.giro ? 16 : 5.5, 1, dt); const e = this.e, v = clamp(this.via, 0, 1), onda = (r, f) => Math.sin((b - r) * PI / 2 * (f || 1));
@@ -212,12 +216,11 @@
     /* quale dipinto si vede: di fronte, di tre quarti (D verso destra, S verso sinistra), di profilo (d, s), di spalle */
     quale() { const a = ((this.phi / PI * 180) % 360 + 360) % 360; return a < 24 || a >= 336 ? 'F' : a < 66 ? 'D' : a < 128 ? 'd' : a < 232 ? 'B' : a < 294 ? 's' : 'S'; }
     disegna(s, luce, scala, vista) {
-      const C = vista === 'fronte' || vista === 'spalle' ? corpo('ballo') : null; if (!C || !C.parti.sopraF) return this.a.disegna(s, luce, scala, vista);
+      if (vista === 'lato' && fronte()) return this.fotogramma(s, luce, scala || 1, { passi: this.orma16(this.strada || 0) }); const C = vista === 'fronte' || vista === 'spalle' ? corpo('ballo') : null; if (!C || !C.parti.sopraF) return this.a.disegna(s, luce, scala, vista);
       const z = scala || 1, W = Math.ceil(88 * s * z), H = Math.ceil(90 * s * z), piedi = H - 3 * s * z, T = this.foglio || (this.foglio = document.createElement('canvas')); if (T.width !== W || T.height !== H) { T.width = W; T.height = H; } const o = T.getContext('2d'); o.setTransform(1, 0, 0, 1, 0, 0); o.clearRect(0, 0, W, H);
-      if (fronte()) {                                       // con i fogli disegnati: di fronte balla, girando si vede il giro, ferma di spalle balla ancora il corpo a pezzi
-        const g = ((this.phi / PI * 180) % 360 + 360) % 360, che = g < 6 || g > 354 ? 'F' : !this.giro && Math.abs(g - 180) < 3 && this.via < .5 ? 'B' : 'G', ora = this.t * 1000; if (che !== this.strato) { this.strato0 = this.strato; this.strato = che; this.cambia = ora; }
-        const u = this.strato0 === 'B' || this.strato === 'B' ? clamp((ora - this.cambia) / 160, 0, 1) : 1, uno = (q, alfa) => { const d = this.figura(C, q === 'G' ? g : q, s, luce, z, W, H); o.globalAlpha = alfa; o.drawImage(d.tela, d.sx, d.sy, d.w, d.h, W / 2 - d.centro, piedi - d.piedi, d.w, d.h); o.globalAlpha = 1; };
-        if (u < 1) uno(this.strato0, Math.min(1, 2 - 2 * u)); uno(this.strato, Math.min(1, 2 * u)); return { tela: T, sx: 0, sy: 0, w: W, h: H, piedi, centro: W / 2 };
+      if (fronte()) {                                       // con i fogli disegnati: di fronte balla, girando si vede il giro, di spalle ondeggia; appena smette di camminare riunisce i piedi
+        const q = this.chiude, g = ((this.phi / PI * 180) % 360 + 360) % 360; if (q && this.giro && this.giro.t < 0) return this.fotogramma(s, luce, z, { passi: misto(q.p, q.a, liscio(1 + this.giro.t / .2)), specchio: q.lato < 0 });
+        return this.fotogramma(s, luce, z, g < 6 || g > 354 ? {} : { gira: g, onda: Math.abs(g - 180) < 3 ? this.q.h : 0 });
       }
       const u = clamp(this.sfuma / .1, 0, 1), a = this.phi, metti = (p, alfa) => {     // mentre gira, ogni dipinto si stringe quanto basta per incontrare quello dopo
         const lato = p === 'd' || p === 's', d = lato ? this.a.disegna(s, luce, scala, 'lato') : this.figura(C, p, s, luce, z, W, H); if (!d) return; const giusto = { F: 0, D: 45, d: 90, B: 180, s: 270, S: 315 }[p] * PI / 180, k = 1 - .2 * Math.pow(Math.sin(clamp(Math.abs(Math.atan2(Math.sin(a - giusto), Math.cos(a - giusto))), 0, PI / 2)), 2);
@@ -229,18 +232,18 @@
     passo() {
       let b = ((this.t / this.battuta * 4) % GIRO + GIRO) % GIRO, i = 0; while (b >= PASSI[i].length - 1) b -= PASSI[i++].length - 1; const P = PASSI[i], n = Math.floor(b), u = b - n, p = misto(P[n], P[n + 1], misto(u, liscio(u), .55)), v = Math.max(clamp(this.via, 0, 1), 1 - clamp(this.e, 0, 1)); if (this.via < .05 && this.e > .95 || this.riposo === undefined) this.riposo = p < 7.5 ? 3 : 12; return misto(p, this.riposo, liscio(clamp(v / .55, 0, 1)));
     }
-    /* gira: di quanti gradi si vede girata; senza, il ballo di fronte (e quando si ferma, le braccia che scendono) */
-    fotogramma(I, s, luce, z, W, H, gira) {
-      const T = this.tavola || (this.tavola = document.createElement('canvas')); if (T.width !== W || T.height !== H) { T.width = W; T.height = H; } const o = T.getContext('2d'), P = this.passo(), v = Math.max(clamp(this.via, 0, 1), 1 - clamp(this.e, 0, 1)), giu = clamp((v - .5) / .45, 0, 1), F = gira === undefined && !giu ? FOGLIO : GIRATA;
-      const i = gira !== undefined ? Math.round(gira / 7.5) % 48 : giu ? 48 + (this.riposo === 12 ? 8 : 0) + Math.round(giu * 7) : Math.round(P * F.passi) % F.n, r = 62 * s * z / FOGLIO.alta, piedi = H - 3 * s * z; o.globalCompositeOperation = 'source-over'; o.clearRect(0, 0, W, H); o.imageSmoothingQuality = 'high';
-      o.drawImage(I[F === FOGLIO ? 0 : 1], i % F.colonne * F.w, Math.floor(i / F.colonne) * F.h, F.w, F.h, W / 2 - F.w / 2 * r, piedi - FOGLIO.piedi * r, F.w * r, F.h * r);
+    /* che: { gira } di quanti gradi si vede girata, { passi } a che posa e' la camminata; senza, il ballo di fronte (e quando si ferma, le braccia che scendono). onda: di spalle il peso passa da un'anca all'altra */
+    fotogramma(s, luce, z, che) {
+      const I = fronte(), W = Math.ceil(88 * s * z), H = Math.ceil(90 * s * z), T = this.tavola || (this.tavola = document.createElement('canvas')); if (T.width !== W || T.height !== H) { T.width = W; T.height = H; } const o = T.getContext('2d'), P = this.passo(), v = Math.max(clamp(this.via, 0, 1), 1 - clamp(this.e, 0, 1)), giu = clamp((v - .5) / .45, 0, 1), va = che.passi !== undefined, gira = che.gira !== undefined, F = va ? PASSO : gira || giu ? GIRATA : FOGLIO;
+      const i = va ? Math.round(che.passi * 4) % 64 : gira ? Math.round(che.gira / 7.5) % 48 : giu ? 48 + (this.riposo === 12 ? 8 : 0) + Math.round(giu * 7) : Math.round(P * F.passi) % F.n, r = 62 * s * z / FOGLIO.alta, piedi = H - 3 * s * z, X = i % F.colonne * F.w, Y = Math.floor(i / F.colonne) * F.h, x = W / 2 - F.w / 2 * r, y = piedi - FOGLIO.piedi * r; o.globalCompositeOperation = 'source-over'; o.clearRect(0, 0, W, H); o.imageSmoothingQuality = 'high'; o.save(); if (che.specchio) { o.translate(W, 0); o.scale(-1, 1); }
+      if (Math.abs(che.onda || 0) < .01) o.drawImage(I[va ? 2 : F === GIRATA ? 1 : 0], X, Y, F.w, F.h, x, y, F.w * r, F.h * r);
+      else for (let n = 0; n < F.h; n += 2) { const h = (FOGLIO.piedi - n) / FOGLIO.alta, d = che.onda * s * z * (h < .52 ? 2.3 * liscio(h / .52) : h < .8 ? 2.3 - 3 * liscio((h - .52) / .28) : -.7 + .5 * liscio((h - .8) / .2)); o.drawImage(I[1], X, Y + n, F.w, 2, x + d, y + n * r, F.w * r, 2 * r + .6); }
+      o.restore();
       const g = o.createLinearGradient(0, piedi, 0, piedi - 34 * s * z), piu = Math.max(1, ...luce.a, ...luce.b), c = (q, f) => 'rgb(' + luce.b.map((l, j) => Math.round(255 * f * misto(l, luce.a[j], q) / piu)) + ')'; g.addColorStop(0, c(0, luce.piedi || 1)); g.addColorStop(.3, c(.3, 1)); g.addColorStop(1, c(1, 1)); o.fillStyle = g; o.globalCompositeOperation = 'multiply'; const q = this.copia || (this.copia = document.createElement('canvas')); if (q.width !== W || q.height !== H) { q.width = W; q.height = H; } const e = q.getContext('2d'); e.globalCompositeOperation = 'copy'; e.drawImage(T, 0, 0); o.fillRect(0, 0, W, H); o.globalCompositeOperation = 'destination-in'; o.drawImage(q, 0, 0);
       if (piu > 1.01) { e.drawImage(T, 0, 0); o.globalCompositeOperation = 'lighter'; o.globalAlpha = Math.min(1, piu - 1); o.drawImage(q, 0, 0); o.globalAlpha = 1; } o.globalCompositeOperation = 'source-over';      // la luce del palco puo' superare il colore dipinto, come sul corpo a pezzi
       return { tela: T, sx: 0, sy: 0, w: W, h: H, piedi, centro: W / 2 };
     }
     figura(C, posa, s, luce, z, W, H) {
-      if (posa === 'F') { const I = fronte(); if (I) return this.fotogramma(I, s, luce, z, W, H); }
-      if (typeof posa === 'number') return this.fotogramma(fronte(), s, luce, z, W, H, posa);
       if (tela.width < W || tela.height < H) { tela.width = Math.max(W, tela.width); tela.height = Math.max(H, tela.height); }
       const q = this.q, hx = q.x, mezzo = (q.pl + q.pr) / 2, hy = ANCA - Math.max(-.2, q.giu), as = -Math.atan((hx - mezzo) / ANCA) * 1.15, au = q.spalle; vertici.length = 0;
       const su = (x, y, a, dx, dy) => [x + dx * Math.cos(a) - dy * Math.sin(a), y + dx * Math.sin(a) + dy * Math.cos(a)], rigido = (nome, x, y, a, largo) => pelle(C, nome, t => [x + t * Math.sin(a), y - t * Math.cos(a), a], largo, largo ? 24 : 1, largo ? 14 : 1);
