@@ -156,7 +156,7 @@ Sul telefono si finiva per aprirla e chiuderla senza riuscire a prendere niente.
 
 ## Spettacolo di Donna
 
-- **RIFATTO (26 dicembre 2026), in attesa dell'approvazione del proprietario** (ramo `ballo-nuovo`, non ancora sul sito). Prima tutto il numero piegava un solo dipinto e Donna si deformava. Ora **nessun dipinto viene piegato o stirato**: testa, busto, gonna, omero, avambraccio e gambe sono pezzi rigidi che ruotano sulle articolazioni. La strada dei filmati con l'AI è stata scartata: l'API video di ElevenLabs chiede il piano Pro e i crediti non bastano.
+- **RIFATTO e approvato dal proprietario (26 dicembre 2026), versione 23, sul sito.** Prima tutto il numero piegava un solo dipinto e Donna si deformava. Ora **nessun dipinto viene piegato o stirato**: testa, busto, gonna, omero, avambraccio e gambe sono pezzi rigidi che ruotano sulle articolazioni. La strada dei filmati con l'AI è stata scartata: l'API video di ElevenLabs chiede il piano Pro e i crediti non bastano.
 - **Pezzi**: nella tavola `ballo` di `gioco/hd/ossa.js`, fatti da `python3 strumenti/ballo_pezzi.py` a partire dalle parti già dipinte (si può rilanciare; va rilanciato dopo `strumenti/scena.py`).
 - **Seconda versione (26 dicembre 2026)**, dopo "ancora un po' scattoso e poco reale": il movimento è una curva continua, non più molle da una posa all'altra.
 - **Coreografia** in `scheletro.js`, classe `Ballo`. `FIGURE` = braccia [omero, avambraccio, mano], `FRASI` = quattro pose da due tempi ciascuna, `NUMERI` = ordine delle frasi. Per cambiare il ballo si toccano solo queste tabelle.

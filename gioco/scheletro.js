@@ -153,122 +153,84 @@
       return { tela, sx: 0, sy: tela.height - H, w: W, h: H, piedi: H - 3 * e, centro: W / 2 };
     }
   }
-  /* ---------- volume: Donna che balla e' un corpo tondo, non una sagoma.
-     Le parti sono dipinte di fronte e di spalle (ballo) e di profilo (donna). A ogni altezza il corpo e' un'ellisse: larga quanto il disegno di fronte, profonda quanto quello di profilo.
-     Visto da davanti, da dietro e di lato si vede il dipinto com'e'; negli angoli in mezzo i dipinti si fondono sulla superficie secondo dove guarda la pelle */
-  const VS3 = 'attribute vec2 p,uf,ub,us;attribute vec3 w;attribute vec3 n;uniform vec4 v;varying vec2 f,b,s;varying vec3 k,m;varying float h;void main(){gl_Position=vec4(p.x*v.x+v.z,p.y*v.y+v.w,0.,1.);f=uf;b=ub;s=us;k=w;m=n;h=p.y;}';
-  const FS3 = 'precision mediump float;uniform sampler2D s0,s1;uniform vec3 a,c;uniform vec4 l;varying vec2 f,b,s;varying vec3 k,m;varying float h;void main(){vec3 j=max(k,0.);j/=max(.01,j.x+j.y+j.z);vec4 o=texture2D(s0,f,-.6)*j.x+texture2D(s0,b,-.6)*j.y+texture2D(s1,s,-.6)*j.z;o*=min(1./max(.34,max(j.x,max(j.y,j.z))),1./max(o.a,.01));float t=clamp(h/l.x,0.,1.);vec3 g=mix(c,a,smoothstep(0.,.55,t));g*=mix(l.y,1.,smoothstep(0.,.16,t));'
-    + 'float q=clamp(m.x,0.,1.);g*=mix(1.,(.62+.42*q)*mix(.45,1.,smoothstep(.04,.24,q)),m.z);float r=pow(clamp(1.-abs(m.y-.38)*1.9,0.,1.),3.);gl_FragColor=vec4(min(o.rgb*g*l.z*(1.+r*.30*m.z),vec3(o.a)),o.a);}';
-  let prog3 = null, dove3 = {}, buf3 = null, gl3 = null; const V3 = [], F3 = 14;
-  function prepara3() {
-    if (gl3 === gl) return !!prog3; gl3 = gl; prog3 = null; const sh = (t, x) => { const o = gl.createShader(t); gl.shaderSource(o, x); gl.compileShader(o); return o; }, P = gl.createProgram(); gl.attachShader(P, sh(gl.VERTEX_SHADER, VS3)); gl.attachShader(P, sh(gl.FRAGMENT_SHADER, FS3)); gl.linkProgram(P); if (!gl.getProgramParameter(P, gl.LINK_STATUS)) { console.warn('volume', gl.getProgramInfoLog(P)); return false; }
-    for (const n of ['v', 'a', 'c', 'l', 's0', 's1']) dove3[n] = gl.getUniformLocation(P, n); for (const n of ['p', 'uf', 'ub', 'us', 'w', 'n']) dove3['_' + n] = gl.getAttribLocation(P, n); buf3 = gl.createBuffer(); prog3 = P; return true;
-  }
-  /* bordi della sagoma, riga per riga, in pixel della parte */
-  const sagome = {}; function sagoma(n, C, parte) {
-    const c = n + parte; if (sagome[c]) return sagome[c]; const [X, Y, W, H] = C.parti[parte]; if (!C.foto) { const t = document.createElement('canvas'); t.width = C.w; t.height = C.h; C.foto = t.getContext('2d', { willReadFrequently: true }); C.foto.drawImage(C.i, 0, 0); }
-    const D = C.foto.getImageData(X, Y, W, H).data, R = []; for (let j = 0; j < H; j++) { let a = 0, b = W - 1; while (a < W && D[(j * W + a) * 4 + 3] < 110) a++; while (b >= 0 && D[(j * W + b) * 4 + 3] < 110) b--; R.push(a < b ? [a - .6, b + 1.6] : null); }
-    for (let j = 1; j < H; j++) if (!R[j]) R[j] = R[j - 1]; for (let j = H - 2; j >= 0; j--) if (!R[j]) R[j] = R[j + 1]; return sagome[c] = R;
-  }
-  const bordo = (R, j, i) => { j = clamp(j, 0, R.length - 1.001); const a = j | 0; return misto(R[a][i], R[a + 1][i], j - a); };
-  /* altezze che si corrispondono fra il disegno di fronte e quello di profilo (petto, vita, fianchi, ginocchio...), in unita' dal perno */
-  const PARI = { busto: [[-17.6, -19.8], [-11.4, -15.2], [-6.8, -10.2], [-1, -4], [11.05, 9.3]], gamba: [[-2.7, -3], [9.3, 11.5], [16, 16.9], [24.7, 24.6], [30.3, 30.9]], testa: [[-12.8, -10.1], [-7.5, -5.3], [-3.9, -1.9], [5.85, 8.2]] };
-  const pari = (L, t) => { let i = 0; while (i < L.length - 2 && t > L[i + 1][0]) i++; const [a, A] = L[i], [b, B] = L[i + 1]; return misto(A, B, (t - a) / (b - a)); };
-  /* tubo: nF, nS = parti di fronte e di spalle, nL = di profilo; gira(t) = angolo proprio a quell'altezza; asse(t) = [x, y, inclinazione, z]; mondo = { phi, centro } */
-  function tubo(C, D, nF, nS, nL, L, asse, largo, gira, mondo, righe, col, capo, gonfia) {
-    const pF = C.parti[nF], pS = C.parti[nS], pL = D.parti[nL], sF = sagoma('b', C, nF), sL = sagoma('d', D, nL), sS = sagoma('b', C, nS), u = C.u, uL = D.u, G0 = [], cg = Math.cos(mondo.phi), sg = Math.sin(mondo.phi);
-    for (let j = 0; j <= righe; j++) {
-      const jf = j / righe * (pF[3] - 1), t = (jf - pF[5]) / u, tl = pari(L, t), jl = clamp(tl * uL + pL[5], 0, pL[3] - 1), js = clamp(t * (pS[3] - 1 - pS[5]) / ((pF[3] - 1 - pF[5]) / u) + pS[5], 0, pS[3] - 1), js2 = t < 0 ? clamp(t * u * pS[5] / pF[5] + pS[5], 0, pS[3] - 1) : js;
-      const psi = gira ? gira(t) : 0, tot = mondo.phi + psi, c = Math.cos(tot), s = Math.sin(tot), cp = Math.cos(psi), sp = Math.sin(psi), g = gonfia ? gonfia(t) : 1;
-      // di sbieco la larghezza e' una via di mezzo fra i due dipinti di fronte e di spalle, cosi' passare dall'uno all'altro non fa scatti
-      const f0 = (bordo(sF, jf, 0) - pF[4]) / u, f1 = (bordo(sF, jf, 1) - pF[4]) / u, d0 = -(bordo(sS, js2, 1) - pS[4]) / u, d1 = -(bordo(sS, js2, 0) - pS[4]) / u, q = liscio((.6 - c) / 1.2), x0 = misto(f0, d0, q), x1 = misto(f1, d1, q), z0 = (bordo(sL, jl, 0) - pL[4]) / uL, z1 = (bordo(sL, jl, 1) - pL[4]) / uL;
-      const A = Math.max(.05, (x1 - x0) / 2), B = Math.max(.05, (z1 - z0) / 2), xc = (x0 + x1) / 2, zc = (z0 + z1) / 2, [ax, ay, a, az] = asse(t), co = Math.cos(a), se = Math.sin(a);
-      const Pf = liscio((c - .84) / .14), Pb = liscio((-c - .84) / .14), Ps = liscio((Math.abs(s) - .86) / .12), Pq = 1 - Pf - Pb - Ps, vf = liscio((c - .52) / .12), vb = liscio((-c - .46) / .12), vs = 1 - vf - vb, riga = [], stringi = capo ? misto(1, .34, vs) : 1, dentroT = capo ? misto(.80, 1, Math.max(Pf, Pb, Ps)) : 1;      // la testa di sbieco pesca un po' piu' all'interno del dipinto: ai bordi fra le ciocche ci sono vuoti
-      for (let i = 0; i <= col; i++) {
-        const th = i / col * 2 * PI, st = Math.sin(th), ct = Math.cos(th), x = xc + A * st, z = zc + B * ct, xt = xc + A * st * dentroT, zt = zc + B * ct * (capo ? misto(dentroT, 1, clamp(ct, 0, 1)) : 1); let nx = st / A, nz = ct / B; const nn = Math.hypot(nx, nz); nx /= nn; nz /= nn;
-        const o = (largo ? largo(x, t) : x) * g, zg = z * g, oS = o * stringi, ox = oS * cp + zg * sp, oz = -oS * sp + zg * cp + (az || 0), px = ax + ox * co, py = ay + ox * se, X = mondo.centro + (px - mondo.centro) * cg + oz * sg;
-        let wf, wb, ws; if (capo) { const d = liscio((nz + .5) / .4), r = liscio((nz - .5) / .4); wf = vf * d + vb * r; wb = vf * (1 - d) + vb * (1 - r); ws = vs; }
-        else { let a1 = liscio((nz - .42) / .4), b1 = liscio((-nz - .42) / .4), c1 = 1 - Math.max(a1, b1); wf = a1 * Pq + Pf; wb = b1 * Pq + Pb; ws = c1 * Pq + Ps; }
-        riga.push([X, py, (pF[0] + clamp(xt * u + pF[4], 0, pF[2])) / C.w, (pF[1] + jf) / C.h, (pS[0] + clamp(-xt * u + pS[4], 0, pS[2])) / C.w, (pS[1] + js2) / C.h, (pL[0] + clamp(zt * uL + pL[4], 0, pL[2])) / D.w, (pL[1] + jl) / D.h, wf, wb, ws, nz * c - nx * s, nx * c + nz * s, .32 + .68 * (capo ? Math.min(1, 4 * vs * (1 - vs) + .25) : Pq)]);
-      }
-      G0.push(riga);
-    }
-    for (let j = 0; j < righe; j++) for (let i = 0; i < col; i++) { const a = G0[j][i], b = G0[j][i + 1], d = G0[j + 1][i], e = G0[j + 1][i + 1]; if ((a[11] + b[11] + d[11] + e[11]) < -.02) continue; V3.push(...a, ...b, ...d, ...b, ...e, ...d); }
-  }
-  /* un braccio: tubo sottile che segue la mano nello spazio; di scorcio si accorcia ma resta tondo */
-  function manica(C, nome, dietro, asse, prof, mondo) {
-    const [X, Y, W, H, px, py] = C.parti[nome], u = C.u, r = 34, P = [], cg = Math.cos(mondo.phi), sg = Math.sin(mondo.phi), punto = t => { const [x, y] = asse(t); return [mondo.centro + (x - mondo.centro) * cg + prof(t) * sg, y]; }; let ang = null;
-    for (let j = 0; j <= r; j++) { const v = j / r, t = (v * H - py) / u, [x, y] = punto(t), A = punto(t - .5), B = punto(t + .5), dx = B[0] - A[0], dy = B[1] - A[1], l = Math.hypot(dx, dy); let a = Math.atan2(dx, -dy); if (ang !== null) { while (a - ang > PI) a -= 2 * PI; while (a - ang < -PI) a += 2 * PI; a = misto(ang, a, clamp(l * 1.6 - .15, .04, 1)); } ang = a; const co = Math.cos(a), se = Math.sin(a), riga = [];
-      for (let i = 0; i <= 6; i++) { const f = i / 6, o = (f * W - px) / u, n = f * 2 - 1, U = (X + f * W) / C.w, Q = (Y + v * H) / C.h; riga.push([x + o * co, y + o * se, U, Q, U, Q, 0, 0, dietro ? 0 : 1, dietro ? 1 : 0, 0, Math.sqrt(Math.max(.1, 1 - n * n)), n, .3]); } P.push(riga); }
-    for (let j = 0; j < r; j++) for (let i = 0; i < 6; i++) V3.push(...P[j][i], ...P[j][i + 1], ...P[j + 1][i], ...P[j][i + 1], ...P[j + 1][i + 1], ...P[j + 1][i]);
-  }
-
-  /* il numero di Donna: corpo con volume (vedi sopra), che balla a tempo e puo' girarsi davvero; di profilo cammina con lo scheletro di sempre.
-     La coreografia e' scritta a frasi di otto tempi (quattro tempi = una battuta della musica). Ogni tempo dice dove va il corpo; ci arriva una catena di molle: prima le anche, poi il petto, la testa,
-     le braccia dalla spalla al polso e per ultimi i capelli. Cosi' ogni gesto parte dal peso e finisce in scioltezza, e il colpo cade sul tempo.
-     Angoli delle braccia: 0 = in basso, positivi = verso l'esterno, oltre 180 = sopra la testa e verso il centro */
-  const FIGURE = { giu: [15, 24, 10], fianco: [46, -36, -24], alto: [156, 190, 166], incrocio: [166, 206, 188], cielo: [140, 146, 128], capelli: [128, 216, 222], platea: [70, 100, 70], onda: [106, 62, 116], alza: [62, 128, 98], arco: [112, 162, 134], basso: [42, 38, 66], petto: [32, -86, -100], bocca: [60, -132, -138] };
-  /* un tempo: [anca (-1 sinistra, 1 destra), quanto scende, braccio sinistro, braccio destro, viso (-1..1), piede sinistro, piede destro] */
+  /* ---------- il numero di Donna. Nessun dipinto viene stirato: testa, busto, gonna, omero, avambraccio e gambe ruotano sulle articolazioni; cedono appena solo polso, ginocchio e capelli.
+     Il movimento non va a scatti da una posa all'altra: e' una curva continua. Il peso passa da un'anca all'altra in quattro tempi (una battuta), petto e testa seguono in ritardo;
+     le braccia hanno una posa ogni due tempi e ci passano attraverso senza fermarsi: prima l'omero, poi l'avambraccio, poi la mano.
+     Angoli delle braccia [omero, avambraccio, mano rispetto all'avambraccio]: 0 = in basso, positivi = verso l'esterno, 180 = in alto, oltre = verso il centro */
+  const FIGURE = { giu: [13, 6, 0], fianco: [49, -36, -8], alto: [148, 188, 8], cielo: [134, 160, 14], capelli: [126, 206, 10], platea: [66, 88, 16], onda: [96, 72, -14], alza: [66, 112, 18], arco: [112, 148, 14], basso: [34, 50, 18] };
+  /* una frase = quattro pose da due tempi: [braccio sinistro, braccio destro, quanto scende, 'gira'] */
   const FRASI = {
-    ancheggio: [[1, .1, 'fianco', 'platea', .7], [-.9, .1, 'fianco', 'platea', .5], [1, .1, 'fianco', 'cielo', .7], [1.2, .3, 'fianco', 'cielo', .9], [-1, .1, 'platea', 'fianco', -.7], [.9, .1, 'platea', 'fianco', -.5], [-1, .1, 'cielo', 'fianco', -.7], [-1.2, .3, 'cielo', 'fianco', -.9]],
-    onde: [[1, .1, 'basso', 'onda', .5], [.4, .35, 'alza', 'platea', .1], [-1, .1, 'onda', 'basso', -.5], [-.4, .35, 'platea', 'alza', -.1], [.9, .1, 'arco', 'platea', .5], [.3, .3, 'alto', 'onda', .1], [-.9, .1, 'platea', 'arco', -.5], [-.3, .3, 'onda', 'alto', -.1]],
-    passi: [[.6, .2, 'basso', 'cielo', .6, -2.2, 5.2], [1, 0, 'fianco', 'alto', .7, 1.4, 5.2], [-.6, .2, 'cielo', 'basso', -.6, -5.2, 2.2], [-1, 0, 'alto', 'fianco', -.7, -5.2, -1.4], [.6, .2, 'petto', 'alza', .5, -2.2, 5.2], [1, 0, 'arco', 'fianco', .7, 1.4, 5.2], [-.6, .2, 'alza', 'petto', -.5, -5.2, 2.2], [-1, 0, 'fianco', 'arco', -.7, -5.2, -1.4]],
-    discesa: [[.8, .25, 'basso', 'alza', .5], [1, .55, 'fianco', 'arco', .7], [1.1, .85, 'fianco', 'alto', .8], [1, .9, 'capelli', 'alto', .4], [-.9, .6, 'capelli', 'capelli', -.5], [-1.1, .3, 'capelli', 'capelli', -.8], [.4, 0, 'arco', 'arco', .2], [1.2, .15, 'fianco', 'cielo', .9]],
-    giro: [[-.7, .3, 'platea', 'petto', -.6, -3.4, 3], [-.9, .55, 'platea', 'petto', -.8, -3.4, 3], [0, 0, 'alto', 'alto', 0, -1.3, 1.3, 'gira'], [0, -.05, 'incrocio', 'incrocio', 0, -1.3, 1.3], [.4, .1, 'arco', 'arco', .2, -1.6, 1.8], [1.2, .4, 'fianco', 'cielo', .9, -4.2, 2.6], [1.1, .35, 'fianco', 'cielo', .9, -4.2, 2.6], [.7, .2, 'fianco', 'platea', .4, -3.2, 2.6]],
-    bacio: [[.8, .1, 'fianco', 'petto', .3], [.9, .15, 'fianco', 'bocca', .1], [1, .2, 'fianco', 'bocca', 0], [.5, .05, 'fianco', 'platea', .6], [-.6, .1, 'fianco', 'platea', .3], [-.9, .1, 'arco', 'platea', -.4], [.7, .15, 'petto', 'alza', .1], [1.1, .3, 'platea', 'fianco', -.6]]
+    ancheggio: [['fianco', 'platea', .1], ['fianco', 'arco', .2], ['basso', 'cielo', .1], ['platea', 'platea', .3]],
+    onde: [['onda', 'alza', .1], ['alza', 'onda', .3], ['arco', 'platea', .1], ['platea', 'arco', .3]],
+    sale: [['basso', 'basso', .5], ['platea', 'platea', .3], ['arco', 'arco', .1], ['alto', 'alto', 0]],
+    discesa: [['capelli', 'alto', .3], ['capelli', 'arco', .8], ['fianco', 'platea', .9], ['fianco', 'alza', .3]],
+    giro: [['platea', 'basso', .3], ['giu', 'giu', .1, 'gira'], ['basso', 'basso', .1], ['fianco', 'cielo', .1]],
+    saluto: [['fianco', 'cielo', .1], ['fianco', 'platea', .3], ['cielo', 'fianco', .1], ['platea', 'fianco', .3]]
   };
-  const NUMERI = { palco: ['ancheggio', 'onde', 'giro', 'passi', 'discesa', 'bacio'], finale: ['onde', 'ancheggio', 'discesa'] }, RIPOSO = [.45, 0, 'fianco', 'giu', .2];
+  const NUMERI = { palco: ['ancheggio', 'onde', 'sale', 'discesa', 'giro', 'saluto'], finale: ['onde', 'sale', 'discesa'] };
+  const ANCA = 32.75, VITA = 7.6, SUOLA = 30.3, COSCIA = 11.4, POLSO = 6.3;           // altezza dell'anca, dall'anca alla vita, dall'attaccatura della gamba alla suola e al ginocchio, dal gomito al polso
   class Ballo {
     constructor() {
-      this.n = 'ballo'; this.a = new Attore('donna'); this.t = 0; this.battuta = 1.92; this.e = 0; this.phi = 0; this.vphi = 0; this.giro = null; this.dietro = false; this.tempo = -1; this.molle = {}; this.parla = 0; this.colpo = 0;
+      this.n = 'ballo'; this.a = new Attore('donna'); this.t = 0; this.battuta = 1.92; this.e = 0; this.via = 0; this.phi = 0; this.giro = null; this.ultimo = -99; this.dietro = false; this.tempo = -1; this.molle = {}; this.parla = 0; this.colpo = 0; this.q = { x: 0, pl: -2.7, pr: 2.7, giu: 0, spalle: 0, capo: 0, h: 0, b: [[13, 6, 0], [13, 6, 0]] }; this.vede = 'F'; this.prima = ''; this.sfuma = 9;
     }
     /* molla: insegue la meta superandola appena. w = prontezza, z = smorzamento */
     m(n, meta, w, z, dt) { const q = this.molle[n] || (this.molle[n] = [meta, 0]), N = Math.max(1, Math.ceil(dt * 120)), h = dt / N; for (let i = 0; i < N; i++) { q[1] += ((meta - q[0]) * w * w - 2 * z * w * q[1]) * h; q[0] += q[1] * h; } return q[0]; }
-    v(n) { return this.molle[n] ? this.molle[n][0] : 0; }
-    volta(meta, dura) { this.giro = { da: this.phi, a: meta, t: 0, dura }; }
-    piroetta() { if (!this.giro && this.e > .5) this.volta(this.phi + 2 * PI, this.battuta * .66); }
+    volta(meta, dura) { this.giro = { da: this.phi, a: meta, t: this.via < .5 ? -.15 : 0, dura }; }      // prima scendono le braccia, poi gira il corpo
+    piroetta() { if (!this.giro && this.e > .5 && this.t - this.ultimo > 7) { this.ultimo = this.t; this.volta(this.phi + 2 * PI, this.battuta * .55); } }
     /* dove si vede il piede i (0, 1), girando insieme al corpo */
-    orma(i) { const a = this.v('pl'), b = this.v('pr'), c = (a + b) / 2; return c + ((i ? b : a) - c) * Math.cos(this.phi); }
+    orma(i) { const a = this.q.pl, b = this.q.pr, c = (a + b) / 2; return c + ((i ? b : a) - c) * Math.cos(this.phi); }
     /* arriva camminando di profilo: il corpo si apre verso la sala da quella parte */
-    apri(lato) { this.phi = this.dietro ? PI - lato * PI * .5 : lato * PI * .5; this.volta(this.dietro ? PI : 0, .42); }
+    apri(lato) { this.phi = this.dietro ? PI - lato * PI * .5 : lato * PI * .5; this.vede = this.quale(); this.sfuma = 9; this.volta(this.dietro ? PI : 0, .46); }
+    /* prima di camminare si gira di profilo; quando ha finito dice di si' */
+    esci(lato) { if (this.uscita !== lato) { this.uscita = lato; const q = lato * PI * .5; this.volta(q + Math.round((this.phi - q) / (2 * PI)) * 2 * PI, .34); this.giro.resta = true; } return !this.giro; }
+    /* un piede: sta a sinistra (-1) o a destra (1) per quattro tempi, e in mezzo si alza e si sposta */
+    piede(r) { const u = ((r % 8) + 8) % 8, k = clamp((u % 4) / .95, 0, 1); return [(u < 4 ? 1 : -1) * (2 * liscio(k) - 1), Math.sin(PI * k)]; }
+    /* la posa numero n della coreografia, e la curva che passa per tutte le pose (Catmull-Rom) */
+    posa(L, n) { const f = FRASI[L[((Math.floor(n / 4) % L.length) + L.length) % L.length]]; return f[((n % 4) + 4) % 4]; }
+    curva(L, u, f) { const n = Math.floor(u), k = u - n, [a, b, c, d] = [-1, 0, 1, 2].map(i => f(this.posa(L, n + i))), k2 = k * k, k3 = k2 * k, r = .42; return b + r * (c - a) * k + (3 * (c - b) - 2 * r * (c - a) - r * (d - b)) * k2 + (2 * (b - c) + r * (c - a) + r * (d - b)) * k3; }
     muovi(dt, avanzo, S) {
       S = S || {}; dt = Math.min(dt, .1); this.t += dt; if (S.musica > 0) { const B = this.battuta, fuori = (((S.musica - this.t) % B) + 1.5 * B) % B - B / 2; this.t = Math.max(0, this.t + fuori * (1 - Math.exp(-dt / .8))); }      // si rimette a tempo con la musica che si sente, piano piano
-      this.a.muovi(dt, avanzo, S); this.e = verso(this.e, S.ferma ? .12 : S.lato ? .5 : 1, .3, dt); const T = this.battuta / 4, c = Math.floor((this.t + .15) / T), L = NUMERI[S.numero || 'palco'], fr = FRASI[L[Math.floor(c / 8) % L.length]], P = S.ferma ? RIPOSO : fr[c % 8], e = this.e;
-      if (c !== this.tempo) { this.tempo = c; this.colpo = 1; if (P[7] && !S.lato && !S.numero) this.piroetta(); if (P[7] && S.numero === 'palco' && !S.lato) this.piroetta(); } this.colpo *= Math.exp(-dt / .16);
+      this.a.ozio = 0; this.a.muovi(dt, avanzo, S); const T = this.battuta / 4, L = NUMERI[S.numero || 'palco'], b = this.t / T, c = Math.floor(b + .3), q = this.q;
+      if (c !== this.tempo) { this.tempo = c; this.colpo = 1; if (!(c & 1) && this.posa(L, c / 2)[3] && !S.lato) this.piroetta(); } this.colpo *= Math.exp(-dt / .16);
       if (!!S.dietro !== this.dietro) { this.dietro = !!S.dietro; this.volta(Math.round((this.phi + (this.dietro ? PI : -PI)) / PI) * PI, this.battuta * .33); }
-      const p0 = this.phi; if (this.giro) { const g = this.giro; g.t += dt; const u = clamp(g.t / g.dura, 0, 1); this.phi = misto(g.da, g.a, u * u * (3 - 2 * u) * .75 + u * .25); if (u >= 1) { this.phi = this.dietro ? PI : 0; this.giro = null; } } this.vphi = this.giro && dt > 0 ? (this.phi - p0) / dt : verso(this.vphi, 0, .12, dt);
-      const s = Math.cos(this.phi) < 0 ? -1 : 1, pl = P[5] === undefined ? -2.7 : P[5], pr = P[6] === undefined ? 2.7 : P[6], h = P[0], t = this.t * 2 * PI / T;
-      this.m('pl', pl, 15, .85, dt); this.m('pr', pr, 15, .85, dt); const mezzo = (this.v('pl') + this.v('pr')) / 2;
-      this.m('x', mezzo + h * 3.3 * e, 11.5, .62, dt); this.m('giu', (P[1] * 4.4 + .32 + .32 * Math.cos(t)) * e, 12, .7, dt); this.m('bacino', -h * .19 * e, 12, .6, dt);
-      this.m('petto', mezzo * .85 - h * 1.25 * e, 8.5, .62, dt); this.m('spalle', h * .13 * e, 9, .58, dt); this.m('capo', (-h * .13 + (P[4] || 0) * .05) * e, 7, .5, dt); this.m('viso', (P[4] || 0) * (.35 + .65 * e), 8, .7, dt);
-      [P[2], P[3]].forEach((n, i) => { const F = FIGURE[n], o = this.t * PI / T; [9.5, 7.6, 6].forEach((w, j) => this.m('b' + i + j, F[j] + Math.sin(o - j * .7 + i * 2) * [2.5, 5, 10][j] * e, w, [.72, .62, .5][j], dt)); });
-      this.m('torci', h * 15 * G * e, 8.5, .6, dt); this.m('torcipetto', -h * 13 * G * e, 7, .55, dt);
-      const kv = this.molle.petto[1] + this.molle.capo[1] * 14; this.m('ciocche', clamp(-kv * .085, -2.6, 2.6), 7.5, .3, dt); this.m('punte', clamp(this.v('ciocche') * 1.35 - kv * .03, -3.6, 3.6), 5.6, .32, dt); this.m('ruota', Math.min(1, Math.abs(this.vphi) / 7), 9, .45, dt); this.specchio = s;
+      if (this.giro) { const g = this.giro; g.t += dt; const u = clamp(g.t / g.dura, 0, 1); this.phi = misto(g.da, g.a, liscio(u) * .6 + u * .4); if (u >= 1) { if (!g.resta) this.phi = this.dietro ? PI : 0; this.giro = null; } }
+      if (!this.giro && !S.lato && this.uscita && !S.esce) { const g = Math.round(this.phi / PI / 2) * 2 * PI + (this.dietro ? PI : 0); if (Math.abs(this.phi - g) > .1) this.volta(g, .4); this.uscita = 0; } if (S.lato) this.uscita = 0;
+      this.e = this.m('e', S.ferma ? .12 : S.lato ? .4 : 1, 5, 1, dt); const lato = S.lato || S.esce; this.via = this.m('via', lato || this.giro ? 1 : 0, lato || this.giro ? 16 : 5.5, 1, dt); const e = this.e, v = clamp(this.via, 0, 1), onda = (r, f) => Math.sin((b - r) * PI / 2 * (f || 1));
+      // il peso: l'anca arriva sul tempo 1 e 3, si ferma un attimo e riparte; petto e testa la seguono dalla parte opposta
+      const peso = r => Math.sin(onda(r) * 1.25) / .949, h = peso(0) * (.86 + .14 * onda(0, .25)); q.h = h * e * (1 - v); const ps = this.piede(b - .55), pd = this.piede(b + 1.45), pp = e * (1 - v); q.pl = -2.7 + ps[0] * .95 * pp; q.pr = 2.7 + pd[0] * .95 * pp; q.al = ps[1] * pp; q.ar = pd[1] * pp; q.x = (q.pl + q.pr) / 2 + q.h * 3.2; q.giu = (Math.max(0, this.curva(L, b / 2, p => p[2])) * 2.6 + .45 * Math.abs(onda(0)) * -1 + .5 + .16 * Math.cos(b * 2 * PI)) * e * (1 - v * .6);
+      q.spalle = peso(.38) * .108 * e * (1 - v); q.capo = (-peso(.8) * .075 + .03 * onda(.3, .5)) * e * (1 - v * .7); q.resp = Math.sin(this.t * 2.1) * .1;
+      for (const i of [0, 1]) for (const j of [0, 1, 2]) { const vai = this.curva(L, b / 2 - .1 - j * .2 - i * .06, p => FIGURE[p[i]][j]) + onda(j * .35 + i, .5) * [2, 3, 5][j]; q.b[i][j] = misto(misto(FIGURE[i || S.lato ? 'giu' : 'fianco'][j], vai, clamp(e * 1.15 - .15, 0, 1)), FIGURE.giu[j], v); }
+      const x = this.x0 === undefined ? 0 : q.x - q.spalle * 20 - this.x0; this.x0 = q.x - q.spalle * 20; const kv = dt > 0 ? x / dt : 0, gira = this.giro ? (this.giro.a > this.giro.da ? 1 : -1) * .5 : 0; this.m('ciocche', clamp(-kv * .07 - gira, -1.5, 1.5), 6.5, .42, dt);
+      const p = this.quale(); this.sfuma += dt; if (p !== this.vede) { this.prima = this.vede; this.vede = p; this.sfuma = 0; }
     }
+    /* quale dipinto si vede: di fronte, di tre quarti (D verso destra, S verso sinistra), di profilo (d, s), di spalle */
+    quale() { const a = ((this.phi / PI * 180) % 360 + 360) % 360; return a < 24 || a >= 336 ? 'F' : a < 66 ? 'D' : a < 128 ? 'd' : a < 232 ? 'B' : a < 294 ? 's' : 'S'; }
     disegna(s, luce, scala, vista) {
-      if (vista !== 'fronte' && vista !== 'spalle') return this.a.disegna(s, luce, scala, vista);
-      const C = corpo('ballo'), D = corpo('donna'); if (!C || !D || !prepara3()) return this.a.disegna(s, luce, scala, vista); const z = scala || 1, W = Math.ceil(88 * s * z), H = Math.ceil(90 * s * z); if (tela.width < W || tela.height < H) { tela.width = Math.max(W, tela.width); tela.height = Math.max(H, tela.height); }
-      const v = n => this.v(n), hx = v('x'), hy = 32.75 - Math.max(-.3, v('giu')), pa = v('bacino'), ca = v('spalle'), cx = v('petto'), resp = Math.sin(this.t * 2.1) * .12, ruota = v('ruota'), mondo = { phi: this.phi, centro: (v('pl') + v('pr')) / 2 }, cosp = Math.cos(this.phi), sinp = Math.sin(this.phi), ty0 = v('torci'), ty1 = v('torcipetto'); V3.length = 0;
-      const spina = h => { const u = clamp(h / 16.6, 0, 1.15), f = liscio(u); return [misto(hx, cx, f) + (hx - cx) * .16 * Math.sin(PI * Math.min(1, u)), hy + h + resp * f, misto(pa, ca, f)]; };
-      // gambe: il ginocchio si piega quanto serve perche' il piede resti dov'e'; chi e' scarico alza il tallone; le ginocchia vanno insieme, dalla parte dell'anca
-      const n = 24.55, gambe = [0, 1].map(i => { const lato = i ? 1 : -1, fx = v(i ? 'pr' : 'pl'), corre = Math.min(1, Math.abs(this.molle[i ? 'pr' : 'pl'][1]) / 26), libero = clamp((hx - (v('pl') + v('pr')) / 2) * -lato / 2.7, 0, 1.2) * this.e, fy = 5.6 + libero * .95 + corre * 1.1, ax = hx + lato * 3.3 * Math.cos(pa), ay = hy - 2.5 + lato * 3.3 * Math.sin(pa), d = Math.hypot(fx - ax, fy - ay), piega = Math.sqrt(Math.max(0, n * n - d * d)) / 2;
-        const L = clamp((hx - (v('pl') + v('pr')) / 2) / 2.4, -1, 1), k = piega * (lato * .16 * (1 - Math.abs(L)) + .52 * L); return { fx, fy, ax, ay, x: q => misto(ax, fx, q) + k * Math.pow(Math.sin(PI * clamp(q, 0, 1)), 1.15), y: q => misto(ay, fy, q) }; });
-      const gamba = i => { const g = gambe[i], pg = Math.sqrt(Math.max(0, n * n - Math.pow(Math.hypot(g.fx - g.ax, g.fy - g.ay), 2))) / 2; tubo(C, D, 'gamba' + (i + 1) + 'F', 'gamba' + (2 - i) + 'S', i ? 'gamba' : 'gamba2', PARI.gamba, t => { const q = t / n; if (q > 1) return [g.fx, g.fy - (t - n), 0, 0]; const a = clamp((g.x(q + .03) - g.x(q - .03)) / .06 / n, -.6, .6); return [g.x(q), g.y(q), a * (1 - liscio((q - .88) / .12)), pg * .45 * Math.sin(PI * clamp(q, 0, 1))]; }, (o, t) => o * misto(.62, 1, liscio((t - 5.5) / 5)) - (i ? 1 : -1) * .9 * (1 - liscio((t - 4) / 6)), t => ty0 * .5 * (1 - liscio((t - 8) / 14)), mondo, 34, 16, false, t => misto(.86, 1, liscio((t - 6) / 5))); };      // sotto la gonna la coscia si stringe: non deve spuntare
-      // la gonna segue le cosce
-      const coscia = (i, t) => gambe[i].x(t / n) - (gambe[i].ax - hx) - hx;
-      const busto = () => tubo(C, D, 'bustoF', 'bustoS', 'busto', PARI.busto, t => { if (t <= 0) return spina(-t); const q = clamp(t / 11, 0, 1); return [hx, hy - t, pa * (1 - q * .8), 0]; }, (o, t) => { if (t < 0) return o; const q = clamp(t / 12, 0, 1), a = coscia(0, Math.max(0, t - 2.5)), b = coscia(1, Math.max(0, t - 2.5)), u = liscio((o + 4.5) / 9); return o + misto(a, b, u) * liscio(q * 1.15); }, t => misto(ty0, ty1, liscio((-t - 1) / 11)) * (1 - .5 * liscio(t / 11)), mondo, 40, 32, false, t => t < 0 ? 1 + resp * .06 * Math.exp(-Math.pow((-t - 11) / 4, 2)) : 1 + ruota * .14 * clamp(t / 12, 0, 1));
-      const [tx, ty, ta] = spina(16.6), te = -ta * .55 + v('capo'), cio = v('ciocche'), pun = v('punte'), viso = v('viso') * 20 * G, gg = this.giro && Math.abs(this.giro.a - this.giro.da) > 6 ? this.phi - this.giro.da : 0, scatto = gg ? 2 * PI * liscio((gg - 1.05) / (2 * PI - 2.1)) - gg : 0;      // nella piroetta lo sguardo resta sul pubblico, poi la testa gira di scatto e arriva prima del corpo
-      const capo = () => tubo(C, D, 'testaF', 'testaS', 'testa', PARI.testa, t => [tx + Math.sin(-te) * -t, ty - Math.cos(te) * t, -te, -.13], (o, t) => { const giu = liscio((t + 11) / 9), fondo = liscio((t + 4) / 9), fuori = Math.cos(this.phi + scatto) < 0 ? 1 : liscio((Math.abs(o) - 2.6) / 2.2); return o + (cio * giu + pun * fondo) * .55 * fuori; }, t => ty1 * .4 + viso + scatto, mondo, 30, 32, true, t => 1 + ruota * .22 * liscio((t + 3) / 8));
-      const dentro = i => clamp((-v('b' + i + 1) - 50) / 40, 0, 1), dietro = i => v('b' + i + 1) > 196;
-      const braccio = i => { const lato = i ? 1 : -1, c = spina(15.2), sx = c[0] + lato * 4 * Math.cos(c[2]) * Math.cos(ty1), sy = c[1] + lato * 4 * Math.sin(c[2]) + clamp((v('b' + i + 0) - 90) / 70, 0, 1) * .55, A = [0, 1, 2].map(j => lato * v('b' + i + j) * G), om = 7.5, S1 = cosp < 0, dn = dentro(i), dt = dietro(i) ? -2.2 : 0, z0 = -1.1 - lato * 4 * Math.sin(ty1); manica(C, 'braccio' + (S1 ? 2 - i : i + 1) + (S1 ? 'S' : 'F'), S1, arto(sx, sy, A, [om, om], [2.1, 1.3]), t => z0 + (dn * 5 + dt + .8) * liscio(t / 11), mondo); };
-      // chi sta dietro si disegna prima
-      const fondoB = i => { const lato = i ? 1 : -1; return -lato * 4 * sinp + dentro(i) * 5 * cosp; }, fuoriCapo = i => Math.abs(cosp) > .5 ? (cosp > 0) !== dietro(i) : fondoB(i) > 0; const G2 = -3.3 * sinp;      // la gamba destra e' piu' lontana quando si gira da quella parte
-      [0, 1].forEach(i => { if (fondoB(i) < -1.6) braccio(i); }); if (G2 < 0) { gamba(1); gamba(0); } else { gamba(0); gamba(1); } [0, 1].forEach(i => { if (fondoB(i) >= -1.6 && dietro(i) && cosp > .5) braccio(i); }); busto(); [0, 1].forEach(i => { if (fondoB(i) >= -1.6 && !fuoriCapo(i) && !(dietro(i) && cosp > .5)) braccio(i); }); capo(); [0, 1].forEach(i => { if (fondoB(i) >= -1.6 && fuoriCapo(i)) braccio(i); });
-      const l0 = luce, E = s * z, d3 = dove3, B = F3 * 4; gl.viewport(0, 0, W, H); gl.disable(gl.SCISSOR_TEST); gl.clearColor(0, 0, 0, 0); gl.clear(gl.COLOR_BUFFER_BIT); gl.useProgram(prog3); gl.activeTexture(gl.TEXTURE1); gl.bindTexture(gl.TEXTURE_2D, D.tex); gl.activeTexture(gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_2D, C.tex); gl.uniform1i(d3.s0, 0); gl.uniform1i(d3.s1, 1);
-      gl.bindBuffer(gl.ARRAY_BUFFER, buf3); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array(V3), gl.DYNAMIC_DRAW); const att = [['_p', 2, 0], ['_uf', 2, 2], ['_ub', 2, 4], ['_us', 2, 6], ['_w', 3, 8], ['_n', 3, 11]]; for (const [n, q, o] of att) { gl.enableVertexAttribArray(d3[n]); gl.vertexAttribPointer(d3[n], q, gl.FLOAT, false, B, o * 4); }
-      gl.uniform4f(d3.v, 2 * E / W, 2 * E / H, 0, -1 + 2 * 3 * E / H); gl.uniform3fv(d3.a, l0.a); gl.uniform3fv(d3.c, l0.b); gl.uniform4f(d3.l, 62, l0.piedi, l0.forza, 0); gl.drawArrays(gl.TRIANGLES, 0, V3.length / F3);
-      // si rimette tutto come lo vogliono gli altri personaggi
-      for (const [n] of att) gl.disableVertexAttribArray(d3[n]); gl.bindBuffer(gl.ARRAY_BUFFER, buf); gl.enableVertexAttribArray(dove.p); gl.enableVertexAttribArray(dove.u); gl.vertexAttribPointer(dove.p, 2, gl.FLOAT, false, 16, 0); gl.vertexAttribPointer(dove.u, 2, gl.FLOAT, false, 16, 8);
+      const C = vista === 'fronte' || vista === 'spalle' ? corpo('ballo') : null; if (!C || !C.parti.sopraF) return this.a.disegna(s, luce, scala, vista);
+      const z = scala || 1, W = Math.ceil(88 * s * z), H = Math.ceil(90 * s * z), piedi = H - 3 * s * z, T = this.foglio || (this.foglio = document.createElement('canvas')); if (T.width !== W || T.height !== H) { T.width = W; T.height = H; } const o = T.getContext('2d'); o.setTransform(1, 0, 0, 1, 0, 0); o.clearRect(0, 0, W, H);
+      const u = clamp(this.sfuma / .1, 0, 1), a = this.phi, metti = (p, alfa) => {     // mentre gira, ogni dipinto si stringe quanto basta per incontrare quello dopo
+        const lato = p === 'd' || p === 's', d = lato ? this.a.disegna(s, luce, scala, 'lato') : this.figura(C, p, s, luce, z, W, H); if (!d) return; const giusto = { F: 0, D: 45, d: 90, B: 180, s: 270, S: 315 }[p] * PI / 180, k = 1 - .2 * Math.pow(Math.sin(clamp(Math.abs(Math.atan2(Math.sin(a - giusto), Math.cos(a - giusto))), 0, PI / 2)), 2);
+        o.save(); o.globalAlpha = alfa; o.translate(W / 2 + (lato ? (this.q.pl + this.q.pr) / 2 * s * z : 0), 0); o.scale(p === 's' ? -k : k, 1); o.drawImage(d.tela, d.sx, d.sy, d.w, d.h, -d.centro, piedi - d.piedi, d.w, d.h); o.restore(); };
+      if (u < 1 && this.prima) metti(this.prima, Math.min(1, 2 - 2 * u)); metti(this.vede, u < 1 && this.prima ? Math.min(1, 2 * u) : 1);
+      return { tela: T, sx: 0, sy: 0, w: W, h: H, piedi, centro: W / 2 };
+    }
+    figura(C, posa, s, luce, z, W, H) {
+      if (tela.width < W || tela.height < H) { tela.width = Math.max(W, tela.width); tela.height = Math.max(H, tela.height); }
+      const q = this.q, hx = q.x, mezzo = (q.pl + q.pr) / 2, hy = ANCA - Math.max(-.2, q.giu), as = -Math.atan((hx - mezzo) / ANCA) * 1.15, au = q.spalle; vertici.length = 0;
+      const su = (x, y, a, dx, dy) => [x + dx * Math.cos(a) - dy * Math.sin(a), y + dx * Math.sin(a) + dy * Math.cos(a)], rigido = (nome, x, y, a, largo) => pelle(C, nome, t => [x + t * Math.sin(a), y - t * Math.cos(a), a], largo, largo ? 24 : 1, largo ? 14 : 1);
+      if (posa === 'D' || posa === 'S') rigido('trequarti' + posa, mezzo, 0, as * .5);
+      else {
+        const d = posa === 'B', K = d ? 'S' : 'F', [vx, vy] = su(hx, hy, as, 0, VITA + q.resp), M = C.misure;
+        // la gamba che porta il peso e' dritta; l'altra alza il tallone e il ginocchio cede verso l'interno
+        [0, 1].forEach(i => { const lato = i ? 1 : -1, libero = liscio(-q.h * lato * 1.1), fx = (i ? q.pr : q.pl) - lato * libero * .35, fy = libero * .6 + (i ? q.ar : q.al) * .8, [ax, ay] = su(hx, hy, as, lato * 2.9, -2.4), a = Math.atan2(fx - ax, ay - fy), k = -lato * (libero * 1.5 + q.giu * .14), a1 = a + k / COSCIA, a2 = a - k / (SUOLA - COSCIA);
+          const X = fx - (SUOLA - COSCIA) * Math.sin(a2) - COSCIA * Math.sin(a1), Y = fy + (SUOLA - COSCIA) * Math.cos(a2) + COSCIA * Math.cos(a1); pelle(C, 'gamba' + (d ? 2 - i : i + 1) + K, arto(X, Y, [a1, a2], [COSCIA, SUOLA - COSCIA], [2.2]), (o, t) => o * misto(.6, 1, liscio((t - 3) / 4)), 40, 3); });
+        // le braccia stanno dietro le spalle dipinte sul busto: l'attaccatura non si vede mai
+        [0, 1].forEach(i => { const lato = i ? 1 : -1, n = (d ? 2 - i : i + 1) + K, [A, B, Z] = q.b[i], a = au + lato * A * G, b = au + lato * B * G, [sx, sy] = su(vx, vy, au, lato * 4.15, 15.35 - VITA + clamp((A - 80) / 70, 0, 1) * .5), g = M.gomiti[n]; rigido('omero' + n, sx, sy, a);
+          pelle(C, 'avam' + n, arto(sx + M.omero * Math.sin(a) + g * Math.cos(a), sy - M.omero * Math.cos(a) + g * Math.sin(a), [b, b + lato * Z * G], [POLSO, 6], [.9]), null, 24, 3); });
+        rigido('gonna' + K, vx, vy, as); rigido('sopra' + K, vx, vy, au); const [tx, ty] = su(vx, vy, au, 0, 16.6 - VITA), c = this.molle.ciocche ? this.molle.ciocche[0] : 0; rigido('testa' + K, tx, ty, au * .4 + q.capo, (o, t) => o + c * liscio((t + 9) / 15) * (d ? 1 : liscio((Math.abs(o) - 2.6) / 2.4)));
+      }
+      const E = s * z; gl.viewport(0, 0, W, H); gl.disable(gl.SCISSOR_TEST); gl.clearColor(0, 0, 0, 0); gl.clear(gl.COLOR_BUFFER_BIT); gl.useProgram(prog); gl.bindTexture(gl.TEXTURE_2D, C.tex); gl.bindBuffer(gl.ARRAY_BUFFER, buf); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array(vertici), gl.DYNAMIC_DRAW);
+      gl.uniform4f(dove.v, 2 * E / W, 2 * E / H, 0, -1 + 2 * 3 * E / H); gl.uniform3fv(dove.a, luce.a); gl.uniform3fv(dove.b, luce.b); gl.uniform4f(dove.l, 62, luce.piedi, luce.forza, 0); gl.drawArrays(gl.TRIANGLES, 0, vertici.length / 4);
       return { tela, sx: 0, sy: tela.height - H, w: W, h: H, piedi: H - 3 * E, centro: W / 2 };
     }
   }

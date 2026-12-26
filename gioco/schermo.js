@@ -160,13 +160,13 @@
     if (!W || W.stanza !== m.nome || orologio - W.t > 700) W = ballo.W = { a: new Scheletro.Ballo(), stanza: m.nome, x: X, y: Y, z, v: di || 'fronte', prima: null, cambio: 9, t: orologio, luce: null, fermo: 9, spalle: 0, vivo: 0 };
     const s = (orologio - W.t) / 1000, B = W.a; W.t = orologio; const q = 1 - Math.exp(-s / .09), gx = (X - W.x) * q; W.x += gx; W.y += (Y - W.y) * q; W.z += (z - W.z) * (1 - Math.exp(-s / .25));
     if (tipo === 2) W.spalle = 1; else if (fr === 22 || fr === 23) W.spalle = 1; else if (fr >= 18 && fr <= 20) W.spalle = 0; if (tipo === 1 && (fr === 0 || fr === 9) && !W.spalle && W.v === 'fronte') B.piroetta();
-    const v = di && Math.abs(gx) / Math.max(s, .001) > 3 ? di : di && di === W.v ? di : 'fronte'; if (v !== W.v && W.cambio > .1) { if (v === 'fronte') B.apri(W.v === 'dx' ? 1 : -1); W.prima = W.v; W.v = v; W.cambio = 0; } W.cambio += s; const lato = /x/.test(W.v);
+    const v = di && Math.abs(gx) / Math.max(s, .001) > 3 ? di : di && di === W.v ? di : 'fronte', esce = v !== 'fronte' && W.v === 'fronte'; if (v !== W.v && W.cambio >= .1) { if (!esce) B.apri(W.v === 'dx' ? 1 : -1); if (!esce || B.esci(v === 'dx' ? 1 : -1)) { W.prima = null; W.v = v; W.cambio = .1; } } W.cambio += s; const lato = /x/.test(W.v);
     const N0 = imp.hd && N.musiche.action, suona = musica && musica.el && musica.el[musica.el.length - 1], ferma = !!m.modale || !m.buio && !m.pausa; B.battuta = N0 && N0[2] || 1.92; W.vivo += ((ferma ? 0 : 1) - W.vivo) * (1 - Math.exp(-s / .5));
-    B.muovi(s, Math.abs(gx) / z, { lato, ferma, dietro: !!W.spalle, numero: tipo === 2 ? 'finale' : 'palco', sguardo: .3, musica: suona && !suona.paused ? suona.currentTime - .03 : 0 });
+    B.muovi(s, Math.abs(gx) / z, { lato, esce: esce && !lato, ferma, dietro: !!W.spalle, numero: tipo === 2 ? 'finale' : 'palco', sguardo: .3, musica: suona && !suona.paused ? suona.currentTime - .03 : 0 });
     const n = Math.floor(B.t / B.battuta / 2), [C1, C2] = COLORI[n % COLORI.length], l = B.t * 2 * Math.PI / B.battuta, f = W.vivo * (.86 + .14 * (calmo ? .5 : B.colpo)); W.col = [C1, C2]; W.luce = { a: [1.16, 1.08, 1.02], b: [1, .92, .96] };
     // ---- dietro: tre fasci che si incrociano su di lei, piu' il riflesso sulle assi
     if (W.vivo > .02) { c.save(); c.globalCompositeOperation = 'lighter'; const p = calmo ? 0 : 1; for (const [x0, d, col, a] of [[112, 14 * Math.sin(l * .25), C1, .62], [208, -14 * Math.sin(l * .25 + .6), C2, .62], [160, 5 * Math.sin(l * .5), '255,236,206', .42]]) fascio(c, x0, 24, W.x + d * p, W.y, 15, col, a * f); c.restore(); pozza(c, W.x, W.y - .5, 25 * z, 5 * z, C1, .5 * f); pozza(c, W.x, W.y - .5, 15 * z, 3 * z, '255,240,214', .5 * f); }
-    macchia(c, W.x, W.y - .3, 17 * z, 3.4 * z, .5); const M = B.molle; for (const i of [0, 1]) { const px = lato || !M.pl ? (i ? 2.8 : -2.8) : B.orma(i); macchia(c, W.x + px * z, W.y - .5, 5.4 * z, 1.7 * z, .6); }
+    macchia(c, W.x, W.y - .3, 17 * z, 3.4 * z, .5); for (const i of [0, 1]) { const px = lato ? (i ? 2.8 : -2.8) : B.orma(i); macchia(c, W.x + px * z, W.y - .5, 5.4 * z, 1.7 * z, .6); }
     figuraBallo(c, W); return true;
   }
   /* un fascio di luce morbido dal faro (x0,y0) al punto (x,y), largo r in fondo */
@@ -1161,7 +1161,8 @@
     [26, tr('Effetti sonori a tempo con le scene, anche con la rete lenta')],
     [26, tr('Più di cento azioni mute ora si sentono: porte, tende, cassetti, metropolitana, cadute, tuffi, paracadute'), tr('Oggetti, monete e vignette hanno il loro suono')],
     [26, tr('La presentazione dopo il prologo si può interrompere con un tocco, per scegliere subito il personaggio')],
-    [26, tr('Il televisore di Doug e i manganelli dei poliziotti ora si sentono')]
+    [26, tr('Il televisore di Doug e i manganelli dei poliziotti ora si sentono')],
+    [26, tr('Il numero di Donna al night è rifatto: movimenti continui, passi veri e nessuna deformazione')]
   ], giorno = g => new Date(2026, 11, g).toLocaleDateString(LINGUA.cod, { day: 'numeric', month: 'long', year: 'numeric' });
   function cronistoria() {
     const L = versioni(), E = apriFinestra(tr('Cronistoria delle versioni'), tr('Versione attuale: {0}', L.length) + ' (' + giorno(L[L.length - 1][0]) + ')', [[tr('Indietro'), perche], [tr('Chiudi'), null, 1]]); E.className = 'racconto versioni'; E.parentNode.querySelector('.chiudi').focus({ focusVisible: false, preventScroll: true });
