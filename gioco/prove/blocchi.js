@@ -98,3 +98,8 @@ prova('Tangenziale: la vignetta dell\'asfalto una volta sola, poi i due capi res
     const c = copia(m); assert(c.cieca(c.cerca('exit'))); m.camminaVerso(60, 150); let g = 0; while (m.cammino && g++ < 2000) m.passoGioco(); assert(!m.cambio && !m.modale && m.nome.endsWith('/tgz5')); gioca(m, ['f exit1/D']); assert(m.nome.endsWith('/tgz4'));
   }
 });
+prova('Donna, tangenziale: col cartello basta toccare la strada, in qualunque momento, e l\'auto si ferma', () => {
+  const [base, l] = fino('donna', (m, x) => x === 'w autob' && m.nome === 'donnait/tgz4');
+  for (let d = 0; d < 300; d += 23) { const m = copia(base); passi(m, d); G.avanti(m, () => 0); const x = d * 7 % 300 + 10; assert(m.usa('TIOKO', x, 185)); G.avanti(m, () => 0); let g = 0; while (m.nome === 'donnait/tgz4' && g++ < 1500) { if (m.modale) G.avanti(m, () => 0); else m.passoGioco(); } assert.equal(m.nome, 'donnait/tgz6', 'dopo ' + d); if (!d) finisce(m, l.slice(l.findIndex(q => /^u TIOKO/.test(q)) + 2)); }
+  const m = copia(base); assert(!m.usa('TIOKO', 200, 40)); assert(!m.aspettaAuto); assert(m.usa('TIOKO', 200, 185)); m.cambiaStanza('tgz5'); passi(m, 400); assert(!m.aspettaAuto && m.nome === 'donnait/tgz5' && m.ha('TIOKO'));
+});

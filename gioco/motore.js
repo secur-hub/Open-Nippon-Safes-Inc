@@ -476,7 +476,12 @@
         case 'donnait/museo/caveau': return this.pg.y + this.pg.h > 105;                                        // dal pian terreno si finiva fuori dal museo
       } return false;
     }
-    usa(oggetto, x, y) { if (!this.pronto() || !this.ha(oggetto)) return false; const z = this.colpisci({ o: oggetto }, x, y); return z ? this.fai(z, x, y) : false; }
+    usa(oggetto, x, y) { if (!this.pronto() || !this.ha(oggetto)) return false; const z = this.colpisci({ o: oggetto }, x, y); if (!z && this.autostop(oggetto, x, y)) return true; return z ? this.fai(z, x, y) : false; }
+    /* il cartello in tangenziale: nel 1992 andava messo su un'auto in corsa, sullo schermo poco piu' di un secondo ogni nove. Basta la strada (o chi lo tiene): la prima auto giusta che arriva si ferma, vedi passoGioco */
+    autostop(oggetto, x, y) {
+      const p = this.pg; if (oggetto !== 'TIOKO' || this.nome !== 'donnait/tgz4' || !(y > 118 || x > p.x && x < p.x + p.w && y > p.y && y < p.y + p.h)) return false;
+      this.aspettaAuto = true; if (this.ui.autostop) this.ui.autostop(); return true;
+    }
     usaSuDiSe(oggetto) { const p = this.pg; return this.usa(oggetto, p.x + (p.w >> 1), p.y + (p.h >> 1)); }
     esaminaOggetto(oggetto) {
       const p = this.pg, z = this.pronto() && this.elenco().find(q => !q.f.REMOVE && q.r && q.r[0] === -1 && q.o === oggetto);
@@ -711,6 +716,7 @@
       if (this.cambio && !this.attesa) { this.cambiaStanza(this.cambio); return; }
       this.giroDovuto = false;                              // fra due dialoghi in fila le animazioni fanno un giro: cosi' finiscono e possono ripartire
       this.programmi(); this.muovi();
+      if (this.aspettaAuto) { const a = this.cerca('autob'); if (this.nome !== 'donnait/tgz4' || !a || !this.ha('TIOKO')) this.aspettaAuto = false; else if (a.x > -30 && a.x < 120 && this.pronto()) { this.aspettaAuto = false; this.fai(a, a.x + (a.w >> 1), a.y + (a.h >> 1)); } }
       for (const z of this.zone) if (z.k === 'A' && z.f.REMOVE) z.f.ACTIVE = 0;
     }
   }

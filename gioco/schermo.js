@@ -715,7 +715,7 @@
         if (f && !colpo(f, q[1], o) && cx) { const t = setInterval(() => { if (!m || m.nome !== qui || performance.now() - da > 500) clearInterval(t); else if (pronto(f)) { clearInterval(t); colpo(f, q[1], o); } }, 40); } return; }
       if (imp.hd && RUMORI.invece(m, n, rumore)) return;      // suoni che in quella scena erano sbagliati o fuori tempo
       effetto(n, c, loop, freq); },
-    fermaSuoni, radio, piena() { breve('niente'); avviso(tr('La borsa è piena: usa qualcosa prima di prendere altro.')); }, chiuso() { breve('niente'); avviso(tr('Il ristorante è ancora chiuso.')); }, cieca() { avviso(tr('Di qua c\'è solo asfalto: la strada è dall\'altra parte.')); }, muto(z) { const g = VIE.gesto(z, z.t, LINGUA.italiano(m.nome, z) || '', false), chiuso = z.t === 'DOOR' || andare({ z, t: z.t }); breve('niente'); avviso(tr(chiuso ? 'Qui è chiuso.' : z.t === 'GET' && g === 'Prendi' ? 'Non si riesce a prendere.' : 'Non succede niente.')); },
+    fermaSuoni, radio, piena() { breve('niente'); avviso(tr('La borsa è piena: usa qualcosa prima di prendere altro.')); }, chiuso() { breve('niente'); avviso(tr('Il ristorante è ancora chiuso.')); }, autostop() { avviso(tr('Il cartello è in vista: aspetta che passi un\'auto.')); }, cieca() { avviso(tr('Di qua c\'è solo asfalto: la strada è dall\'altra parte.')); }, muto(z) { const g = VIE.gesto(z, z.t, LINGUA.italiano(m.nome, z) || '', false), chiuso = z.t === 'DOOR' || andare({ z, t: z.t }); breve('niente'); avviso(tr(chiuso ? 'Qui è chiuso.' : z.t === 'GET' && g === 'Prendi' ? 'Non si riesce a prendere.' : 'Non succede niente.')); },
     strada(da, a) { return m.stanza.bg === 'plaza2' && Traffico.aspetta(da, a, () => { breve('niente'); avviso(tr('È rosso per i pedoni: aspetta che si fermino le auto.')); }); },
     tornello() { breve('niente'); avviso(tr('Il tornello è chiuso: ci vuole il biglietto.')); },
     ambiente(n) { const s = D.suoni[n.replace('.snd', '')]; if (!s || sonoro()) return; zitto(canali.amb, 60); canali.amb = audio(s[0], .35, { loop: true }); },
@@ -1222,7 +1222,8 @@
     [26, tr('Corretti i punti in cui la partita si poteva bloccare o non finire: robot, scienziati, Pacinko, taxi, monastero, casa di Doug'), tr('Un doppio tocco non cancella più una partita, e quella di prima si ritrova sempre in Carica'), tr('Kos dice a voce il tuo punteggio; aiuti e testi corretti')],
     [26, tr('Nella prima stanza un invito a premere Aiuto se non si va avanti; gli aiuti del prologo ora sono quelli giusti'), tr('Nel prologo il racconto si legge anche, oltre a sentirsi')],
     [26, tr('Il racconto del narratore si legge sempre, anche nelle storie')],
-    [26, tr('Le cose piccole si guardano da vicino, e l\'asfalto si vede una volta sola')]
+    [26, tr('Le cose piccole si guardano da vicino, e l\'asfalto si vede una volta sola')],
+    [26, tr('Chiedere un passaggio in tangenziale è più facile')]
   ], giorno = g => new Date(2026, 11, g).toLocaleDateString(LINGUA.cod, { day: 'numeric', month: 'long', year: 'numeric' });
   function cronistoria() {
     const L = versioni(), E = apriFinestra(tr('Cronistoria delle versioni'), tr('Versione attuale: {0}', L.length) + ' (' + giorno(L[L.length - 1][0]) + ')', [[tr('Indietro'), perche], [tr('Chiudi'), null, 1]]); E.className = 'racconto versioni'; E.parentNode.querySelector('.chiudi').focus({ focusVisible: false, preventScroll: true });

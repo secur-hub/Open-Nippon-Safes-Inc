@@ -230,6 +230,7 @@ Chiesto dal proprietario: non trovava la mostarda di Donna, e la vignetta "asfal
 - **Fontana del parco**: tolto il riquadro attorno alla colonnina (catena, bordo e acqua ora combaciano). Fatto da `strumenti/disegni/fontana.py`, da passare una volta sola se si rifà la pezza con `strumenti/hd/parte_5.py`; poi `strumenti/vivo.py disk4/fontana disk4/fontana2` (vuole `opencv-python-headless`) e il codice `v` in `gioco/hd/hd.js` va cambiato, così i telefoni scaricano l'immagine nuova.
 - **Cose piccole senza lente** (coltello, seghetto, ciotola, foglie…): toccando lì accanto si prende la cosa piccola, non quella grande dietro (`piccola`).
 - **Asfalto**: la vignetta si vede una volta sola per partita (segno `ASFALTO` nel salvataggio). Poi i due capi della strada (tgz3 a destra, tgz5 a sinistra) sono chiusi: niente freccia, e toccandoli esce un avviso breve (`cieca` in `motore.js`).
+- **Autostop** (versione 29, chiesto dal proprietario): in tgz4, con il cartello TIOKO in mano, basta toccare la strada o Donna; esce un avviso e la prima auto della corsia in basso si ferma (`autostop` e `aspettaAuto` in `motore.js`). Toccare l'auto in corsa funziona come prima.
 - **Aiuto di Donna**: prima il cartello, poi la mostarda, dicendo che servirà in città e non per partire.
 - Prova: ultima voce di `gioco/prove/blocchi.js`. Lenti provate nel browser in formato telefono e computer, non su un iPhone vero.
 
