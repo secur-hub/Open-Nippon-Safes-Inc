@@ -154,6 +154,18 @@ Sul telefono si finiva per aprirla e chiuderla senza riuscire a prendere niente.
 - Finché dentro resta qualcosa, toccare la cassetta aperta la fa guardare invece di chiuderla. Si esce con la X, toccando fuori o con Esc. Vuota, si apre e si chiude come prima.
 - Il disegno è `gioco/hd/cassetta_dentro.webp`, fatto da `strumenti/disegni/cassetta.html` (`node strumenti/disegni/cassetta.js` lo rifà). Gli oggetti sono figure a parte.
 
+## Hall of Fame (versione 34)
+
+Preparata il 26 dicembre 2026 sul ramo `hall-of-fame`, su richiesta del proprietario; va su `main` (e quindi sul sito) col suo sì.
+
+- Pulsante "★ Hall of Fame" nel menu (`gloria()` in `schermo.js`); si apre anche da sola al primo menu dopo aver finito la terza storia, se il tempo è migliore di quello già iscritto. Dal disco si vedono solo i propri tempi.
+- **Punteggio**: somma dei tempi migliori di Doug, Donna e Dino; prologo e finale non contano. Ritratto = storia più veloce. Bandiera = paese ricavato da Cloudflare (`cf.country`).
+- **Orologio** (`gioco/gloria.js`, memoria `ns_tempi`): un secondo alla volta, solo a gioco aperto, fermo dopo due minuti senza toccare niente. Ogni salvataggio porta la sua `corsa`: ricaricare non fa tornare indietro il tempo. Le partite cominciate prima della 34 non hanno orologio: la storia va rigiocata.
+- **Servizio** `nippon-gloria` (`strumenti/gloria/gloria.js`), a parte come gli altri: oggetto durevole con SQLite (classe `Gloria`, migrazione `v1` già fatta: non ripeterla), collegamenti `GLORIA`, `SITO`, freni `FRENO` 40 e `PORTA` 8 al minuto. Non si aggiorna con il push. Conserva nome, paese, tempi, giorno e un codice casuale del dispositivo; **mai l'indirizzo di rete**. `?prove` usa un archivio separato.
+- Contro i furbi: tempi sotto il minimo possibile rifiutati (240, 240, 170 secondi), nomi con indirizzi o parolacce rifiutati, un posto per dispositivo. I tempi li conta il dispositivo: chi sa programmare può falsificarli, e si tolgono a mano.
+- **Gestione**: https://nippon-gloria.faraone-fabrizio.workers.dev, per togliere un nome. Si accende quando il proprietario crea il segreto `PAROLA` in quel servizio (mai scriverlo qui o in chat). Ripubblicando, `keep_bindings: ["secret_text"]`.
+- Bandiere in `gioco/bandiere.woff2`, perché Windows non le ha. Prove: `node gioco/prove/gloria.js`.
+
 ## Aiuti contati (versione 33)
 
 Sul sito dal 26 dicembre 2026, su richiesta e col sì del proprietario.
