@@ -224,7 +224,7 @@ Dai numeri: 7 partite su 18 finivano nella prima stanza dopo circa un minuto.
 
 - **Invito all'Aiuto**: in `doughit/fogne` del prologo, dopo 35 secondi giocabili senza passi avanti compare "Bloccato? Premi Aiuto." per 6 secondi e il pulsante si accende; poi ogni 60 a enigma nuovo. Altrove resta a 240 secondi. Codice accanto a `passoVisto` in `schermo.js`.
 - **Aiuti del prologo**: prima davano quelli della storia di Doug o di Dino, sbagliati. Ora c'è `PROLOGO` in `aiuti.js`, dieci passi nelle quattro lingue, senza soluzioni. Prova in `gioco/prove/aiuti.js`.
-- **Racconto scritto** (chiesto dal proprietario): nel prologo la voce fuori campo si legge anche, in grande (`racconto` in `schermo.js`, `.scheda.racconto`). Si chiude da sola a fine voce, o dopo il tempo di leggere in francese e tedesco. Nelle storie resta la scelta "Testo dei dialoghi".
+- **Racconto scritto** (chiesto dal proprietario; dalla versione 27 anche in tutte le storie): la voce fuori campo si legge anche, in grande (`racconto` in `schermo.js`, `.scheda.racconto`). Si chiude da sola a fine voce, o dopo il tempo di leggere in francese e tedesco. La scelta "Testo dei dialoghi" vale solo per i dialoghi.
 - `strumenti/lingue_aiuti.js` non traduce più i nomi interni dei passi: servono uguali in tutte le lingue per le statistiche.
 
 ## Secondo giro di controllo: CORRETTO (26 dicembre 2026, versione 25)

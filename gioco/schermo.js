@@ -953,8 +953,8 @@
   function avanza() { const f = m.modale; if (!f || palco.classList.contains('carica')) return; breve('tocco', .3); Voce.zitta(); m.avanti(); }
   /* le battute che possono arrivare subito dopo si caricano in anticipo */
   function preparaVoci(f) { for (const [i, a] of f.q.r.slice(0, 5).entries()) if (m.vale(a.i)) { if (a.t !== 'NULL') Voce.prepara(battuta(nodo(f) + 'r' + i)); if (a.nx) Voce.prepara(battuta(f.zona.n + '|' + a.nx + '|d')); } }
-  /* nel prologo la voce che racconta si legge anche: chi arriva per la prima volta, o ha il volume a zero, deve capire dove si trova */
-  const racconto = f => (f.tipo === 'commento' || f.tipo === 'slide') && !!f.testo && Motore.delPrologo({ stanza: m.nome, locali: m.locali });
+  /* la voce che racconta si legge sempre, nel prologo e nelle storie: chi ha il volume a zero deve capire dove si trova (chiesto dal proprietario) */
+  const racconto = f => (f.tipo === 'commento' || f.tipo === 'slide') && !!f.testo;
   const codiceRiquadro = f => f.tipo === 'esame' ? f.zona && battuta(f.zona.n + '|esame') : f.tipo === 'commento' ? battuta(f.testo === m.stanza.fine ? '|fine' : '|com') : f.tipo === 'slide' && f.testo ? battuta('slide|vignetta') : null;
 
   /* la cassetta degli attrezzi del prologo si guarda da vicino: esplosivo e telecomando si toccano li' dentro, grandi, invece di cercarli in pochi punti della scena.
@@ -1057,7 +1057,8 @@
     } else {
       if (f.tipo === 'commento') v.classList.add('scuro'); const d = f.img && D.immagini[f.img], rac = racconto(f), s = d || !cod || imp.testi || rac ? el('div', rac ? 'scheda racconto' : 'scheda', v) : null, da = performance.now(); if (cod && f.tipo === 'esame') volto(v, 'lei', mioVolto(), 0);
       if (d) { const c = el('canvas', '', s); c.width = d[1] * 6; c.height = d[2] * 6; const q = c.getContext('2d'), dis = () => { q.clearRect(0, 0, c.width, c.height); if (!(imp.hd && hdCella(q, f.img, 0, 0, 0, 6))) pixel(q, f.img, 0, 0, 0, c.width, c.height); }; dis(); for (const p of [HD[f.img] && 'hd/' + HD[f.img].f, 'orig/' + d[0]]) if (p) img(p).addEventListener('load', dis, { once: true }); }
-      const t = f.testo.map(r => r.trim()).join(' ').replace(/\btioko\b/g, 'Tioko'); if (!cod || imp.testi || rac) el('span', '', s).textContent = t ? bello(t) : bello(f.zona && f.zona.l || ''); v.onclick = avanza; if (eIlPc(f)) { const b = el('button', 'accendi', v); b.textContent = tr('Accendi il computer'); b.onclick = q => { q.stopPropagation(); accendiPc(); }; }
+      const t0 = f.testo.map(r => r.trim()).join(' ').replace(/ {2,}/g, ' ').replace(/\b(tioko|tyoko|dough|nuts|einstein)\b/g, p => p[0].toUpperCase() + p.slice(1)), t = LINGUA.cod === 'it' ? t0.replace(/Tyoko/g, 'Tioko').replace("un'isolotto", 'un isolotto').replace(/^L "/, 'L\'"') : t0;      // nomi propri minuscoli e sviste del 1992
+      if (!cod || imp.testi || rac) el('span', '', s).textContent = t ? bello(t) : bello(f.zona && f.zona.l || ''); v.onclick = avanza; if (eIlPc(f)) { const b = el('button', 'accendi', v); b.textContent = tr('Accendi il computer'); b.onclick = q => { q.stopPropagation(); accendiPc(); }; }
       if (rac && !cod) dopo(() => m.avanti(), 2500 + t.length * 80);      // lingue senza voce: il tempo di leggere
       if (cod) dice(cod, f.tipo === 'esame' ? 'lei' : 'fuori', () => { if (!d && !imp.testi && !eIlPc(f)) dopo(() => m.avanti(), rac ? Math.max(1500, t.length * 65 - (performance.now() - da)) : 450); });      // con una figura o con il testo acceso si chiude col clic, come prima
     }
@@ -1174,7 +1175,8 @@
     [26, tr('Il numero di Donna al night è rifatto: movimenti continui, passi veri e nessuna deformazione')],
     [26, tr('Nel prologo non si entra più all\'Hot Sushi senza cravatta')],
     [26, tr('Corretti i punti in cui la partita si poteva bloccare o non finire: robot, scienziati, Pacinko, taxi, monastero, casa di Doug'), tr('Un doppio tocco non cancella più una partita, e quella di prima si ritrova sempre in Carica'), tr('Kos dice a voce il tuo punteggio; aiuti e testi corretti')],
-    [26, tr('Nella prima stanza un invito a premere Aiuto se non si va avanti; gli aiuti del prologo ora sono quelli giusti'), tr('Nel prologo il racconto si legge anche, oltre a sentirsi')]
+    [26, tr('Nella prima stanza un invito a premere Aiuto se non si va avanti; gli aiuti del prologo ora sono quelli giusti'), tr('Nel prologo il racconto si legge anche, oltre a sentirsi')],
+    [26, tr('Il racconto del narratore si legge sempre, anche nelle storie')]
   ], giorno = g => new Date(2026, 11, g).toLocaleDateString(LINGUA.cod, { day: 'numeric', month: 'long', year: 'numeric' });
   function cronistoria() {
     const L = versioni(), E = apriFinestra(tr('Cronistoria delle versioni'), tr('Versione attuale: {0}', L.length) + ' (' + giorno(L[L.length - 1][0]) + ')', [[tr('Indietro'), perche], [tr('Chiudi'), null, 1]]); E.className = 'racconto versioni'; E.parentNode.querySelector('.chiudi').focus({ focusVisible: false, preventScroll: true });
