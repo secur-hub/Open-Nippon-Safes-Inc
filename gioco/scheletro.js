@@ -113,17 +113,18 @@
     /* di fronte e di spalle: la figura intera e' una pelle sola. Il passo si vede da ginocchia che salgono, fianchi che ondeggiano e braccia in controtempo */
     intera(C, vista) {
       const M = C.misure, S = stile(this.n), w = this.w, f = this.fase * 2 * PI, t = this.t, fermo = 1 - w, resp = Math.sin(t * 2 * PI / S.ritmo), P = C.parti[vista], alt = P[3] / P[6], anca = alt * .47, sp = alt * .8, q = this.gesto, k = q ? clamp(q.t / q.dura, 0, 1) : 0, forza = q ? liscio(k / .34) * (1 - liscio((k - .56) / .44)) : 0, giu = q && q.punto ? forza * clamp((sp * .55 - q.punto[1]) / 40, 0, .3) : 0;
-      const onda = Math.sin(f) * w, molla = (Math.abs(Math.cos(f)) - .5) * .9 * w, largo = P[2] / P[6] / 2, S2 = vista === 'fronte' ? 1 : -1, parla = this.parla * (.5 + .5 * Math.sin(t * 2.1));
+      const onda = Math.sin(f) * w, molla = (Math.abs(Math.cos(f)) - .5) * .9 * w, largo = P[2] / P[6] / 2, S2 = vista === 'fronte' ? 1 : -1, ampio = /^(monaco|passa2|drki)/.test(this.n) ? .5 : 1, parla = this.parla * (.5 + .5 * Math.sin(t * 2.1));
       pelle(C, vista, v => [0, -v, 0], null, 40, 16); const n0 = 0;
       for (let i = n0; i < vertici.length; i += 4) {
         let x = vertici[i], y = vertici[i + 1]; const X = x, Y = y, lato = liscio((x + .9) / 1.8) * 2 - 1, h = Y / alt;
-        // gambe: chi avanza si solleva e si accorcia, chi appoggia resta a terra
-        const su = Math.max(0, Math.sin(f)) * (1 + lato) / 2 + Math.max(0, -Math.sin(f)) * (1 - lato) / 2, bassa = 1 - liscio(Y / anca); y += su * 3.1 * w * bassa * (1 - .25 * Y / anca); x += su * w * .55 * Math.sin(clamp(Y / anca, 0, 1) * PI) * Math.sign(X || 1);
-        const alto = liscio(Y / anca); y += (molla - giu * 30 * .55) * alto; x += (onda * .75 * Math.sin(clamp(h / .75, 0, 1) * PI) - onda * .35 * liscio((h - .7) / .3) + this.peso * .5 * fermo * alto) ;
+        // gambe: il piede in volo si stacca, il ginocchio si piega e lo stinco si accorcia; quello posato scorre sotto il corpo. Verso chi guarda il piede avanti sta piu' in basso ed e' piu' grande, di spalle il contrario
+        const pd = (1 + lato) / 2, ps = 1 - pd, su = Math.max(0, Math.sin(f)) * pd + Math.max(0, -Math.sin(f)) * ps, av = -Math.cos(f) * lato * w, gin = anca * .56, stinco = 1 - liscio(Y / (gin * 1.1)), coscia = 1 - liscio((Y - gin * .7) / (anca - gin * .7)), mezzo = Math.sign(X || 1) * largo * .3;
+        y += (su * w * (vista === 'fronte' ? 3.6 : 4.4) - S2 * av * 1.5) * ampio * stinco + su * w * 1.3 * coscia; x = mezzo + (x - mezzo) * (1 + S2 * av * .09 * stinco) - Math.sign(X || 1) * w * stinco * (.45 - su * .5) * clamp(Math.abs(X), 0, 1) + su * w * .7 * Math.exp(-Math.pow((Y - gin) / (gin * .45), 2)) * Math.sign(X || 1);
+        const alto = liscio(Y / anca); y += (molla - giu * 30 * .55) * alto; x += (onda * (M.chioma ? 1.25 : .95) * Math.sin(clamp(h / .75, 0, 1) * PI) - onda * .35 * liscio((h - .7) / .3) + this.peso * .5 * fermo * alto) ;
         // spalle in controtempo coi fianchi, respiro nel petto
         const petto = Math.exp(-Math.pow((h - .7) / .1, 2)); y += -onda * .028 * X * liscio((h - .55) / .25) * (1 - liscio((h - .84) / .06)) + resp * .24 * fermo * liscio((h - .55) / .25); x *= 1 + S.respiro * resp * petto * (1 - w * .5);
         // braccia: la parte esterna, dalla mano alla spalla
-        const br = liscio((Math.abs(X) / largo - .52) / .3) * liscio((h - .3) / .08) * (1 - liscio((h - .62) / .2)); y += br * (Math.sign(X) * S2 * Math.cos(f) * 1.9 * w + (X * S2 < 0 ? 1 : .5) * parla * 3 + (X * S2 < 0 ? forza * 5 : 0)); x -= br * Math.sign(X) * (Math.abs(Math.cos(f)) * .35 * w + parla * 1.2);
+        const br = liscio((Math.abs(X) / largo - .52) / .3) * liscio((h - .3) / .08) * (1 - liscio((h - .62) / .2)); y += br * (Math.sign(X) * S2 * Math.cos(f) * (M.chioma ? 1.5 : 2.6 * (ampio < 1 ? .7 : 1)) * w + (X * S2 < 0 ? 1 : .5) * parla * 3 + (X * S2 < 0 ? forza * 5 : 0)); x -= br * Math.sign(X) * (Math.abs(Math.cos(f)) * .35 * w + parla * 1.2);
         // testa e capelli
         const te = liscio((h - .82) / .06), gi = (Math.sin(t * .8) * .012 * fermo + Math.sin(f + .5) * .018 * w + this.sguardo * .02 + Math.sin(t * 5.1) * .02 * this.parla); x += te * (Y - alt * .82) * gi * 1.5; y -= te * X * gi + te * giu * 6; if (M.chioma && Math.abs(X) > 2.6 && h > .6) x += this.capelli * 5 * liscio((.95 - h) / .25) * liscio((Math.abs(X) - 2.6) / 2);
         vertici[i] = x; vertici[i + 1] = y;

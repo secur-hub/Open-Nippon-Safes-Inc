@@ -91,15 +91,15 @@
     }
     vita.cambio += s * (svelto ? 2 : 1);
     let su = 0; if (punta && punta.sopra && !m.cammino && !f) { const cx = vita.x + p.w / 2, cy = vita.y + p.h * .2, a = Math.abs(punta.x - cx); su = Math.max(-1, Math.min(1, (cy - punta.y) / Math.max(30, a))); if ((vita.v === 'dx') !== (punta.x > cx)) su *= .4; }
-    vita.a.muovi(s, Math.hypot(dx, dy * (/x/.test(vita.v) ? 1 : 1.35)) / z, { parla: parlaLei(f), sguardo: su });
+    vita.a.muovi(s, Math.hypot(dx, dy * (/x/.test(vita.v) ? 1 : .95)) / z, { parla: parlaLei(f), sguardo: su });
   }
   /* il protagonista che va verso il fondo o ne torna: nel 1992 erano otto disegni sempre piu' piccoli. Qui e' la stessa figura viva di sempre, che si allontana senza scatti */
   const LONTANI = { dinop: ['dino', 'spalle'], dinopa: ['dino', 'fronte'], 'disk3/doughp': ['dough', 'spalle'], 'disk3/doughpa': ['dough', 'fronte'], donnap: ['donna', 'spalle'], donnapa: ['donna', 'fronte'] };
   let rientro = null;                                    // ultima figura vista in lontananza: il protagonista riprende da li'
   function lontano(c, o, nome, x, y) {
     const L = LONTANI[nome]; if (!L || typeof Scheletro === 'undefined' || !Scheletro.pronto(L[0]) || !HD[L[0]]) return false; const [n, v] = L, C = HD[nome].c, q = C[o.fr], F = HD[L[0]].c[HD.cammina[L[0]].fermi[v === 'spalle' ? 3 : 2]]; if (!q) return false;
-    let W = o._lon; const X = x + 16, Y = y + q[5] + q[7], alto = i => C[Math.max(0, Math.min(C.length - 1, i))][7] / F[7];
-    if (!W || W.stanza !== m.nome || orologio - W.t > 300) { const io = vita.a && vita.a.n === n && orologio - (vita.visto || -1e4) < 300 && Math.hypot(vita.x + 16 - X, vita.y + F[5] + F[7] - Y) < 40; W = o._lon = { a: io ? vita.a : new Scheletro.Attore(n), stanza: m.nome, x: io ? vita.x + 16 : X, y: io ? vita.y + F[5] + F[7] : Y, z: alto(o.fr), fr: o.fr, da: 0, passo: .29, prima: io ? vita.v : null, cambio: io ? 0 : 9, luce: io ? vita.luce : null, t: orologio }; }
+    let W = o._lon; const X = x + 16, Y = y + q[5] + q[7]; if (x >= 320) return true; const alto = i => C[Math.max(0, Math.min(C.length - 1, i))][7] / F[7];
+    if (!W || W.stanza !== m.nome || orologio - W.t > 300 || Math.hypot(X - W.x, Y - W.y) > 60) { const io = vita.a && vita.a.n === n && orologio - (vita.visto || -1e4) < 300 && Math.hypot(vita.x + 16 - X, vita.y + F[5] + F[7] - Y) < 40; W = o._lon = { a: io ? vita.a : new Scheletro.Attore(n), stanza: m.nome, x: io ? vita.x + 16 : X, y: io ? vita.y + F[5] + F[7] : Y, z: alto(o.fr), fr: o.fr, da: 0, passo: .29, prima: io ? vita.v : null, cambio: io ? 0 : 9, luce: io ? vita.luce : null, t: orologio }; }
     const s = Math.min(.08, (orologio - W.t) / 1000); W.t = orologio; if (o.fr !== W.fr) { if (W.da > .12) W.passo = Math.min(.5, W.da); W.fr = o.fr; W.da = 0; } else W.da += s; W.cambio += s;
     const u = Math.min(1, W.da / W.passo), meta = alto(o.fr) * (1 - u) + alto(o.fr + 1) * u, e = 1 - Math.exp(-s / .09), va = Math.hypot(X - W.x, Y - W.y) > .25; W.x += (X - W.x) * e; W.y += (Y - W.y) * e; W.z += (meta - W.z) * e;
     W.a.muovi(s, va ? 54 * s : 0, { sguardo: 0 });      // cammina a passo normale: e' la distanza a farlo sembrare piu' lento
@@ -110,8 +110,9 @@
   /* prima di prendere, aprire o usare: si gira, allunga la mano, e solo quando la mano arriva succede la cosa */
   function gesto(z) {
     const c = vivo(), p = m.pg; if (!c || !m.visibile(p) || !vita.a || z.o === undefined && !/GET|DOOR/.test(z.t) || /EXAMINE|SPEAK|HEAR/.test(z.t) && !z.o) return 0; const r = z.r; if (!r || r[2] - r[0] > 240) return 0;
+    const porta = z.t === 'DOOR' && !z.o, via = porta && (VIE.uscita(m.nome, z, LINGUA.italiano(m.nome, z) || '', n => m.cerca(n), 'it') || z.loc && { verso: '' }); if (via && (via.verso === 'giu' || !(z.img && z.f.CLOSED))) return 0;      // un passaggio non si apre: ci si cammina dentro. Prima, con quelli in basso, si chinava come a raccogliere qualcosa
     giraVerso(z); const s = c[1], cx = Math.max(r[0], Math.min(r[2], p.x + p.w / 2)), av = Math.abs((r[0] + r[2]) / 2 - (p.x + p.w / 2)), piedi = p.y + p.h, cy = Math.max(r[1], Math.min(r[3], piedi - 34 * s)); if (Math.abs(cx - p.x - p.w / 2) > 46 * s || z.f.NOWALK) return 0;
-    vita.a.fai(z.t === 'GET' && !z.o ? 'prendi' : 'usa', [Math.max(9, Math.min(23, av / s)), Math.max(2, Math.min(60, (piedi - (z.t === 'GET' ? (r[1] + r[3]) / 2 : cy)) / s))]); return z.t === 'GET' && !z.o ? 430 : 480;
+    vita.a.fai(z.t === 'GET' && !z.o ? 'prendi' : 'usa', [Math.max(9, Math.min(23, av / s)), Math.max(2, Math.min(60, (piedi - (z.t === 'GET' ? (r[1] + r[3]) / 2 : via ? Math.min(cy, piedi - 34 * s) : cy)) / s))]); return z.t === 'GET' && !z.o ? 430 : 480;
   }
   /* luce della stanza sulla figura: colore medio dello sfondo attorno al busto e del pavimento ai piedi */
   const lumi = {};
@@ -1224,7 +1225,8 @@
     [26, tr('Il racconto del narratore si legge sempre, anche nelle storie')],
     [26, tr('Le cose piccole si guardano da vicino, e l\'asfalto si vede una volta sola')],
     [26, tr('Chiedere un passaggio in tangenziale è più facile')],
-    [26, tr('Il ballo di Donna al night è tutto disegnato: movimenti, giravolte e passi nuovi')]
+    [26, tr('Il ballo di Donna al night è tutto disegnato: movimenti, giravolte e passi nuovi')],
+    [26, tr('Personaggi che camminano meglio verso il fondo e verso chi guarda, e non si chinano più davanti alle uscite')]
   ], giorno = g => new Date(2026, 11, g).toLocaleDateString(LINGUA.cod, { day: 'numeric', month: 'long', year: 'numeric' });
   function cronistoria() {
     const L = versioni(), E = apriFinestra(tr('Cronistoria delle versioni'), tr('Versione attuale: {0}', L.length) + ' (' + giorno(L[L.length - 1][0]) + ')', [[tr('Indietro'), perche], [tr('Chiudi'), null, 1]]); E.className = 'racconto versioni'; E.parentNode.querySelector('.chiudi').focus({ focusVisible: false, preventScroll: true });

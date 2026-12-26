@@ -498,9 +498,9 @@
 
     /* il punto della porta piu' vicino al clic, prima fra quelli raggiungibili a piedi (alcuni pavimenti hanno strisce staccate) */
     /* il pavimento sotto i piedi, o il pixel di pavimento piu' vicino (certe stanze fanno comparire il personaggio un pixel fuori): [x, y, pezzo] */
-    suolo(fx, fy) {
+    suolo(fx, fy, isola) {                                // con isola: solo su quel pezzo di pavimento
       const I = this.isole(); if (!I) return null;
-      for (let g = 0; g < 24; g++) for (let j = -g; j <= g; j++) for (let i = -g; i <= g; i += Math.abs(j) === g ? 1 : 2 * g || 1) { const u = fx + i, v = fy + j; if (u >= 0 && u < 320 && v >= 0 && v < 200 && I[v * 320 + u]) return [u, v, I[v * 320 + u]]; }
+      for (let g = 0; g < 24; g++) for (let j = -g; j <= g; j++) for (let i = -g; i <= g; i += Math.abs(j) === g ? 1 : 2 * g || 1) { const u = fx + i, v = fy + j; if (u >= 0 && u < 320 && v >= 0 && v < 200 && (isola ? I[v * 320 + u] === isola : I[v * 320 + u])) return [u, v, I[v * 320 + u]]; }
       return null;
     }
     puntoDentro(z, x, y) {
@@ -611,7 +611,7 @@
       }
       const fx = p.x + mw, fy = p.y + p.h, a = q !== 1 && tx >= 0 && tx < 320 && ty >= 0 && ty < 200 && this.isole(); this.rientro = false;
       if (a) {
-        const s = this.suolo(fx, fy);
+        const s = this.suolo(fx, fy, !this.libero(fx, fy) && a[ty * 320 + tx]);      // chi e' fuori dal pavimento rientra dalla parte dove vuole andare
         if (s && s[2] === a[ty * 320 + tx]) {
           const g = this.giro(s[0], s[1], tx, ty), via = (g || []).map(n => [n[0] - mw, n[1] - p.h]); this.rientro = s[0] !== fx || s[1] !== fy;
           if (this.rientro) strada = [[s[0] - mw, s[1] - p.h]].concat(via.length ? via : [T]); else if (via.length) strada = via;

@@ -154,6 +154,15 @@ Sul telefono si finiva per aprirla e chiuderla senza riuscire a prendere niente.
 - Finché dentro resta qualcosa, toccare la cassetta aperta la fa guardare invece di chiuderla. Si esce con la X, toccando fuori o con Esc. Vuota, si apre e si chiude come prima.
 - Il disegno è `gioco/hd/cassetta_dentro.webp`, fatto da `strumenti/disegni/cassetta.html` (`node strumenti/disegni/cassetta.js` lo rifà). Gli oggetti sono figure a parte.
 
+## Camminata verso il fondo e uscite in basso (versione 31)
+
+Preparata il 26 dicembre 2026 sul ramo `passi-verticali`; va su `main` (e quindi sul sito) col sì del proprietario.
+
+- **Inchino alle uscite** (`gesto()` in `schermo.js`): il gesto di allungare la mano partiva anche per i passaggi e, con quelli in basso, il personaggio si piegava. Ora nei passaggi non c'è gesto; le porte vere si aprono alla maniglia; mobili e oggetti a terra restano come prima.
+- **Passaggi saltati fra piazza e vicolo**: chi stava fuori dal pavimento (accanto al giornalaio) non trovava la strada e la scena in lontananza partiva subito. `suolo()` in `motore.js` ora lo fa rientrare dalla parte dove deve andare; `lontano()` non disegna più la figura fuori campo (x ≥ 320) e non la fa scivolare al suo posto.
+- **Passi di fronte e di spalle** (`Attore.intera()` in `scheletro.js`): piede avanti più vicino o più lontano secondo la vista, ginocchio che si piega, braccia più ampie; ampiezza dimezzata per tuniche, kimono e bastone. Ritmo più lento salendo e scendendo.
+- Se non bastasse: tavole disegnate di 16 pose per la camminata di fronte e di spalle, come per il ballo.
+
 ## Spettacolo di Donna
 
 - **Versione 30 (26 dicembre 2026), sul sito col sì del proprietario.** Donna balla, si gira e cammina con fotogrammi disegnati, da tre tavole di 16 pose fatte dal proprietario con ChatGPT (`strumenti/disegni/ballo_fronte.png`, `ballo_giro.png`, `ballo_passi.png`). `python3 strumenti/ballo_disegnato.py` (con `giro` rifà solo giro e passi) crea in `gioco/hd/` `ballo_fronte.webp` (96 fotogrammi), `ballo_giro.webp` (48 viste più le braccia che scendono) e `ballo_passi.webp` (64). `capelli()` porta chioma, rosso e verde alla stessa misura in ogni fotogramma (il proprietario vedeva i capelli cambiare grandezza); la metà sinistra del giro è la destra allo specchio. In `scheletro.js`: `PASSI` è la coreografia a tempo, `GIRATA` il giro, `PASSO` e `STRADA` la camminata senza scivolare, `fotogramma` disegna; di spalle ondeggia. Il corpo a pezzi di prima resta solo come riserva finché i fogli non sono arrivati. Corretto anche il sipario, le cui chiazze di luce sbordavano sul vestito (`luceBar`). Se cambia un foglio, cambiare `v` in `hd.js`. I fogli si caricano entrando nel locale (`Scheletro.prepara`). Non ancora provato su un iPhone vero. Il ramo `ballo-disegnato` ora è uguale a `main`.
