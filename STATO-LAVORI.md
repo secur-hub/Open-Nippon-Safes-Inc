@@ -225,7 +225,8 @@ Chiesto dal proprietario: non trovava la mostarda di Donna, e la vignetta "asfal
 - **Lente** (`LENTI`, `apriLente`, `muoviLente`, `guardaLente` in `schermo.js`; `.fondo.lente` in `stile.css`): come la cassetta degli attrezzi, ma lo sfondo è la scena vera ingrandita, quindi non servono disegni nuovi. Le mosse passano sempre da `m.fai` sulle zone del 1992. Solo con la grafica nuova.
   - Donna, Last Food (mostarda); Doug, cestino della tangenziale (lattina e linguetta); Dino: i quattro portadischi con i dischetti, gli interruttori del museo (dopo aver tolto pannello ed estintore), l'interruttore del laboratorio, la monetina nella fontana.
   - `sola: true` = si apre da sé appena la cosa compare. `resta: true` = resta aperta dopo il tocco (interruttori). Per aggiungerne una basta una riga in `LENTI`.
-- **Mostarda e monetina ora si vedono** anche sulla scena (`DIPINTI`): prima non erano disegnate.
+- **Mostarda e monetina ora si vedono** anche sulla scena (`DIPINTI`): prima non erano disegnate. Il barattolo sta appoggiato sul bancone, sotto l'insegna (chiesto dal proprietario: più in alto sembrava sospeso); posizione uguale in `LENTI` e `DIPINTI`.
+- **Oggetti appoggiati** (chiesto dal proprietario): lattina e linguetta stanno dentro la bocca del cestino (`giro` = inclinazione, `fino` = sotto questa riga non si vedono), la monetina è sdraiata sul fondo della vasca (`acqua`). Ogni cosa nuova va controllata a occhio: niente oggetti sospesi.
 - **Cose piccole senza lente** (coltello, seghetto, ciotola, foglie…): toccando lì accanto si prende la cosa piccola, non quella grande dietro (`piccola`).
 - **Asfalto**: la vignetta si vede una volta sola per partita (segno `ASFALTO` nel salvataggio). Poi i due capi della strada (tgz3 a destra, tgz5 a sinistra) sono chiusi: niente freccia, e toccandoli esce un avviso breve (`cieca` in `motore.js`).
 - **Aiuto di Donna**: prima il cartello, poi la mostarda, dicendo che servirà in città e non per partire.
