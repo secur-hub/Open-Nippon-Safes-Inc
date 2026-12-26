@@ -130,8 +130,9 @@
       this.punti = s.punti; this.globali = new Set(s.globali); this.inv = s.inv.slice(); this.foglie = s.foglie || 0; this.travestita = !!s.travestita; this.musicaScelta = s.musica || null;
       for (const k in s.locali) this.locali[k] = new Set(s.locali[k]);
       this.inizio = [s.x, s.y, s.fr];
-      this.cambiaStanza(s.stanza + '.' + (s.mini ? 'mini' : '') + s.car);
+      const Z = this.rimandati = []; this.cambiaStanza(s.stanza + '.' + (s.mini ? 'mini' : '') + s.car); this.rimandati = null;      // i suoni d'ingresso servono solo se la scena non si rimette com'era
       if (this.rimettiScena(s.scena, s)) { this.cicli = new Map(s.cicli || []); for (const [c, [n, fr]] of this.cicli) this.ui.suono(n, c, true, fr); if (s.sarc) this.sarc = { libero: s.sarc.libero, mossa: null }; return; }
+      for (const z of Z) this.suona(z);
       if (s.sarc && this.stanza.bg === 'museum' && !this.flagLocali().has('FINITO')) { this.sarc = { libero: s.sarc.libero, mossa: null }; s.sarc.posti.forEach((r, i) => { const a = this.cerca('sarc' + (i + 1)); this.trasla(a.n, r[0] - a.r[0], a.r[1] - r[1]); }); }
     }
 
@@ -269,9 +270,9 @@
           case 'CLEAR': for (const [g, f] of a) (g ? this.globali : this.flagLocali()).delete(f); break;
           case 'TOGGLE': for (const [g, f] of a) { const s = g ? this.globali : this.flagLocali(); s.has(f) ? s.delete(f) : s.add(f); } break;
           case 'START': if (z) z.f.ACTING = 1; break;
-          case 'STOP': if (z) z.f.ACTING = 0; break;
-          case 'SPEAK': if (z && a[0] !== 'pwd') this.attesa = z; break;   // "pwd" = domanda dal manuale: tolta
-          case 'GET': if (z) { z.f.FIXED = 0; if (this.prendi(z)) this.esegui(z.c, z); } break;
+          case 'STOP': if (z) { if (z.n === 'sposta' && z.f.ACTING && /labo1$/.test(this.nome)) this.ronzio(); z.f.ACTING = 0; } break;      // il robot colpito mentre torna indietro continuava a ronzare
+          case 'SPEAK': if (z && z.t === 'HEAR') this.suona(z); else if (z && a[0] !== 'pwd') this.attesa = z; break;   // "pwd" = domanda dal manuale: tolta
+          case 'GET': if (z && z.t === 'HEAR') { if (!/pacinkoexa$/.test(this.nome) && z.n !== 'fran') this.suona(z); } else if (z) { z.f.FIXED = 0; if (this.prendi(z)) this.esegui(z.c, z); } break;
           case 'LOCATION': this.cambio = a[0]; break;
           case 'OPEN': if (z) z.f.CLOSED = 0; break;
           case 'CLOSE': if (z) z.f.CLOSED = 1; break;
@@ -478,6 +479,11 @@
       return m;
     }
 
+    /* i suoni partono subito: aspettando il turno delle altre zone, di due insieme se ne perdeva uno */
+    suona(z) { if (this.rimandati) { this.rimandati.push(z); return; } const n = z.so[0].toLowerCase().replace('.snd', ''), c = +(z.so[1] || 1), fr = Array.isArray(z.fr) ? z.fr[0] : 0; if (z.f.LOOPING) this.cicli.set(c, [n, fr]); else this.cicli.delete(c); this.ui.suono(n, c, !!z.f.LOOPING, fr); }
+    /* laboratorio: finito un rumore continuo (scossa, robot) resta il ronzio delle macchine */
+    ronzio() { this.cicli.clear(); this.ui.fermaSuoni(false); const z = this.cerca('labo1snd'); if (z) this.suona(z); }
+
     // ---------- esecuzione di una zona
     avviaZona(z) {
       this.fatti = 0; let fermo = false; const poi = () => this.esegui(z.c, z);
@@ -488,7 +494,7 @@
         case 'SPEAK': this.dialogo(z, poi); return;
         case 'DOOR': if (z.f.LOCKED && this.portaFatta === z) { this.portaFatta = null; return; } if (z.f.CLOSED && this.contenitore(z)) this.allinea(z); this.porta(z); break;
         case 'GET': fermo = !!z.f.FIXED && z.n !== 'radio'; if (!this.prendi(z)) return; break;
-        case 'HEAR': { const n = z.so[0].toLowerCase().replace('.snd', ''), c = +(z.so[1] || 1), fr = Array.isArray(z.fr) ? z.fr[0] : 0; if (z.f.LOOPING) this.cicli.set(c, [n, fr]); else this.cicli.delete(c); this.ui.suono(n, c, !!z.f.LOOPING, fr); break; }
+        case 'HEAR': this.suona(z); break;
       }
       poi(); if (!this.fatti && !z.o && (z.t === 'DOOR' ? z.f.LOCKED && z.f.CLOSED : z.t === 'GET' ? fermo : z.t === 'COMMAND') && !(/parco17$/.test(this.nome) && /^(top|risto)$/.test(z.n)) && this.ui.muto) this.ui.muto(z);      // un clic non resta mai senza risposta
     }
@@ -635,7 +641,7 @@
             case 'ON': if (z) { z.f.ACTIVE = 1; z.f.REMOVE = 0; } break;
             case 'OFF': if (z) z.f.REMOVE = 1; break;
             case 'START': if (z) { z.f.ACTING = 1; z.f.ACTIVE = 1; z.f.REMOVE = 0; } break;      // l'originale spegne REMOVE due fotogrammi dopo la scomparsa: chi viene avviato si vede
-            case 'SOUND': if (z) this.attesa = z; break;
+            case 'SOUND': if (z && z.t === 'HEAR') this.suona(z); else if (z) this.attesa = z; break;
             case 'LOOP': a.giri = this.leggi(o[1], a); a.giro = a.ip; break;
             case 'ENDLOOP': if (--a.giri !== 0) a.ip = a.giro; else if (o[1]) for (const r of o[1]) { const c = this.campo(r, a); if (c) c[0][c[1]] = Math.round(c[0][c[1]] * 1e4) / 1e4; } break;
             case 'CALL': this.chiama(o[1], a); break;
@@ -671,7 +677,8 @@
       if (this.modale || this.finita || !this.stanza) return;
       if (this.pausa) {                                     // effetti durante i quali l'originale ferma tutto
         const p = this.pausa, n = ++p.n; if (p.tipo === 'faro') this.faro = n < 100 ? [n + 20, 50 - (n >> 1)] : n < 150 ? [n + 20, (n - 100) >> 1] : [320 - n, 24];
-        if (n >= p.durata) this.pausa = null; return;
+        if (p.tipo === 'scossa' && n === 1 && /labo1$/.test(this.nome)) { this.cicli.clear(); this.ui.fermaSuoni(false); const z = this.cerca('fran'); if (z) this.suona(z); }
+        if (n >= p.durata) { this.pausa = null; if (p.tipo === 'scossa' && /labo1$/.test(this.nome)) this.ronzio(); } return;
       }
       if (this.evento && !this.cammino && !this.bloccato) { const z = this.evento; this.evento = null; if (!this.cambio) this.avviaZona(z); if (this.modale) return; }
       if (this.attesa && !this.giroDovuto) { const z = this.attesa; this.attesa = null; this.avviaZona(z); if (this.modale) { this.giroDovuto = true; return; } }

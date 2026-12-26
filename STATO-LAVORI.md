@@ -57,6 +57,7 @@ JavaScript senza dipendenze e senza passaggi di costruzione: si apre `gioco/inde
 | `vivo.js` | ciò che si muove negli sfondi (acqua, fiamme, insegne, lava, nuvole) ed esplosioni |
 | `traffico.js` | auto, semafori e pedoni all'incrocio di Subo |
 | `palline.js` | fisica del pacinko e giocatore che ci sta davanti |
+| `rumori.js` | tabella dei rumori che nel 1992 mancavano |
 | `vie.js` | parole e direzione della freccia per ogni uscita |
 | `aiuti.js` | aiuti graduali |
 | `lingua.js`, `lingue/` | traduzioni |
@@ -112,11 +113,12 @@ Revisione generale del gioco, poi corretto quasi tutto quello che è emerso.
 - Dino: museo lasciato prima dei sarcofagi, due tocchi sul robot, porta della torre TV. I salvataggi rimasti incastrati si riparano da soli (`ripara`).
 - Donna: residenza chiusa se ci si allontanava dopo l'assunzione, 50 yen pagati due volte al giornalaio, biglietto del metrò usato due volte.
 - Borsa: i doppioni non la riempiono più (`UNO_BASTA`, `TRE_BASTANO`); se è piena davvero, lo dice (`ui.piena`).
-- **Giro sui suoni mancanti (26 dicembre 2026, quattro controlli in parallelo, SOLO ELENCO: niente ancora corretto, si aspetta il sì del proprietario).** f = fotogramma da 33 ms.
-  - *Due difetti del motore, verificati:* `GET` su una zona HEAR non suona (scossa a Dino in labo1, `ohm`/`stone` del Buddha in salabudda e cella1; escludere pacinkoexa); `attesa` tiene un solo suono, quindi con `SPEAK sfx; SPEAK sfx2` il secondo si perde (metro).
-  - *Scene, tutti:* treno che riparte, tornello, porte della metro (colpo in ritardo). *Doug:* pugno del tassista (gia' udibile dopo la precarica; manca il tonfo), portone del carcere all'apertura (f 20), salto da piazzale1, paracadute, taxi che parte (endtgz, plaza1), bacio, picconate in fognecelle, parchimetro, foglie. *Donna:* tuffo e asciugatura in resest, bambola che si gonfia, bussare (hotel, salone), telefono dell'hotel, cassaforte di Susy (cassa2), sega in museo, boccetta riempita. *Dino:* scossa in labo1, sarcofagi spinti, portiera strattonata e caduta in plaza3, pasto in parco17, porte di corpohall e salatest, maniglia e porta di tvtower, casse e porta del caveau, crollo dei sarcofagi (ora vetro), robot che ronza per sempre se colpito mentre torna. *Finale:* cassani in intgrotta, tuffo nella lava fuori tempo (asc3, asc2), incastri degli oggetti. *Prologo:* matita muta per gran parte del disegno, vignette mute (prologoa, prologoc e altre).
-  - *Gesti, con una regola sola:* tende, cassetti, armadi, cassapanche, porte sbloccate, passaggi fra edifici, attrezzi usati, consegne, soldi (la MONETA di Doug e' muta, le banconote suonano come monete), televisore di Doug.
-  - Suoni nuovi da cercare nelle raccolte di pubblico dominio e da aggiungere a `preparaEffetti`.
+- **Suoni mancanti (26 dicembre 2026, versione 20): FATTO.** Il controllo aveva trovato oltre cento azioni mute; ora hanno un suono.
+  - *Dove:* `gioco/rumori.js`. Non tocca la logica: dopo ogni passo guarda che cosa e' cambiato nella stanza (una cosa compare, sparisce, si apre, cambia posa) e suona. Tabella `REGOLE` = [zona, quando, suono, volume, ritardo in fotogrammi, condizione]; `ANTE` = mobili e tende secondo il disegno (regola unica); `VARCHI` = passaggi da porte vere; `PRIMA` = bussare, citofono, telefono (il gioco aspetta mezzo secondo); `VIGNETTE`; `INVECE` = suoni del 1992 sbagliati o fuori tempo in una scena. **Per aggiungere un rumore basta una riga nella tabella.**
+  - *Suoni:* `gioco/audio/rm_*.ogg`, 54 file (circa 1 MB), fatti da `strumenti/rumori_veri.py` con registrazioni CC0 di BigSoundBank (elenco nel README); solo il fischio della caduta e il campanello dell'ascensore sono inventati. Si caricano entrando nella stanza.
+  - *Motore:* le zone HEAR suonano subito (`suona`), prima di due insieme se ne perdeva una e con `GET` tacevano (scossa a Dino, Buddha). In labo1 la scossa dura quanto il lampo rosso e poi torna il ronzio; il robot colpito mentre torna non ronza piu' per sempre. Caricando una partita i suoni d'ingresso non partono due volte (`rimandati`).
+  - *Prova:* `node gioco/prove/rumori.js` gioca tutte le storie e controlla file, zone, precarica, raffiche entrando o caricando.
+  - *Resta senza suono:* televisore di Doug (quiz e telegiornale; l'accensione si sente) e manganelli dei poliziotti nelle fogne. I volumi sono misurati, non ascoltati da una persona: se uno e' troppo forte o debole si cambia il numero nella tabella.
 - **Effetti a tempo (26 dicembre 2026):** prima ogni effetto si scaricava quando serviva e arrivava tardi (l'allarme dell'auto dopo le luci, il calcio al dottor Ki quasi perso). Ora si caricano entrando nella stanza (`preparaEffetti`) e partono dalla memoria (`subito` in `audio`); se non sono ancora arrivati si usa il lettore di prima. Il calcio all'Hot Sushi suona quando il dottor Ki vola fuori (9 fotogrammi dopo il comando originale). Misurato nel browser con 250 ms di ritardo di rete: calcio insieme al volo, allarme a 30 ms dalle luci.
 - I suoni continui (allarme, macchine) tornano caricando una partita; nel menu si sentono piano.
 
@@ -336,6 +338,7 @@ node gioco/prove/prova.js 0/3      (anche 1/3 e 2/3: insieme fanno le 36 prove d
 node gioco/prove/salva.js          salvataggi: a ogni mossa si salva, si riprende e si arriva allo stesso punto
 node gioco/prove/aiuti.js          ogni passo delle storie ha i suoi tre aiuti
 node gioco/prove/voci.js           ogni battuta trova il suo file; bocche e ritratti completi
+node gioco/prove/rumori.js         i rumori aggiunti scattano, senza raffiche
 node gioco/prove/blocchi.js        fuori dalla strada giusta non si resta bloccati
 node gioco/prove/caso.js           mosse a caso con seme fisso: niente errori, sempre qualcosa da fare (parte 0/4, numero di mosse)
 node gioco/prove/pagine.js         pagine per i motori di ricerca e anteprime aggiornate

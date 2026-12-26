@@ -683,7 +683,7 @@
   }
   /* gli effetti che la stanza usera' (calci, porte, allarmi): si caricano entrando */
   const fileEffetto = n => imp.hd && n in N.effetti ? 'fx_' + n + '.ogg' : D.suoni[n] && D.suoni[n][0];
-  function preparaEffetti() { if (!cx) return; for (const z of m.stanza.z) if (z.t === 'HEAR' && z.so) { const n = z.so[0].toLowerCase().replace('.snd', ''), f = !(imp.hd && (N.vari && N.vari[n] || N.taciuti && N.taciuti.includes(n))) && fileEffetto(n); if (f) prepara(f); } }
+  function preparaEffetti() { if (imp.hd) for (const f of RUMORI.file(m)) if (f.endsWith('*')) { const g = f.slice(0, -1); for (let i = 0; i < (N.colpi && N.colpi[g] || 0); i++) prepara(g + '_' + i + '.ogg'); } else prepara(f + (/^nuovo_/.test(f) ? '.wav' : '.ogg')); if (!cx) return; for (const z of m.stanza.z) if (z.t === 'HEAR' && z.so) { const n = z.so[0].toLowerCase().replace('.snd', ''), f = !(imp.hd && (N.vari && N.vari[n] || N.taciuti && N.taciuti.includes(n))) && fileEffetto(n); if (f) prepara(f); } }
   function preparaVari() { preparaEffetti(); for (const n in N.vari || {}) if (m.stanza.z.some(z => z.so && z.so[0] === n)) for (let i = 0; i < (N.colpi && N.colpi[N.vari[n][0]] || 0); i++) prepara(N.vari[n][0] + '_' + i + '.ogg'); }
   function preparaPassi() { const g = suolo(); for (const q of [g, 'tacchi', 'tacchilegno']) if (q === g || /^(pietra|legno)$/.test(g) && /donna/.test(m.pg.img || '')) for (let i = 0; i < (N.colpi && N.colpi['passo_' + q] || 0); i++) prepara('passo_' + q + '_' + i + '.ogg'); }
   function passi() {
@@ -696,6 +696,11 @@
     if (camminava && !anda && A && !via) { const v = m.nome; setTimeout(() => { if (m && m.nome === v && !m.cammino && m.visibile(p)) unPasso(chi, X, z, .55); }, 110); } camminava = anda;      // chi si ferma accosta l'altro piede
   }
 
+  /* i rumori aggiunti (rumori.js). ferma = quello da interrompere; continuo = non si accavalla con se stesso */
+  const inCorso2 = {}; function rumore(f, vol, ferma, continuo) {
+    if (ferma && inCorso2[ferma]) { inCorso2[ferma].h.ferma(); delete inCorso2[ferma]; } if (!f || !imp.hd || !gioca) return; if (f.endsWith('*')) f = variante(f.slice(0, -1)); else f += /^nuovo_/.test(f) ? '.wav' : '.ogg'; if (!f) return;
+    const k = f.replace('.ogg', ''), ora = performance.now(), qui = m.nome, prova = () => { const h = colpo(f, vol, { eco: luogoSonoro && luogoSonoro.L.eco ? luogoSonoro.L.eco[1] * .6 : 0 }); if (h) inCorso2[k] = { h, t: performance.now() }; return h; };
+    if (continuo && inCorso2[k] && ora - inCorso2[k].t < 950) return; if (prova() || !cx) return; const t = setInterval(() => { if (!m || m.nome !== qui || performance.now() - ora > 450) clearInterval(t); else if (colpi[f] && colpi[f].b) { clearInterval(t); prova(); } }, 40); }
   function effetto(n, c, loop, freq) { const s = D.suoni[n], q = imp.hd && n in N.effetti; zitto(canali[c], 60); canali[c] = audio(fileEffetto(n), q ? .7 : .55, { loop, giro: loop && q ? N.effetti[n] : 0, ritmo: freq && Math.abs(freq / s[1] - 1) > .01 ? freq / s[1] : 0 }); canali[c].ciclo = !!loop; }
 
   // ---------- collegamento con la logica
@@ -706,7 +711,7 @@
         const q = N.vari[n]; let f = variante(q[0]); const pronto = f => colpi[f] && (colpi[f].b || colpi[f].l.length); if (f && cx && !pronto(f)) for (let i = 0; i < N.colpi[q[0]]; i++) if (pronto(q[0] + '_' + i + '.ogg')) { f = q[0] + '_' + i + '.ogg'; break; }
         const io = m.animazioni().filter(z => /^auto|^taxi|^furg/.test(z.n || '') && m.visibile(z)).sort((p, q) => Math.abs(q.x + q.w / 2 - 160) - Math.abs(p.x + p.w / 2 - 160))[0], d = q[3] && io ? io.x + io.w / 2 > 160 ? .85 : -.85 : undefined, o = { ritmo: tra(1 - q[2], 1 + q[2]), lato: d, verso: d === undefined ? undefined : -d, centro: .95, eco: luogoSonoro && luogoSonoro.L.eco ? luogoSonoro.L.eco[1] : 0 }, qui = m.nome, da = performance.now();
         if (f && !colpo(f, q[1], o) && cx) { const t = setInterval(() => { if (!m || m.nome !== qui || performance.now() - da > 500) clearInterval(t); else if (pronto(f)) { clearInterval(t); colpo(f, q[1], o); } }, 40); } return; }
-      if (n === 'pugno' && m.nome === 'drkiit/hotsushi' && !freq) { const qui = m; setTimeout(() => { if (m === qui && m.nome === 'drkiit/hotsushi') effetto(n, c, loop, freq); }, 9 * BATTITO); return; }      // il calcio si sente quando il dottor Ki vola fuori, non un terzo di secondo prima
+      if (imp.hd && RUMORI.invece(m, n, rumore)) return;      // suoni che in quella scena erano sbagliati o fuori tempo
       effetto(n, c, loop, freq); },
     fermaSuoni, radio, piena() { breve('niente'); avviso(tr('La borsa è piena: usa qualcosa prima di prendere altro.')); }, chiuso() { breve('niente'); avviso(tr('Il ristorante è ancora chiuso.')); }, muto(z) { const g = VIE.gesto(z, z.t, LINGUA.italiano(m.nome, z) || '', false), chiuso = z.t === 'DOOR' || andare({ z, t: z.t }); breve('niente'); avviso(tr(chiuso ? 'Qui è chiuso.' : z.t === 'GET' && g === 'Prendi' ? 'Non si riesce a prendere.' : 'Non succede niente.')); },
     strada(da, a) { return m.stanza.bg === 'plaza2' && Traffico.aspetta(da, a, () => { breve('niente'); avviso(tr('È rosso per i pedoni: aspetta che si fermino le auto.')); }); },
@@ -714,7 +719,7 @@
     ambiente(n) { const s = D.suoni[n.replace('.snd', '')]; if (!s || sonoro()) return; zitto(canali.amb, 60); canali.amb = audio(s[0], .35, { loop: true }); },
     musica(n) { zitto(musica, 700); const q = imp.hd && N.musiche[n]; musica = D.musiche[n] && !(imp.hd && (N.taciute || []).includes(n)) ? audio(q ? q[0] : D.musiche[n], q ? .62 : .5, q ? { giro: q[1] } : { loop: true }) : null; anima(); }, fermaMusica() { zitto(musica, 700); musica = null; anima(); },
     cambioStanza() { stanzeViste++; sfoltisci(true); const n = sonoro(); if (n) ambientazione(n); else chiudiAmbiente(); preparaPassi(); preparaVari(); guasti.clear(); chiudiScelte(); lascia(); svelto = false; salvaDopo = 3; const qui = m.nome; setTimeout(() => { if (m && m.nome === qui && conVoci() && cx) for (const z of m.stanza.z.filter(z => z.dg && z.dg[0] && z.dg[0].t !== 'NULL').slice(0, 7)) Voce.prepara(battuta(z.n + '|' + z.dg[0].n + '|d')); }, 1500); },      // le prime parole di chi e' qui si caricano prima: partono anche con la rete lenta
-    oggetto(o, preso) { if (preso) { nuovo = o; if (!borsaAperta()) $('b_borsa').classList.add('chiama'); breve(/\dY$/.test(o) ? 'moneta' : /SPORT|DIVA|KINZA|SUBU|TOZAIKU|AUTOGRAFO|PRISON|TIOKO/.test(o) ? 'carta' : 'preso'); } else if (/\dY$/.test(o)) breve('moneta', .4); if (mano === o && m && !m.ha(o)) lascia(); borsaDaRifare = true; },
+    oggetto(o, preso) { if (preso) { nuovo = o; if (!borsaAperta()) $('b_borsa').classList.add('chiama'); breve(/^\d{1,3}Y$|^MONETA$/.test(o) ? 'moneta' : /\dY$|SPORT|DIVA|KINZA|SUBU|TOZAIKU|AUTOGRAFO|PRISON|TIOKO|VOLA|LETTER|MANDATO|GIORNALE|FUMETTO|SEXY|BUONO|BIGLIETTO/.test(o) ? 'carta' : 'preso'); } else if (/\dY$|^MONETA$/.test(o)) breve(/^\d{1,3}Y$|^MONETA$/.test(o) ? 'moneta' : 'carta', .4); if (mano === o && m && !m.ha(o)) lascia(); borsaDaRifare = true; },
     speciale(n) { console.info('effetto originale non ancora rifatto:', n); },
     finita(c) { if (seduta) contaInvia(true); seduta = null; const l = new Set(finiti()); l.add(c); scrivi('ns_finiti', [...l]); scrivi('ns_auto_' + c, null); scrivi('ns_riserva_' + c, null); },
     fine(c) { ferma(); if (c === 'intro') { scrivi('ns_prologo', 1); scrivi('ns_auto_prologo', null); } apriMenu(c === 'intro' ? tr('Ora scegli con chi giocare.') : c ? tr('Hai concluso la storia di {0}!', CHI[c][0]) : tr('Fine. Grazie per aver giocato!')); }
@@ -982,7 +987,7 @@
   const eLaTv = f => imp.hd && m.nome === 'doughit/casadough' && f.zona && f.zona.n === 'tv'; let tivu = null;
   function televisore(v, f, cosa) {
     if (!tivu || tivu.f !== f) {
-      const e = el('div', 'tivu accende'), s = el('div', 'schermo', e), c = el('canvas', '', s), dentro = el('div', 'studio', s), l = el('div', 'comandi-tv', e); c.width = 320; c.height = 240; for (let i = 0; i < 6; i++) el('i', '', l); el('i', 'altoparlante', l); el('i', 'rosso', l); tivu = { f, e, q: c.getContext('2d'), dentro, cosa: '' }; setTimeout(() => e.classList.remove('accende'), 600);
+      const e = el('div', 'tivu accende'), s = el('div', 'schermo', e), c = el('canvas', '', s), dentro = el('div', 'studio', s), l = el('div', 'comandi-tv', e); c.width = 320; c.height = 240; for (let i = 0; i < 6; i++) el('i', '', l); el('i', 'altoparlante', l); el('i', 'rosso', l); tivu = { f, e, q: c.getContext('2d'), dentro, cosa: '' }; rumore('rm_scatto', .7); setTimeout(() => e.classList.remove('accende'), 600);
       const T = tivu, fermo = matchMedia('(prefers-reduced-motion:reduce)').matches; let ultima = 0; (function giro(o) { if (T !== tivu || !m || m.modale !== f) return; if (o - ultima > 45 && T.e.isConnected) { ultima = o; dipingiTv(T, fermo ? 1 : o / 1000); } requestAnimationFrame(giro); })(performance.now());
     }
     const T = tivu; v.classList.add('contv'); v.append(T.e); if (T.cosa !== cosa) { T.cosa = cosa; T.dentro.textContent = ''; T.dentro.className = 'studio ' + cosa; if (cosa === 'tg') { const r = el('div', 'diretta', T.dentro), i = el('img', '', r); i.src = 'hd/towertop.webp'; i.alt = ''; el('b', '', r).textContent = tr('In diretta'); const b = el('div', 'fascia', T.dentro); el('b', '', b).textContent = 'TV TIOKO'; const t = tr('Edizione straordinaria').toUpperCase(); el('span', '', el('div', '', b)).textContent = Array(8).fill(t).join('  •  ') + '  •  '; } } return T.dentro;
@@ -1140,7 +1145,8 @@
     [25, tr('La storia di questa riedizione, con il prima e dopo'), tr('La trama e i personaggi in un pulsante a parte'), tr('Il modulo per scriverci e questa cronistoria')],
     [25, tr('In casa di Doug il televisore trasmette davvero il telegiornale'), tr('E c\'è una sorpresa nascosta: prova a guardare bene i suoi scaffali'), tr('Tende, cassetti e armadi, una volta aperti, restano aperti: si toccano subito le cose che ci sono dentro'), tr('Un indirizzo nuovo, nipponsafes.app, e un pulsante per condividere il gioco'), tr('Sistemata la scena dell\'arresto di Dino, con il motore e la sirena della camionetta')],
     [26, tr('I personaggi parlano anche in inglese'), tr('Le labbra seguono le parole inglesi')],
-    [26, tr('Effetti sonori a tempo con le scene, anche con la rete lenta')]
+    [26, tr('Effetti sonori a tempo con le scene, anche con la rete lenta')],
+    [26, tr('Più di cento azioni mute ora si sentono: porte, tende, cassetti, metropolitana, cadute, tuffi, paracadute'), tr('Oggetti, monete e vignette hanno il loro suono')]
   ], giorno = g => new Date(2026, 11, g).toLocaleDateString(LINGUA.cod, { day: 'numeric', month: 'long', year: 'numeric' });
   function cronistoria() {
     const L = versioni(), E = apriFinestra(tr('Cronistoria delle versioni'), tr('Versione attuale: {0}', L.length) + ' (' + giorno(L[L.length - 1][0]) + ')', [[tr('Indietro'), perche], [tr('Chiudi'), null, 1]]); E.className = 'racconto versioni'; E.parentNode.querySelector('.chiudi').focus({ focusVisible: false, preventScroll: true });
@@ -1318,10 +1324,10 @@
     let dt = ultimo ? Math.min(150, ora - ultimo) : 0; ultimo = ora; ultimoDt = dt; if (!m.cammino && !m.evento) svelto = false; if (svelto) dt *= 2.6;
     if (m.stanza && !stanzaPronta(ora)) { resto = 0; if (borsaDaRifare) rifaiBorsa(); return; }
     const tocca = () => m.evento && !m.cammino && !m.bloccato && !m.pausa && !m.modale && m.evento !== vita.fatto;      // arrivato davanti alla cosa: prima il gesto, poi l'effetto
-    if (tocca()) { vita.fatto = m.evento; vita.attesa = gesto(m.evento); } if (!m.evento) vita.fatto = null;
+    if (tocca()) { vita.fatto = m.evento; vita.attesa = Math.max(gesto(m.evento), imp.hd ? RUMORI.attesa(m.evento, rumore) : 0); } if (!m.evento) vita.fatto = null;
     if (vita.attesa > 0) { vita.attesa -= dt; resto = 0; } else resto += dt;
     while (resto >= BATTITO) {
-      const prima = m.stanza; if (tocca()) break; resto -= BATTITO; m.passoGioco(); if (m.stanza !== prima) { resto = 0; if (!stanzaPronta(ora)) return; } if (m.stanza) { for (const a of m.animazioni()) ricorda(a); ricorda(m.pg); }
+      const prima = m.stanza; if (tocca()) break; resto -= BATTITO; m.passoGioco(); RUMORI.guarda(m, rumore); if (m.stanza !== prima) { resto = 0; if (!stanzaPronta(ora)) return; } if (m.stanza) { for (const a of m.animazioni()) ricorda(a); ricorda(m.pg); }
       if (m.stanza) avanzaColori();
       if (salvaDopo && m.pronto() && !--salvaDopo) salvaDaSolo();
     }
