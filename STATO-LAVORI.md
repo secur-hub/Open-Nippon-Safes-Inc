@@ -156,7 +156,7 @@ Sul telefono si finiva per aprirla e chiuderla senza riuscire a prendere niente.
 
 ## Camminata verso il fondo e uscite in basso (versione 31)
 
-Preparata il 26 dicembre 2026 sul ramo `passi-verticali`; va su `main` (e quindi sul sito) col sì del proprietario.
+Sul sito dal 26 dicembre 2026, col sì del proprietario.
 
 - **Inchino alle uscite** (`gesto()` in `schermo.js`): il gesto di allungare la mano partiva anche per i passaggi e, con quelli in basso, il personaggio si piegava. Ora nei passaggi non c'è gesto; le porte vere si aprono alla maniglia; mobili e oggetti a terra restano come prima.
 - **Passaggi saltati fra piazza e vicolo**: chi stava fuori dal pavimento (accanto al giornalaio) non trovava la strada e la scena in lontananza partiva subito. `suolo()` in `motore.js` ora lo fa rientrare dalla parte dove deve andare; `lontano()` non disegna più la figura fuori campo (x ≥ 320) e non la fa scivolare al suo posto.
