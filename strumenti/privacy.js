@@ -2,7 +2,7 @@
    Deve dire quello che il gioco fa davvero: se cambia un dato salvato, un servizio o una durata, si cambia qui (in tutte le lingue) insieme alla data.
    Ogni sezione: [titolo, paragrafi e elenchi]. {posta} = indirizzo email, {titolare} = chi risponde dei dati. */
 'use strict';
-const TITOLARE = 'Fabrizio', POSTA = 'faraone82@gmail.com', DATA = '2026-12-26', CF = 'https://www.cloudflare.com/privacypolicy/', PP = 'https://www.paypal.com/webapps/mpp/ua/privacy-full', GO = 'https://policies.google.com/privacy', GARANTE = 'https://www.garanteprivacy.it';
+const TITOLARE = 'Secur Hub', POSTA = 'faraone82@gmail.com', DATA = '2026-12-26', CF = 'https://www.cloudflare.com/privacypolicy/', PP = 'https://www.paypal.com/webapps/mpp/ua/privacy-full', GO = 'https://policies.google.com/privacy', GARANTE = 'https://www.garanteprivacy.it';
 const T = {
   it: { titolo: 'Privacy e cookie – Nippon Safes Inc.', h1: 'Privacy e cookie', breve: 'Che cosa salva Nippon Safes Inc., dove, per quanto tempo e come cancellarlo. Niente pubblicità, niente cookie di profilazione.', data: 'Ultimo aggiornamento: 26 dicembre 2026', torna: 'Torna al gioco', S: [
     ['In breve', [['Niente pubblicità, niente profilazione, nessun dato venduto.', 'Il gioco non usa cookie suoi. I salvataggi restano sul tuo dispositivo.', 'Riceviamo qualcosa da te solo se giochi sul sito (statistiche senza nome, che puoi spegnere), se entri nella Hall of Fame o se ci scrivi.', 'Per giocare non serve registrarsi.']]],
@@ -20,7 +20,7 @@ const T = {
     ['Se qualcosa cambia', ['Aggiorneremo questa pagina e la data in alto. In caso di differenze tra le lingue vale il testo italiano.']]] },
   en: { titolo: 'Privacy and cookies – Nippon Safes Inc.', h1: 'Privacy and cookies', breve: 'What Nippon Safes Inc. stores, where, for how long and how to delete it. No ads, no profiling cookies.', data: 'Last updated: 26 December 2026', torna: 'Back to the game', S: [
     ['In short', [['No ads, no profiling, no data sold.', 'The game sets no cookies of its own. Your saves stay on your device.', 'We only receive something from you if you play on the website (nameless statistics, which you can turn off), enter the Hall of Fame or write to us.', 'You don\'t need to sign up to play.']]],
-    ['Who is responsible for your data', ['{titolare}, who looks after this free, non-commercial remake. For any question or request: {posta}.']],
+    ['Who is responsible for your data', ['{titolare}, which looks after this free, non-commercial remake. For any question or request: {posta}.']],
     ['What stays on your device', ['The game uses your browser\'s storage (localStorage), not cookies, for:', ['saved games and finished stories;', 'settings: volume, graphics, voices, language, statistics on or off;', 'hints you have read and hints you have left;', 'your story times and, if you enter the Hall of Fame, the name you chose and a random code used to find your entry.'], 'This is needed for what you ask of us, which is playing and resuming your game, so no consent banner is required. It stays until you delete it in your browser settings (site data). Be careful: that also deletes your saved games.']],
     ['Cookies', ['We don\'t set any. When you open "Write to us", Cloudflare Turnstile loads: it is the check that stops bots. It reads some technical data from your browser and may use technical storage or cookies, for security only. If you never open that window, it never loads.']],
     ['What reaches us, and why', [
