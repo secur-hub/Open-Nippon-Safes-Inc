@@ -264,5 +264,5 @@
     }
   }
   const scalda = () => { for (const n in window.OSSA || {}) corpo(n); }; setTimeout(scalda, 50); if (typeof addEventListener === 'function') addEventListener('ossa', () => setTimeout(scalda, 50));      // le figure si preparano mentre c'e' il menu
-  window.Scheletro = { Attore, Ballo, corpo, STILI, pronto: n => !!corpo(n) };
+  window.Scheletro = { Attore, Ballo, prepara: fronte, corpo, STILI, pronto: n => !!corpo(n) };
 })();

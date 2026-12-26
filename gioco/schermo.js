@@ -384,7 +384,7 @@
     const trova = n => D.immagini[S.disk + '/' + n] ? S.disk + '/' + n : m.trova(n);
     if (scena) {
       if (S.bg === 'pacinko' && imp.hd && HD.pezzi) { l.add('hd/' + HD.pezzi.f); for (const n of ['chiodo_0', 'chiodo_1', 'chiodo_2', 'chiodo_3', 'chiodo_4', 'chiodo_5', 'lancio', 'vinto', 'cascata']) prepara('ev_' + n + '.ogg'); }
-      if (S.bg === 'night' && imp.hd && HD.barista) l.add('hd/' + HD.barista.f); if (S.bg === 'intsushi' && imp.hd && HD.dialogo) l.add('hd/' + HD.dialogo.f);
+      if (S.bg === 'night' && imp.hd && HD.barista) l.add('hd/' + HD.barista.f); if (S.bg === 'night' && imp.hd && typeof Scheletro !== 'undefined') Scheletro.prepara(); if (S.bg === 'intsushi' && imp.hd && HD.dialogo) l.add('hd/' + HD.dialogo.f);
       const M = D.maschere[S.disk + '/' + (S.mask || S.bg)] || D.maschere[S.disk + '/' + S.bg], b = trova(S.bg + '.bkgnd');
       if (H) l.add('hd/' + H.bg); else if (b) l.add('orig/' + D.immagini[b][0]);
       for (let i = 0; i < 3; i++) if (M && M.livelli[i]) l.add(H ? 'hd/' + nomeMaschera(H, S, S === m.stanza ? m.nome : '') + i + '.webp' : 'orig/' + M.img + '_' + i + '.png');
@@ -1223,7 +1223,8 @@
     [26, tr('Nella prima stanza un invito a premere Aiuto se non si va avanti; gli aiuti del prologo ora sono quelli giusti'), tr('Nel prologo il racconto si legge anche, oltre a sentirsi')],
     [26, tr('Il racconto del narratore si legge sempre, anche nelle storie')],
     [26, tr('Le cose piccole si guardano da vicino, e l\'asfalto si vede una volta sola')],
-    [26, tr('Chiedere un passaggio in tangenziale è più facile')]
+    [26, tr('Chiedere un passaggio in tangenziale è più facile')],
+    [26, tr('Il ballo di Donna al night è tutto disegnato: movimenti, giravolte e passi nuovi')]
   ], giorno = g => new Date(2026, 11, g).toLocaleDateString(LINGUA.cod, { day: 'numeric', month: 'long', year: 'numeric' });
   function cronistoria() {
     const L = versioni(), E = apriFinestra(tr('Cronistoria delle versioni'), tr('Versione attuale: {0}', L.length) + ' (' + giorno(L[L.length - 1][0]) + ')', [[tr('Indietro'), perche], [tr('Chiudi'), null, 1]]); E.className = 'racconto versioni'; E.parentNode.querySelector('.chiudi').focus({ focusVisible: false, preventScroll: true });
