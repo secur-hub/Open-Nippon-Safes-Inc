@@ -353,3 +353,5 @@ Disattiva|Turn off|Désactiver|Ausschalten
 Attiva|Turn on|Activer|Einschalten
 Contiamo i minuti di gioco in modo anonimo:|We count minutes played anonymously:|Nous comptons les minutes de jeu de façon anonyme :|Wir zählen die Spielminuten anonym:
 che cosa e come disattivarlo|what we count and how to turn it off|ce que nous comptons et comment le désactiver|was wir zählen und wie man es ausschaltet
+Di qua c'è solo asfalto: la strada è dall'altra parte.|Nothing but asphalt this way: the road is on the other side.|Rien que de l'asphalte par ici : la route est de l'autre côté.|Hier gibt es nur Asphalt: Die Straße geht auf der anderen Seite weiter.
+Le cose piccole si guardano da vicino, e l'asfalto si vede una volta sola|Small things can be seen up close, and the endless asphalt appears only once|Les petites choses se regardent de près, et l'asphalte n'apparaît qu'une fois|Kleine Dinge sieht man aus der Nähe, und der endlose Asphalt kommt nur einmal

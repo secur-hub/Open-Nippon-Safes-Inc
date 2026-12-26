@@ -142,7 +142,7 @@
 142|Hai il magnete. Non ti resta che uscire.
 143|L'uscita adesso è aperta.
 144|Torna da dove sei entrato la prima volta.
-145|Prima di lasciare la tangenziale guardati attorno: qualcosa può tornare utile.
+145|Per partire basta il cartello. Ma prima di andare via guardati attorno: qualcosa ti servirà in città.
 146|Vicino a "Last Food" c'è qualcosa da raccogliere.
 147|Dove si mangia in fretta, qualcuno dimentica sempre una salsa.
 148|A piedi è lontano. Come si chiede un passaggio?

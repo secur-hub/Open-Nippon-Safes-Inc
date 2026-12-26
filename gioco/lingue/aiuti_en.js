@@ -78,8 +78,8 @@
   ];
 
   const DONNA = [
-    { id: 'mostarda', qui: ['tgz4', 'tgz5', 'estcarcere', 'tgz1', 'tgz2', 'tgz3'], se: c => c.in('tgz4', 'tgz5', 'estcarcere', 'tgz1', 'tgz2', 'tgz3'), ok: c => c.l('tgz5', 'PMOSTARDA'), a: ["Before you leave the highway, look around: something might come in handy.", "There's something to pick up near \"Last Food\".", "Where people eat in a hurry, somebody always leaves a sauce behind."] },
     { id: 'cartello', ok: c => c.h('TIOKO') || c.v('tgz6') || c.v('endtgz') || c.v('plaza1') || c.v('via1'), a: ["It's too far to walk. How do you ask for a lift?", "You need a sign saying where you're going.", "Look across the road for a sign with your destination on it."] },
+    { id: 'mostarda', qui: ['tgz4', 'tgz5', 'estcarcere', 'tgz1', 'tgz2', 'tgz3'], se: c => c.in('tgz4', 'tgz5', 'estcarcere', 'tgz1', 'tgz2', 'tgz3'), ok: c => c.l('tgz5', 'PMOSTARDA'), a: ["The sign is all you need to get going. But look around before you leave: something here will be useful in the city.", "There's something to pick up near \"Last Food\".", "Where people eat in a hurry, somebody always leaves a sauce behind."] },
     { id: 'passaggio', ok: c => c.v('tgz6') || c.v('endtgz') || c.v('plaza1') || c.v('via1'), a: ["You have the sign: now let the drivers see you.", "Show the sign to the cars, from the right side of the road.", "The side of the road matters too: the cars have to be heading for the city."] },
     { id: 'drki', ok: c => c.l('intsushi', 'DRKI'), a: ["Someone at the Hot Sushi is looking for you.", "A weird guy is sitting in the booth.", "The barman knows: ask him."] },
     { id: 'prestito', ok: c => c.l('intsushi', 'HOTDOG'), a: ["You're broke. Who could give you some money?", "Max and Kos, at the Hot Sushi, have a little job.", "Those two at the counter love compliments. And they're hungry."] },

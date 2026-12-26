@@ -205,6 +205,7 @@
       const p = dest.toLowerCase().split('.');
       if (p[1] === 'slide') {
         this.cambio = null; const resto = p.slice(2).join('.');
+        if (p[0] === 'endlesstgz') this.globali.add('ASFALTO');      // vista una volta basta: da qui in poi quella parte della strada e' chiusa, vedi cieca
         this.modale = { tipo: 'slide', img: this.trova(p[0], 'disk0') || this.trova(p[0]), testo: this.testoSlide || null, fatto: () => this.cambiaStanza(resto) };
         return;
       }
@@ -365,6 +366,8 @@
     /* uscendo con l'anta aperta alcune stanze (armadi dell'imperatore, fogne) se ne ricordavano e la riapertura contava come una chiusura: niente oggetti. Prima di aprire si rimette il segno su "chiuso" (i comandi vanno dall'ultimo al primo: scatta il segno, poi appaiono le cose) */
     allinea(z) { const T = (z.c || []).find(c => c.c === 'TOGGLE'), L = this.flagLocali(); if (!T) return; for (const [g, f] of T.a) { const o = !g && z.c.find(c => c.c === 'ON' && c.i && !c.i.g && c.i.f.some(q => q[0] === f)); if (o) { if (o.i.f.find(q => q[0] === f)[1]) L.delete(f); else L.add(f); } } }
     /* Hot Sushi nel prologo: senza cravatta si viene buttati fuori, ma nel 1992 la porta restava segnata come aperta e al secondo tentativo si entrava */
+    /* i due capi della tangenziale non portano da nessuna parte: nel 1992 la vignetta "asfalto a perdita d'occhio" tornava ogni volta (deciso dal proprietario: una volta sola in tutta la partita) */
+    cieca(z) { return !!z && /^endlesstgz\./i.test(z.loc || '') && this.globali.has('ASFALTO'); }
     respinge(z) { return z.n === 'entrata' && this.nome === 'drkiit/hotsushi' && !this.flagLocali().has('CRAVATTA'); }
     porta(z) { if (this.respinge(z)) { z.f.CLOSED = 1; return; } if (!z.f.LOCKED) z.f.CLOSED = z.f.CLOSED ? 0 : 1; }
     unisci(a, b) {
@@ -446,6 +449,7 @@
     fai(z, x, y) {
       if (!this.pronto()) return false;
       if (z.n === 'top' && /parco17$/.test(this.nome)) { const d = this.cerca('risto') || this.cerca('mangiata'); if (d && (d.c || !d.f.CLOSED)) { z = d; x = 162; y = 138; } }      // tutto l'edificio porta alla porta del ristorante, se e' aperto
+      if (this.cieca(z)) { if (this.ui.cieca) this.ui.cieca(); return false; }
       if (this.inutile(z)) { if (this.ui.muto) this.ui.muto(z); return false; }
       if (z.n === 'roboint' && this.nome === 'dinoit/labo1' && this.cerca('sposta').f.ACTING) return false;      // il robot si sta gia' muovendo: un secondo tocco toglieva i comandi
       if (z.n === 'buykinza' && this.nome === 'donnait/via1' && this.flagLocali().has('DATO50')) z = this.cerca('buykinza2');      // i primi 50 yen li ha gia' avuti
@@ -633,7 +637,7 @@
     arrivo() {
       this.cammino = null; const p = this.pg, x = p.x + (p.w >> 1), y = p.y + p.h; p.z = y; this.base = undefined;
       const d = this.colpisci('DOOR', x, y);
-      if (d) {
+      if (d && !this.cieca(d)) {
         this.portaFatta = d;
         if (!d.f.CLOSED) { if (d.loc) { if (d.sp) this.inizio = d.sp; this.andava = { rightexit: 0, leftexit: 1, centerexit: 2, topexit: 3 }[d.n]; this.cambio = d.loc; this.trappola = null; } } else this.esegui(d.c, d);
       }

@@ -142,7 +142,7 @@
 142|You have the magnet. All that's left is to get out.
 143|The exit is open now.
 144|Go back to where you first came in.
-145|Before you leave the highway, look around: something might come in handy.
+145|The sign is all you need to get going. But look around before you leave: something here will be useful in the city.
 146|There's something to pick up near "Last Food".
 147|Where people eat in a hurry, somebody always leaves a sauce behind.
 148|It's too far to walk. How do you ask for a lift?

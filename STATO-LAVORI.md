@@ -218,6 +218,19 @@ Sul telefono il cestino resta fuori vista a destra, e in mezzo alla strada c'era
 - Un salvataggio è del prologo se la prima stanza visitata sono le fogne (`Motore.delPrologo`): vale anche per quelli vecchi, che all'avvio vengono spostati o tolti.
 - Chi lascia il prologo a metà ritrova "Riprendi il prologo" e "Ricomincia da capo".
 
+## Cose piccole da vicino e tangenziale (26 dicembre 2026, versione 28)
+
+Chiesto dal proprietario: non trovava la mostarda di Donna, e la vignetta "asfalto a perdita d'occhio" tornava a ogni strada sbagliata.
+
+- **Lente** (`LENTI`, `apriLente`, `muoviLente`, `guardaLente` in `schermo.js`; `.fondo.lente` in `stile.css`): come la cassetta degli attrezzi, ma lo sfondo è la scena vera ingrandita, quindi non servono disegni nuovi. Le mosse passano sempre da `m.fai` sulle zone del 1992. Solo con la grafica nuova.
+  - Donna, Last Food (mostarda); Doug, cestino della tangenziale (lattina e linguetta); Dino: i quattro portadischi con i dischetti, gli interruttori del museo (dopo aver tolto pannello ed estintore), l'interruttore del laboratorio, la monetina nella fontana.
+  - `sola: true` = si apre da sé appena la cosa compare. `resta: true` = resta aperta dopo il tocco (interruttori). Per aggiungerne una basta una riga in `LENTI`.
+- **Mostarda e monetina ora si vedono** anche sulla scena (`DIPINTI`): prima non erano disegnate.
+- **Cose piccole senza lente** (coltello, seghetto, ciotola, foglie…): toccando lì accanto si prende la cosa piccola, non quella grande dietro (`piccola`).
+- **Asfalto**: la vignetta si vede una volta sola per partita (segno `ASFALTO` nel salvataggio). Poi i due capi della strada (tgz3 a destra, tgz5 a sinistra) sono chiusi: niente freccia, e toccandoli esce un avviso breve (`cieca` in `motore.js`).
+- **Aiuto di Donna**: prima il cartello, poi la mostarda, dicendo che servirà in città e non per partire.
+- Prova: ultima voce di `gioco/prove/blocchi.js`. Lenti provate nel browser in formato telefono e computer, non su un iPhone vero.
+
 ## Prologo più chiaro per chi è nuovo (versione 26)
 
 Dai numeri: 7 partite su 18 finivano nella prima stanza dopo circa un minuto.

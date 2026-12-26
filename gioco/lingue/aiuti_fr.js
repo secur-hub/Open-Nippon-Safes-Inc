@@ -78,8 +78,8 @@
   ];
 
   const DONNA = [
-    { id: 'mostarda', qui: ['tgz4', 'tgz5', 'estcarcere', 'tgz1', 'tgz2', 'tgz3'], se: c => c.in('tgz4', 'tgz5', 'estcarcere', 'tgz1', 'tgz2', 'tgz3'), ok: c => c.l('tgz5', 'PMOSTARDA'), a: ["Avant de quitter le périphérique, regarde autour de toi : quelque chose peut servir.", "Près de « Last Food » il y a quelque chose à ramasser.", "Là où l'on mange vite, quelqu'un oublie toujours une sauce."] },
     { id: 'cartello', ok: c => c.h('TIOKO') || c.v('tgz6') || c.v('endtgz') || c.v('plaza1') || c.v('via1'), a: ["À pied, c'est loin. Comment demander à se faire emmener ?", "Il faut une pancarte avec ta destination.", "Cherche de l'autre côté de la route une pancarte avec ta destination."] },
+    { id: 'mostarda', qui: ['tgz4', 'tgz5', 'estcarcere', 'tgz1', 'tgz2', 'tgz3'], se: c => c.in('tgz4', 'tgz5', 'estcarcere', 'tgz1', 'tgz2', 'tgz3'), ok: c => c.l('tgz5', 'PMOSTARDA'), a: ["Pour partir, le panneau suffit. Mais regarde autour de toi avant de t'en aller : quelque chose te servira en ville.", "Près de « Last Food » il y a quelque chose à ramasser.", "Là où l'on mange vite, quelqu'un oublie toujours une sauce."] },
     { id: 'passaggio', ok: c => c.v('tgz6') || c.v('endtgz') || c.v('plaza1') || c.v('via1'), a: ["Tu as la pancarte : maintenant montre-toi aux conducteurs.", "Montre la pancarte aux voitures, du bon côté de la route.", "Le côté de la route compte aussi : les voitures doivent aller vers la ville."] },
     { id: 'drki', ok: c => c.l('intsushi', 'DRKI'), a: ["Au Hot Sushi, quelqu'un te cherche.", "Un étrange type est assis dans le séparé.", "Le barman le sait : demande-lui."] },
     { id: 'prestito', ok: c => c.l('intsushi', 'HOTDOG'), a: ["Tu es fauchée. Qui pourrait te donner de l'argent ?", "Max et Kos, au Hot Sushi, ont un petit travail.", "Les deux au comptoir aiment les compliments. Et ils ont faim."] },

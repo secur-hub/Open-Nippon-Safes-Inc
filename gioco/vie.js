@@ -60,7 +60,7 @@
   function frecce(m, italiano, lingua) {
     const s = m.nome.split('/')[1], L = []; if (!CON_FRECCE.test(m.nome)) return L;
     for (const z of m.zone) {
-      if (!z.r || z.k === 'A' || z.f.REMOVE || z.t !== 'DOOR' && z.t !== 'COMMAND' || z.stanza && z.stanza !== m.nome) continue; const it = italiano(m.nome, z) || '', u = uscita(m.nome, z, it, n => m.cerca(n), lingua); if (!u) continue; const q = s + '.' + z.n;
+      if (!z.r || z.k === 'A' || z.f.REMOVE || z.t !== 'DOOR' && z.t !== 'COMMAND' || z.stanza && z.stanza !== m.nome || m.cieca && m.cieca(z)) continue; const it = italiano(m.nome, z) || '', u = uscita(m.nome, z, it, n => m.cerca(n), lingua); if (!u) continue; const q = s + '.' + z.n;
       if (z.f.CLOSED || z.f.LOCKED) continue; const x1 = Math.max(0, z.r[0]), y1 = Math.max(0, z.r[1]), x2 = Math.min(320, z.r[2]), y2 = Math.min(200, z.r[3]), x = (x1 + x2) / 2, y = (y1 + y2) / 2; if (x2 <= x1 || y2 <= y1 || !m.azioni(x, y).some(a => a.z === z)) continue;
       const d = u.verso, P = PUNTO[q] || [d === 'sx' ? 12 : 308, 150];
       L.push({ z, x, y, px: P[0], py: P[1], d, frase: (u.v + ' ' + u.d).trim() });

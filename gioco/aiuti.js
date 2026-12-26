@@ -77,8 +77,8 @@
   ];
 
   const DONNA = [
-    { id: 'mostarda', qui: ['tgz4', 'tgz5', 'estcarcere', 'tgz1', 'tgz2', 'tgz3'], se: c => c.in('tgz4', 'tgz5', 'estcarcere', 'tgz1', 'tgz2', 'tgz3'), ok: c => c.l('tgz5', 'PMOSTARDA'), a: ['Prima di lasciare la tangenziale guardati attorno: qualcosa può tornare utile.', 'Vicino a "Last Food" c\'è qualcosa da raccogliere.', 'Dove si mangia in fretta, qualcuno dimentica sempre una salsa.'] },
     { id: 'cartello', ok: c => c.h('TIOKO') || c.v('tgz6') || c.v('endtgz') || c.v('plaza1') || c.v('via1'), a: ['A piedi è lontano. Come si chiede un passaggio?', 'Serve un cartello con scritto dove vai.', 'Cerca dall\'altra parte della strada un cartello con la tua destinazione.'] },
+    { id: 'mostarda', qui: ['tgz4', 'tgz5', 'estcarcere', 'tgz1', 'tgz2', 'tgz3'], se: c => c.in('tgz4', 'tgz5', 'estcarcere', 'tgz1', 'tgz2', 'tgz3'), ok: c => c.l('tgz5', 'PMOSTARDA'), a: ['Per partire basta il cartello. Ma prima di andare via guardati attorno: qualcosa ti servirà in città.', 'Vicino a "Last Food" c\'è qualcosa da raccogliere.', 'Dove si mangia in fretta, qualcuno dimentica sempre una salsa.'] },
     { id: 'passaggio', ok: c => c.v('tgz6') || c.v('endtgz') || c.v('plaza1') || c.v('via1'), a: ['Hai il cartello: adesso fatti vedere da chi guida.', 'Mostra il cartello alle auto, dal lato giusto della strada.', 'Conta anche il lato della strada: le auto devono andare verso la città.'] },
     { id: 'drki', ok: c => c.l('intsushi', 'DRKI'), a: ['All\'Hot Sushi c\'è chi ti cerca.', 'Uno strano individuo è seduto nel séparé.', 'Il barista lo sa: chiedi a lui.'] },
     { id: 'prestito', ok: c => c.l('intsushi', 'HOTDOG'), a: ['Sei al verde. Chi potrebbe darti dei soldi?', 'Max e Kos, all\'Hot Sushi, hanno un lavoretto.', 'I due al bancone amano i complimenti. E hanno fame.'] },

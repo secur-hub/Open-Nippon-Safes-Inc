@@ -142,7 +142,7 @@
 142|Tu as l'aimant. Il ne te reste plus qu'à sortir.
 143|La sortie est ouverte maintenant.
 144|Retourne là où tu es entré la première fois.
-145|Avant de quitter le périphérique, regarde autour de toi : quelque chose peut servir.
+145|Pour partir, le panneau suffit. Mais regarde autour de toi avant de t'en aller : quelque chose te servira en ville.
 146|Près de « Last Food » il y a quelque chose à ramasser.
 147|Là où l'on mange vite, quelqu'un oublie toujours une sauce.
 148|À pied, c'est loin. Comment demander à se faire emmener ?

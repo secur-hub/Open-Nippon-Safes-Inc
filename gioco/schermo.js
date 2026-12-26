@@ -432,7 +432,7 @@
       if (H) sotto(nomeHD(z, z.chiave, z.img), fr, z.r[0], z.r[1]);
       if (!(H && hdCella(g, nomeHD(z, z.chiave, z.img), fr, z.r[0], z.r[1], k))) pixel(g, z.chiave, fr, z.r[0] * k, z.r[1] * k, z.w * k, z.h * k);
     }
-    plastico(H, t); if (onAir) spiaRadio(); if (H && S.bg === 'pacinko') Palline.sala(g, k, m.nome, m.modale || calmo ? 0 : prossimoDt / 1000, suonaPalline); if (S.bg !== 'pacinkoexa') Palline.esci();
+    if (H) dipinti(); plastico(H, t); if (onAir) spiaRadio(); if (H && S.bg === 'pacinko') Palline.sala(g, k, m.nome, m.modale || calmo ? 0 : prossimoDt / 1000, suonaPalline); if (S.bg !== 'pacinkoexa') Palline.esci();
     const L = m.animazioni().filter(a => m.visibile(a) && a.chiave && !sostituita(a) && !(H && H.nascondi && H.nascondi[a.n] && m.animazioni().some(b => b.n === H.nascondi[a.n] && m.visibile(b)))); if (m.visibile(m.pg)) L.push(m.pg);
     const prof = S.bg !== 'metro' ? a => a.z : a => a.n === 'barra' ? 159 : a.yourself && a.z > 100 ? a.y + a.h : a.z;      // tornello: chi e' sulla banchina sta dietro la sbarra, chi e' uscito le passa davanti
     let fila = apertura(L, H).sort((p, q) => prof(p) - prof(q)); if (H && S.bg === 'plaza2' && !calmo && window.MEZZI3D) fila = Traffico.scena(g, k, prossimoDt / 1000, fila, a => [a.x + (a.w >> 1), a.y + a.h], suonaTraffico);      // Subo: auto e furgoni, ognuno al suo posto davanti o dietro alle persone
@@ -715,7 +715,7 @@
         if (f && !colpo(f, q[1], o) && cx) { const t = setInterval(() => { if (!m || m.nome !== qui || performance.now() - da > 500) clearInterval(t); else if (pronto(f)) { clearInterval(t); colpo(f, q[1], o); } }, 40); } return; }
       if (imp.hd && RUMORI.invece(m, n, rumore)) return;      // suoni che in quella scena erano sbagliati o fuori tempo
       effetto(n, c, loop, freq); },
-    fermaSuoni, radio, piena() { breve('niente'); avviso(tr('La borsa è piena: usa qualcosa prima di prendere altro.')); }, chiuso() { breve('niente'); avviso(tr('Il ristorante è ancora chiuso.')); }, muto(z) { const g = VIE.gesto(z, z.t, LINGUA.italiano(m.nome, z) || '', false), chiuso = z.t === 'DOOR' || andare({ z, t: z.t }); breve('niente'); avviso(tr(chiuso ? 'Qui è chiuso.' : z.t === 'GET' && g === 'Prendi' ? 'Non si riesce a prendere.' : 'Non succede niente.')); },
+    fermaSuoni, radio, piena() { breve('niente'); avviso(tr('La borsa è piena: usa qualcosa prima di prendere altro.')); }, chiuso() { breve('niente'); avviso(tr('Il ristorante è ancora chiuso.')); }, cieca() { avviso(tr('Di qua c\'è solo asfalto: la strada è dall\'altra parte.')); }, muto(z) { const g = VIE.gesto(z, z.t, LINGUA.italiano(m.nome, z) || '', false), chiuso = z.t === 'DOOR' || andare({ z, t: z.t }); breve('niente'); avviso(tr(chiuso ? 'Qui è chiuso.' : z.t === 'GET' && g === 'Prendi' ? 'Non si riesce a prendere.' : 'Non succede niente.')); },
     strada(da, a) { return m.stanza.bg === 'plaza2' && Traffico.aspetta(da, a, () => { breve('niente'); avviso(tr('È rosso per i pedoni: aspetta che si fermino le auto.')); }); },
     tornello() { breve('niente'); avviso(tr('Il tornello è chiuso: ci vuole il biglietto.')); },
     ambiente(n) { const s = D.suoni[n.replace('.snd', '')]; if (!s || sonoro()) return; zitto(canali.amb, 60); canali.amb = audio(s[0], .35, { loop: true }); },
@@ -786,6 +786,7 @@
     if (!m.pronto() || palco.classList.contains('carica')) return; svelto = doppio;
     if (mano) { if (destro) lascia(); else usaQui(mano, x, y); return; }
     if (!destro && cassettaAperta() && x > CASSETTA.r[0] && x < CASSETTA.r[2] && y > CASSETTA.r[1] && y < CASSETTA.r[3]) { guardaDentro(); breve('tocco', .25); return; }
+    if (!destro) { const L = lente(x, y); if (L) { apriLente(L); return; } const p = piccola(x, y, conDito ? 14 : 6); if (p) [x, y] = p; }
     const A = m.azioni(x, y);
     if (destro) { const e = A.find(a => a.t === 'EXAMINE'); if (e) agisci(e, x, y); else { const l = m.etichetta(null, x, y); if (l) avviso(bello(l)); } return; }
     const { prima, altre } = m.naturale(x, y);
@@ -976,9 +977,53 @@
     if (m.modale) { Voce.zitta(); m.avanti(); } const v = apriDentro(n), z = m.cerca(n), da = performance.now();      // il gesto parte appena il personaggio e' libero
     (function prova() { if (!v.isConnected || !m || z.f.REMOVE) return; if (m.fai(z, (z.r[0] + z.r[2]) / 2, (z.r[1] + z.r[3]) / 2)) { const t = setInterval(() => { if (v.isConnected && m && !z.f.REMOVE && performance.now() - da < 6000) return; clearInterval(t); if (!v.isConnected) return; if (restano().length && z.f.REMOVE) apriDentro().classList.add('gia'); else setTimeout(() => { if (v.isConnected) chiudiDentro(); }, z.f.REMOVE ? 450 : 0); }, 60); } else if (performance.now() - da < 3000) setTimeout(prova, 60); else chiudiDentro(); })();
   }
+  /* la lente: le cose minuscole (nel 1992 bastavano tre punti sullo schermo) si guardano da vicino, come la cassetta. Lo sfondo e' la scena vera ingrandita; le mosse sono quelle di sempre (m.fai).
+     tocca = dove si apre, r = che cosa si vede, cose = zone da toccare ([nome] dove sono; con p e w si disegna la figura della borsa), sola = si apre da se' appena c'e' qualcosa, resta = resta aperta */
+  const DISCHI = (a, r, tocca) => ({ st: 'dinoit/salatest', r, tocca, cose: [0, 1, 2].map(i => { const x = (a < 7 ? 102.6 : 218) + i * 3.8, y = a % 6 === 1 ? 102.4 : 124.4; return { n: 'disk' + (a + i), a: [x, y, x + 3.3, y + 11.2] }; }), sola: true, vuoti: true });
+  const LENTI = [
+    { st: 'donnait/tgz5', r: [160, 82, 200, 112], tocca: [160, 70, 220, 120], cose: [{ n: 'mostarda', p: [178, 102], w: 6.5 }], guarda: 'lastex' },
+    { st: 'doughit/tgz5', r: [92, 101, 128, 126], tocca: [98, 106, 122, 121], cose: [{ n: 'lattina', p: [104.5, 109], w: 6 }, { n: 'linguetta', p: [114, 109], w: 4.5 }], sola: true },
+    DISCHI(1, [80, 96, 124, 122], [84, 98, 120, 120]), DISCHI(4, [80, 118, 124, 144], [85, 120, 120, 140]), DISCHI(7, [208, 96, 252, 122], [212, 99, 235, 120]), DISCHI(10, [208, 118, 252, 144], [212, 121, 250, 140]),
+    { st: 'dinoit/museo', r: [6, 138, 39, 162], tocca: [14, 142, 31, 160], cose: [1, 2, 3, 4].map(n => ({ n: 'int' + n + 'n' })), resta: true, se: () => m.cerca('pannello').f.REMOVE && !ce('esti') && !m.globali.has('LETTOLETTERA') },
+    { st: 'dinoit/labo1', r: [81, 76, 121, 104], tocca: [95, 85, 110, 100], cose: [{ n: 'interruttore' }] },
+    { st: 'dinoit/parco25', r: [126, 142, 166, 170], tocca: [134, 148, 154, 166], cose: [{ n: 'moneta', p: [143.5, 158], w: 6 }], sola: true }
+  ], DIPINTI = { 'donnait/tgz5': ['mostarda', 178, 101.5, 6], 'dinoit/parco25': ['moneta', 143.5, 158, 4] };      // DIPINTI: cose senza figura, che non si vedevano nemmeno sulla scena
+  const ce = n => { const z = m.cerca(n); return z && !z.f.REMOVE ? z : null; }, inLente = L => L.cose.filter(c => ce(c.n)), lentiQui = () => !m || !hdStanza() ? [] : LENTI.filter(L => L.st === m.nome && (!L.se || L.se()));
+  const lente = (x, y) => lentiQui().find(L => x > L.tocca[0] && x < L.tocca[2] && y > L.tocca[1] && y < L.tocca[3] && inLente(L).length);
+  const figure = new Map(), figura1 = o => { let c = figure.get(o); if (!c) { c = document.createElement('canvas'); icona(c, o, 220); figure.set(o, c); } return c; };
+  function dipinti() { const p = DIPINTI[m.nome], z = p && ce(p[0]); if (!z) return; const f = figura1(z.ic), w = p[3] * k; g.imageSmoothingEnabled = true; g.imageSmoothingQuality = 'high'; g.drawImage(f, p[1] * k - w / 2, p[2] * k - w * f.height / f.width / 2, w, w * f.height / f.width); }
+  function disegnaLente(c, L) {
+    const [a, b, d, e] = L.r, s = c.width / (d - a), q = c.getContext('2d'), i = img('hd/' + hdStanza().bg); q.imageSmoothingEnabled = true; q.imageSmoothingQuality = 'high'; if (pronta(i)) q.drawImage(i, a / 320 * i.naturalWidth, b / 200 * i.naturalHeight, (d - a) / 320 * i.naturalWidth, (e - b) / 200 * i.naturalHeight, 0, 0, c.width, c.height);
+    for (const t of ['vasca', 'DOOR', 'GET']) for (const z of m.zone) if ((z.img === 'fontana' ? 'vasca' : z.t) === t && z.k === 'Z' && z.stanza === m.nome && z.r && !z.f.REMOVE && z.r[0] < d && z.r[1] < e) { const fr = t === 'DOOR' && !z.f.CLOSED ? 1 : 0; if (z.chiave && fr >= z.quanti) continue; hdCella(q, nomeHD(z, z.chiave, z.img), fr, z.r[0] - a, z.r[1] - b, s); }
+    if (L.vuoti) for (const o of L.cose) if (!ce(o.n)) { q.fillStyle = '#17181c'; q.fillRect((o.a[0] - .2 - a) * s, (o.a[1] - .2 - b) * s, 3.7 * s, 11.5 * s); }
+  }
+  function apriLente(L, gia) {
+    chiudiDentro(); const v = el('div', 'velo scuro' + (gia ? ' gia' : ''), palco), nato = performance.now(), [a, b, d, e] = L.r, W = d - a, A = e - b; v.id = 'dentro'; v.lente = L; v.onclick = q => { q.stopPropagation(); if (performance.now() - nato > 400) chiudiDentro(); };
+    const f = el('div', 'fondo lente', v), c = el('canvas', 'vetrino', f); f.style.aspectRatio = W + '/' + A; f.style.setProperty('--forma', W / A); c.width = 1200; c.height = Math.round(1200 * A / W); disegnaLente(c, L); f.onclick = q => q.stopPropagation(); rumore('rm_scatto', .25);
+    const metti = (x1, y1, x2, y2, nome, fa) => { const u = el('button', 'cosa', f); u.style.cssText = 'left:' + (x1 - a) / W * 100 + '%;top:' + (y1 - b) / A * 100 + '%;width:' + (x2 - x1) / W * 100 + '%;height:' + (y2 - y1) / A * 100 + '%'; u.setAttribute('aria-label', nome); u.onclick = q => { q.stopPropagation(); if (performance.now() - nato > (gia ? 0 : 250)) fa(u); }; return u; };
+    const g0 = L.guarda && ce(L.guarda); if (g0) metti(a + W * .12, b + A * .05, d - W * .1, b + A * .42, bello(g0.l), () => { chiudiDentro(); m.fai(g0, (g0.r[0] + g0.r[2]) / 2, (g0.r[1] + g0.r[3]) / 2); });
+    inLente(L).forEach((o, i, T) => { const z = m.cerca(o.n), l = bello(z.l), nome = (o.p ? tr('Prendi') + ' ' : '') + l + (T.length > 1 && !o.p ? ' ' + (i + 1) : ''); if (!o.p) { const [p, q, r, t] = o.a || z.r; metti(p - .3, q - .4, r + .3, t + .4, nome, () => muoviLente(L, z)); return; }
+      const F = figura1(z.ic), h = o.w * F.height / F.width, u = metti(o.p[0] - o.w / 2, o.p[1] - h / 2, o.p[0] + o.w / 2, o.p[1] + h / 2, nome, b1 => { b1.classList.add('preso'); muoviLente(L, z); }), k1 = el('canvas', '', u); icona(k1, z.ic, 220); k1.style.setProperty('--giro', '0deg'); el('span', '', u).textContent = l; });
+    const x = el('button', 'chiudi', f); x.textContent = '×'; x.title = tr('Chiudi'); x.setAttribute('aria-label', tr('Chiudi')); x.onclick = q => { q.stopPropagation(); chiudiDentro(); }; return v;
+  }
+  function muoviLente(L, z) {
+    const v = dentroAperto(), da = performance.now(); if (!v || v.occupata) return; v.occupata = true; const via = () => { if (v.isConnected) chiudiDentro(); };
+    (function prova() { if (!v.isConnected || !m) return; if (!m.fai(z, (z.r[0] + z.r[2]) / 2, (z.r[1] + z.r[3]) / 2)) { if (!m.pronto() && performance.now() - da < 3000) setTimeout(prova, 60); else via(); return; }
+      const t = setInterval(() => { if (!v.isConnected || !m) { clearInterval(t); return; } const fermo = m.pronto() && vita.attesa <= 0; if (!fermo && !m.modale && performance.now() - da < 7000) return; clearInterval(t); if (!fermo || !lentiQui().includes(L) || !inLente(L).length || !L.resta && !z.f.REMOVE) setTimeout(via, 350); else apriLente(L, true); }, 60); })();
+  }
+  let lentePrima = null, lenteStanza = '';
+  function guardaLente() {
+    const v = dentroAperto(); if (v && v.lente && (!gioca || !m || m.nome !== v.lente.st || !hdStanza())) chiudiDentro(); if (!m || !m.stanza || !gioca) return; if (lenteStanza !== m.nome) { lenteStanza = m.nome; lentePrima = null; }
+    const S = lentiQui().filter(L => L.sola), ora = S.filter(L => inLente(L).length); if (!S.length) return; const nuova = lentePrima && ora.find(L => !lentePrima.includes(L)); if (nuova) { if (!m.pronto() || dentroAperto()) return; apriLente(nuova); } lentePrima = ora;
+  }
+  /* una cosa piccola vince su quella grande che le sta dietro, se si tocca li' accanto; toccandola in pieno non cambia niente */
+  function piccola(x, y, raggio) {
+    if (!m.pronto() || mano) return null; const u = raggio / Math.max(.1, vista.k * vista.s), min = z => Math.min(z.r[2] - z.r[0], z.r[3] - z.r[1]) <= 10 && (z.r[2] - z.r[0]) * (z.r[3] - z.r[1]) <= 180; const qui = m.naturale(x, y).prima; if (qui && qui.z.r && min(qui.z)) return null; let v = null, e = u;
+    for (const z of m.zone) { if (z.k !== 'Z' || z.stanza !== m.nome || z.f.REMOVE || z.o || !z.l || z.t !== 'GET' && z.t !== 'COMMAND' || z.f.FIXED || !z.r || z.r[0] < 0 || !min(z)) continue; const X = (z.r[0] + z.r[2]) / 2, Y = (z.r[1] + z.r[3]) / 2, d = Math.hypot(Math.max(z.r[0] - x, 0, x - z.r[2]), Math.max(z.r[1] - y, 0, y - z.r[3])); if (d >= e) continue; const p = m.naturale(X, Y).prima; if (p && p.z === z) { e = d; v = [X, Y]; } } return v;
+  }
   /* appena il coperchio si alza si guarda dentro */
   function guardaCassetta() {
-    if (dentroAperto() && (!gioca || !m || m.nome !== CASSETTA.stanza || !imp.hd)) chiudiDentro(); if (!m || m.nome !== CASSETTA.stanza) { cassettaPrima = null; return; }
+    if (dentroAperto() && !dentroAperto().lente && (!gioca || !m || m.nome !== CASSETTA.stanza || !imp.hd)) chiudiDentro(); if (!m || m.nome !== CASSETTA.stanza) { cassettaPrima = null; return; }
     const ora = m.flagLocali().has('TOOLBOXOPEN'); if (cassettaPrima === false && ora && cassettaAperta()) { if (!m.pronto()) return; guardaDentro(); } cassettaPrima = ora;
   }
   /* il computer di Doug si accende davvero (pc.js, scaricato solo quando serve): nel 1992 dice che "per giocare a tetris va bene". Non tocca la partita */
@@ -1176,7 +1221,8 @@
     [26, tr('Nel prologo non si entra più all\'Hot Sushi senza cravatta')],
     [26, tr('Corretti i punti in cui la partita si poteva bloccare o non finire: robot, scienziati, Pacinko, taxi, monastero, casa di Doug'), tr('Un doppio tocco non cancella più una partita, e quella di prima si ritrova sempre in Carica'), tr('Kos dice a voce il tuo punteggio; aiuti e testi corretti')],
     [26, tr('Nella prima stanza un invito a premere Aiuto se non si va avanti; gli aiuti del prologo ora sono quelli giusti'), tr('Nel prologo il racconto si legge anche, oltre a sentirsi')],
-    [26, tr('Il racconto del narratore si legge sempre, anche nelle storie')]
+    [26, tr('Il racconto del narratore si legge sempre, anche nelle storie')],
+    [26, tr('Le cose piccole si guardano da vicino, e l\'asfalto si vede una volta sola')]
   ], giorno = g => new Date(2026, 11, g).toLocaleDateString(LINGUA.cod, { day: 'numeric', month: 'long', year: 'numeric' });
   function cronistoria() {
     const L = versioni(), E = apriFinestra(tr('Cronistoria delle versioni'), tr('Versione attuale: {0}', L.length) + ' (' + giorno(L[L.length - 1][0]) + ')', [[tr('Indietro'), perche], [tr('Chiudi'), null, 1]]); E.className = 'racconto versioni'; E.parentNode.querySelector('.chiudi').focus({ focusVisible: false, preventScroll: true });
@@ -1372,7 +1418,7 @@
       if (m.stanza) avanzaColori();
       if (salvaDopo && m.pronto() && !--salvaDopo) salvaDaSolo();
     }
-    if (borsaDaRifare) rifaiBorsa(); vistaModale(); guardaCassetta(); guardaPc(); volti(dt / 1000); { const t = m.modale || vita.attesa > 0 ? 1 : Math.min(1, resto / BATTITO); prossimoDt = dt; oraVivo = ora; animaVita(dt, t); if (m.stanza) passi(); disegna(t); } inquadra(ultimoDt); mostraUscite(); aggiornaEtichetta(); scalda();
+    if (borsaDaRifare) rifaiBorsa(); vistaModale(); guardaCassetta(); guardaLente(); guardaPc(); volti(dt / 1000); { const t = m.modale || vita.attesa > 0 ? 1 : Math.min(1, resto / BATTITO); prossimoDt = dt; oraVivo = ora; animaVita(dt, t); if (m.stanza) passi(); disegna(t); } inquadra(ultimoDt); mostraUscite(); aggiornaEtichetta(); scalda();
   }
   document.addEventListener('visibilitychange', () => { if (document.hidden) taci(); }); requestAnimationFrame(giro); corpiArrivati(); apriMenu();
   /* ?prova=doug: la stanza di Doug con la tenda aperta, per provare televisore e computer. Non salva nulla, quindi le partite vere restano come sono */

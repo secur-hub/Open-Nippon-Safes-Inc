@@ -142,7 +142,7 @@
 142|Du hast den Magneten. Jetzt musst Du nur noch hinaus.
 143|Der Ausgang ist jetzt offen.
 144|Geh dorthin zurück, wo Du das erste Mal hereingekommen bist.
-145|Bevor Du die Umgehungsstraße verlässt, schau Dich um: Etwas könnte noch nützlich sein.
+145|Zum Losfahren genügt das Schild. Aber sieh Dich um, bevor Du gehst: Etwas hier wirst Du in der Stadt brauchen.
 146|Bei „Last Food“ gibt es etwas aufzuheben.
 147|Wo man schnell isst, vergisst immer jemand eine Soße.
 148|Zu Fuß ist es weit. Wie bittet man um eine Mitfahrgelegenheit?

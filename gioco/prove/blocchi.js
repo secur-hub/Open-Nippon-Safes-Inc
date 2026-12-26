@@ -91,3 +91,10 @@ prova('Donna, museo: toccare il caveau dal pian terreno non la fa uscire', () =>
 prova('Dough, Chan: il vaso pieno si scambia una volta sola, le palline tornano in borsa e la storia si finisce', () => {
   const [m, l] = fino('dough', (m, x) => /^u VASOPALLE vasobara2/.test(x)); gioca(m, ['u VASOPALLE vasobara2/S|1']); assert(!m.ha('VASOPALLE') && m.ha('PALLINE') && conta(m, 'VASINO') === 1, m.inv + ''); gioca(m, ['u VASINO vasobara3/S']); assert(m.ha('CHIAVEING') && !m.ha('VASINO'), m.inv + ''); finisce(m, l.slice(1));
 });
+prova('Tangenziale: la vignetta dell\'asfalto una volta sola, poi i due capi restano chiusi e senza frecce', () => {
+  require('../vie.js'); const V = globalThis.VIE; for (const chi of ['dough', 'donna']) {
+    const m = new Motore(D); let avvisi = 0, viste = 0; m.ui.cieca = () => avvisi++; m.impostaPg(chi); const capo = (s, n) => { m.inizio = [150, 105]; m.cambiaStanza(s); G.avanti(m, () => 0); const z = m.cerca(n), x = (z.r[0] + z.r[2]) / 2; const freccia = V.frecce(m, () => '', 'it').some(q => q.z === z), fatto = m.fai(z, x, 150); let g = 0; while ((!m.pronto() || m.cambio || g < 40) && !m.modale && g++ < 2000) m.passoGioco(); if (m.modale && m.modale.tipo === 'slide') viste++; G.avanti(m, () => 0); assert(m.nome.endsWith('/' + s)); return [freccia, fatto]; };
+    assert.deepEqual(capo('tgz5', 'exit'), [true, true]); assert.equal(viste, 1); for (const [s, n] of [['tgz5', 'exit'], ['tgz3', 'exit1'], ['tgz5', 'exit']]) assert.deepEqual(capo(s, n), [false, false]); assert.equal(viste, 1); assert.equal(avvisi, 3);
+    const c = copia(m); assert(c.cieca(c.cerca('exit'))); m.camminaVerso(60, 150); let g = 0; while (m.cammino && g++ < 2000) m.passoGioco(); assert(!m.cambio && !m.modale && m.nome.endsWith('/tgz5')); gioca(m, ['f exit1/D']); assert(m.nome.endsWith('/tgz4'));
+  }
+});
