@@ -156,7 +156,7 @@ Sul telefono si finiva per aprirla e chiuderla senza riuscire a prendere niente.
 
 ## Privacy e cookie (versione 35)
 
-Preparata il 26 dicembre 2026 sul ramo `privacy`, su richiesta del proprietario; va su `main` (e quindi sul sito) col suo sì.
+Sul sito dal 26 dicembre 2026, su richiesta e col sì del proprietario. Come responsabile dei dati compare solo "Fabrizio", per sua scelta: non aggiungere il cognome.
 
 - Pagina in quattro lingue: `privacy/`, `en/privacy/`, `fr/confidentialite/`, `de/datenschutz/`. **Il testo sta in `strumenti/privacy.js`** (con titolare, posta e data in cima); la pagina la scrive `node strumenti/pagine.js`.
 - Collegamenti: in fondo al menu, nella Hall of Fame (sotto il nome), in "Scrivici", in "Scopri il gioco". Si apre in un'altra scheda.
