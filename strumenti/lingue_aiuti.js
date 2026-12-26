@@ -6,7 +6,7 @@ const IT = leggi('it'), numero = new Map([...IT].map(([n, t]) => [t, n])), serve
 for (const cod of ['en', 'fr', 'de']) {
   const L = leggi(cod); let s = src, n = 0;
   for (const q of [...P].reverse()) {
-    if (q.t === 'use strict') continue; let v = numero.has(q.t) ? L.get(numero.get(q.t)) : (q.su === 'Property' || q.su === 'ConditionalExpression' || q.t === ' e $1') ? L.get(q.t) : undefined;
+    if (q.t === 'use strict' || src.slice(q.da - 4, q.da) === 'id: ') continue; let v = numero.has(q.t) ? L.get(numero.get(q.t)) : (q.su === 'Property' || q.su === 'ConditionalExpression' || q.t === ' e $1') ? L.get(q.t) : undefined;
     if (v === undefined) { if (serve(q.t)) { console.log(cod, 'NON TRADOTTA', q.t); mancano++; } continue; }
     if (cod === 'fr') v = v.replace(/ (?=[:;?!»])|(?<=«) /g, '\u00a0');
     s = s.slice(0, q.da) + JSON.stringify(v) + s.slice(q.a); n++;

@@ -191,7 +191,7 @@ Sul telefono il cestino resta fuori vista a destra, e in mezzo alla strada c'era
 
 ## Quanto si gioca: contatore anonimo
 
-- Nel gioco (`contaPasso`, `contaInvia`, `numeri` in `schermo.js`): dopo 20 secondi di gioco vero, poi ogni 3 minuti e quando si esce, manda minuti, personaggio (o prologo), lingua, telefono o computer, ultima stanza e fine della storia. Conta solo a pagina visibile e con un tocco negli ultimi 2 minuti. Mai dal disco, dai collegamenti `?prova=` o in locale.
+- Nel gioco (`contaPasso`, `contaInvia`, `numeri` in `schermo.js`): dopo 5 secondi di gioco vero, poi ogni minuto e quando si esce, manda minuti, personaggio (o prologo), lingua, telefono o computer, ultima stanza e fine della storia o del prologo. Dalla versione 26 (chiesto dal proprietario) anche ultimo enigma (`passo` di `aiuti.js`), quante volte si apre l'Aiuto, se la partita è nuova o ripresa, versione del gioco. La pagina mostra il prologo tappa per tappa (solo partite nuove) e gli enigmi dove si smette; medie e tabelle generali restano da 20 secondi in su, come prima. Chi non vuole contare le proprie partite spegne le statistiche in fondo al menu. Conta solo a pagina visibile e con un tocco negli ultimi 2 minuti. Mai dal disco, dai collegamenti `?prova=` o in locale.
 - **Resta anonimo:** niente nomi, cookie, indirizzi di rete o codici che restano sul dispositivo. Il codice della seduta nasce a caso ogni volta. Non aggiungere altri dati senza chiederlo al proprietario e senza aggiornare il testo di `numeri()` nelle quattro lingue. Si spegne in fondo al menu; è già spento per chi ha chiesto al browser di non essere seguito.
 - Servizio Cloudflare a parte, `nippon-numeri` (`strumenti/numeri/numeri.js`): archivio in un oggetto durevole con SQLite (classe `Numeri`, migrazione `v1`), righe cancellate dopo 400 giorni. Non si aggiorna con il push: va ripubblicato. Collegamenti: `NUMERI` (oggetto durevole), `SITO` (indirizzi del gioco separati da spazio), `ARCHIVIO` = `tutti` (`prova` per i collaudi, archivio separato), freni `FRENO` 30 e `PORTA` 6 al minuto, segreto `PAROLA`. Ripubblicando, conservare il segreto (`keep_bindings: ["secret_text"]`) e non ripetere la migrazione.
 - I numeri si leggono su https://nippon-numeri.faraone-fabrizio.workers.dev con la password `PAROLA`, scelta dal proprietario su Cloudflare: **mai scriverla qui o in chat**.
@@ -217,6 +217,15 @@ Sul telefono il cestino resta fuori vista a destra, e in mezzo alla strada c'era
 - Il prologo ha il suo salvataggio automatico (`ns_auto_prologo`), cancellato quando finisce. Prima finiva in quello di Doug, Dino e Dr. Ki: scegliendo il personaggio compariva "Hai già una partita", e rifare il prologo cancellava le partite vere.
 - Un salvataggio è del prologo se la prima stanza visitata sono le fogne (`Motore.delPrologo`): vale anche per quelli vecchi, che all'avvio vengono spostati o tolti.
 - Chi lascia il prologo a metà ritrova "Riprendi il prologo" e "Ricomincia da capo".
+
+## Prologo più chiaro per chi è nuovo (versione 26)
+
+Dai numeri: 7 partite su 18 finivano nella prima stanza dopo circa un minuto.
+
+- **Invito all'Aiuto**: in `doughit/fogne` del prologo, dopo 35 secondi giocabili senza passi avanti compare "Bloccato? Premi Aiuto." per 6 secondi e il pulsante si accende; poi ogni 60 a enigma nuovo. Altrove resta a 240 secondi. Codice accanto a `passoVisto` in `schermo.js`.
+- **Aiuti del prologo**: prima davano quelli della storia di Doug o di Dino, sbagliati. Ora c'è `PROLOGO` in `aiuti.js`, dieci passi nelle quattro lingue, senza soluzioni. Prova in `gioco/prove/aiuti.js`.
+- **Racconto scritto** (chiesto dal proprietario): nel prologo la voce fuori campo si legge anche, in grande (`racconto` in `schermo.js`, `.scheda.racconto`). Si chiude da sola a fine voce, o dopo il tempo di leggere in francese e tedesco. Nelle storie resta la scelta "Testo dei dialoghi".
+- `strumenti/lingue_aiuti.js` non traduce più i nomi interni dei passi: servono uguali in tutte le lingue per le statistiche.
 
 ## Secondo giro di controllo: CORRETTO (26 dicembre 2026, versione 25)
 

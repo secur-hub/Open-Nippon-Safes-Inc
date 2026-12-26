@@ -503,3 +503,33 @@ televisore|TV
 terra|soil
 terreno|soil
 tornello|turnstile
+464|Doug came down here to open a way through the wall.
+465|A true professional never leaves the tools of the trade at home.
+466|That toolbox is his: what could he have packed in it?
+467|The explosive is no use at all while it stays in your bag.
+468|Take a good look at the wall: it isn't all in one piece.
+469|High up in the wall there's a hole that looks made for the job.
+470|The explosive won't go off by itself.
+471|You need something to set it off without standing next to it.
+472|Did you take everything out of the toolbox?
+473|Everything is ready for the big bang. But where are you standing?
+474|Close to the wall you'd end up roasted: better keep away.
+475|The tunnel turns off to the left: a safe place to run things from.
+476|The wall has given way.
+477|Doug's job is on the other side.
+478|The gap is now big enough for a person.
+479|Dino is looking for work, and he has a heart of gold.
+480|Somebody in the square is having trouble with a car.
+481|Take a good look at that man, then show him how kind you are.
+482|They care about elegance at the Hot Sushi.
+483|Honest Chan has what you're missing, but you have no money.
+484|Chan is happy to swap things. A lucky charm is a good start.
+485|A rubber mouse isn't exactly elegant.
+486|You don't need it, but somebody else does.
+487|Chan has run out of rubber mice.
+488|Now that's what I call elegant.
+489|Nobody has a reason to throw you out any more.
+490|The Hot Sushi is waiting for you.
+491|Dr. Ki is looking for people for a job.
+492|Whoever stands behind the bar hears everything.
+493|You're not here to drink: ask what you need to know.

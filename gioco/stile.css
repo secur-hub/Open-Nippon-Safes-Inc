@@ -51,6 +51,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 .nuvola button{display:flex;gap:.6em;width:100%;text-align:left;border:0;background:none;color:inherit;font-weight:600;line-height:1.25;padding:.42em .55em;border-radius:calc(var(--k)*4px)}
 .nuvola button:hover,.nuvola button:focus-visible{background:var(--verde);color:var(--carta);outline:none}.nuvola button i{font-style:normal;color:var(--rosso);font-weight:700}.nuvola button:hover i,.nuvola button:focus-visible i{color:var(--oro)}
 .scheda{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);max-width:76%;background:var(--carta);color:var(--ink);border:calc(var(--k)*.75px) solid var(--ink);border-radius:calc(var(--k)*5px);padding:1em 1.2em;display:flex;gap:1.1em;align-items:center;line-height:1.35;font-weight:600}
+.scheda.racconto{width:max-content;font-size:1.3em;line-height:1.45;text-align:center;text-wrap:balance}.ritto .scheda.racconto{font-size:1.2em}
 .scheda canvas{height:calc(var(--k)*62px);flex:none}
 .slide{position:absolute;inset:0;background:#000}.slide canvas{width:100%;height:100%}.slide p{position:absolute;left:0;right:0;top:2%;margin:0;text-align:center;font:italic 2em Impact,sans-serif;color:#fff;-webkit-text-stroke:.05em #000}
 /* menu */

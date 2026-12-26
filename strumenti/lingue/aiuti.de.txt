@@ -503,3 +503,33 @@ televisore|Fernseher
 terra|Erde
 terreno|Erde
 tornello|Drehkreuz
+464|Doug ist hier, um sich einen Weg durch die Mauer zu bahnen.
+465|Ein echter Profi lässt sein Werkzeug nie zu Hause.
+466|Der Werkzeugkasten gehört ihm: Was er da wohl eingepackt hat?
+467|Solange er in der Tasche steckt, nützt der Sprengstoff gar nichts.
+468|Sieh Dir die Mauer genau an: Sie ist nicht ganz heil.
+469|Oben in der Mauer ist ein Loch, das wie dafür gemacht ist.
+470|Von allein geht der Sprengstoff nicht hoch.
+471|Du brauchst etwas, um ihn zu zünden, ohne danebenzustehen.
+472|Hast Du den Werkzeugkasten ganz ausgeräumt?
+473|Alles ist bereit für den großen Knall. Aber wo stehst Du?
+474|Nahe an der Mauer wirst Du gegrillt: Halte lieber Abstand.
+475|Links macht der Gang eine Biegung: Von dort lässt sich alles sicher steuern.
+476|Die Mauer hat nachgegeben.
+477|Dougs Arbeit wartet auf der anderen Seite.
+478|Jetzt passt ein Mensch durch die Lücke.
+479|Dino sucht Arbeit, und er hat ein Herz aus Gold.
+480|Auf dem Platz hat jemand Ärger mit einem Auto.
+481|Sieh Dir den Herrn genau an, dann zeig ihm, wie nett Du bist.
+482|Im Hot Sushi legt man Wert auf Eleganz.
+483|Honest Chan hat, was Dir fehlt, aber Du hast kein Geld.
+484|Chan tauscht gern. Mit einem Glücksbringer kann man anfangen.
+485|Eine Gummimaus ist nicht gerade elegant.
+486|Du brauchst sie nicht, aber jemand anders schon.
+487|Chan sind die Gummimäuse ausgegangen.
+488|Jetzt bist Du wirklich elegant.
+489|Niemand hat mehr einen Grund, Dich rauszuwerfen.
+490|Das Hot Sushi wartet auf Dich.
+491|Dr. Ki sucht Leute für einen Auftrag.
+492|Wer hinter der Theke steht, hört alles.
+493|Du bist nicht zum Trinken hier: Frag, was Du wissen musst.

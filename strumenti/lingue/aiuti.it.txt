@@ -461,3 +461,33 @@
 461|Dino
 462|Donna
 463|Doug
+464|Doug è venuto qui per aprirsi un varco nel muro.
+465|Un vero professionista non lascia a casa i ferri del mestiere.
+466|Quella cassetta degli attrezzi è sua: che cosa ci avrà messo dentro?
+467|Finché resta in borsa, l'esplosivo non serve a niente.
+468|Guarda bene il muro: non è tutto intero.
+469|In alto nel muro c'è un buco che sembra fatto apposta.
+470|Da solo l'esplosivo non scoppia.
+471|Serve qualcosa per farlo partire senza starci accanto.
+472|Hai svuotato tutta la cassetta degli attrezzi?
+473|È tutto pronto per il botto. Ma tu dove sei?
+474|Vicino al muro si finisce arrosto: meglio stare lontani.
+475|A sinistra il cunicolo gira: da lì si comanda tutto al sicuro.
+476|Il muro ha ceduto.
+477|Il lavoro di Doug è dall'altra parte.
+478|Adesso dal varco ci passa una persona.
+479|Dino cerca lavoro, e ha il cuore d'oro.
+480|In piazza c'è qualcuno in difficoltà con un'auto.
+481|Osserva bene quel signore, poi fagli vedere quanto sei gentile.
+482|All'Hot Sushi ci tengono all'eleganza.
+483|Chan l'Onesto ha quello che ti manca, ma non hai soldi.
+484|Chan fa volentieri scambi. Con un portafortuna si può cominciare.
+485|Un topo di gomma non è proprio elegante.
+486|A te non serve, ma a qualcun altro sì.
+487|Chan ha finito i topi di gomma.
+488|Adesso sì che sei elegante.
+489|Nessuno ha più motivo di cacciarti.
+490|L'Hot Sushi ti aspetta.
+491|Il dottor Ki cerca gente per un lavoro.
+492|Chi sta dietro al bancone sente tutto.
+493|Non sei qui per bere: chiedi quello che ti serve sapere.

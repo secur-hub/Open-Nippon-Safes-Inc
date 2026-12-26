@@ -760,7 +760,7 @@
   function nonVa(o) { breve('niente'); aVuoto++; const b = document.querySelector('.ogg[data-o="' + CSS.escape(o) + '"]'); if (b) { b.classList.remove('no'); void b.offsetWidth; b.classList.add('no'); } avviso(tr('Non succede niente.')); }
   function unisci(a, b) { if (!m.pronto()) return; if (!m.unisci(a, b)) nonVa(a); lascia(); }
   function usaQui(o, x, y) { if (!m.pronto()) return; if (!m.usa(o, x, y)) nonVa(o); lascia(); }
-  let tAvviso; function avviso(t) { const e = $('avviso'); e.textContent = t; e.classList.add('si'); clearTimeout(tAvviso); tAvviso = setTimeout(() => e.classList.remove('si'), Math.max(1700, t.length * 75)); }
+  let tAvviso; function avviso(t, almeno) { const e = $('avviso'); e.textContent = t; e.classList.add('si'); clearTimeout(tAvviso); tAvviso = setTimeout(() => e.classList.remove('si'), Math.max(almeno || 1700, t.length * 75)); }
 
   // ---------- clic sulla scena
   const andare = a => a && a.z ? VIE.uscita(m.nome, a.z, LINGUA.italiano(m.nome, a.z), n => m.cerca(n), LINGUA.cod) : null;
@@ -807,10 +807,10 @@
     e.style.display = 'block'; const w = e.offsetWidth / 2 + 6; e.style.left = Math.max(w, Math.min(innerWidth - w, punta.cx)) + 'px'; e.style.top = Math.max(e.offsetHeight + 4, punta.cy - 36) + 'px';
   }
   // ---------- aiuti graduali (i testi e i passi sono in aiuti.js)
-  let aVuoto = 0, passoVisto = null, secondi = 0; const aiutoAperto = () => document.getElementById('aiuto');
+  let aVuoto = 0, passoVisto = null, secondi = 0, invitato = false; const aiutoAperto = () => document.getElementById('aiuto');
   function chiudiAiuto() { const e = aiutoAperto(); if (e) e.remove(); }
   function apriAiuto() {
-    if (!m || !gioca) return; chiudiAiuto(); lascia(); chiudiScelte(); $('b_aiuto').classList.remove('chiama'); aVuoto = 0; secondi = 0;
+    if (!m || !gioca) return; if (seduta) seduta.aiuti++; chiudiAiuto(); lascia(); chiudiScelte(); $('b_aiuto').classList.remove('chiama'); aVuoto = 0; secondi = 0;
     const p = m.strada ? null : AIUTI.passo(m), visti = leggi('ns_aiuti') || {}, v = el('div', '', palco); v.id = 'aiuto'; v.onclick = q => { if (q.target === v) chiudiAiuto(); };
     const f = el('div', 'foglio', v), rifai = () => {
       f.textContent = ''; el('h3', '', f).textContent = tr('Aiuto'); const n = p ? Math.min(p.testi.length, visti[p.id] || 1) : 0; if (p && visti[p.id] !== n) { visti[p.id] = n; scrivi('ns_aiuti', visti); }
@@ -822,7 +822,9 @@
   $('b_aiuto').onclick = () => aiutoAperto() ? chiudiAiuto() : apriAiuto();
   setInterval(() => {                                      // fermi da un po' sullo stesso passo, o tanti tentativi a vuoto: il pulsante si fa notare, senza svelare niente
     if (!m || !gioca || document.hidden || aiutoAperto() || m.strada) return; const p = AIUTI.passo(m), id = p && p.id; if (id !== passoVisto) { passoVisto = id; secondi = 0; aVuoto = 0; $('b_aiuto').classList.remove('chiama'); return; }
-    if (id && (++secondi === 240 || aVuoto >= 4) && !$('b_aiuto').classList.contains('chiama')) { aVuoto = 0; $('b_aiuto').classList.add('chiama'); $('b_borsa').classList.add('chiama'); avviso(tr('Bloccato? Premi Aiuto.')); }
+    /* nella prima stanza chi e' nuovo non sa ancora che l'Aiuto c'e', e molti chiudevano dopo un minuto: li' l'invito arriva presto (contando solo il tempo in cui si puo' giocare) */
+    const prima = m.nome === 'doughit/fogne' && /^prologo/.test(id); if (prima && (m.modale || finestra())) return;
+    if (id && (++secondi === (prima ? invitato ? 60 : 35 : 240) || aVuoto >= 4) && !$('b_aiuto').classList.contains('chiama')) { aVuoto = 0; if (prima) invitato = true; $('b_aiuto').classList.add('chiama'); $('b_borsa').classList.add('chiama'); avviso(tr('Bloccato? Premi Aiuto.'), prima ? 6000 : 0); }
   }, 1000);
   /* la freccia che indica da che parte si va: sta sul bordo dell'uscita e spinge in quella direzione */
   function puntaFreccia(F, u, z) {
@@ -951,6 +953,8 @@
   function avanza() { const f = m.modale; if (!f || palco.classList.contains('carica')) return; breve('tocco', .3); Voce.zitta(); m.avanti(); }
   /* le battute che possono arrivare subito dopo si caricano in anticipo */
   function preparaVoci(f) { for (const [i, a] of f.q.r.slice(0, 5).entries()) if (m.vale(a.i)) { if (a.t !== 'NULL') Voce.prepara(battuta(nodo(f) + 'r' + i)); if (a.nx) Voce.prepara(battuta(f.zona.n + '|' + a.nx + '|d')); } }
+  /* nel prologo la voce che racconta si legge anche: chi arriva per la prima volta, o ha il volume a zero, deve capire dove si trova */
+  const racconto = f => (f.tipo === 'commento' || f.tipo === 'slide') && !!f.testo && Motore.delPrologo({ stanza: m.nome, locali: m.locali });
   const codiceRiquadro = f => f.tipo === 'esame' ? f.zona && battuta(f.zona.n + '|esame') : f.tipo === 'commento' ? battuta(f.testo === m.stanza.fine ? '|fine' : '|com') : f.tipo === 'slide' && f.testo ? battuta('slide|vignetta') : null;
 
   /* la cassetta degli attrezzi del prologo si guarda da vicino: esplosivo e telecomando si toccano li' dentro, grandi, invece di cercarli in pochi punti della scena.
@@ -1047,14 +1051,15 @@
       let n = -1; const altra = () => { if (m.modale !== f || !s.isConnected) return; if (++n >= f.pagine.length) return; s.textContent = ''; for (const r of f.pagine[n]) if (r) el('div', '', s).textContent = tr(r); if (f.tempo) setTimeout(altra, f.tempo); }; altra(); v.onclick = avanza;
     } else if (f.tipo === 'slide') {
       const s = el('div', 'slide', v), c = el('canvas', '', s); c.width = 1280; c.height = 800; const q = c.getContext('2d'), nv = imp.hd && f.img && HD.vignette && HD.vignette[base(f.img)], iv = nv && img('hd/' + nv), dis = () => { if (iv && pronta(iv)) { q.imageSmoothingQuality = 'high'; q.drawImage(iv, 0, 0, 1280, 800); } else if (!iv || iv._rotta) pixel(q, f.img, 0, 0, 0, 1280, 800); }; dis(); if (iv) { iv.addEventListener('load', dis, { once: true }); iv.addEventListener('error', () => { iv._rotta = true; dis(); }, { once: true }); } if (f.img) img('orig/' + D.immagini[f.img][0]).addEventListener('load', dis, { once: true });
-      if (f.testo && !(cod && !imp.testi)) el('p', '', s).textContent = [].concat(f.testo).join(' ').replace(/\\n/g, ' ').replace(/@@+/g, '…'); v.onclick = avanza; if (cod) dice(cod, 'fuori', () => {});
+      if (f.testo && (!cod || imp.testi || racconto(f))) el('p', '', s).textContent = [].concat(f.testo).join(' ').replace(/\\n/g, ' ').replace(/@@+/g, '…'); v.onclick = avanza; if (cod) dice(cod, 'fuori', () => {});
     } else if (f.tipo === 'esame' && f.zona && f.zona.n === 'cassettaexa' && cassettaAperta()) {
       chiudiDentro(); v.classList.add('scuro', 'guarda'); disegnaDentro(v, avanza); if (!cod || imp.testi) { const n = el('div', 'nuvola lei detta', v); n.textContent = bello(f.testo.map(r => r.trim()).join(' ')); } v.onclick = avanza; if (cod) dice(cod, 'lei', () => {});
     } else {
-      if (f.tipo === 'commento') v.classList.add('scuro'); const d = f.img && D.immagini[f.img], s = d || !cod || imp.testi ? el('div', 'scheda', v) : null; if (cod && f.tipo === 'esame') volto(v, 'lei', mioVolto(), 0);
+      if (f.tipo === 'commento') v.classList.add('scuro'); const d = f.img && D.immagini[f.img], rac = racconto(f), s = d || !cod || imp.testi || rac ? el('div', rac ? 'scheda racconto' : 'scheda', v) : null, da = performance.now(); if (cod && f.tipo === 'esame') volto(v, 'lei', mioVolto(), 0);
       if (d) { const c = el('canvas', '', s); c.width = d[1] * 6; c.height = d[2] * 6; const q = c.getContext('2d'), dis = () => { q.clearRect(0, 0, c.width, c.height); if (!(imp.hd && hdCella(q, f.img, 0, 0, 0, 6))) pixel(q, f.img, 0, 0, 0, c.width, c.height); }; dis(); for (const p of [HD[f.img] && 'hd/' + HD[f.img].f, 'orig/' + d[0]]) if (p) img(p).addEventListener('load', dis, { once: true }); }
-      const t = f.testo.map(r => r.trim()).join(' '); if (!cod || imp.testi) el('span', '', s).textContent = t ? bello(t) : bello(f.zona && f.zona.l || ''); v.onclick = avanza; if (eIlPc(f)) { const b = el('button', 'accendi', v); b.textContent = tr('Accendi il computer'); b.onclick = q => { q.stopPropagation(); accendiPc(); }; }
-      if (cod) dice(cod, f.tipo === 'esame' ? 'lei' : 'fuori', () => { if (!d && !imp.testi && !eIlPc(f)) dopo(() => m.avanti(), 450); });      // con una figura o con il testo acceso si chiude col clic, come prima
+      const t = f.testo.map(r => r.trim()).join(' ').replace(/\btioko\b/g, 'Tioko'); if (!cod || imp.testi || rac) el('span', '', s).textContent = t ? bello(t) : bello(f.zona && f.zona.l || ''); v.onclick = avanza; if (eIlPc(f)) { const b = el('button', 'accendi', v); b.textContent = tr('Accendi il computer'); b.onclick = q => { q.stopPropagation(); accendiPc(); }; }
+      if (rac && !cod) dopo(() => m.avanti(), 2500 + t.length * 80);      // lingue senza voce: il tempo di leggere
+      if (cod) dice(cod, f.tipo === 'esame' ? 'lei' : 'fuori', () => { if (!d && !imp.testi && !eIlPc(f)) dopo(() => m.avanti(), rac ? Math.max(1500, t.length * 65 - (performance.now() - da)) : 450); });      // con una figura o con il testo acceso si chiude col clic, come prima
     }
   }
 
@@ -1093,7 +1098,7 @@
   function riparti(x) {
     try { const q = new Motore(D); q.carica(x.s); if (!q.stanza || q.errore) throw new Error(q.errore || 'senza stanza'); } catch (e) { console.warn('salvataggio', e.message); apriFinestra(tr('Carica una partita'), tr('Questo salvataggio è rovinato e non si può aprire. Provane un altro.'), [[tr('Chiudi'), null, 1]]); return; }
     const c = chiaveAuto(x.s).slice(8), a = leggi('ns_auto_' + c), indietro = !a || a.quando !== x.quando; if (gioca && inCorso()) { const s = m.salva(); if (s) scrivi(chiaveAuto(s), incarta(s)); } if (indietro) tieni(c); ultimoAuto = '';
-    avvia(q => q.carica(x.s));
+    avvia(q => { q.carica(x.s); q.ripresa = true; });
   }
   function apriCarica() {
     const A = automatici(), R = ['dino', 'donna', 'dough', 'drki', 'prologo'].map(c => leggi('ns_riserva_' + c)).filter(x => x && x.s), V = ['dino', 'donna', 'dough', 'drki', 'prologo'].map(c => leggi('ns_prima_' + c)).filter(x => x && x.s), P = POSTI_S.map(n => [n, leggi('ns_posto_' + n)]).filter(([, x]) => x && x.s), L = apriFinestra(tr('Carica una partita'), A.length || P.length || R.length || V.length ? tr('Scegli da dove riprendere.') : tr('Non c\'è ancora nessuna partita salvata.'), [[tr('Annulla')]]);
@@ -1168,7 +1173,8 @@
     [26, tr('Il televisore di Doug e i manganelli dei poliziotti ora si sentono')],
     [26, tr('Il numero di Donna al night è rifatto: movimenti continui, passi veri e nessuna deformazione')],
     [26, tr('Nel prologo non si entra più all\'Hot Sushi senza cravatta')],
-    [26, tr('Corretti i punti in cui la partita si poteva bloccare o non finire: robot, scienziati, Pacinko, taxi, monastero, casa di Doug'), tr('Un doppio tocco non cancella più una partita, e quella di prima si ritrova sempre in Carica'), tr('Kos dice a voce il tuo punteggio; aiuti e testi corretti')]
+    [26, tr('Corretti i punti in cui la partita si poteva bloccare o non finire: robot, scienziati, Pacinko, taxi, monastero, casa di Doug'), tr('Un doppio tocco non cancella più una partita, e quella di prima si ritrova sempre in Carica'), tr('Kos dice a voce il tuo punteggio; aiuti e testi corretti')],
+    [26, tr('Nella prima stanza un invito a premere Aiuto se non si va avanti; gli aiuti del prologo ora sono quelli giusti'), tr('Nel prologo il racconto si legge anche, oltre a sentirsi')]
   ], giorno = g => new Date(2026, 11, g).toLocaleDateString(LINGUA.cod, { day: 'numeric', month: 'long', year: 'numeric' });
   function cronistoria() {
     const L = versioni(), E = apriFinestra(tr('Cronistoria delle versioni'), tr('Versione attuale: {0}', L.length) + ' (' + giorno(L[L.length - 1][0]) + ')', [[tr('Indietro'), perche], [tr('Chiudi'), null, 1]]); E.className = 'racconto versioni'; E.parentNode.querySelector('.chiudi').focus({ focusVisible: false, preventScroll: true });
@@ -1232,18 +1238,19 @@
   const CONTA = ['nipponsafes.app', 'nippon-safes.faraone-fabrizio.workers.dev'].includes(location.hostname) && 'https://nippon-numeri.faraone-fabrizio.workers.dev/';
   const contaSi = () => imp.numeri !== undefined ? imp.numeri : !(navigator.globalPrivacyControl || navigator.doNotTrack === '1'); let seduta = null, toccato = 0;
   function contaInvia(fine) {
-    const q = seduta; if (!q || !CONTA || !contaSi() || q.secondi < 20 || q.secondi === q.inviati && !fine) return; q.inviati = q.secondi;
-    try { fetch(CONTA, { method: 'POST', mode: 'no-cors', credentials: 'omit', keepalive: true, headers: { 'Content-Type': 'text/plain' }, body: JSON.stringify({ id: q.id, chi: q.chi, prologo: q.prologo, lingua: LINGUA.cod, telefono: conDito, secondi: q.secondi, stanza: q.stanza, fine: !!fine }) }).catch(() => {}); } catch (e) { /* il gioco va avanti lo stesso */ }
+    const q = seduta; if (!q || !CONTA || !contaSi() || q.secondi < 5 || q.secondi === q.inviati && !fine) return; q.inviati = q.secondi;
+    try { fetch(CONTA, { method: 'POST', mode: 'no-cors', credentials: 'omit', keepalive: true, headers: { 'Content-Type': 'text/plain' }, body: JSON.stringify({ id: q.id, chi: q.chi, prologo: q.prologo, lingua: LINGUA.cod, telefono: conDito, secondi: q.secondi, stanza: q.stanza, passo: q.passo, aiuti: q.aiuti, ripresa: q.ripresa, versione: q.versione, fine: !!fine || q.finito }) }).catch(() => {}); } catch (e) { /* il gioco va avanti lo stesso */ }
   }
   function contaPasso() {
     if (!CONTA || !contaSi() || !gioca || document.hidden || !m || !m.stanza || m.prova || m.strada || m.finita || performance.now() - toccato > 120000) return;
     const stanza = m.nome.split('/').pop().toLowerCase(), prologo = !!Motore.delPrologo({ stanza: m.nome, locali: m.locali }), chi = m.car; if (!/^[a-z0-9_]{1,24}$/.test(stanza) || !/^(dino|donna|dough|drki)$/.test(chi)) return;
-    if (!seduta || seduta.prologo !== prologo || !prologo && seduta.chi !== chi) { contaInvia(); if (!crypto.randomUUID) return; seduta = { id: crypto.randomUUID(), chi, prologo, secondi: 0, inviati: 0, stanza }; }
-    seduta.stanza = stanza; seduta.secondi += 5; if (seduta.secondi - seduta.inviati >= 180) contaInvia();
+    if (!seduta || seduta.prologo !== prologo || !prologo && seduta.chi !== chi) { contaInvia(); if (!crypto.randomUUID) return; seduta = { id: crypto.randomUUID(), chi, prologo, secondi: 0, inviati: 0, stanza, aiuti: 0, ripresa: !!m.ripresa, versione: versioni().length, finito: false }; }
+    seduta.secondi += 5; if (prologo && /^(title|intro)/.test(stanza)) { if (!seduta.finito) { seduta.finito = true; contaInvia(true); } } else { const p = AIUTI.passo(m); seduta.stanza = stanza; seduta.passo = p ? p.id.split('/')[1] : ''; }      // arrivati ai titoli il prologo e' finito
+    if (seduta.secondi - seduta.inviati >= 60) contaInvia();
   }
   if (CONTA) { setInterval(contaPasso, 5000); for (const e of ['pointerdown', 'keydown']) document.addEventListener(e, () => { toccato = performance.now(); }, true); document.addEventListener('visibilitychange', () => { if (document.hidden) contaInvia(); }); window.addEventListener('pagehide', () => contaInvia()); }
   function numeri() {
-    const si = contaSi(); apriFinestra(tr('Statistiche anonime'), tr('Per capire se il gioco piace e dove ci si blocca contiamo i minuti di gioco, il personaggio, la lingua, il tipo di schermo e l\'ultima stanza. Niente nomi, niente cookie, niente che dica chi sei.') + ' ' + (si ? tr('Adesso sono attive.') : tr('Adesso sono spente.')), [[si ? tr('Disattiva') : tr('Attiva'), () => { imp.numeri = !si; if (si) seduta = null; scrivi('ns_impostazioni', imp); numeri(); }], [tr('Chiudi'), null, 1]]);
+    const si = contaSi(); apriFinestra(tr('Statistiche anonime'), tr('Per capire se il gioco piace e dove ci si blocca contiamo i minuti di gioco, il personaggio, la lingua, il tipo di schermo, l\'ultima stanza, l\'ultimo enigma, quante volte si apre l\'Aiuto e se la partita è nuova o ripresa. Niente nomi, niente cookie, niente che dica chi sei.') + ' ' + (si ? tr('Adesso sono attive.') : tr('Adesso sono spente.')), [[si ? tr('Disattiva') : tr('Attiva'), () => { imp.numeri = !si; if (si) seduta = null; scrivi('ns_impostazioni', imp); numeri(); }], [tr('Chiudi'), null, 1]]);
   }
   function piede(P) { const F = el('footer', '', P); F.append(tr('VERSIONE MODIFICATA, non ufficiale. Gioco originale e contenuti © 1992 Dynabyte Software, distribuito gratuitamente: ')); const L = el('a', '', F); L.href = 'LICENZA-ORIGINALE.txt'; L.target = '_blank'; L.rel = 'noopener'; L.style.color = 'inherit'; L.textContent = tr('licenza originale'); F.append(' · '); const Q = el('a', '', F); Q.href = SCOPRI + (/^http/.test(location.protocol) ? '' : 'index.html'); Q.style.color = 'inherit'; Q.textContent = tr('Scopri il gioco'); if (CONTA) { const N = el('div', '', F); N.append(tr('Contiamo i minuti di gioco in modo anonimo:') + ' '); const a = el('a', '', N); a.href = '#'; a.style.color = 'inherit'; a.textContent = tr('che cosa e come disattivarlo'); a.onclick = e => { e.preventDefault(); numeri(); }; } const V = versioni(); el('div', 'versione', F).textContent = tr('Versione {0}', V.length) + ' · ' + giorno(V[V.length - 1][0]); }
   function apriMenu(titolo) {

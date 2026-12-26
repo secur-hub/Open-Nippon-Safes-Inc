@@ -26,3 +26,8 @@ prova('museo vero: l\'aiuto dice giusto quali sarcofagi sono a posto, prima e do
   const spingi = n => { const z = m.cerca('sarc' + n); for (const [x, y] of G.punti(z)) { const p = m.naturale(x, y).prima; if (p && p.z === z && p.t === 'GET') { assert(m.fai(z, x, y)); G.avanti(m, () => 0); return; } } throw new Error('sarc' + n + ' non cliccabile'); };
   const guarda = () => { const p = A.passo(m); assert.equal(p.id, 'dino/sarcofagi'); const t = p.testi[2].split(/Adesso|Right now|Pour l'instant|Im Moment/)[1]; chi.forEach((c, i) => assert.equal(t.includes(c), m.cerca('sarc' + (i + 1)).r[0] === posti[i], c + ': ' + t)); }; guarda(); for (const n of [4, 2, 5, 1, 3, 1]) { spingi(n); guarda(); } console.log('     ' + A.passo(m).testi[2]);
 });
+prova('prologo: a ogni mossa l\'aiuto e\' quello del prologo, tranne nei titoli', () => {
+  const m = new Motore(D), visti = new Set(); m.nuova('prologo'); G.avanti(m, () => 0); const guarda = t => { if (!/fogne|plaza3|hotsushi|night/.test(m.nome)) return; const p = A.passo(m); assert(p && /^prologo\//.test(p.id), t + ' in ' + m.nome + ': ' + (p && p.id)); if (process.env.V) console.log('      ', t, '->', p.id); visti.add(p.id); };
+  guarda('inizio'); G.gioca(m, S.prologo.righe, (m, t) => guarda(t)); assert.equal(visti.size, A.STORIE.prologo.length, [...visti] + '');
+  const n = new Motore(D); n.nuova('dough'); G.avanti(n, () => 0); assert(/^dough\//.test(A.passo(n).id));
+});

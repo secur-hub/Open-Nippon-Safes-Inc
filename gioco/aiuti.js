@@ -184,8 +184,23 @@
     { id: 'fuga', ok: () => false, a: ['Hai il Buddha e il paracadute.', 'Si salta dal primo piazzale.', 'Dove finisce il primo piazzale comincia il vuoto. Coraggio.'] }
   ];
 
-  const STORIE = { dino: DINO, donna: DONNA, dough: DOUGH };
+  /* il prologo ha tre protagonisti e stanze anche delle storie: i suoi aiuti stanno a parte, in ordine. Prima dava quelli della storia di Doug o di Dino, che li' non c'entrano */
+  const PROLOGO = [
+    { id: 'esplosivo', qui: ['fogne'], ok: c => c.l('fogne', 'GOTPLASTIC'), a: ['Doug è venuto qui per aprirsi un varco nel muro.', 'Un vero professionista non lascia a casa i ferri del mestiere.', 'Quella cassetta degli attrezzi è sua: che cosa ci avrà messo dentro?'] },
+    { id: 'muro', qui: ['fogne'], ok: c => c.l('fogne', 'PUTPLASTIC'), a: ['Finché resta in borsa, l\'esplosivo non serve a niente.', 'Guarda bene il muro: non è tutto intero.', 'In alto nel muro c\'è un buco che sembra fatto apposta.'] },
+    { id: 'comando', qui: ['fogne'], ok: c => c.l('fogne', 'GOTTELE'), a: ['Da solo l\'esplosivo non scoppia.', 'Serve qualcosa per farlo partire senza starci accanto.', 'Hai svuotato tutta la cassetta degli attrezzi?'] },
+    { id: 'riparo', qui: ['fogne'], ok: c => !!(c.z('usa') || { f: { REMOVE: 1 } }).f.REMOVE, a: ['È tutto pronto per il botto. Ma tu dove sei?', 'Vicino al muro si finisce arrosto: meglio stare lontani.', 'A sinistra il cunicolo gira: da lì si comanda tutto al sicuro.'] },
+    { id: 'varco', qui: ['fogne'], ok: () => false, a: ['Il muro ha ceduto.', 'Il lavoro di Doug è dall\'altra parte.', 'Adesso dal varco ci passa una persona.'] },
+    { id: 'signore', qui: ['plaza3'], ok: () => false, a: ['Dino cerca lavoro, e ha il cuore d\'oro.', 'In piazza c\'è qualcuno in difficoltà con un\'auto.', 'Osserva bene quel signore, poi fagli vedere quanto sei gentile.'] },
+    { id: 'topo', qui: ['hotsushi'], ok: c => c.l('hotsushi', 'GOTTOPO') || c.l('hotsushi', 'CRAVATTA'), a: ['All\'Hot Sushi ci tengono all\'eleganza.', 'Chan l\'Onesto ha quello che ti manca, ma non hai soldi.', 'Chan fa volentieri scambi. Con un portafortuna si può cominciare.'] },
+    { id: 'cravatta', qui: ['hotsushi'], ok: c => c.l('hotsushi', 'CRAVATTA'), a: ['Un topo di gomma non è proprio elegante.', 'A te non serve, ma a qualcun altro sì.', 'Chan ha finito i topi di gomma.'] },
+    { id: 'entrata', qui: ['hotsushi'], ok: () => false, a: ['Adesso sì che sei elegante.', 'Nessuno ha più motivo di cacciarti.', 'L\'Hot Sushi ti aspetta.'] },
+    { id: 'barista', qui: ['night'], ok: () => false, a: ['Il dottor Ki cerca gente per un lavoro.', 'Chi sta dietro al bancone sente tutto.', 'Non sei qui per bere: chiedi quello che ti serve sapere.'] }
+  ];
+
+  const STORIE = { dino: DINO, donna: DONNA, dough: DOUGH, prologo: PROLOGO };
   function passo(m) {
+    if (m && m.stanza && Object.keys(m.locali || {})[0] === 'doughit/fogne') { const c = conta(m), p = PROLOGO.find(p => c.in(...p.qui) && !p.ok(c)); return p ? { id: 'prologo/' + p.id, testi: p.a.slice() } : null; }
     const L = STORIE[m && m.car]; if (!L || !m.stanza || !/^(dino|donna|dough|)it\//.test(m.nome || '')) return null; const c = conta(m);
     const manca = L.filter(p => !p.ok(c)), p = manca.find(p => p.qui && c.in(...p.qui) && (!p.se || p.se(c))) || manca.find(p => !p.se || p.se(c)) || null;
     return p && { id: m.car + '/' + p.id, testi: p.a.map(t => typeof t === 'function' ? t(t.length > 1 ? m : c, c) : t) };

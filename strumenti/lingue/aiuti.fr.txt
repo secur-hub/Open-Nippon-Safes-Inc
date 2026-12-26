@@ -503,3 +503,33 @@ televisore|télévision
 terra|terre
 terreno|terre
 tornello|tourniquet
+464|Doug est venu ici pour s'ouvrir un passage dans le mur.
+465|Un vrai professionnel ne laisse jamais ses outils à la maison.
+466|Cette boîte à outils est à lui : qu'a-t-il bien pu y mettre ?
+467|Tant qu'il reste dans le sac, l'explosif ne sert à rien.
+468|Regarde bien le mur : il n'est pas tout à fait intact.
+469|En haut du mur, il y a un trou qui semble fait exprès.
+470|L'explosif ne va pas sauter tout seul.
+471|Il faut quelque chose pour le déclencher sans rester à côté.
+472|As-tu vraiment vidé la boîte à outils ?
+473|Tout est prêt pour le grand boum. Mais toi, où es-tu ?
+474|Près du mur, on finit rôti : mieux vaut s'éloigner.
+475|À gauche, la galerie tourne : de là, on commande tout en sécurité.
+476|Le mur a cédé.
+477|Le travail de Doug est de l'autre côté.
+478|Maintenant, le passage est assez large pour une personne.
+479|Dino cherche du travail, et il a un cœur d'or.
+480|Sur la place, quelqu'un a des ennuis avec une voiture.
+481|Observe bien ce monsieur, puis montre-lui comme tu es gentil.
+482|Au Hot Sushi, on tient à l'élégance.
+483|Honest Chan a ce qu'il te manque, mais tu n'as pas d'argent.
+484|Chan aime faire des échanges. Un porte-bonheur, c'est un bon début.
+485|Une souris en caoutchouc, ce n'est pas très élégant.
+486|Toi, tu n'en as pas besoin, mais quelqu'un d'autre si.
+487|Chan n'a plus de souris en caoutchouc.
+488|Te voilà enfin élégant.
+489|Plus personne n'a de raison de te mettre dehors.
+490|Le Hot Sushi t'attend.
+491|Le docteur Ki cherche du monde pour un travail.
+492|Celui qui est derrière le comptoir entend tout.
+493|Tu n'es pas là pour boire : demande ce que tu as besoin de savoir.
