@@ -43,11 +43,16 @@
     }
     return R;
   }
+  /* "c zona OGGETTO bersaglio": tocca la zona e, appena il bersaglio esce, ci usa sopra l'oggetto (il robot di Dino rientra dopo pochi secondi) */
+  function alVolo(m, zona, o, chi) {
+    const z = m.cerca(zona), [x, y] = punti(z).next().value; if (!m.fai(z, x, y)) return false;
+    for (let i = 0; i < 1500; i++) { if (m.modale) { if (m.modale.fase === 'risposte') m.scegli(0); else m.avanti(); continue; } m.passoGioco(); const b = m.cerca(chi); if (m.pronto() && z !== m.evento) for (const [a, c] of punti(b)) if (m.colpisci({ o }, a, c) === b) return m.usa(o, a, c); } return false;
+  }
   /* una partita scritta: lista di righe "stanza: mossa; mossa|1,0; ..." */
   function gioca(m, righe, dopo) {
     let n = 0; avanti(m, () => 0);
     for (const riga of righe) for (const t of riga.replace(/^[^:]*:/, '').split(';').map(s => s.trim()).filter(Boolean)) {
-      const [q, r] = t.split('|'), S = (r || '').split(',').filter(Boolean).map(Number), M = mosse(m, true).find(x => x[0] === q.trim()); let i = 0;
+      const [q, r] = t.split('|'), S = (r || '').split(',').filter(Boolean).map(Number), M = q[0] === 'c' ? [q, () => alVolo(m, ...q.trim().split(' ').slice(1))] : mosse(m, true).find(x => x[0] === q.trim()); let i = 0;
       const dove = 'mossa ' + n + ' "' + t + '" in ' + m.nome; if (!M) throw new Error(dove + ': non e\' possibile. Possibili: ' + mosse(m, true).map(x => x[0]).join('; ') + ' | borsa ' + m.inv);
       if (!M[1]()) throw new Error(dove + ': non succede niente'); avanti(m, () => S[i++] || 0); n++; if (dopo) dopo(m, t, n); if (m.errore) throw new Error(dove + ': ' + m.errore);
     }

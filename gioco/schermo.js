@@ -723,8 +723,8 @@
     cambioStanza() { stanzeViste++; sfoltisci(true); const n = sonoro(); if (n) ambientazione(n); else chiudiAmbiente(); preparaPassi(); preparaVari(); guasti.clear(); chiudiScelte(); lascia(); svelto = false; salvaDopo = 3; const qui = m.nome; setTimeout(() => { if (m && m.nome === qui && conVoci() && cx) for (const z of m.stanza.z.filter(z => z.dg && z.dg[0] && z.dg[0].t !== 'NULL').slice(0, 7)) Voce.prepara(battuta(z.n + '|' + z.dg[0].n + '|d')); }, 1500); },      // le prime parole di chi e' qui si caricano prima: partono anche con la rete lenta
     oggetto(o, preso) { if (preso) { nuovo = o; if (!borsaAperta()) $('b_borsa').classList.add('chiama'); breve(/^\d{1,3}Y$|^MONETA$/.test(o) ? 'moneta' : /\dY$|SPORT|DIVA|KINZA|SUBU|TOZAIKU|AUTOGRAFO|PRISON|TIOKO|VOLA|LETTER|MANDATO|GIORNALE|FUMETTO|SEXY|BUONO|BIGLIETTO/.test(o) ? 'carta' : 'preso'); } else if (/\dY$|^MONETA$/.test(o)) breve(/^\d{1,3}Y$|^MONETA$/.test(o) ? 'moneta' : 'carta', .4); if (mano === o && m && !m.ha(o)) lascia(); borsaDaRifare = true; },
     speciale(n) { console.info('effetto originale non ancora rifatto:', n); },
-    finita(c) { if (seduta) contaInvia(true); seduta = null; const l = new Set(finiti()); l.add(c); scrivi('ns_finiti', [...l]); scrivi('ns_auto_' + c, null); scrivi('ns_riserva_' + c, null); },
-    fine(c) { ferma(); if (c === 'intro') { scrivi('ns_prologo', 1); scrivi('ns_auto_prologo', null); } apriMenu(c === 'intro' ? tr('Scegli con chi iniziare l\'avventura.') : c ? tr('Hai concluso la storia di {0}!', CHI[c][0]) : tr('Fine. Grazie per aver giocato!')); if (c === 'intro') scegliChi(); }
+    finita(c) { if (seduta) contaInvia(true); seduta = null; const l = new Set(finiti()); l.add(c); scrivi('ns_finiti', [...l]); scrivi('ns_auto_' + c, null); scrivi('ns_riserva_' + c, null); scrivi('ns_prima_' + c, null); },
+    fine(c) { ferma(); if (c === 'intro') { scrivi('ns_prologo', 1); for (const n of ['auto', 'riserva', 'prima']) scrivi('ns_' + n + '_prologo', null); } if (!c) for (const n of ['auto', 'riserva', 'prima']) scrivi('ns_' + n + '_drki', null); apriMenu(c === 'intro' ? tr('Scegli con chi iniziare l\'avventura.') : c ? tr('Hai concluso la storia di {0}!', CHI[c][0]) : tr('Fine. Grazie per aver giocato!')); if (c === 'intro') scegliChi(); }
   };
   let nuovo = null, borsaDaRifare = true, salvaDopo = 0;
 
@@ -776,8 +776,7 @@
   function agisci(a, x, y) { chiudiScelte(); if (a.t === 'SCALE') { m.vai(a.meta[0], a.meta[1]); return; } if (m.fai(a.z, x, y)) breve('tocco', .25); }
   /* la presentazione dopo il prologo: un tocco la ferma e chiede se passare alla scelta del personaggio. Il doppio tocco (o Invio tenuto premuto) non risponde al posto del giocatore */
   function saltaTitoli() {
-    const da = performance.now(), qui = m; apriFinestra(tr('Vuoi interrompere la presentazione e iniziare l\'avventura?'), '', [[tr('Sì, inizia l\'avventura'), () => { if (m === qui) m.salta(); }, 1], [tr('No, continua a guardare')]]);
-    finestra().addEventListener('click', v => { if (performance.now() - da < 450) { v.stopPropagation(); v.preventDefault(); } }, true);
+    const qui = m; apriFinestra(tr('Vuoi interrompere la presentazione e iniziare l\'avventura?'), '', [[tr('Sì, inizia l\'avventura'), () => { if (m === qui) m.salta(); }, 1], [tr('No, continua a guardare')]]);
   }
   function clic(x, y, destro, doppio) {
     if (document.querySelector('.scelte')) { chiudiScelte(); return; }
@@ -1064,17 +1063,21 @@
   const luogo = n => LUOGHI[n] || (/^parco/.test(n) ? tr('Parco') : /^fogne/.test(n) ? tr('Fogne') : /^tgz/.test(n) ? tr('Tangenziale') : /^cella/.test(n) ? tr('Monastero') : tr('In viaggio')), POSTI_S = [1, 2, 3, 4];
   const quando = t => { if (!t) return tr('prima di oggi'); const d = new Date(t), o = d.toLocaleTimeString(LINGUA.PAESE, { hour: '2-digit', minute: '2-digit' }); return d.toDateString() === new Date().toDateString() ? tr('oggi alle {0}', o) : tr('{0} alle {1}', d.toLocaleDateString(LINGUA.PAESE, { day: 'numeric', month: 'long' }), o); };
   const incarta = s => ({ s, quando: Date.now(), dove: luogo(s.stanza) }), inCorso = () => m && m.stanza && !m.finita && !m.strada && !m.prova && /^(dino|donna|dough|drki)$/.test(m.car) ? m : null;
-  { const v = leggi('ns_partita'); if (v && v.car && !leggi('ns_auto_' + v.car)) scrivi('ns_auto_' + v.car, { s: v, quando: 0, dove: luogo(v.stanza) }); }     // la partita salvata dalle versioni precedenti
+  { const v = leggi('ns_partita'); if (v && v.car && (leggi('ns_auto_' + v.car) || scrivi('ns_auto_' + v.car, { s: v, quando: 0, dove: luogo(v.stanza) }))) scrivi('ns_partita', null); }     // la partita salvata dalle versioni precedenti
   /* il prologo ha il suo salvataggio automatico: prima finiva in quello di Doug, Dino e Dr. Ki, che risultavano gia' cominciati (o perdevano la loro partita) */
   const chiaveAuto = s => 'ns_auto_' + (Motore.delPrologo(s) ? 'prologo' : s.car);
   for (const c of ['dino', 'donna', 'dough', 'drki']) { const x = leggi('ns_auto_' + c); if (!x || !x.s || !Motore.delPrologo(x.s)) continue; const y = leggi('ns_auto_prologo'); if (!leggi('ns_prologo') && !(y && y.quando > x.quando)) scrivi('ns_auto_prologo', x); scrivi('ns_auto_' + c, null); }
   const automatici = () => ['dino', 'donna', 'dough', 'drki', 'prologo'].map(c => leggi('ns_auto_' + c)).filter(x => x && x.s).sort((a, b) => b.quando - a.quando);
-  let ultimoAuto = ''; function salvaDaSolo() { if (!inCorso()) return; const s = m.salva(); if (!s) return; const t = JSON.stringify([s.suona, s.inv, s.globali, s.locali, s.stanza, s.sarc, Math.round(s.x / 20), s.scena && s.scena.zone.map(z => [z.f.REMOVE, z.f.CLOSED])]); if (t === ultimoAuto) return; ultimoAuto = t; const c = chiaveAuto(s), x = leggi(c); if (x && x.s && x.s.stanza !== s.stanza) scrivi(c.replace('auto', 'riserva'), x); scrivi(c, incarta(s)); /* la riserva e' il punto prima di entrare in questa stanza */ }
+  /* prima di caricare un punto piu' vecchio o di ricominciare, la partita di adesso si mette da parte: si ritrova in "Carica una partita" */
+  const tieni = c => { const a = leggi('ns_auto_' + c); if (a && a.s) scrivi('ns_prima_' + c, a); };
+  let ultimoAuto = '', memoriaDetta = false; function salvaDaSolo() { if (!inCorso()) return; const s = m.salva(); if (!s) return; const t = JSON.stringify([s.suona, s.inv, s.globali, s.locali, s.stanza, s.sarc, Math.round(s.x / 20), s.scena && s.scena.zone.map(z => [z.f.REMOVE, z.f.CLOSED])]); if (t === ultimoAuto) return; ultimoAuto = t; const c = chiaveAuto(s), x = leggi(c); if (x && x.s && x.s.stanza !== s.stanza) scrivi(c.replace('auto', 'riserva'), x); if (!scrivi(c, incarta(s)) && !memoriaDetta) { memoriaDetta = true; avviso(tr('Non riesco a salvare: la memoria del browser è bloccata.')); } /* la riserva e' il punto prima di entrare in questa stanza */ }
   setInterval(() => { if (gioca && !finestra()) salvaDaSolo(); }, 4000);
+  addEventListener('pagehide', () => { if (gioca && !finestra()) salvaDaSolo(); }); document.addEventListener('visibilitychange', () => { if (document.hidden && gioca && !finestra()) salvaDaSolo(); });      // chi chiude la pagina non perde gli ultimi secondi
   const finestra = () => document.getElementById('finestra'); function chiudiFinestra() { const e = finestra(); if (e) e.remove(); $('menu').inert = $('gioco').inert = false; }
   /* una finestra con titolo, testo e pulsanti [scritta, funzione, principale] */
   function apriFinestra(titolo, testo, bottoni) {
-    chiudiFinestra(); chiudiAiuto(); lascia(); chiudiScelte(); const v = el('div', '', document.body); v.id = 'finestra'; $('menu').inert = $('gioco').inert = true; const f = el('div', 'foglio', v); f.setAttribute('role', 'dialog'); f.setAttribute('aria-label', titolo); const x = el('button', 'chiudi', f); x.textContent = '×'; x.title = tr('Chiudi'); x.setAttribute('aria-label', tr('Chiudi')); x.onclick = chiudiFinestra; el('h3', '', f).textContent = titolo; if (testo) el('p', '', f).textContent = testo; const L = el('div', 'elenco', f), r = el('div', 'bottoni', f); let primo = null;
+    chiudiFinestra(); chiudiAiuto(); lascia(); chiudiScelte(); const v = el('div', '', document.body); v.id = 'finestra'; const nata = performance.now(); v.addEventListener('click', q => { if (performance.now() - nata < 450) { q.stopPropagation(); q.preventDefault(); } }, true);      /* il secondo colpo di un doppio tocco non sceglie al posto del giocatore */
+    $('menu').inert = $('gioco').inert = true; const f = el('div', 'foglio', v); f.setAttribute('role', 'dialog'); f.setAttribute('aria-label', titolo); const x = el('button', 'chiudi', f); x.textContent = '×'; x.title = tr('Chiudi'); x.setAttribute('aria-label', tr('Chiudi')); x.onclick = chiudiFinestra; el('h3', '', f).textContent = titolo; if (testo) el('p', '', f).textContent = testo; const L = el('div', 'elenco', f), r = el('div', 'bottoni', f); let primo = null;
     for (const [t, fa, si] of bottoni) { const b = el('button', si ? 'si' : '', r); b.textContent = t; b.onclick = () => { chiudiFinestra(); if (fa) fa(); }; if (si && !primo) primo = b; } (primo || r.lastChild || x).focus({ focusVisible: false, preventScroll: true }); breve('tocco', .4); return L;
   }
   function conSalvataggio(f) {                             // mentre si cammina aspetta che il personaggio si fermi
@@ -1089,16 +1092,17 @@
   }
   function riparti(x) {
     try { const q = new Motore(D); q.carica(x.s); if (!q.stanza || q.errore) throw new Error(q.errore || 'senza stanza'); } catch (e) { console.warn('salvataggio', e.message); apriFinestra(tr('Carica una partita'), tr('Questo salvataggio è rovinato e non si può aprire. Provane un altro.'), [[tr('Chiudi'), null, 1]]); return; }
+    const c = chiaveAuto(x.s).slice(8), a = leggi('ns_auto_' + c), indietro = !a || a.quando !== x.quando; if (gioca && inCorso()) { const s = m.salva(); if (s) scrivi(chiaveAuto(s), incarta(s)); } if (indietro) tieni(c); ultimoAuto = '';
     avvia(q => q.carica(x.s));
   }
   function apriCarica() {
-    const A = automatici(), R = ['dino', 'donna', 'dough', 'drki', 'prologo'].filter(c => (leggi('ns_auto_' + c) || {}).s).map(c => leggi('ns_riserva_' + c)).filter(x => x && x.s), P = POSTI_S.map(n => [n, leggi('ns_posto_' + n)]).filter(([, x]) => x && x.s), L = apriFinestra(tr('Carica una partita'), A.length || P.length ? tr('Scegli da dove riprendere.') : tr('Non c\'è ancora nessuna partita salvata.'), [[tr('Annulla')]]);
+    const A = automatici(), R = ['dino', 'donna', 'dough', 'drki', 'prologo'].map(c => leggi('ns_riserva_' + c)).filter(x => x && x.s), V = ['dino', 'donna', 'dough', 'drki', 'prologo'].map(c => leggi('ns_prima_' + c)).filter(x => x && x.s), P = POSTI_S.map(n => [n, leggi('ns_posto_' + n)]).filter(([, x]) => x && x.s), L = apriFinestra(tr('Carica una partita'), A.length || P.length || R.length || V.length ? tr('Scegli da dove riprendere.') : tr('Non c\'è ancora nessuna partita salvata.'), [[tr('Annulla')]]);
     const scegli = x => { if (!gioca || !inCorso()) { chiudiFinestra(); riparti(x); return; } apriFinestra(tr('Caricare questa partita?'), tr('Lasci la partita di adesso e riprendi {0}, {1}, {2}.', diChi(x.s), luogo(x.s.stanza), quando(x.quando)), [[tr('Resta nel gioco'), null, 1], [tr('Carica'), () => riparti(x)]]); };
-    for (const [n, x] of P) voce(L, x, tr('Posto {0}', n)).onclick = () => scegli(x); for (const x of A) voce(L, x, tr('Automatico')).onclick = () => scegli(x); for (const x of R) voce(L, x, tr('Automatico, stanza prima')).onclick = () => scegli(x);
+    for (const [n, x] of P) voce(L, x, tr('Posto {0}', n)).onclick = () => scegli(x); for (const x of A) voce(L, x, tr('Automatico')).onclick = () => scegli(x); for (const x of R) voce(L, x, tr('Automatico, stanza prima')).onclick = () => scegli(x); for (const x of V) voce(L, x, tr('Automatico, partita messa da parte')).onclick = () => scegli(x);
   }
   function chiediMenu() {
-    if (!m || !gioca) return; if (!inCorso()) { apriMenu(); return; } const s = m.salva(); if (s) scrivi(chiaveAuto(s), incarta(s));
-    apriFinestra(tr('Vuoi andare al menu?'), s ? tr('Il gioco ha appena salvato da solo questo punto: lo ritrovi con Continua. Se vuoi, tienilo anche in uno dei quattro posti.') : tr('C\'è una scena in corso: se esci adesso riprendi dall\'ultimo salvataggio automatico.'), [[tr('Resta nel gioco'), null, 1], ...(s ? [[tr('Salva e vai al menu'), () => apriSalva(s, () => apriMenu())]] : []), [tr('Vai al menu'), () => apriMenu()]]); tastiVoce((t, c, f) => { const e = document.querySelector('#finestra .foglio'), r = e.querySelector('.opzioni') || el('div', 'bottoni opzioni', e), b = el('button', '', r); b.onclick = f; return b; });
+    if (!m || !gioca) return; if (!inCorso()) { apriMenu(); return; } const s = m.salva(), ok = s && scrivi(chiaveAuto(s), incarta(s));
+    apriFinestra(tr('Vuoi andare al menu?'), s && !ok ? tr('Non riesco a salvare: la memoria del browser è bloccata.') : s ? tr('Il gioco ha appena salvato da solo questo punto: lo ritrovi con Continua. Se vuoi, tienilo anche in uno dei quattro posti.') : tr('C\'è una scena in corso: se esci adesso riprendi dall\'ultimo salvataggio automatico.'), [[tr('Resta nel gioco'), null, 1], ...(s ? [[tr('Salva e vai al menu'), () => apriSalva(s, () => apriMenu())]] : []), [tr('Vai al menu'), () => apriMenu()]]); tastiVoce((t, c, f) => { const e = document.querySelector('#finestra .foglio'), r = e.querySelector('.opzioni') || el('div', 'bottoni opzioni', e), b = el('button', '', r); b.onclick = f; return b; });
   }
 
   // ---------- menu
@@ -1108,7 +1112,7 @@
   const prologoVisto = () => !!leggi('ns_prologo') || finiti().length > 0 || automatici().some(x => !Motore.delPrologo(x.s)) || posti().some(x => !Motore.delPrologo(x.s));
   function primaVolta() {
     gioca = false; chiudiAiuto(); lascia(); const M = $('menu'); M.className = 'aperto prima'; M.textContent = ''; const d = el('div', 'dentro', M), T = el('div', 'tre', el('div', 'logo', d)), P = el('div', 'pannello', d); el('h1', '', T).textContent = 'Nippon Safes Inc.';
-    const r = el('div', 'riga', P), B = (t, c, f) => { const b = el('button', c, r); b.textContent = t; b.onclick = f; return b; }, aperta = m && m.stanza && !m.finita, x = leggi('ns_auto_prologo'), da = () => avvia(q => q.nuova('prologo')); B(aperta || x ? tr('Riprendi il prologo') : tr('Comincia'), 'grosso', () => { if (aperta) riprendi(); else if (x) riparti(x); else da(); });
+    const r = el('div', 'riga', P), B = (t, c, f) => { const b = el('button', c, r); b.textContent = t; b.onclick = f; return b; }, aperta = m && m.stanza && !m.finita, x = leggi('ns_auto_prologo'), da = () => { tieni('prologo'); avvia(q => q.nuova('prologo')); }; B(aperta || x ? tr('Riprendi il prologo') : tr('Comincia'), 'grosso', () => { if (aperta) riprendi(); else if (x) riparti(x); else da(); });
     if (aperta || x) B(tr('Ricomincia da capo'), 'piano', da); if (posti().length) B(tr('Carica una partita'), 'piano', () => apriCarica());
     B(tr('Come si gioca'), 'piano', () => comeSiGioca()); B(tr('La trama'), 'piano', trama); tastiComuni(B); lingue(P); el('p', 'dice', P).textContent = tr('Si parte dal prologo. Poi scegli con chi giocare: Dough, Donna o Dino.'); piede(P);
   }
@@ -1163,7 +1167,8 @@
     [26, tr('La presentazione dopo il prologo si può interrompere con un tocco, per scegliere subito il personaggio')],
     [26, tr('Il televisore di Doug e i manganelli dei poliziotti ora si sentono')],
     [26, tr('Il numero di Donna al night è rifatto: movimenti continui, passi veri e nessuna deformazione')],
-    [26, tr('Nel prologo non si entra più all\'Hot Sushi senza cravatta')]
+    [26, tr('Nel prologo non si entra più all\'Hot Sushi senza cravatta')],
+    [26, tr('Corretti i punti in cui la partita si poteva bloccare o non finire: robot, scienziati, Pacinko, taxi, monastero, casa di Doug'), tr('Un doppio tocco non cancella più una partita, e quella di prima si ritrova sempre in Carica'), tr('Kos dice a voce il tuo punteggio; aiuti e testi corretti')]
   ], giorno = g => new Date(2026, 11, g).toLocaleDateString(LINGUA.cod, { day: 'numeric', month: 'long', year: 'numeric' });
   function cronistoria() {
     const L = versioni(), E = apriFinestra(tr('Cronistoria delle versioni'), tr('Versione attuale: {0}', L.length) + ' (' + giorno(L[L.length - 1][0]) + ')', [[tr('Indietro'), perche], [tr('Chiudi'), null, 1]]); E.className = 'racconto versioni'; E.parentNode.querySelector('.chiudi').focus({ focusVisible: false, preventScroll: true });
@@ -1218,7 +1223,7 @@
   }
   function cambiaLingua(c) {
     if (c === LINGUA.cod) return; const via = () => { try { localStorage.setItem('ns_lingua', c); location.reload(); } catch (e) { const u = new URL(location.href); u.searchParams.set('lingua', c); location.replace(u); } };   // memoria bloccata: la lingua viaggia nell\'indirizzo
-    if (m && m.stanza && inCorso()) { const s = m.salva(); if (!s) { apriFinestra(LINGUA.LINGUE[c], tr('C\'è una scena in corso: se esci adesso riprendi dall\'ultimo salvataggio automatico.'), [[tr('Resta nel gioco'), null, 1], [LINGUA.LINGUE[c], via]]); return; } scrivi(chiaveAuto(s), incarta(s)); }
+    if (m && m.stanza && inCorso()) { const s = m.salva(); if (!s) { apriFinestra(LINGUA.LINGUE[c], tr('C\'è una scena in corso: se esci adesso riprendi dall\'ultimo salvataggio automatico.'), [[tr('Resta nel gioco'), null, 1], [LINGUA.LINGUE[c], via]]); return; } if (!scrivi(chiaveAuto(s), incarta(s))) { apriFinestra(LINGUA.LINGUE[c], tr('Non riesco a salvare: la memoria del browser è bloccata.'), [[tr('Resta nel gioco'), null, 1], [LINGUA.LINGUE[c], via]]); return; } }
     via();
   }
   function aSchermoIntero() { const p = document.documentElement.requestFullscreen && document.documentElement.requestFullscreen({ navigationUI: 'hide' }); if (p) p.then(() => tocco() && screen.orientation && screen.orientation.lock ? screen.orientation.lock('landscape') : 0).catch(() => {}); }
@@ -1247,8 +1252,8 @@
     el('h1', '', T).textContent = 'Nippon Safes Inc.'; const F = finiti(), frase = titolo || tr('Scegli un personaggio per cominciare la sua storia.');
     const r = el('div', 'riga', P), ultime = automatici(), s = ultime[0], B = (t, c, f) => { const b = el('button', c, r); b.textContent = t; b.onclick = f; return b; };
     const aperta = m && m.stanza && !m.finita && !m.strada; if (aperta) B(tr('Riprendi'), 'grosso', riprendi); else if (s) B(tr('Continua: {0}, {1}', diChi(s.s), luogo(s.s.stanza)), 'grosso', () => riparti(s));
-    if (['dino', 'donna', 'dough'].every(p => F.includes(p))) B(tr('Il gran finale'), 'grosso', () => avvia(q => q.nuova('drki')));
-    B(tr('Carica una partita'), 'piano', () => apriCarica()); B(tr('Prologo'), 'piano', () => avvia(q => q.nuova('prologo'))).title = tr('Prologo e introduzione'); B(tr('Come si gioca'), 'piano', () => comeSiGioca()); B(tr('La trama'), 'piano', trama);
+    if (['dino', 'donna', 'dough'].every(p => F.includes(p))) B(tr('Il gran finale'), 'grosso', () => { tieni('drki'); avvia(q => q.nuova('drki')); });
+    B(tr('Carica una partita'), 'piano', () => apriCarica()); B(tr('Prologo'), 'piano', () => { tieni('prologo'); avvia(q => q.nuova('prologo')); }).title = tr('Prologo e introduzione'); B(tr('Come si gioca'), 'piano', () => comeSiGioca()); B(tr('La trama'), 'piano', trama);
     const bg = B('', 'piano', () => { cambiaGrafica(); tg(); }), tg = () => { bg.textContent = imp.hd ? tr('Grafica: nuova') : tr('Grafica: 1992'); }; tg();
     tastiComuni(B); lingue(P);
     const dice = el('p', 'dice', P); dice.textContent = frase;
@@ -1256,7 +1261,7 @@
       const b = el('button', 'chi ' + p, T); b.setAttribute('aria-label', CHI[p][0] + '. ' + CHI[p][1]); if (F.includes(p)) el('span', 'fatto', b).textContent = tr('✓ Finita');
       b.onpointerenter = b.onfocus = () => { dice.textContent = CHI[p][0] + ': ' + LINGUA.minimo(CHI[p][1]); }; b.onpointerleave = b.onblur = () => { dice.textContent = frase; };
       b.onclick = () => {
-        const x = leggi('ns_auto_' + p), da = () => { scrivi('ns_aiuti', {}); avvia(q => q.nuova(p)); }; if (!x || !x.s) { da(); return; }
+        const x = leggi('ns_auto_' + p), da = () => { tieni(p); scrivi('ns_aiuti', {}); avvia(q => q.nuova(p)); }; if (!x || !x.s) { da(); return; }
         apriFinestra(tr('Hai già una partita con {0}', CHI_NOME[p]), luogo(x.s.stanza) + ', ' + quando(x.quando) + tr('. Se ricominci, il salvataggio automatico si perde; i quattro posti restano.'), [[tr('Continua'), () => riparti(x), 1], [tr('Ricomincia da capo'), da], [tr('Annulla')]]); };
     }
     piede(P);
@@ -1290,7 +1295,7 @@
   }
   function riprendi() { $('menu').className = ''; gioca = true; ultimo = 0; volumi(); }
   function ferma() { taci(); fermaSuoni(true); ui.fermaMusica(); }
-  function avvia(f) { ferma(); for (const T of [...vive]) spegni(T); m = new Motore(D, ui); m.finiti = new Set(finiti()); modaleVista = undefined; f(m); borsaDaRifare = true; if (conDito && !schermoChiesto && document.fullscreenEnabled && !document.fullscreenElement && Math.min(screen.width, screen.height) < 620) { schermoChiesto = true; aSchermoIntero(); } riprendi(); }
+  function avvia(f) { ferma(); if (dentroAperto()) chiudiDentro(); cassettaPrima = null; for (const T of [...vive]) spegni(T); m = new Motore(D, ui); m.finiti = new Set(finiti()); modaleVista = undefined; f(m); borsaDaRifare = true; if (conDito && !schermoChiesto && document.fullscreenEnabled && !document.fullscreenElement && Math.min(screen.width, screen.height) < 620) { schermoChiesto = true; aSchermoIntero(); } riprendi(); }
   let schermoChiesto = false;
   function provaStrada() {
     avvia(q => { q.strada = true; q.impostaPg('donna'); for (const f of ['RISTORANTE', 'LETTOLETTERA', 'PICCHIADOPO']) q.globali.add(f); q.inv = ['50Y', '50Y', '100Y', '500Y']; q.cambiaStanza('via1'); });
@@ -1322,8 +1327,8 @@
     if (!m.modale) {
       const q = punta && punta.sopra && !m.bloccato && scorre() && (trascino ? trascino.mosso : dito ? dito.mosso && mano : !conDito) ? palco.getBoundingClientRect() : null;     // con un oggetto in mano, o col mouse: vicino al bordo la vista scorre
       if (q) { const f = (a, l) => { const b = Math.min(56, l * .13); return a < b ? Math.max(-1, a / b - 1) : a > l - b ? Math.min(1, (a - l + b) / b) : 0; }, a = f(punta.cx - q.left, q.width), b = f(punta.cy - q.top, q.height); if (a || b) { vista.x += a * dt * .16; vista.y += b * dt * .16; vista.libera = true; [punta.x, punta.y] = inScena({ clientX: punta.cx, clientY: punta.cy }); } }
-      const B = ballo.W, scena = B && B.stanza === m.nome && orologio - B.t < 60 && m.buio;      // durante lo spettacolo si guarda il palco
-      if (!vista.libera) { vista.x += ((scena ? 160 + (B.x - 160) * .6 : p.x + p.w / 2) - vista.x) * piano; vista.y += ((scena ? B.y - 30 : p.y + p.h / 2) - vista.y) * piano; }
+      const B = ballo.W, vivoB = B && B.stanza === m.nome && orologio - B.t < 60, chi = m.stanza.bg === 'night' && m.buio && !vivoB && ['donna', 'balla'].map(n => m.cerca(n)).find(z => z && m.visibile(z)), scena = m.buio && (vivoB || chi), bx = vivoB ? B.x : chi ? chi.x + chi.w / 2 : 0, by = vivoB ? B.y : chi ? chi.y + chi.h : 0;      // durante lo spettacolo si guarda il palco
+      if (!vista.libera) { vista.x += ((scena ? 160 + (bx - 160) * .6 : p.x + p.w / 2) - vista.x) * piano; vista.y += ((scena ? by - 30 : p.y + p.h / 2) - vista.y) * piano; }
       else if (!dito && Math.abs(vista.vx) + Math.abs(vista.vy) > .003 && performance.now() - vista.quando < 1500) { vista.x += vista.vx * dt; vista.y += vista.vy * dt; const r = Math.exp(-dt / 200); vista.vx *= r; vista.vy *= r; }
     }
     applica();

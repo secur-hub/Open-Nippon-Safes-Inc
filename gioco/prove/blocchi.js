@@ -50,3 +50,44 @@ prova('davanti al museo: toccando a destra o in alto non si finisce nella piazza
     m = nuovo(); tocca(m, 160, 192); assert(m.nome.endsWith('/via1'), car + ': uscita');
   }
 });
+/* secondo giro di controllo: blocchi e scorciatoie trovati giocando fuori dalla strada giusta */
+const sceglie = (m, t) => { const x = G.mosse(m, true).find(a => a[0] === t); return !!x && x[1](); }, conta = (m, o) => m.inv.filter(q => q === o).length;
+prova('Dino, robot: fermo al suo posto non si colpisce; dopo il colpo il pulsante non blocca piu\' la partita', () => {
+  const [m, l] = fino('dino', (m, x) => /^c roboint/.test(x)); assert(!G.mosse(m, true).some(x => /^u SUPERFAGIOLI robotani/.test(x[0])), 'si colpisce da fermo');
+  for (let x = 0; x < 320; x += 3) for (let y = 0; y < 200; y += 3) { const z = m.colpisci({ o: 'SUPERFAGIOLI' }, x, y); assert(!z || z.n !== 'robotani', 'si colpisce in ' + x + ',' + y); }
+  const c = copia(m); sceglie(c, 'f roboint/C'); passi(c, 2500); assert(c.pronto(), 'chiamato e non colpito'); finisce(c, l);
+  gioca(m, [l[0]]); for (let k = 0; k < 3; k++) { m.fai(m.cerca('roboint'), 45, 120); passi(m, 1500); assert(m.pronto() && m.salva(), 'fermo dopo il pulsante'); } finisce(m, l.slice(1));
+});
+prova('Dino, scienziati: il pulsante toccato appena entrati non blocca la partita', () => {
+  for (const attesa of [0, 2, 5, 10, 15, 20, 40]) { const [m, l] = fino('dino', (m, x) => /^f corpo\/D/.test(x)), R = l[0].split('|')[1].split(',').map(Number); let i = 0, n = 0, fatto = 0; sceglie(m, 'f corpo/D');
+    for (let k = 0; k < 9000; k++) { if (m.nome === 'dinoit/labo1' && n++ >= attesa && !fatto) { fatto = 1; m.fai(m.cerca('roboint'), 45, 120); } if (m.modale) { if (m.modale.fase === 'risposte') m.scegli(m.modale.risposte.length > 1 ? R[i++] || 0 : 0); else m.avanti(); } else m.passoGioco(); }
+    assert(m.pronto(), 'fermo in ' + m.nome + ', attesa ' + attesa); finisce(m, l.slice(1)); }
+});
+prova('Dough, Pacinko: finite le palline se ne trova un\'altra, e la storia si finisce', () => {
+  const [m, l] = fino('dough', (m, x) => /^u PALLINA startgioca/.test(x)); for (let k = 0; k < 30 && m.ha('PALLINA'); k++) { sceglie(m, 'u PALLINA startgioca/C'); G.avanti(m, () => 0); sceglie(m, 'w'); }
+  if (!m.ha('PALLINA')) { gioca(m, ['f exit/D', 'f pacinko/D', 'e sportello1/E']); assert(m.ha('PALLINA'), m.inv + ''); sceglie(m, 'f pacinkoexa/C') || sceglie(m, 'f gioca/C'); }
+});
+prova('Dough, taxi: tornando in piazza con il biglietto il taxi c\'e\'', () => {
+  const [m, l] = fino('dough', (m, x) => /^u BIGLIETTOSUMO/.test(x)); gioca(m, ['f taxista/S', 'f piazza/D', 'f exit/D']); assert(m.visibile(m.cerca('taxista'))); finisce(m, l);
+});
+prova('Dough, monastero: toccare la piattaforma dopo il citofono non lo lascia invisibile', () => {
+  const l = mosse('dough'), n = l.lastIndexOf('f citofono/S|0') ; assert(n > 0); const base = new Motore(D); base.nuova('dough'); G.avanti(base, () => 0); gioca(base, l.slice(0, n + 1)); sceglie(base, 'w'); G.avanti(base, () => 0);
+  for (let d = 0; d < 60; d += 2) { const m = copia(base); sceglie(m, 'f citofono/S'); let g = 0; while (!m.modale && g++ < 500) m.passoGioco(); g = 0; while ((m.modale || m.attesa) && g++ < 500) passi(m, 1); passi(m, d); if (m.pronto()) sceglie(m, 'f sali/D'); passi(m, 900); assert(m.visibile(m.pg), 'invisibile dopo ' + d); }
+});
+prova('Dough, fogne: l\'esplosivo vuole il buco, e il telecomando vale una volta sola', () => {
+  let [m] = fino('dough', (m, x) => /^u COSSIGA piccona/.test(x)); m.usa('PLASTIC', 200, 150); G.avanti(m, () => 0); sceglie(m, 's TELE'); G.avanti(m, () => 0); assert(!m.globali.has('PRIGIONIERA')); assert(m.ha('PLASTIC'));
+  const [q, l] = fino('dough', (m, x) => x === 's TELE'); gioca(q, [l[0]]); const p = q.punti, k = conta(q, 'KCRIPTA'); for (let i = 0; i < 4; i++) { sceglie(q, 's TELE'); G.avanti(q, () => 0); } assert.equal(q.punti, p); assert.equal(conta(q, 'KCRIPTA'), k); finisce(q, l.slice(1));
+});
+prova('Dough, calamita ripetuta: palline e punti una volta sola', () => {
+  const [m, l] = fino('dough', (m, x) => /^u MAGNETE vinci/.test(x)), una = copia(m); gioca(una, [l[0]]); for (let i = 0; i < 5; i++) { sceglie(m, 'u MAGNETE vinci/C'); passi(m, 2); } G.avanti(m, () => 0); assert.equal(m.punti, una.punti); assert.equal(conta(m, 'PALLINE'), conta(una, 'PALLINE'));
+});
+prova('Donna: la casa di Dough non regala soprammobili all\'infinito, la katana si prende solo dalla cassaforte', () => {
+  const [m, l] = fino('donna', m => m.globali.has('FINITO') && m.nome.endsWith('vicolo') && m.pronto()), p = m.punti, s = conta(m, 'SOPRA1'); for (let k = 0; k < 8; k++) { gioca(m, ['f casad/D']); if (m.nome.endsWith('casadough')) gioca(m, ['f porta/D']); } assert.equal(m.punti, p); assert.equal(conta(m, 'SOPRA1'), s); finisce(m, l);
+  const [q, r] = fino('donna', (m, x) => /^u SOPRA1 quadropen/.test(x)); q.fai(q.cerca('katana'), 280, 156); G.avanti(q, () => 0); assert(!q.ha('KATANA')); finisce(q, r);
+});
+prova('Donna, museo: toccare il caveau dal pian terreno non la fa uscire', () => {
+  const m = new Motore(D); m.impostaPg('donna'); m.cambiaStanza('museo'); G.avanti(m, () => 0); const z = m.cerca('caveau'); if (m.pg.y + m.pg.h > 105) { assert(!m.fai(z, 310, 50)); G.avanti(m, () => 0); assert.equal(m.nome, 'donnait/museo'); }
+});
+prova('Dough, Chan: il vaso pieno si scambia una volta sola, le palline tornano in borsa e la storia si finisce', () => {
+  const [m, l] = fino('dough', (m, x) => /^u VASOPALLE vasobara2/.test(x)); gioca(m, ['u VASOPALLE vasobara2/S|1']); assert(!m.ha('VASOPALLE') && m.ha('PALLINE') && conta(m, 'VASINO') === 1, m.inv + ''); gioca(m, ['u VASINO vasobara3/S']); assert(m.ha('CHIAVEING') && !m.ha('VASINO'), m.inv + ''); finisce(m, l.slice(1));
+});

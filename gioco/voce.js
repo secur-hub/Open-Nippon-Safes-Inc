@@ -9,7 +9,7 @@
   // ---------- quale battuta: "stanza|zona|nodo|parte"; gli oggetti della borsa stanno nella stanza "common" della storia
   function codice(m, resto) {
     if (!E || !m || !m.nome) return null; const chi = EROE[m.car] || m.car;
-    for (const k of [m.nome, STORIA[m.car] + '/common', 'it/common']) for (const s of ['', '|' + chi]) { const q = k + '|' + resto + s; if (q in P) { const c = W[q] || P[q]; return E[c] ? c : null; } }
+    for (const k of [m.nome, STORIA[m.car] + '/common', 'it/common']) for (const s of ['', '|' + chi]) { const q = k + '|' + resto + s; if (q in P) { const c = W[q] || P[q], n = c + '_' + String(m.punti || 0).padStart(2, '0'); return E[c] ? c : E[n] ? n : null; }      /* Kos dice il punteggio: una frase intera per ogni valore */ }
     return null;
   }
 

@@ -1,5 +1,5 @@
 """Applica strumenti/lingue/correzioni.txt e parlato.<lingua>.txt a gioco/lingue/{en,fr,de}.js. Si puo' ripetere quante volte si vuole.   python -I strumenti/correggi.py"""
-import json, os
+import json, os, re
 H = os.path.dirname(os.path.abspath(__file__)); G = os.path.join(H, '..', 'gioco')
 def leggi(f): t = open(f, encoding='utf8').read(); i = t.index('DATI=')+5 if f.endswith('dati.js') else t.index('LINGUA_TESTI=')+13; return t[:i], json.loads(t[i:].rstrip().rstrip(';'))
 def parlato(stanze, D, cod):
@@ -47,7 +47,11 @@ def applica(stanze, D, cod):
         g = w['dg'][next(j for j, d in enumerate(z['dg']) if (d['n'] or '-') == dg)]
         if q == '0': g[0] = testo
         else: g[1][int(q)-1] = testo
-    return n+parlato(stanze, D, cod)
+    n += parlato(stanze, D, cod)
+    if cod == 'fr':                                        # nel 1992 molte cifre avevano la lettera O al posto dello zero: "1OO yen"
+        zeri = lambda v: re.sub(r'\b\d[\dO]*O[\dO]*\b', lambda m: m.group().replace('O', '0'), v) if isinstance(v, str) else [zeri(x) for x in v] if isinstance(v, list) else {k: zeri(x) for k, x in v.items()} if isinstance(v, dict) else v
+        for k in stanze: stanze[k] = zeri(stanze[k])
+    return n
 if __name__ == '__main__':
     D = leggi(G+'/dati.js')[1]
     for cod in ('en', 'fr', 'de'):

@@ -1,6 +1,6 @@
 # Stato dei lavori
 
-Quaderno di lavoro del rifacimento: che cosa è stato fatto, come funziona ogni parte, con quali strumenti, come si prova e che cosa manca. Serve a chi riprende il lavoro. Aggiornato al **25 dicembre 2026**.
+Quaderno di lavoro del rifacimento: che cosa è stato fatto, come funziona ogni parte, con quali strumenti, come si prova e che cosa manca. Serve a chi riprende il lavoro. Aggiornato al **26 dicembre 2026**.
 
 Per giocare basta il [README](README.md). **Attenzione: qui e nelle prove ci sono anticipazioni sugli enigmi.**
 
@@ -218,25 +218,27 @@ Sul telefono il cestino resta fuori vista a destra, e in mezzo alla strada c'era
 - Un salvataggio è del prologo se la prima stanza visitata sono le fogne (`Motore.delPrologo`): vale anche per quelli vecchi, che all'avvio vengono spostati o tolti.
 - Chi lascia il prologo a metà ritrova "Riprendi il prologo" e "Ricomincia da capo".
 
-## Secondo giro di controllo (26 dicembre 2026): DA CORREGGERE, si aspetta il via del proprietario
+## Secondo giro di controllo: CORRETTO (26 dicembre 2026, versione 25)
 
-Sei controlli separati. (R) = riprodotto di nuovo dopo il controllo.
+Sei controlli separati, poi corretto tutto l'elenco, compresi i tre enigmi che si potevano saltare già nel 1992 (deciso dal proprietario). Le prove sono in fondo a `gioco/prove/blocchi.js` e falliscono tutte sul motore della versione 24.
 
-- **Partita che si blocca o non si finisce**
-  - (R) `dinoit/labo1`: robot colpito mentre è fuori, poi di nuovo il pulsante: comandi persi. Alla guardia di `roboint` in `fai` va aggiunto il segno `COLPITO`.
-  - (R) `dinoit/labo1`: pulsante del robot appena entrati con gli scienziati: scene mescolate. `inScena` deve contare l'attesa `delay`.
-  - (R) `doughit/pacinko`: `TRE_BASTANO` ferma le palline a 3 ma il ciclo del 1992 arriva a 4: all'ottava partita finiscono. Limite 4 per `PALLINA`, e rientrando senza palline lo sportello deve ridarle.
-  - (R) `doughit/endtgz`: parlando al taxista con il biglietto del sumo in borsa il taxi sparisce. Rientrando va rimesso `MONASTERO`.
-  - (R) `donnait/casadough`: la scena della lettera si ripete, con un SOPRA1 e 5 punti ogni volta; con 25 visite borsa piena e storia non finibile. Spegnere `MANDATO` quando c'è `FINITO`.
-  - (R) `doughit/basemon`: piattaforma toccata subito dopo il citofono, Doug invisibile e fermo; salvare e ricaricare lo rimette a posto.
-- **Partite perse**
-  - (R su computer) Doppio tocco: il secondo cade sulla finestra appena aperta e ricomincia la storia o sovrascrive un posto. In `apriFinestra` ignorare i primi 450 ms, come in `saltaTitoli`.
-  - Caricando un posto vecchio l'automatico più avanti si perde senza avviso; con la memoria vietata o piena il gioco dice "ho salvato" lo stesso (`scrivi` ignorato); chiudendo la pagina si perdono gli ultimi 4 secondi.
-- **Enigmi che si saltano, già nel 1992 (decide il proprietario)**: (R) katana presa senza aprire la cassaforte (`donnait/resint`); (R) esplosivo messo senza scavare il buco (`doughit/fognecelle`); superfagioli sul robot fermo toccando il bordo sinistro esatto (`LARGHE`, `labo1/nocolpo`; la soluzione in `soluzioni.js` usa questa scorciatoia e va riscritta).
-- **Doppioni e punti in più**: (R) telecomando ripetuto in `fognecelle`; (R) calamita ripetuta al Pacinko; (R) vasetti gratis da Chan.
-- **Voci, aiuti, testi**: (R nel codice) Kos non dice mai il punteggio, `codice` in `voce.js` non aggiunge `_00`...; aiuti `fagioli`, `bussa`, `fine`, `mostarda` in `aiuti.js` e nelle tre lingue; (R) in tedesco manca `%s` nel punteggio di Donna; (R) in francese lettera O al posto dello zero.
-- **Schermo**: con grafica 1992 o senza WebGL, sul telefono in verticale lo spettacolo di Donna resta fuori inquadratura.
-- **Minori**: `ns_partita` ricrea una storia finita; dopo il gran finale resta "Continua"; tuffo di Donna davanti alla residenza; cassetta aperta caricando un'altra partita; riserva del prologo; caveau toccato dal pian terreno del museo.
+- **Partita che si bloccava o non si finiva** (`motore.js`)
+  - `dinoit/labo1`: pulsante del robot dopo averlo colpito (`inutile`) e pulsante appena entrati con gli scienziati (`inScena`, attesa `delay`).
+  - `doughit/pacinko`: fino a 4 `PALLINA`; rientrando senza palline lo sportello ne dà un'altra (`cambiaStanza`).
+  - `doughit/endtgz`: con il biglietto del sumo in borsa il taxi c'è sempre (`MONASTERO`).
+  - `donnait/casadough`: con `FINITO` la scena della lettera non si ripete.
+  - `doughit/basemon` e `donnait/resest`: durante il salto e il tuffo i clic aspettano (`inScena`).
+- **Enigmi che si saltavano**: katana solo dalla cassaforte aperta; esplosivo solo dopo il buco (`BUCATO`); robot da colpire mentre è fuori (`LARGHE['labo1/nocolpo']`). In `soluzioni.js` la mossa di Dino è `c roboint SUPERFAGIOLI robotani`: `c zona OGGETTO bersaglio` è una mossa nuova di `giocatore.js`, tocca la zona e usa l'oggetto appena il bersaglio esce.
+- **Doppioni e punti in più**: telecomando e calamita valgono una volta (`inutile`); da Chan il vaso pieno si scambia una volta e le palline tornano in borsa.
+- **Partite perse** (`schermo.js`)
+  - Ogni finestra ignora i tocchi nei primi 450 ms (`apriFinestra`): il doppio tocco non sceglie più da solo.
+  - Caricando un altro punto o ricominciando, la partita di prima resta in `ns_prima_<personaggio>` (`tieni`) e si trova in Carica come "Automatico, partita messa da parte". Se ne tiene una per personaggio.
+  - Si salva anche chiudendo la pagina o cambiando scheda. Se la memoria del browser è bloccata il gioco lo dice, invece di dire che ha salvato.
+  - `ns_partita` si cancella dopo il passaggio; finito il prologo o il gran finale si tolgono automatico, riserva e copia; la cassetta di Doug si chiude caricando un'altra partita.
+- **Voci, aiuti, testi**: Kos dice il punteggio (`codice` in `voce.js`); aiuti `fagioli`, `bussa`, `fine`, `mostarda` nelle quattro lingue; punteggio di Donna in tedesco; in francese zeri al posto della lettera O (`correggi.py`) e firma del dottor Ki nella lettera.
+- **Schermo**: senza 3D, sul telefono in verticale lo spettacolo di Donna resta inquadrato. Il caveau toccato dal pian terreno del museo non fa più uscire Donna.
+- **Lasciato com'era**: Donna che cammina all'indietro in una scena (1992); senza 3D le scarpe sul palco possono toccare il bordo.
+- **Non provato** su un iPhone vero.
 
 ## Porta dell'Hot Sushi nel prologo (versione 24)
 

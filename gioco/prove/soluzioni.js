@@ -270,7 +270,7 @@
       "corpohall: f cassetto3/D; f sacchetto/G; f fiori/G; s SACCHETTO; f lab1/D",
       "labo1: u FIORI rubinetto/C; f interruttore/C; t riduxdoor/T; f grata/G; f interruttore/C",
       "labo2: u FAGIOLI semina/C; u FIORIPIENO annaffia/C; f labo1/D; f fagiolo/G; s SUPERFAGIOLO; f labo1/D",
-      "labo1: u SUPERFAGIOLI robotani/C; f magnete/G; f hall/D",
+      "labo1: c roboint SUPERFAGIOLI robotani; f magnete/G; f hall/D",
       "corpohall: f exit/D"]},
     donna: { finita: true, righe: [
       "estcarcere: f exit/D",

@@ -36,7 +36,7 @@
   /* scale come si vedono nel disegno (sfondo/zona): solo per il clic, lo scatto resta quello originale */
   const SCALE = { 'museum/salita': [2, 116, 36, 200], 'museum/discesa': [0, 12, 36, 92], 'market/salita': [84, 152, 132, 178], 'market/discesa': [186, 108, 230, 142] };
   /* bersagli minuscoli: per posarci un oggetto basta arrivare vicino (l'originale chiedeva 6x4 pixel esatti) */
-  const LARGHE = { 'caveau/anti': [70, 43, 95, 62], 'caveau/anti2': [141, 43, 166, 62], 'caveau/anti3': [213, 43, 238, 62] };
+  const LARGHE = { 'caveau/anti': [70, 43, 95, 62], 'caveau/anti2': [141, 43, 166, 62], 'caveau/anti3': [213, 43, 238, 62], 'labo1/nocolpo': [-2, -2, 100, 200] };      // nocolpo: il robot fermo al suo posto non si colpisce, nemmeno dal bordo sinistro
   /* chi passa per strada: nel 1992 correva (90 unita' al secondo, un uomo ne fa 45). Stesso percorso, stessa partenza e stesso arrivo, ma al passo giusto:
      il ciclo dura di piu' e ogni fotogramma sposta di meno. numero = velocita' rispetto all'originale */
   const PASSO = { 'disk3/punkpassa': .56, 'disk3/punkpassa3': .54, 'disk3/monacopassa3': .47, 'disk3/polipassa': .5, 'disk3/geipassa': .46, 'disk3/passa': .72, 'disk3/passa2': .46, 'disk3/passa4': .7, 'disk3/ripassa': .52, 'disk3/ripassa3': .52, 'disk3/riripassa3': .52, 'disk3/passapl3': .52, 'disk3/losco': .8, 'disk3/losco2': .8,
@@ -230,7 +230,11 @@
       if (i && i[2] === undefined) { const v = this.pg.quanti === 24 ? [0, 9, 18, 21] : [0, 7, 14, 17], x = i[0] + (this.pg.w >> 1); this.pg.fr = x >= 215 ? v[1] : x > 105 && /^parco/.test(S.bg) && this.andava !== undefined ? v[this.andava] : 0; }
       this.andava = undefined; this.cicli = new Map(); this.ui.fermaSuoni(true);
       this.ui.cambioStanza(k);
+      if (k === 'doughit/pacinko' && !['PALLINA', 'PALLINE', 'VASOPALLE'].some(o => this.ha(o)) && !(this.flagLocali().has('GOTSIGARI') && this.globali.has('CONTAPALLE'))) this.flagLocali().delete('GOTPALLINA');      // finite le palline: lo sportello ne da' un'altra
+      if (k === 'doughit/endtgz' && this.ha('BIGLIETTOSUMO')) this.globali.add('MONASTERO');      // chi parlava al taxista senza dargli il biglietto non trovava piu' il taxi
+      if (k === 'donnait/casadough' && this.globali.has('FINITO')) this.globali.delete('MANDATO');      // lettera gia' consegnata: la scena non si ripete
       this.esegui(S.c, null);
+      if (k === 'donnait/resint' && this.flagLocali().has('FINE')) this.cerca('katana').f.REMOVE = 1;      // gia' presa
       if (k === 'donnait/resest' && this.flagLocali().has('ASSUNTA') && !this.locali['donnait/resint']) this.cerca('residenza').f.CLOSED = 0;      // assunta ma mai entrata: nel 1992, uscendo dalla piazza, la porta restava chiusa per sempre
       if (S.bg === 'titledesk') this.buio = false;      // la luce la accendeva chi entrava: vedi calma
       const dopo = () => this.esegui(S.ac, null);
@@ -280,7 +284,7 @@
           case 'ON': if (z) { z.f.REMOVE = 0; z.f.ACTIVE = 1; } break;
           case 'OFF': if (z) z.f.REMOVE = 1; break;
           case 'CALL': this.chiama(a[0], zona); break;
-          case 'DROP': this.togli(a[0]); break;
+          case 'DROP': if (a[0] === 'VASO' && zona && zona.n === 'vasobara2') { this.togli('VASOPALLE'); this.prendi(this.cerca('palline')); } else this.togli(a[0]); break;      // Chan si tiene il vaso e rende le palline: nel 1992 cercava il vaso vuoto e ne regalava uno a ogni scambio
           case 'MOVE': this.camminaVerso(a[0], a[1]); break;
           case 'QUIT': this.finita = true; this.ui.fine(); break;
         }
@@ -350,9 +354,9 @@
     prendi(z) {
       if (z.t !== 'GET') { if (z.t === 'DOOR') this.porta(z); return true; }
       if (z.f.FIXED) return true;
-      const quanti = o => this.inv.filter(q => q === o).length, basta = o => quanti(o) >= (UNO_BASTA.test(o) ? 1 : TRE_BASTANO.test(o) ? 3 : 99);
+      const tante = o => o === 'PALLINA' ? 4 : 3, quanti = o => this.inv.filter(q => q === o).length, basta = o => quanti(o) >= (UNO_BASTA.test(o) ? 1 : TRE_BASTANO.test(o) ? tante(o) : 99);
       if (z.ic && basta(z.ic)) { z.f.REMOVE = 1; return true; }
-      if (this.inv.length >= POSTI) { const doppio = this.inv.find(o => UNO_BASTA.test(o) && quanti(o) > 1 || TRE_BASTANO.test(o) && quanti(o) > 3); if (!doppio) { this.ui.piena(); return false; } this.togli(doppio); }
+      if (this.inv.length >= POSTI) { const doppio = this.inv.find(o => UNO_BASTA.test(o) && quanti(o) > 1 || TRE_BASTANO.test(o) && quanti(o) > tante(o)); if (!doppio) { this.ui.piena(); return false; } this.togli(doppio); }
       if (z.ic) this.metti(z.ic);
       z.f.REMOVE = 1; return true;
     }
@@ -395,7 +399,9 @@
     // ---------- comandi del giocatore (semplificati: stesse zone e stesse condizioni dell'originale)
     pronto() { return !this.modale && !this.pausa && !this.bloccato && !this.cammino && !this.evento && !this.attesa && !this.cambio && !this.finita && !!this.stanza && !this.inScena(); }
     /* una scenetta che nasconde o fa ricomparire il personaggio (pugno del taxista, sarcofagi, tuffi): finche' non finisce i clic aspettano. Nell'originale si poteva uscire a meta' e restare invisibili */
-    inScena() { if (this.stanza.bg === 'metro' && this.zone.some(z => z.k === 'A' && /^metro[rl2]?$/.test(z.n) && z.f.ACTING)) return true;      // treno in moto: un secondo biglietto adesso bloccava il viaggio dopo
+    inScena() { const va = (...n) => this.zone.some(z => z.k === 'A' && z.f.ACTING && n.includes(z.n));
+      if (this.nome === 'dinoit/labo1' && va('delay') || this.nome === 'doughit/basemon' && va('piatta') || this.nome === 'donnait/resest' && va('tuffo', 'segretario', 'sgocciola')) return true;      // scienziati che stanno per parlare, salto dalla piattaforma, tuffo dalla finestra
+      if (this.stanza.bg === 'metro' && this.zone.some(z => z.k === 'A' && /^metro[rl2]?$/.test(z.n) && z.f.ACTING)) return true;      // treno in moto: un secondo biglietto adesso bloccava il viaggio dopo
       for (const z of this.zone) if (z.k === 'A' && z.f.ACTING && !z.f.LOOPING && z.prog) { let s = SCENETTE.get(z.prog); if (s === undefined) SCENETTE.set(z.prog, s = z.prog.some(o => (o[0] === 'ON' || o[0] === 'OFF') && o[1] === 'yourself')); if (s) return true; } return false; }
     /* azioni possibili a mani vuote in un punto; non dice mai che serve un oggetto */
     azioni(x, y) {
@@ -440,6 +446,7 @@
     fai(z, x, y) {
       if (!this.pronto()) return false;
       if (z.n === 'top' && /parco17$/.test(this.nome)) { const d = this.cerca('risto') || this.cerca('mangiata'); if (d && (d.c || !d.f.CLOSED)) { z = d; x = 162; y = 138; } }      // tutto l'edificio porta alla porta del ristorante, se e' aperto
+      if (this.inutile(z)) { if (this.ui.muto) this.ui.muto(z); return false; }
       if (z.n === 'roboint' && this.nome === 'dinoit/labo1' && this.cerca('sposta').f.ACTING) return false;      // il robot si sta gia' muovendo: un secondo tocco toglieva i comandi
       if (z.n === 'buykinza' && this.nome === 'donnait/via1' && this.flagLocali().has('DATO50')) z = this.cerca('buykinza2');      // i primi 50 yen li ha gia' avuti
       if (z.t === 'DOOR' && !z.o && z.k === 'Z' && z.r && (!z.f.CLOSED || z.f.LOCKED) && (!z.f.NOWALK || !z.f.CLOSED && z.loc)) {
@@ -452,6 +459,18 @@
       }
       if (!z.f.NOWALK && this.visibile(this.pg)) { const q = ACCANTO[this.stanza.bg + '/' + z.n]; if (z.m && z.m[1]) { x = z.m[0]; y = z.m[1]; } else if (q) [x, y] = q; this.camminaVerso(x, y); }
       this.portaFatta = null; this.evento = z; return true;
+    }
+    /* gesti che nel 1992 si potevano ripetere all'infinito (oggetti e punti in piu', comandi persi) o che saltavano un enigma */
+    inutile(z) {
+      const L = this.flagLocali(), acceso = n => { const a = this.cerca(n); return !!a && !!a.f.ACTING; };
+      switch (this.nome + '/' + z.n) {
+        case 'dinoit/labo1/roboint': return L.has('COLPITO') && !acceso('sposta');                              // il robot e' a terra
+        case 'donnait/resint/katana': return L.has('FINE') || !!this.cerca('cassaopen').f.REMOVE;               // sta dentro la cassaforte
+        case 'doughit/fognecelle/putexplo': return !L.has('BUCATO');                                            // prima il buco
+        case 'doughit/fognecelle/usa2': return L.has('ESPLOSO') || acceso('explo');
+        case 'doughit/pacinkoexa/vinci': return L.has('VINCI');
+        case 'donnait/museo/caveau': return this.pg.y + this.pg.h > 105;                                        // dal pian terreno si finiva fuori dal museo
+      } return false;
     }
     usa(oggetto, x, y) { if (!this.pronto() || !this.ha(oggetto)) return false; const z = this.colpisci({ o: oggetto }, x, y); return z ? this.fai(z, x, y) : false; }
     usaSuDiSe(oggetto) { const p = this.pg; return this.usa(oggetto, p.x + (p.w >> 1), p.y + (p.h >> 1)); }

@@ -27,3 +27,5 @@ de|*|||l|Tausche den Maus=Tausche die Maus
 de|*|||l|Dunklen Typ=Dunkler Typ
 de|*|||l|Prüfe das Fenchel=Prüfe den Fenchel
 en|*|||l|to Tioko=to Tyoko
+de|donnait/intsushi|infos|score|0|Du hast zirka %s % von "Donna Fatale und die letzte Serenade" gelöst
+fr|doughit/common|leggi|dom2|0|"je vous attends au HOT SUSHI, pour de plus amples détails. dr. ki"
