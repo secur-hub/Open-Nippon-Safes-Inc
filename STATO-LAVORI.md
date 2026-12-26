@@ -218,6 +218,26 @@ Sul telefono il cestino resta fuori vista a destra, e in mezzo alla strada c'era
 - Un salvataggio è del prologo se la prima stanza visitata sono le fogne (`Motore.delPrologo`): vale anche per quelli vecchi, che all'avvio vengono spostati o tolti.
 - Chi lascia il prologo a metà ritrova "Riprendi il prologo" e "Ricomincia da capo".
 
+## Secondo giro di controllo (26 dicembre 2026): DA CORREGGERE, si aspetta il via del proprietario
+
+Sei controlli separati. (R) = riprodotto di nuovo dopo il controllo.
+
+- **Partita che si blocca o non si finisce**
+  - (R) `dinoit/labo1`: robot colpito mentre è fuori, poi di nuovo il pulsante: comandi persi. Alla guardia di `roboint` in `fai` va aggiunto il segno `COLPITO`.
+  - (R) `dinoit/labo1`: pulsante del robot appena entrati con gli scienziati: scene mescolate. `inScena` deve contare l'attesa `delay`.
+  - (R) `doughit/pacinko`: `TRE_BASTANO` ferma le palline a 3 ma il ciclo del 1992 arriva a 4: all'ottava partita finiscono. Limite 4 per `PALLINA`, e rientrando senza palline lo sportello deve ridarle.
+  - (R) `doughit/endtgz`: parlando al taxista con il biglietto del sumo in borsa il taxi sparisce. Rientrando va rimesso `MONASTERO`.
+  - (R) `donnait/casadough`: la scena della lettera si ripete, con un SOPRA1 e 5 punti ogni volta; con 25 visite borsa piena e storia non finibile. Spegnere `MANDATO` quando c'è `FINITO`.
+  - (R) `doughit/basemon`: piattaforma toccata subito dopo il citofono, Doug invisibile e fermo; salvare e ricaricare lo rimette a posto.
+- **Partite perse**
+  - (R su computer) Doppio tocco: il secondo cade sulla finestra appena aperta e ricomincia la storia o sovrascrive un posto. In `apriFinestra` ignorare i primi 450 ms, come in `saltaTitoli`.
+  - Caricando un posto vecchio l'automatico più avanti si perde senza avviso; con la memoria vietata o piena il gioco dice "ho salvato" lo stesso (`scrivi` ignorato); chiudendo la pagina si perdono gli ultimi 4 secondi.
+- **Enigmi che si saltano, già nel 1992 (decide il proprietario)**: (R) katana presa senza aprire la cassaforte (`donnait/resint`); (R) esplosivo messo senza scavare il buco (`doughit/fognecelle`); superfagioli sul robot fermo toccando il bordo sinistro esatto (`LARGHE`, `labo1/nocolpo`; la soluzione in `soluzioni.js` usa questa scorciatoia e va riscritta).
+- **Doppioni e punti in più**: (R) telecomando ripetuto in `fognecelle`; (R) calamita ripetuta al Pacinko; (R) vasetti gratis da Chan.
+- **Voci, aiuti, testi**: (R nel codice) Kos non dice mai il punteggio, `codice` in `voce.js` non aggiunge `_00`...; aiuti `fagioli`, `bussa`, `fine`, `mostarda` in `aiuti.js` e nelle tre lingue; (R) in tedesco manca `%s` nel punteggio di Donna; (R) in francese lettera O al posto dello zero.
+- **Schermo**: con grafica 1992 o senza WebGL, sul telefono in verticale lo spettacolo di Donna resta fuori inquadratura.
+- **Minori**: `ns_partita` ricrea una storia finita; dopo il gran finale resta "Continua"; tuffo di Donna davanti alla residenza; cassetta aperta caricando un'altra partita; riserva del prologo; caveau toccato dal pian terreno del museo.
+
 ## Porta dell'Hot Sushi nel prologo (versione 24)
 
 - Senza cravatta il dottor Ki veniva buttato fuori la prima volta, ma la porta restava segnata come aperta e al secondo tentativo si entrava. Difetto presente fin dalla prima pubblicazione. Ora `respinge` in `motore.js` tiene chiusa la porta finché non c'è il segno `CRAVATTA`, anche riprendendo un salvataggio vecchio (`ripara`). È l'unica porta del gioco con questo problema. Prova in `gioco/prove/salva.js`.
