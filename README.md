@@ -51,7 +51,7 @@ Per giocare senza rete, dal proprio computer:
 - **Clic**: cammina o agisci. **Clic destro**: esamina.
 - **Trascina** un oggetto dalla borsa sulla scena o su un altro oggetto per usarlo.
 - Quando un posto porta altrove, una **freccia** indica da che parte si va.
-- **H** o *Aiuto*: un indizio (non svela mai la soluzione). **F1**: grafica nuova o originale.
+- **H** o *Aiuto*: un indizio (non svela mai la soluzione). Ce ne sono due per storia, poi uno nuovo ogni mezz'ora di gioco. **F1**: grafica nuova o originale.
 - **Sul telefono**: tocca per agire, tieni premuto per esaminare, trascina gli oggetti dalla borsa. In verticale la scena riempie lo schermo: scorri il dito per guardarti intorno. In orizzontale borsa e comandi si aprono con il pulsante a destra. Il pulsante con gli angoli mostra la scena intera o ingrandita.
 - **Lingua**: italiano, inglese, francese o tedesco. Parte con quella del browser e si cambia dal menu con le bandiere, anche a partita iniziata.
 - **Voci**: in italiano e in inglese i personaggi parlano. Dal menu si regola il volume delle voci (o si spengono) e si sceglie se mostrare anche il testo.

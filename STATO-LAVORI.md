@@ -154,6 +154,15 @@ Sul telefono si finiva per aprirla e chiuderla senza riuscire a prendere niente.
 - Finché dentro resta qualcosa, toccare la cassetta aperta la fa guardare invece di chiuderla. Si esce con la X, toccando fuori o con Esc. Vuota, si apre e si chiude come prima.
 - Il disegno è `gioco/hd/cassetta_dentro.webp`, fatto da `strumenti/disegni/cassetta.html` (`node strumenti/disegni/cassetta.js` lo rifà). Gli oggetti sono figure a parte.
 
+## Aiuti contati (versione 33)
+
+Preparata il 26 dicembre 2026 sul ramo `aiuti-contati`, su richiesta del proprietario; va su `main` (e quindi sul sito) col suo sì.
+
+- Due aiuti per storia, il prologo conta a parte; finiti quelli ne arriva **uno ogni mezz'ora di gioco vero** (`AIUTI_SUBITO`, `AIUTI_ATTESA`, `scorta()`, `passaScorta()` in `schermo.js`). Non si accumulano: la mezz'ora parte quando sono finiti e si ferma dopo due minuti senza toccare niente.
+- Un aiuto = un indizio nuovo (aprire la finestra su un enigma mai aiutato, oppure "Dimmi di più"). Rileggere quelli già visti non costa niente.
+- Il conto sta sul dispositivo (`ns_scorta`), fuori dai salvataggi: ricaricare non lo azzera, ricominciare la storia sì (`scordaAiuti`).
+- A scorta finita il pulsante è spento ma si apre per rileggere, e l'invito "Bloccato? Premi Aiuto." non esce.
+
 ## Primo minuto sul telefono (versione 32)
 
 Sul sito dal 26 dicembre 2026, chiesta dal proprietario dopo i primi numeri: 16 partite da telefono duravano in media 2 minuti, 12 da computer 25.

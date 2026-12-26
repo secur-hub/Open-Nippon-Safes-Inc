@@ -817,21 +817,35 @@
   // ---------- aiuti graduali (i testi e i passi sono in aiuti.js)
   let aVuoto = 0, passoVisto = null, secondi = 0, invitato = false; const aiutoAperto = () => document.getElementById('aiuto');
   function chiudiAiuto() { const e = aiutoAperto(); if (e) e.remove(); }
+  /* aiuti contati: due per storia (il prologo conta a parte), poi uno ogni mezz'ora di gioco vero. Non si accumulano: la mezz'ora parte quando sono finiti. Un aiuto = un indizio nuovo; rileggere quelli gia' visti non costa niente.
+     Il conto sta sul dispositivo, fuori dai salvataggi: ricaricare una partita non lo azzera, ricominciare la storia si' */
+  const AIUTI_SUBITO = 2, AIUTI_ATTESA = 1800, storiaOra = () => Motore.delPrologo({ stanza: m.nome, locali: m.locali }) ? 'prologo' : m.car;
+  const scorta = () => { const q = (leggi('ns_scorta') || {})[storiaOra()]; return q && q.restano >= 0 && q.secondi >= 0 ? q : { restano: AIUTI_SUBITO, secondi: 0 }; };
+  function segnaScorta(q) { const t = leggi('ns_scorta') || {}; t[storiaOra()] = q; scrivi('ns_scorta', t); $('b_aiuto').classList.toggle('finito', !q.restano); if (!q.restano) $('b_aiuto').classList.remove('chiama'); }
+  const spendi = () => { const q = scorta(); if (!q.restano) return false; q.restano--; q.secondi = 0; segnaScorta(q); return true; };
+  function scordaAiuti(storia) { const t = leggi('ns_scorta') || {}, v = leggi('ns_aiuti') || {}; delete t[storia]; for (const k in v) if (k.split('/')[0] === storia) delete v[k]; scrivi('ns_scorta', t); scrivi('ns_aiuti', v); }
+  function passaScorta() {
+    if (!m || !gioca || document.hidden || !m.stanza || m.strada || m.finita) return; const q = scorta(); $('b_aiuto').classList.toggle('finito', !q.restano); if (q.restano || performance.now() - toccato > 120000) return;
+    if (++q.secondi >= AIUTI_ATTESA) { segnaScorta({ restano: 1, secondi: 0 }); if (!aiutoAperto()) { $('b_aiuto').classList.add('chiama'); avviso(tr('Hai di nuovo un aiuto.'), 4000); } } else segnaScorta(q);
+  }
   function apriAiuto() {
     if (!m || !gioca) return; if (seduta) seduta.aiuti++; chiudiAiuto(); lascia(); chiudiScelte(); $('b_aiuto').classList.remove('chiama'); aVuoto = 0; secondi = 0;
     const p = m.strada ? null : AIUTI.passo(m), visti = leggi('ns_aiuti') || {}, v = el('div', '', palco); v.id = 'aiuto'; v.onclick = q => { if (q.target === v) chiudiAiuto(); };
     const f = el('div', 'foglio', v), rifai = () => {
-      f.textContent = ''; el('h3', '', f).textContent = tr('Aiuto'); const n = p ? Math.min(p.testi.length, visti[p.id] || 1) : 0; if (p && visti[p.id] !== n) { visti[p.id] = n; scrivi('ns_aiuti', visti); }
+      f.textContent = ''; el('h3', '', f).textContent = tr('Aiuto'); const n = p ? Math.min(p.testi.length, visti[p.id] || (spendi() ? 1 : 0)) : 0; if (n && visti[p.id] !== n) { visti[p.id] = n; scrivi('ns_aiuti', visti); }
+      const q = p && scorta(), altri = n && n < p.testi.length && q.restano > 0;
       if (p) for (const t of p.testi.slice(0, n)) el('p', '', f).textContent = t; else el('p', '', f).textContent = m.strada ? tr('Questa è solo una prova della strada: gli aiuti ci sono nelle storie complete.') : tr('Qui non c\'è niente da risolvere: goditi la scena.');
-      const r = el('div', 'bottoni', f), ok = el('button', n && n < p.testi.length ? '' : 'si', r); ok.textContent = tr('Chiudi'); ok.onclick = chiudiAiuto;
-      if (n && n < p.testi.length) { const b = el('button', 'si', null); r.prepend(b); b.textContent = n === p.testi.length - 1 ? tr('Un ultimo indizio') : tr('Dimmi di più'); b.onclick = () => { breve('tocco', .4); visti[p.id] = n + 1; scrivi('ns_aiuti', visti); rifai(); }; b.focus({ focusVisible: false }); } else ok.focus({ focusVisible: false });
+      if (p) el('div', 'scorta', f).textContent = q.restano ? tr('Aiuti rimasti: {0}', q.restano) : tr('Aiuti finiti. Il prossimo arriva fra circa {0} min di gioco.', Math.max(1, Math.ceil((AIUTI_ATTESA - q.secondi) / 60)));
+      const r = el('div', 'bottoni', f), ok = el('button', altri ? '' : 'si', r); ok.textContent = tr('Chiudi'); ok.onclick = chiudiAiuto;
+      if (altri) { const b = el('button', 'si', null); r.prepend(b); b.textContent = n === p.testi.length - 1 ? tr('Un ultimo indizio') : tr('Dimmi di più'); b.onclick = () => { if (!spendi()) return rifai(); breve('tocco', .4); visti[p.id] = n + 1; scrivi('ns_aiuti', visti); rifai(); }; b.focus({ focusVisible: false }); } else ok.focus({ focusVisible: false });
     }; rifai(); breve('tocco', .4);
   }
   $('b_aiuto').onclick = () => aiutoAperto() ? chiudiAiuto() : apriAiuto();
+  setInterval(passaScorta, 1000);
   setInterval(() => {                                      // fermi da un po' sullo stesso passo, o tanti tentativi a vuoto: il pulsante si fa notare, senza svelare niente
     if (!m || !gioca || document.hidden || aiutoAperto() || m.strada) return; const p = AIUTI.passo(m), id = p && p.id; if (id !== passoVisto) { passoVisto = id; secondi = 0; aVuoto = 0; $('b_aiuto').classList.remove('chiama'); return; }
     /* nella prima stanza chi e' nuovo non sa ancora che l'Aiuto c'e', e molti chiudevano dopo un minuto: li' l'invito arriva presto (contando solo il tempo in cui si puo' giocare) */
-    const prima = m.nome === 'doughit/fogne' && /^prologo/.test(id); if (prima && (m.modale || finestra())) return;
+    const prima = m.nome === 'doughit/fogne' && /^prologo/.test(id); if (prima && (m.modale || finestra()) || !scorta().restano) return;      // con gli aiuti finiti non si invita a premere
     if (id && (++secondi === (prima ? invitato ? 60 : 30 : 240) || aVuoto >= 4) && !$('b_aiuto').classList.contains('chiama')) { aVuoto = 0; if (prima) invitato = true; $('b_aiuto').classList.add('chiama'); $('b_borsa').classList.add('chiama'); avviso(tr('Bloccato? Premi Aiuto.'), prima ? 6000 : 0); }
   }, 1000);
   /* la freccia che indica da che parte si va: sta sul bordo dell'uscita e spinge in quella direzione */
@@ -1170,7 +1184,7 @@
   const prologoVisto = () => !!leggi('ns_prologo') || finiti().length > 0 || automatici().some(x => !Motore.delPrologo(x.s)) || posti().some(x => !Motore.delPrologo(x.s));
   function primaVolta() {
     gioca = false; chiudiAiuto(); lascia(); const M = $('menu'); M.className = 'aperto prima'; M.textContent = ''; const d = el('div', 'dentro', M), T = el('div', 'tre', el('div', 'logo', d)), P = el('div', 'pannello', d); el('h1', '', T).textContent = 'Nippon Safes Inc.';
-    const r = el('div', 'riga', P), B = (t, c, f) => { const b = el('button', c, r); b.textContent = t; b.onclick = f; return b; }, aperta = m && m.stanza && !m.finita, x = leggi('ns_auto_prologo'), da = () => { tieni('prologo'); avvia(q => q.nuova('prologo')); }; B(aperta || x ? tr('Riprendi il prologo') : tr('Comincia'), 'grosso', () => { if (aperta) riprendi(); else if (x) riparti(x); else da(); });
+    const r = el('div', 'riga', P), B = (t, c, f) => { const b = el('button', c, r); b.textContent = t; b.onclick = f; return b; }, aperta = m && m.stanza && !m.finita, x = leggi('ns_auto_prologo'), da = () => { tieni('prologo'); scordaAiuti('prologo'); avvia(q => q.nuova('prologo')); }; B(aperta || x ? tr('Riprendi il prologo') : tr('Comincia'), 'grosso', () => { if (aperta) riprendi(); else if (x) riparti(x); else da(); });
     if (aperta || x) B(tr('Ricomincia da capo'), 'piano', da); if (posti().length) B(tr('Carica una partita'), 'piano', () => apriCarica());
     B(tr('Come si gioca'), 'piano', () => comeSiGioca()); B(tr('La trama'), 'piano', trama); tastiComuni(B); lingue(P); el('p', 'dice', P).textContent = tr('Si parte dal prologo. Poi scegli con chi giocare: Dough, Donna o Dino.'); piede(P); if (!x) anticipa();
   }
@@ -1233,7 +1247,8 @@
     [26, tr('Chiedere un passaggio in tangenziale è più facile')],
     [26, tr('Il ballo di Donna al night è tutto disegnato: movimenti, giravolte e passi nuovi')],
     [26, tr('Personaggi che camminano meglio verso il fondo e verso chi guarda, e non si chinano più davanti alle uscite')],
-    [26, tr('Sul telefono la prima scena arriva prima, si vede quanto manca e il primo consiglio si legge bene')]
+    [26, tr('Sul telefono la prima scena arriva prima, si vede quanto manca e il primo consiglio si legge bene')],
+    [26, tr('Gli aiuti sono contati: due per storia, poi uno nuovo ogni mezz\'ora di gioco')]
   ], giorno = g => new Date(2026, 11, g).toLocaleDateString(LINGUA.cod, { day: 'numeric', month: 'long', year: 'numeric' });
   function cronistoria() {
     const L = versioni(), E = apriFinestra(tr('Cronistoria delle versioni'), tr('Versione attuale: {0}', L.length) + ' (' + giorno(L[L.length - 1][0]) + ')', [[tr('Indietro'), perche], [tr('Chiudi'), null, 1]]); E.className = 'racconto versioni'; E.parentNode.querySelector('.chiudi').focus({ focusVisible: false, preventScroll: true });
@@ -1329,7 +1344,7 @@
       const b = el('button', 'chi ' + p, T); b.setAttribute('aria-label', CHI[p][0] + '. ' + CHI[p][1]); if (F.includes(p)) el('span', 'fatto', b).textContent = tr('✓ Finita');
       b.onpointerenter = b.onfocus = () => { dice.textContent = CHI[p][0] + ': ' + LINGUA.minimo(CHI[p][1]); }; b.onpointerleave = b.onblur = () => { dice.textContent = frase; };
       b.onclick = () => {
-        const x = leggi('ns_auto_' + p), da = () => { tieni(p); scrivi('ns_aiuti', {}); avvia(q => q.nuova(p)); }; if (!x || !x.s) { da(); return; }
+        const x = leggi('ns_auto_' + p), da = () => { tieni(p); scordaAiuti(p); avvia(q => q.nuova(p)); }; if (!x || !x.s) { da(); return; }
         apriFinestra(tr('Hai già una partita con {0}', CHI_NOME[p]), luogo(x.s.stanza) + ', ' + quando(x.quando) + tr('. Se ricominci, il salvataggio automatico si perde; i quattro posti restano.'), [[tr('Continua'), () => riparti(x), 1], [tr('Ricomincia da capo'), da], [tr('Annulla')]]); };
     }
     piede(P);
@@ -1345,7 +1360,7 @@
   function comeSiGioca() {
     const E = apriFinestra(tr('Come si gioca'), '', [[tr('Chiudi'), null, 1]]), foglio = E.parentNode; E.className = 'racconto'; foglio.querySelector('.chiudi').focus({ focusVisible: false, preventScroll: true });      // il fuoco sta in cima: con il pulsante in fondo iPhone scorreva fino in fondo
     el('h4', '', E).textContent = tr('I comandi'); const L = el('div', 'comandi', E);
-    for (const [a, b] of conDito ? [[tr('Tocca'), tr('cammina o agisci; due tocchi per fare in fretta')], [tr('Tieni premuto'), tr('esamina una cosa o un oggetto della borsa')], [tr('Scorri il dito'), tr('sulla scena: sposti la vista, oppure leggi i nomi delle cose se la vedi intera')], [tr('Frecce'), tr('in tangenziale e fuori dal carcere, quando cammini: toccale per andare da quella parte')], [tr('Trascina'), tr('un oggetto dalla borsa sulla scena o su un altro oggetto, per usarlo')], [tr('Aiuto'), tr('un indizio')], [tr('Salva'), tr('quattro posti a tua scelta; il gioco salva anche da solo')]] : [[tr('Clic'), tr('cammina o agisci; doppio clic per fare in fretta')], [tr('Clic destro'), tr('esamina')], [tr('Trascina'), tr('un oggetto dalla borsa sulla scena o su un altro oggetto, per usarlo')], ['H', tr('un indizio')], ['F1', tr('grafica nuova o del 1992')], [tr('Salva'), tr('quattro posti a tua scelta; il gioco salva anche da solo')]]) { el('b', '', L).textContent = a; el('span', '', L).textContent = b; }
+    for (const [a, b] of conDito ? [[tr('Tocca'), tr('cammina o agisci; due tocchi per fare in fretta')], [tr('Tieni premuto'), tr('esamina una cosa o un oggetto della borsa')], [tr('Scorri il dito'), tr('sulla scena: sposti la vista, oppure leggi i nomi delle cose se la vedi intera')], [tr('Frecce'), tr('in tangenziale e fuori dal carcere, quando cammini: toccale per andare da quella parte')], [tr('Trascina'), tr('un oggetto dalla borsa sulla scena o su un altro oggetto, per usarlo')], [tr('Aiuto'), tr('un indizio: ne hai due, poi uno ogni mezz\'ora di gioco')], [tr('Salva'), tr('quattro posti a tua scelta; il gioco salva anche da solo')]] : [[tr('Clic'), tr('cammina o agisci; doppio clic per fare in fretta')], [tr('Clic destro'), tr('esamina')], [tr('Trascina'), tr('un oggetto dalla borsa sulla scena o su un altro oggetto, per usarlo')], ['H', tr('un indizio: ne hai due, poi uno ogni mezz\'ora di gioco')], ['F1', tr('grafica nuova o del 1992')], [tr('Salva'), tr('quattro posti a tua scelta; il gioco salva anche da solo')]]) { el('b', '', L).textContent = a; el('span', '', L).textContent = b; }
     el('p', '', E).textContent = tr('Lo scopo: guida ognuno dei tre fino in fondo alla sua storia. Si svolgono nella stessa città e negli stessi giorni, perciò si incrociano di continuo. Puoi giocarle nell\'ordine che vuoi; quando le hai finite tutte e tre, si apre il gran finale. Parla con tutti, raccogli quello che puoi e prova a combinarlo.');
     foglio.scrollTop = 0; requestAnimationFrame(() => { foglio.scrollTop = 0; });
   }

@@ -82,6 +82,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 #aiuto .foglio{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:min(78%,46em);max-height:92%;overflow:auto;background:var(--carta);color:var(--ink);border:calc(var(--k)*.75px) solid var(--ink);border-radius:calc(var(--k)*5px);padding:.9em 1.2em 1em;line-height:1.38;font-weight:600}
 #aiuto h3{margin:0 0 .3em;font:italic 1.5em/1 Impact,"Arial Narrow",sans-serif;color:var(--rosso);letter-spacing:.02em}
 #aiuto p{margin:.55em 0;padding-left:.7em;border-left:.22em solid var(--oro);text-wrap:pretty}#aiuto p:last-of-type{border-color:var(--verde)}
+#aiuto .scorta{margin-top:.8em;font-size:.86em;opacity:.75}#b_aiuto.finito{opacity:.5}
 #aiuto .bottoni{display:flex;flex-wrap:wrap;gap:.5em;margin-top:.9em}#aiuto button{border:2px solid var(--ink);border-radius:.55em;padding:.35em .9em;font-weight:700;background:none}#aiuto button.si{background:var(--verde);color:var(--carta)}#aiuto button:hover,#aiuto button:focus-visible{background:var(--oro);color:var(--ink);outline:none}
 #tasti button.chiama{background:var(--oro);color:var(--ink);animation:chiama 1.1s ease-in-out 4}@keyframes chiama{50%{transform:scale(1.07)}}
 .sotto #tasti{grid-auto-flow:column}

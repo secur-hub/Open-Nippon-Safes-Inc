@@ -157,7 +157,6 @@ oggi alle {0}|today at {0}|aujourd'hui à {0}|heute um {0}
 {0} alle {1}|{0} at {1}|{0} à {1}|{0} um {1}
 quattro posti a tua scelta; il gioco salva anche da solo|four slots of your choice; the game also saves by itself|quatre emplacements au choix ; le jeu sauvegarde aussi tout seul|vier Plätze zur Wahl; das Spiel speichert auch von selbst
 sulla scena, per leggere i nomi delle cose|over the scene, to read the names of things|sur la scène, pour lire le nom des choses|über die Szene, um die Namen der Dinge zu lesen
-un indizio|a hint|un indice|ein Tipp
 un oggetto dalla borsa sulla scena o su un altro oggetto, per usarlo|an object from your bag onto the scene or another object, to use it|un objet du sac sur la scène ou sur un autre objet, pour l'utiliser|einen Gegenstand aus der Tasche auf die Szene oder einen anderen Gegenstand, um ihn zu benutzen
 ✓ Finita|✓ Finished|✓ Terminée|✓ Beendet
 CLICCA PER COMINCIARE|CLICK TO START|CLIQUE POUR COMMENCER|KLICKE, UM ZU BEGINNEN
@@ -361,3 +360,8 @@ Il ballo di Donna al night è tutto disegnato: movimenti, giravolte e passi nuov
 Personaggi che camminano meglio verso il fondo e verso chi guarda, e non si chinano più davanti alle uscite|Characters walk better into the distance and towards the viewer, and no longer crouch at exits|Les personnages marchent mieux vers le fond et vers le joueur, et ne se baissent plus devant les sorties|Die Figuren gehen besser in die Tiefe und auf den Betrachter zu und bücken sich nicht mehr vor Ausgängen
 Sto preparando la scena…|Getting the scene ready…|Préparation de la scène…|Die Szene wird vorbereitet…
 Sul telefono la prima scena arriva prima, si vede quanto manca e il primo consiglio si legge bene|On phones the first scene loads sooner, you can see how much is left and the first tip is easy to read|Sur téléphone, la première scène arrive plus vite, on voit ce qui reste à charger et le premier conseil se lit bien|Auf dem Handy lädt die erste Szene schneller, man sieht, wie viel noch fehlt, und der erste Tipp ist gut lesbar
+un indizio: ne hai due, poi uno ogni mezz'ora di gioco|a hint: you have two, then one more every half hour of play|un indice : tu en as deux, puis un toutes les demi-heures de jeu|ein Tipp: Du hast zwei, danach einen pro halbe Stunde Spielzeit
+Hai di nuovo un aiuto.|You have a hint again.|Tu as de nouveau une aide.|Du hast wieder einen Tipp.
+Aiuti rimasti: {0}|Hints left: {0}|Aides restantes : {0}|Übrige Tipps: {0}
+Aiuti finiti. Il prossimo arriva fra circa {0} min di gioco.|No hints left. The next one comes in about {0} min of play.|Plus d'aides. La prochaine arrive dans environ {0} min de jeu.|Keine Tipps mehr. Der nächste kommt in etwa {0} Min. Spielzeit.
+Gli aiuti sono contati: due per storia, poi uno nuovo ogni mezz'ora di gioco|Hints are now limited: two per story, then a new one every half hour of play|Les aides sont comptées : deux par histoire, puis une nouvelle toutes les demi-heures de jeu|Tipps sind jetzt begrenzt: zwei pro Geschichte, dann ein neuer pro halbe Stunde Spielzeit
