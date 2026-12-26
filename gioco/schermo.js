@@ -722,7 +722,7 @@
     oggetto(o, preso) { if (preso) { nuovo = o; if (!borsaAperta()) $('b_borsa').classList.add('chiama'); breve(/^\d{1,3}Y$|^MONETA$/.test(o) ? 'moneta' : /\dY$|SPORT|DIVA|KINZA|SUBU|TOZAIKU|AUTOGRAFO|PRISON|TIOKO|VOLA|LETTER|MANDATO|GIORNALE|FUMETTO|SEXY|BUONO|BIGLIETTO/.test(o) ? 'carta' : 'preso'); } else if (/\dY$|^MONETA$/.test(o)) breve(/^\d{1,3}Y$|^MONETA$/.test(o) ? 'moneta' : 'carta', .4); if (mano === o && m && !m.ha(o)) lascia(); borsaDaRifare = true; },
     speciale(n) { console.info('effetto originale non ancora rifatto:', n); },
     finita(c) { if (seduta) contaInvia(true); seduta = null; const l = new Set(finiti()); l.add(c); scrivi('ns_finiti', [...l]); scrivi('ns_auto_' + c, null); scrivi('ns_riserva_' + c, null); },
-    fine(c) { ferma(); if (c === 'intro') { scrivi('ns_prologo', 1); scrivi('ns_auto_prologo', null); } apriMenu(c === 'intro' ? tr('Ora scegli con chi giocare.') : c ? tr('Hai concluso la storia di {0}!', CHI[c][0]) : tr('Fine. Grazie per aver giocato!')); }
+    fine(c) { ferma(); if (c === 'intro') { scrivi('ns_prologo', 1); scrivi('ns_auto_prologo', null); } apriMenu(c === 'intro' ? tr('Scegli con chi iniziare l\'avventura.') : c ? tr('Hai concluso la storia di {0}!', CHI[c][0]) : tr('Fine. Grazie per aver giocato!')); if (c === 'intro') scegliChi(); }
   };
   let nuovo = null, borsaDaRifare = true, salvaDopo = 0;
 
@@ -772,8 +772,11 @@
   const dentro = (x, y) => x >= 0 && x < 320 && y >= 0 && y < 200;
   function chiudiScelte() { document.querySelectorAll('.scelte').forEach(e => e.remove()); }
   function agisci(a, x, y) { chiudiScelte(); if (a.t === 'SCALE') { m.vai(a.meta[0], a.meta[1]); return; } if (m.fai(a.z, x, y)) breve('tocco', .25); }
-  /* la scena dei titoli si salta con due tocchi: uno solo, per sbaglio, la faceva perdere tutta */
-  let chiestoSalto = -1e9; function saltaTitoli() { if (!prologoVisto()) return; const ora = performance.now(); if (ora - chiestoSalto < 4000) { if (ora - chiestoSalto > 250) { chiestoSalto = -1e9; m.salta(); } return; } chiestoSalto = ora; avviso(tr('Tocca ancora per saltare la scena.')); }
+  /* la presentazione dopo il prologo: un tocco la ferma e chiede se passare alla scelta del personaggio. Il doppio tocco (o Invio tenuto premuto) non risponde al posto del giocatore */
+  function saltaTitoli() {
+    const da = performance.now(), qui = m; apriFinestra(tr('Vuoi interrompere la presentazione e iniziare l\'avventura?'), '', [[tr('Sì, inizia l\'avventura'), () => { if (m === qui) m.salta(); }, 1], [tr('No, continua a guardare')]]);
+    finestra().addEventListener('click', v => { if (performance.now() - da < 450) { v.stopPropagation(); v.preventDefault(); } }, true);
+  }
   function clic(x, y, destro, doppio) {
     if (document.querySelector('.scelte')) { chiudiScelte(); return; }
     if (m.saltabile()) { saltaTitoli(); return; }
@@ -1062,7 +1065,7 @@
   /* una finestra con titolo, testo e pulsanti [scritta, funzione, principale] */
   function apriFinestra(titolo, testo, bottoni) {
     chiudiFinestra(); chiudiAiuto(); lascia(); chiudiScelte(); const v = el('div', '', document.body); v.id = 'finestra'; $('menu').inert = $('gioco').inert = true; const f = el('div', 'foglio', v); f.setAttribute('role', 'dialog'); f.setAttribute('aria-label', titolo); const x = el('button', 'chiudi', f); x.textContent = '×'; x.title = tr('Chiudi'); x.setAttribute('aria-label', tr('Chiudi')); x.onclick = chiudiFinestra; el('h3', '', f).textContent = titolo; if (testo) el('p', '', f).textContent = testo; const L = el('div', 'elenco', f), r = el('div', 'bottoni', f); let primo = null;
-    for (const [t, fa, si] of bottoni) { const b = el('button', si ? 'si' : '', r); b.textContent = t; b.onclick = () => { chiudiFinestra(); if (fa) fa(); }; if (si && !primo) primo = b; } (primo || r.lastChild).focus({ focusVisible: false, preventScroll: true }); breve('tocco', .4); return L;
+    for (const [t, fa, si] of bottoni) { const b = el('button', si ? 'si' : '', r); b.textContent = t; b.onclick = () => { chiudiFinestra(); if (fa) fa(); }; if (si && !primo) primo = b; } (primo || r.lastChild || x).focus({ focusVisible: false, preventScroll: true }); breve('tocco', .4); return L;
   }
   function conSalvataggio(f) {                             // mentre si cammina aspetta che il personaggio si fermi
     if (!m || !gioca) return; if (!inCorso()) { avviso(tr('Questa è solo una prova: non si salva.')); return; } let n = 0;
@@ -1146,7 +1149,8 @@
     [25, tr('In casa di Doug il televisore trasmette davvero il telegiornale'), tr('E c\'è una sorpresa nascosta: prova a guardare bene i suoi scaffali'), tr('Tende, cassetti e armadi, una volta aperti, restano aperti: si toccano subito le cose che ci sono dentro'), tr('Un indirizzo nuovo, nipponsafes.app, e un pulsante per condividere il gioco'), tr('Sistemata la scena dell\'arresto di Dino, con il motore e la sirena della camionetta')],
     [26, tr('I personaggi parlano anche in inglese'), tr('Le labbra seguono le parole inglesi')],
     [26, tr('Effetti sonori a tempo con le scene, anche con la rete lenta')],
-    [26, tr('Più di cento azioni mute ora si sentono: porte, tende, cassetti, metropolitana, cadute, tuffi, paracadute'), tr('Oggetti, monete e vignette hanno il loro suono')]
+    [26, tr('Più di cento azioni mute ora si sentono: porte, tende, cassetti, metropolitana, cadute, tuffi, paracadute'), tr('Oggetti, monete e vignette hanno il loro suono')],
+    [26, tr('La presentazione dopo il prologo si può interrompere con un tocco, per scegliere subito il personaggio')]
   ], giorno = g => new Date(2026, 11, g).toLocaleDateString(LINGUA.cod, { day: 'numeric', month: 'long', year: 'numeric' });
   function cronistoria() {
     const L = versioni(), E = apriFinestra(tr('Cronistoria delle versioni'), tr('Versione attuale: {0}', L.length) + ' (' + giorno(L[L.length - 1][0]) + ')', [[tr('Indietro'), perche], [tr('Chiudi'), null, 1]]); E.className = 'racconto versioni'; E.parentNode.querySelector('.chiudi').focus({ focusVisible: false, preventScroll: true });
@@ -1243,6 +1247,14 @@
         apriFinestra(tr('Hai già una partita con {0}', CHI_NOME[p]), luogo(x.s.stanza) + ', ' + quando(x.quando) + tr('. Se ricominci, il salvataggio automatico si perde; i quattro posti restano.'), [[tr('Continua'), () => riparti(x), 1], [tr('Ricomincia da capo'), da], [tr('Annulla')]]); };
     }
     piede(P);
+  }
+  /* dopo la presentazione: i tre ritratti in una finestra (sul telefono la scritta del menu resta sotto, fuori vista) */
+  function scegliChi() {
+    const L = apriFinestra(tr('Scegli con chi iniziare l\'avventura.').replace(/\.$/, ''), '', []), i = img('hd/menu.webp'); L.className = 'scegli';
+    for (const [p, x, w] of [['dough', .511, .137], ['donna', .660, .143], ['dino', .814, .143]]) {
+      const b = el('button', p, L), t = el('canvas', '', b), q = t.getContext('2d'); t.width = 300; t.height = 340; el('b', '', b).textContent = CHI[p][0]; const fa = () => q.drawImage(i, x * i.naturalWidth, .397 * i.naturalHeight, w * i.naturalWidth, .278 * i.naturalHeight, 0, 0, 300, 340); pronta(i) ? fa() : i.addEventListener('load', fa, { once: true });
+      b.onclick = () => { chiudiFinestra(); document.querySelector('#menu .chi.' + p).click(); };
+    }
   }
   function comeSiGioca() {
     const E = apriFinestra(tr('Come si gioca'), '', [[tr('Chiudi'), null, 1]]), foglio = E.parentNode; E.className = 'racconto'; foglio.querySelector('.chiudi').focus({ focusVisible: false, preventScroll: true });      // il fuoco sta in cima: con il pulsante in fondo iPhone scorreva fino in fondo

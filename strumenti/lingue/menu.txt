@@ -78,7 +78,7 @@ Non riesco a salvare: la memoria del browser è bloccata.|Can't save: the browse
 Non succede niente.|Nothing happens.|Il ne se passe rien.|Nichts passiert.
 Notte a Tioko|Night in Tyoko|Nuit à Tyoko|Nacht in Tyoko
 Occhiali scuri, impermeabile e poche spiegazioni. Che cosa vuole davvero? Lo scopri strada facendo.|Dark glasses, a raincoat and few explanations. What does he really want? You'll find out along the way.|Lunettes noires, imperméable et peu d'explications. Que veut-il vraiment ? Tu le découvriras en chemin.|Dunkle Brille, Regenmantel und kaum Erklärungen. Was will er wirklich? Das findest Du unterwegs heraus.
-Ora scegli con chi giocare.|Now choose who to play.|Maintenant, choisis avec qui jouer.|Wähl jetzt, mit wem Du spielen willst.
+Scegli con chi iniziare l'avventura.|Choose who to start the adventure with.|Choisis avec qui commencer l'aventure.|Wähl, mit wem Du das Abenteuer beginnen willst.
 Parco|Park|Parc|Park
 Parco, i punk|Park, the punks|Parc, les punks|Park, die Punks
 Parla con|Talk to|Parle à|Sprich mit
@@ -176,7 +176,7 @@ Scorri il dito sulla scena per guardarti intorno.|Swipe across the scene to look
 sulla scena: sposti la vista, oppure leggi i nomi delle cose se la vedi intera|across the scene: it moves the view, or shows the names of things when you see the whole scene|sur la scène : tu déplaces la vue, ou tu lis les noms des choses si tu la vois en entier|über die Szene: Das verschiebt die Ansicht oder zeigt die Namen der Dinge, wenn Du die ganze Szene siehst
 Borsa e comandi|Bag and controls|Sac et commandes|Tasche und Befehle
 Scena intera o ingrandita|Whole or enlarged scene|Scène entière ou agrandie|Ganze oder vergrößerte Szene
-Tocca ancora per saltare la scena.|Tap again to skip the scene.|Touche encore pour passer la scène.|Tippe noch einmal, um die Szene zu überspringen.
+Vuoi interrompere la presentazione e iniziare l'avventura?|Do you want to stop the introduction and start the adventure?|Veux-tu interrompre la présentation et commencer l'aventure ?|Willst Du die Einleitung abbrechen und das Abenteuer beginnen?
 Sostieni il progetto|Support the project|Soutenir le projet|Projekt unterstützen
 Il gioco è gratis e resta gratis: si gioca qui e si scarica liberamente da GitHub.|The game is free and stays free: play it here or download it freely from GitHub.|Le jeu est gratuit et le restera : tu peux y jouer ici ou le télécharger librement sur GitHub.|Das Spiel ist kostenlos und bleibt es: Du kannst es hier spielen oder frei von GitHub herunterladen.
 Se ti piace, chiunque può aiutarci con una donazione libera. Serve a:|If you like it, anyone can help with a voluntary donation. It goes towards:|Si le jeu te plaît, chacun peut nous aider par un don libre. Il sert à :|Wenn es Dir gefällt, kann jeder mit einer freiwilligen Spende helfen. Sie ist bestimmt für:
@@ -279,6 +279,9 @@ Le labbra seguono le parole inglesi|Lips follow the English words|Les lèvres su
 Effetti sonori a tempo con le scene, anche con la rete lenta|Sound effects in time with the scenes, even on a slow connection|Des effets sonores synchronisés avec les scènes, même avec une connexion lente|Soundeffekte passend zu den Szenen, auch bei langsamer Verbindung
 Più di cento azioni mute ora si sentono: porte, tende, cassetti, metropolitana, cadute, tuffi, paracadute|More than a hundred silent actions can now be heard: doors, curtains, drawers, the subway, falls, splashes, parachutes|Plus de cent actions muettes s’entendent enfin : portes, rideaux, tiroirs, métro, chutes, plongeons, parachutes|Mehr als hundert stumme Aktionen sind jetzt zu hören: Türen, Vorhänge, Schubladen, U-Bahn, Stürze, Sprünge ins Wasser, Fallschirme
 Oggetti, monete e vignette hanno il loro suono|Objects, coins and comic panels have their own sound|Les objets, les pièces et les vignettes ont leur propre son|Gegenstände, Münzen und Bildtafeln haben ihren eigenen Klang
+Sì, inizia l'avventura|Yes, start the adventure|Oui, commencer l'aventure|Ja, Abenteuer beginnen
+No, continua a guardare|No, keep watching|Non, continuer à regarder|Nein, weiter ansehen
+La presentazione dopo il prologo si può interrompere con un tocco, per scegliere subito il personaggio|The introduction after the prologue can be stopped with a tap, to choose your character right away|La présentation après le prologue peut être interrompue d'une touche, pour choisir tout de suite son personnage|Die Einleitung nach dem Prolog lässt sich mit einem Tippen abbrechen, um gleich die Figur zu wählen
 I personaggi parlano, con voci italiane|The characters speak, with Italian voices|Les personnages parlent, avec des voix italiennes|Die Figuren sprechen, mit italienischen Stimmen
 Le labbra seguono le parole|Lips follow the words|Les lèvres suivent les paroles|Die Lippen folgen den Worten
 Sul telefono, scena a tutto schermo e borsa a scomparsa|On phones, full-screen scene and a bag that slides away|Sur téléphone, scène en plein écran et sac escamotable|Auf dem Handy Szene im Vollbild und ausblendbare Tasche

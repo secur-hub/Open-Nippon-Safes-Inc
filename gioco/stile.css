@@ -160,3 +160,7 @@ html{-webkit-text-size-adjust:100%;overscroll-behavior:none}body,button{-webkit-
 .contv .nuvola.lui{right:auto;left:50%;top:auto;bottom:4%;transform:translateX(-50%);width:max-content;max-width:80%}.contv .nuvola::after{display:none}.contv>.volto{z-index:3}.ritto .velo.contv .tivu{position:relative;left:auto;top:auto;transform:none;width:100%;flex:none;margin-top:2px}.ritto .contv .nuvola.lui{position:relative;left:auto;bottom:auto;transform:none;width:auto;max-width:100%;margin-top:12px}
 @media (prefers-reduced-motion:reduce){.diretta img,.fascia span,.tivu.accende .schermo>*{animation:none}}
 .reti{display:flex;flex-wrap:wrap;gap:8px;margin:.8em 0}.reti a{display:grid;place-items:center;min-height:44px;padding:0 1em;border:2px solid var(--ink);border-radius:.6em;background:var(--oro);color:var(--ink);font-weight:700;text-decoration:none}.reti a:hover,.reti a:focus-visible{background:#fff}
+#finestra .scegli{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:12px;max-width:480px}
+#finestra .scegli button{display:flex;flex-direction:column;align-items:center;justify-content:flex-start;gap:6px;width:auto;min-width:0;margin:0;padding:6px;border:2px solid #1a1414;border-radius:10px;background:#1a1414;color:#fff3dc;font-size:14px;line-height:1.15;text-align:center;white-space:normal}
+#finestra .scegli canvas{width:100%;height:auto;max-height:46vh;object-fit:contain;border-radius:6px}
+#finestra .scegli button:hover,#finestra .scegli button:focus-visible{background:#1a1414;outline:3px solid #f2b335}

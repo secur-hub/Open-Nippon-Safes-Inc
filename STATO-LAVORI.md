@@ -219,7 +219,7 @@ Sul telefono il cestino resta fuori vista a destra, e in mezzo alla strada c'era
 La scena originale (la mano che disegna i tre protagonisti, poi loro che passeggiano fra i nomi degli autori) c'è tutta: `titledesk`, `title1`-`title4`, `intro`.
 
 - Tolti i 17 secondi iniziali di scrivania vuota e buia: si parte dal foglio che arriva (`calma` in `motore.js`, programma `disk1/lhand`).
-- Per saltarla servono due tocchi vicini (`saltaTitoli` in `schermo.js`); al primo compare un avviso. Chi non ha mai visto il prologo non può saltarla, come prima.
+- Un tocco (o Invio, Spazio) la mette in pausa e chiede "Vuoi interrompere la presentazione e iniziare l'avventura?" (`saltaTitoli` in `schermo.js`; versione 21, 26 dicembre 2026). Con Sì si va al menu dei tre personaggi, con No riprende da dov'era. Alla fine (saltata o vista tutta) i tre ritratti compaiono in una finestra (`scegliChi`). Vale anche la prima volta (deciso dal proprietario).
 
 ## Perché questa riedizione
 
