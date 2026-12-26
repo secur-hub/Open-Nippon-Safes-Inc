@@ -3,7 +3,7 @@
    node strumenti/pagine.js --controlla  dice solo se qualcosa non e' aggiornato (lo usa gioco/prove/pagine.js) */
 'use strict';
 const F = require('fs'), P = require('path'), G = P.join(__dirname, '..', 'gioco'), SITO = 'https://nipponsafes.app/', CODICE = 'https://github.com/secur-hub/Open-Nippon-Safes-Inc';
-const LINGUE = ['it', 'en', 'fr', 'de'], LOCALE = { it: 'it_IT', en: 'en_GB', fr: 'fr_FR', de: 'de_DE' }, CASA = { it: '', en: 'en/', fr: 'fr/', de: 'de/' }, SCOPRI = { it: 'scopri/', en: 'en/discover/', fr: 'fr/decouvrir/', de: 'de/entdecken/' };
+const LINGUE = ['it', 'en', 'fr', 'de'], LOCALE = { it: 'it_IT', en: 'en_GB', fr: 'fr_FR', de: 'de_DE' }, CASA = { it: '', en: 'en/', fr: 'fr/', de: 'de/' }, SCOPRI = { it: 'scopri/', en: 'en/discover/', fr: 'fr/decouvrir/', de: 'de/entdecken/' }, PRIVACY = { it: 'privacy/', en: 'en/privacy/', fr: 'fr/confidentialite/', de: 'de/datenschutz/' }, DATI = require('./privacy.js');
 const T = {
   it: { titolo: 'Nippon Safes Inc. – avventura grafica gratis nel browser', breve: 'L\'avventura grafica italiana del 1992, ridisegnata e doppiata. Tre ladri, tre storie, un\'unica Tioko: si gioca gratis nel browser, su telefono e computer. Versione modificata, non ufficiale.', immagine: 'Il logo di Nippon Safes Inc. con i ritratti di Doug Nuts, Donna Fatale e Dino Fagioli',
     scopri: 'Scopri Nippon Safes Inc.: storia, personaggi e riedizione', scopriBreve: 'Che cos\'è Nippon Safes Inc., l\'avventura grafica di Dynabyte del 1992: la trama, i personaggi, gli autori e com\'è nata la riedizione gratuita da giocare nel browser.', h1: 'Nippon Safes Inc., l\'avventura del 1992 torna nel browser', gioca: 'Gioca gratis', autori: 'Gli autori del 1992', domande: 'Domande frequenti', altre: 'In altre lingue', ieri: '1992, Amiga', oggi: 'Oggi', codice: 'Codice sorgente su GitHub', licenza: 'licenza originale',
@@ -74,14 +74,33 @@ ${['resest', 'via1', 'casadough'].map(n => `<div class="due"><figure>${figura('o
 ${t.faq.map(([q, a]) => `<h3>${x(q)}</h3><p>${x(a)}</p>`).join('\n')}
 <p><a class="gioca" href="${su + CASA[c]}">${x(t.gioca)}</a></p>
 </main><footer><p>${x(t.altre)}: ${altra.map(q => `<a href="${su + SCOPRI[q]}" hreflang="${q}" lang="${q}">${{ it: 'Italiano', en: 'English', fr: 'Français', de: 'Deutsch' }[q]}</a>`).join(' · ')}</p>
-<p>${f('VERSIONE MODIFICATA, non ufficiale. Gioco originale e contenuti © 1992 Dynabyte Software, distribuito gratuitamente: ')}<a href="${su}LICENZA-ORIGINALE.txt">${x(t.licenza)}</a> · <a href="${CODICE}">${x(t.codice)}</a></p></footer></body></html>
+<p>${f('VERSIONE MODIFICATA, non ufficiale. Gioco originale e contenuti © 1992 Dynabyte Software, distribuito gratuitamente: ')}<a href="${su}LICENZA-ORIGINALE.txt">${x(t.licenza)}</a> · <a href="${CODICE}">${x(t.codice)}</a> · <a href="${su + PRIVACY[c]}">${x(DATI.T[c].h1)}</a></p></footer></body></html>
 `;
 }
-const mappa = () => '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n' + [CASA, SCOPRI].flatMap(S => LINGUE.map(c => '<url><loc>' + SITO + S[c] + '</loc>' + LINGUE.map(q => `<xhtml:link rel="alternate" hreflang="${q}" href="${SITO + S[q]}"/>`).join('') + `<xhtml:link rel="alternate" hreflang="x-default" href="${SITO + S.it}"/></url>`)).join('\n') + '\n</urlset>\n';
+/* il testo sta in privacy.js: **grassetto**, [scritta]({chiave}), {posta}, {titolare} */
+function privacy(c) {
+  const t = DATI.T[c], su = '../'.repeat(PRIVACY[c].split('/').length - 1), url = SITO + PRIVACY[c], frase = s => { const h = x(s).replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>').replace(/\[(.+?)\]\(\{(\w+)\}\)/g, (_, a, k) => { if (!DATI.INDIRIZZI[k]) throw Error('indirizzo ' + k); return `<a href="${DATI.INDIRIZZI[k]}" rel="noopener">${a}</a>`; }).replace(/\{posta\}/g, `<a href="mailto:${DATI.POSTA}">${DATI.POSTA}</a>`).replace(/\{titolare\}/g, x(DATI.TITOLARE)); return c === 'fr' ? h.replace(/ ([:;?!»])/g, '\u00a0$1').replace(/« /g, '«\u00a0') : h; };
+  return `<!DOCTYPE html>
+<html lang="${c}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#17121c"><!-- la scrive strumenti/pagine.js, il testo sta in strumenti/privacy.js -->
+<title>${x(t.titolo)}</title><meta name="description" content="${x(t.breve)}"><meta name="robots" content="index,follow"><link rel="canonical" href="${url}">
+${alterne(PRIVACY)}
+${sociali(c, url, t.titolo, t.breve, 'article')}
+${icone.replace(/href="/g, 'href="' + su)}
+${dati({ '@context': 'https://schema.org', '@type': 'WebPage', name: t.titolo, url, inLanguage: c, dateModified: DATI.DATA })}
+<style>*{box-sizing:border-box}body{margin:0;background:#17121c;color:#fff6e0;font:1.08rem/1.65 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}main,footer{max-width:44rem;margin:auto;padding:0 1.1rem}h1{font-size:clamp(1.7rem,5vw,2.5rem);line-height:1.15;margin:1.6rem 0 .3rem}h2{color:#eeb13a;font-size:1.35rem;margin:2.2rem 0 .4rem;line-height:1.25}p{margin:.5rem 0 1rem;overflow-wrap:anywhere}ul{margin:.4rem 0 1rem;padding-left:1.3rem}li{margin:.35rem 0}a{color:#eeb13a}.data{opacity:.8;font-size:.95rem}footer{margin-top:3rem;padding-block:1.4rem 2.5rem;border-top:1px solid #ffffff2e;font-size:.95rem}</style></head>
+<body><main>
+<p><a href="${su + CASA[c]}">← ${x(t.torna)}</a></p>
+<h1>${x(t.h1)}</h1>
+<p class="data">${frase(t.data)}</p>
+${t.S.map(([h, P]) => `<h2>${frase(h)}</h2>\n` + P.map(p => Array.isArray(p) ? '<ul>' + p.map(l => `<li>${frase(l)}</li>`).join('') + '</ul>' : `<p>${frase(p)}</p>`).join('\n')).join('\n')}
+</main><footer><p>${x(T[c].altre)}: ${LINGUE.filter(q => q !== c).map(q => `<a href="${su + PRIVACY[q]}" hreflang="${q}" lang="${q}">${{ it: 'Italiano', en: 'English', fr: 'Français', de: 'Deutsch' }[q]}</a>`).join(' · ')}</p></footer></body></html>
+`;
+}
+const mappa = () => '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n' + [CASA, SCOPRI, PRIVACY].flatMap(S => LINGUE.map(c => '<url><loc>' + SITO + S[c] + '</loc>' + LINGUE.map(q => `<xhtml:link rel="alternate" hreflang="${q}" href="${SITO + S[q]}"/>`).join('') + `<xhtml:link rel="alternate" hreflang="x-default" href="${SITO + S.it}"/></url>`)).join('\n') + '\n</urlset>\n';
 
 const base = F.readFileSync(P.join(G, 'index.html'), 'utf8'), FILE = { 'robots.txt': 'User-agent: *\nAllow: /\nDisallow: /prove/\n\nSitemap: ' + SITO + 'sitemap.xml\n', 'sitemap.xml': mappa() };
-for (const c of LINGUE) { FILE[CASA[c] + 'index.html'] = indice(c, base); FILE[SCOPRI[c] + 'index.html'] = scopri(c); }
+for (const c of LINGUE) { FILE[CASA[c] + 'index.html'] = indice(c, base); FILE[SCOPRI[c] + 'index.html'] = scopri(c); FILE[PRIVACY[c] + 'index.html'] = privacy(c); }
 const leggi = n => { try { return F.readFileSync(P.join(G, n), 'utf8'); } catch (e) { return null; } }, vecchi = Object.keys(FILE).filter(n => leggi(n) !== FILE[n]);
 if (require.main === module && !process.argv.includes('--controlla')) { for (const n of vecchi) { F.mkdirSync(P.dirname(P.join(G, n)), { recursive: true }); F.writeFileSync(P.join(G, n), FILE[n]); } console.log(vecchi.length ? 'scritti: ' + vecchi.join(', ') : 'gia\' tutto aggiornato'); }
 else if (require.main === module) { console.log(vecchi.length ? 'da rifare: ' + vecchi.join(', ') : 'tutto aggiornato'); process.exitCode = vecchi.length ? 1 : 0; }
-module.exports = { MENU, FILE, vecchi, T, LINGUE, CASA, SCOPRI, SITO };
+module.exports = { MENU, FILE, vecchi, T, LINGUE, CASA, SCOPRI, PRIVACY, DATI, SITO };

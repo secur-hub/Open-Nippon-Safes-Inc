@@ -154,6 +154,15 @@ Sul telefono si finiva per aprirla e chiuderla senza riuscire a prendere niente.
 - Finché dentro resta qualcosa, toccare la cassetta aperta la fa guardare invece di chiuderla. Si esce con la X, toccando fuori o con Esc. Vuota, si apre e si chiude come prima.
 - Il disegno è `gioco/hd/cassetta_dentro.webp`, fatto da `strumenti/disegni/cassetta.html` (`node strumenti/disegni/cassetta.js` lo rifà). Gli oggetti sono figure a parte.
 
+## Privacy e cookie (versione 35)
+
+Preparata il 26 dicembre 2026 sul ramo `privacy`, su richiesta del proprietario; va su `main` (e quindi sul sito) col suo sì.
+
+- Pagina in quattro lingue: `privacy/`, `en/privacy/`, `fr/confidentialite/`, `de/datenschutz/`. **Il testo sta in `strumenti/privacy.js`** (con titolare, posta e data in cima); la pagina la scrive `node strumenti/pagine.js`.
+- Collegamenti: in fondo al menu, nella Hall of Fame (sotto il nome), in "Scrivici", in "Scopri il gioco". Si apre in un'altra scheda.
+- **Deve dire il vero**: se cambia un dato salvato, un servizio, una durata o la casella di posta, aggiornare testo (quattro lingue) e data. `gioco/prove/pagine.js` si ferma se nel gioco compare un indirizzo esterno non raccontato o un cookie.
+- Niente avviso di consenso: il gioco non mette cookie e usa solo memoria tecnica. Se un giorno si aggiunge altro (per esempio Web Analytics), va rivisto.
+
 ## Hall of Fame (versione 34)
 
 Sul sito dal 26 dicembre 2026, su richiesta e col sì del proprietario.
