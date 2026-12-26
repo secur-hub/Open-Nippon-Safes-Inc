@@ -293,6 +293,8 @@
     if (T >= .64 && a.orma < 1) { a.orma = 1; passoDiAltri('polizia', arrivo[0], arrivo[1], 1.3); } macchia(g, X, Y + (v > 0 && v < 1 ? 3 : -.4), 21 * z, 3.6 * z, .5 * (v < 1 ? .45 : 1));
     g.save(); g.globalAlpha = Math.min(1, T / .16); g.translate(X * k, Y * k); g.scale(z * misura, z * misura * molla); g.translate(-(a.x + q[4] + q[6] / 2) * k, -(a.y + q[5] + q[7]) * k); hdCella(g, a.n, fr, a.x, a.y, k); g.restore();
   }
+  /* il manganello arriva sul palmo quando la posa ha finito di cambiare */
+  function manganello(a) { const qui = m, stanza = m.nome; setTimeout(() => { if (gioca && m === qui && m.nome === stanza && !finestra()) rumore(RUMORI.PALMI[(a.i + (Math.random() < .3 ? 1 : 0)) % 3], .3); }, 70); }
   function pattuglia() {
     const P = (m.timbri || []).filter(p => p.stanza === m.nome && AGENTE.test(p.img)); if (!P.length) { squadra = null; return; }
     if (!squadra || squadra.stanza !== m.nome || orologio - squadra.t > 800) squadra = { stanza: m.nome, l: [], t: orologio }; const Q = squadra, s = Math.min(.08, (orologio - Q.t) / 1000); Q.t = orologio;
@@ -300,7 +302,7 @@
     const medio = Q.l.reduce((q, a) => q + a.x, 0) / Q.l.length, fondo = DALFONDO.test(m.stanza.bg);
     for (const a of Q.l) {
       const q = HD[a.n] && HD[a.n].c[0]; if (!q || !pronta(img('hd/' + HD[a.n].f))) continue; a.da += s; if (alMuseo() && a.da < SALTO) { scende(a); continue; } const dura = 1.05, u0 = fondo ? Math.max(0, Math.min(1, (a.da - a.i * .3) / dura)) : 1; if (u0 <= 0) continue; const u = 1 - Math.pow(1 - u0, 1.7), passi = u0 * 3.5;
-      a.fino -= s; if (a.fino <= 0 && u0 >= 1) { a.pugno = 1 - a.pugno; a.mescola = 0; a.fino = a.pugno ? .22 + Math.random() * .3 : Math.random() < .3 ? 1.1 + Math.random() * 1.3 : .3 + Math.random() * .25; } a.mescola = Math.min(1, a.mescola + s / .11);
+      a.fino -= s; if (a.fino <= 0 && u0 >= 1) { a.pugno = 1 - a.pugno; if (!a.pugno) manganello(a); a.mescola = 0; a.fino = a.pugno ? .22 + Math.random() * .3 : Math.random() < .3 ? 1.1 + Math.random() * 1.3 : .3 + Math.random() * .25; } a.mescola = Math.min(1, a.mescola + s / .11);
       const n = Math.floor(passi); if (n > a.orma && u0 < 1) { a.orma = n; passoDiAltri('polizia', a.x + 24, a.y + 62, .9); }
       const t = orologio / 1000 + a.seme, z = .74 + .26 * u, X = a.x + q[4] + q[6] / 2 + (medio - a.x) * .55 * (1 - u), Y = a.y + q[5] + q[7] - 5 * (1 - u) - Math.abs(Math.sin(passi * Math.PI)) * 1.1 * (1 - u0 * .4), piega = u0 < 1 ? Math.sin(passi * Math.PI) * .022 : Math.sin(t * .9) * .006 + Math.sin(t * .37) * .005;
       if (u0 >= .2) macchia(g, X + 1, a.y + q[5] + q[7] - 5 * (1 - u) - .4, 21 * z, 3.6 * z, .5 * u);
@@ -993,7 +995,7 @@
       const e = el('div', 'tivu accende'), s = el('div', 'schermo', e), c = el('canvas', '', s), dentro = el('div', 'studio', s), l = el('div', 'comandi-tv', e); c.width = 320; c.height = 240; for (let i = 0; i < 6; i++) el('i', '', l); el('i', 'altoparlante', l); el('i', 'rosso', l); tivu = { f, e, q: c.getContext('2d'), dentro, cosa: '' }; rumore('rm_scatto', .7); setTimeout(() => e.classList.remove('accende'), 600);
       const T = tivu, fermo = matchMedia('(prefers-reduced-motion:reduce)').matches; let ultima = 0; (function giro(o) { if (T !== tivu || !m || m.modale !== f) return; if (o - ultima > 45 && T.e.isConnected) { ultima = o; dipingiTv(T, fermo ? 1 : o / 1000); } requestAnimationFrame(giro); })(performance.now());
     }
-    const T = tivu; v.classList.add('contv'); v.append(T.e); if (T.cosa !== cosa) { T.cosa = cosa; T.dentro.textContent = ''; T.dentro.className = 'studio ' + cosa; if (cosa === 'tg') { const r = el('div', 'diretta', T.dentro), i = el('img', '', r); i.src = 'hd/towertop.webp'; i.alt = ''; el('b', '', r).textContent = tr('In diretta'); const b = el('div', 'fascia', T.dentro); el('b', '', b).textContent = 'TV TIOKO'; const t = tr('Edizione straordinaria').toUpperCase(); el('span', '', el('div', '', b)).textContent = Array(8).fill(t).join('  •  ') + '  •  '; } } return T.dentro;
+    const T = tivu; v.classList.add('contv'); v.append(T.e); if (T.cosa !== cosa) { T.cosa = cosa; guardaTv(f, cosa); T.dentro.textContent = ''; T.dentro.className = 'studio ' + cosa; if (cosa === 'tg') { const r = el('div', 'diretta', T.dentro), i = el('img', '', r); i.src = 'hd/towertop.webp'; i.alt = ''; el('b', '', r).textContent = tr('In diretta'); const b = el('div', 'fascia', T.dentro); el('b', '', b).textContent = 'TV TIOKO'; const t = tr('Edizione straordinaria').toUpperCase(); el('span', '', el('div', '', b)).textContent = Array(8).fill(t).join('  •  ') + '  •  '; } } return T.dentro;
   }
   function dipingiTv({ q, cosa }, t) {
     if (cosa === 'neve') { const d = q.createImageData(320, 240), b = d.data; for (let y = 0; y < 240; y += 2) { const riga = Math.abs((t * 90) % 260 - y) < 14 ? 60 : 0; for (let x = 0; x < 320; x += 2) { const c = Math.random() * 190 + riga; for (const p of [y * 320 + x, y * 320 + x + 1, y * 320 + x + 320, y * 320 + x + 321]) { b[p * 4] = c; b[p * 4 + 1] = c + 6; b[p * 4 + 2] = c + 14; b[p * 4 + 3] = 255; } } } q.putImageData(d, 0, 0); return; }
@@ -1003,6 +1005,14 @@
     }
     const g = q.createLinearGradient(0, 0, 0, 240); g.addColorStop(0, '#0c1f57'); g.addColorStop(.65, '#2d62a8'); g.addColorStop(1, '#7fb0d8'); q.fillStyle = g; q.fillRect(0, 0, 320, 240); q.strokeStyle = '#ffffff16'; q.lineWidth = 1; q.beginPath(); for (let i = 0; i < 9; i++) { const x = (i * 40 + t * 9) % 360 - 20; q.moveTo(x, 0); q.lineTo(x - 30, 240); } q.stroke();
     let x = 0, n = 7; while (x < 320) { n = (n * 73 + 41) % 997; const w = 16 + n % 20, h = 46 + n * 7 % 78; q.fillStyle = '#0d1a42'; q.fillRect(x, 240 - h, w, h); for (let a = 4; a < w - 4; a += 6) for (let b = 6; b < h - 4; b += 8) { const k = (n + a * 13 + b * 7 + Math.floor(t * .5 + a + b)) % 11; if (k < 4) { q.fillStyle = k ? '#f6cf6a' : '#fff1bd'; q.fillRect(x + a, 240 - h + b, 3, 4); } } x += w + 2; }
+  }
+
+  /* la voce del televisore: fruscio, sigla del quiz o del telegiornale; spegnendolo, lo schiocco del tubo. Quando qualcuno parla si abbassa come tutto il resto */
+  let suonoTv = null, cosaTv = '';
+  function guardaTv(f, cosa) {
+    const si = !!f && eLaTv(f); if (!si) { if (cosaTv) { cosaTv = ''; if (suonoTv) zitto(suonoTv, 120); suonoTv = null; rumore(null, 0, 'rm_tvquiz'); rumore(null, 0, 'rm_tvsigla'); if (m && m.nome === 'doughit/casadough') rumore('rm_tvspenta', .5); } return; }
+    if (!cosa || cosa === cosaTv) return; if (suonoTv) { zitto(suonoTv, 200); suonoTv = null; } cosaTv = cosa;
+    if (cosa === 'neve') suonoTv = audio('rm_tvneve.ogg', .3, { giro: 6, entra: 250 }); else rumore(cosa === 'quiz' ? 'rm_tvquiz' : 'rm_tvsigla', .5);
   }
 
   /* la vignetta di Dino portato via: motore, scossoni e sirena della camionetta finche' resta aperta */
@@ -1016,7 +1026,7 @@
     if (rispondo && f.detta !== undefined && !codiceRisposta(f, f.detta)) { const i = f.detta; delete f.detta; if (!sola) { m.scegli(i); return; } }      // la voce della risposta non c'e': se era stata scelta si va avanti, altrimenti la si fa leggere
     if (sola && f.detta === undefined && (f.q.t === 'NULL' || f.sentita === f.q) && codiceRisposta(f, 0)) f.detta = 0;      // niente da scegliere: il protagonista risponde da solo
     const chi = f && (dia ? f.q.n + '|' + f.fase + '|' + f.q.t + '|' + f.detta : f.tipo + (f.img || '')); if (f === modaleVista && chi === modaleFase) return; modaleVista = f; modaleFase = chi;
-    const F = $('fumetti'); F.textContent = ''; clearTimeout(pausa); pausa = 0; Voce.zitta(); guardaCamionetta(f); if (!f) return; lascia(); chiudiScelte(); apriBorsa(false);
+    const F = $('fumetti'); F.textContent = ''; clearTimeout(pausa); pausa = 0; Voce.zitta(); guardaCamionetta(f); if (!f || !eLaTv(f)) guardaTv(null); if (!f) return; lascia(); chiudiScelte(); apriBorsa(false);
     const v = el('div', 'velo', F), cod = dia ? null : codiceRiquadro(f);
     if (dia) {
       const tv = eLaTv(f), vetro = tv ? televisore(v, f, f.q.n ? 'tg' : rispondo && f.risposte[0].nx === 'end' ? 'quiz' : 'neve') : v, lui = tv && !f.q.n ? null : voltoZona(f.zona), t = f.insieme === f.q || f.fase === 'domanda' && (imp.testi || !domanda) ? f.q.t : null;
@@ -1150,7 +1160,8 @@
     [26, tr('I personaggi parlano anche in inglese'), tr('Le labbra seguono le parole inglesi')],
     [26, tr('Effetti sonori a tempo con le scene, anche con la rete lenta')],
     [26, tr('Più di cento azioni mute ora si sentono: porte, tende, cassetti, metropolitana, cadute, tuffi, paracadute'), tr('Oggetti, monete e vignette hanno il loro suono')],
-    [26, tr('La presentazione dopo il prologo si può interrompere con un tocco, per scegliere subito il personaggio')]
+    [26, tr('La presentazione dopo il prologo si può interrompere con un tocco, per scegliere subito il personaggio')],
+    [26, tr('Il televisore di Doug e i manganelli dei poliziotti ora si sentono')]
   ], giorno = g => new Date(2026, 11, g).toLocaleDateString(LINGUA.cod, { day: 'numeric', month: 'long', year: 'numeric' });
   function cronistoria() {
     const L = versioni(), E = apriFinestra(tr('Cronistoria delle versioni'), tr('Versione attuale: {0}', L.length) + ' (' + giorno(L[L.length - 1][0]) + ')', [[tr('Indietro'), perche], [tr('Chiudi'), null, 1]]); E.className = 'racconto versioni'; E.parentNode.querySelector('.chiudi').focus({ focusVisible: false, preventScroll: true });

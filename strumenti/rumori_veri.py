@@ -1,5 +1,5 @@
 """I rumori di gioco/rumori.js (rm_*.ogg), tagliati da registrazioni CC0 di BigSoundBank (fonti nel README).
-python -I strumenti/rumori_veri.py <registrazioni> <uscita>      registrazioni: i file NUMERO.ogg del sito
+python -I strumenti/rumori_veri.py <registrazioni> <uscita> [nomi ...]      registrazioni: i file NUMERO.ogg del sito
 Ricetta: nome: (forza, [(registrazione, da, durata, a che punto, volume, velocita'), ...]). Forza = quanto suona forte (1 = normale)."""
 import sys, os, subprocess
 import numpy as np
@@ -26,7 +26,28 @@ R = {
     'crollo': (1, [('1022', 20, .75, 0, 1, .6), ('0580', 16, .8, 0, .5, .7)]), 'tenda': (.6, [('0399', 9.42, 1.1, 0, 1, 1.15)]), 'cassetto': (.7, [('1499', .08, 1, 0, 1, 1)]), 'anta': (.7, [('0046', 1.35, .4, 0, 1, 1)]),
     'coperchio': (.8, [('1267', .05, 1.05, 0, 1, .8)]), 'latta': (.6, [('1527', .16, .75, 0, 1, 1)]), 'nocche': (.9, [('0015', 3.38, .75, 0, 1, .95)]), 'citofono': (.5, [('2375', 0, .8, 0, 1, 1)]),
     'foto': (.8, [('0307', .02, .4, 0, 1, 1)]), 'manette': (.8, [('0359', 1.18, .5, 0, .5, 1.2), ('0795', .05, .3, .1, 1, 1.6), ('0795', .65, .3, .45, 1, 1.6)]), 'forbici': (.6, [('0008', 5.85, 1.3, 0, 1, 1.1)]),
+    'palmo0': (.7, [('0597', .27, .25, 0, .8, .9), ('1588', 0, .2, 0, .35, 1.2)]), 'palmo1': (.7, [('0597', 1.15, .25, 0, .8, .82), ('1588', 0, .2, 0, .35, 1.1)]), 'palmo2': (.7, [('0597', 2.95, .25, 0, .8, .95), ('1588', 0, .2, 0, .35, 1.3)]),
+    'tvneve': (.35, [('1037', 3, 8.2, 0, 1, 1), ('0312', .1, 4.2, 0, .35, 1), ('0312', .1, 4.2, 4, .35, 1)]), 'tvquiz': (.7, [('+quiz', 0, 3, 0, .9, 1), ('2363', .35, 4.6, 1.5, .55, 1)]),
+    'tvsigla': (.7, [('+sigla', 0, 4.6, 0, 1, 1)]), 'tvspenta': (.5, [('1783', 0, .14, 0, 1, 1), ('0540', 3.05, .25, 0, .8, 1)]),
 }
+def nota(t, da, f, lungo, voce):
+    u = np.clip(t-da, 0, None); e = (t >= da)*np.minimum(1, u*60)*np.exp(-u/lungo); return e*sum(a*np.sin(2*np.pi*f*h*u) for h, a in voce)
+OTTONI, CAMPANE = ((1, 1), (2, .7), (3, .5), (4, .3), (5, .18)), ((1, 1), (3, .35), (4.2, .15))
+def melodia(n, lungo):
+    """le due sigle della tele, composte qui: quiz allegro e telegiornale con il ticchettio della telescrivente"""
+    t = np.arange(int(lungo*SR))/SR; y = np.zeros(len(t)); H = lambda m: 440*2**((m-69)/12)
+    if n == '+quiz':
+        for i, m in enumerate((67, 72, 76, 79, 76, 79, 84)): y += nota(t, i*.15, H(m), .16 if i < 6 else .7, CAMPANE)+.5*nota(t, i*.15, H(m-12), .12, OTTONI)
+        for m in (60, 64, 67, 72): y += .5*nota(t, 1.05, H(m), .5, OTTONI)
+        for i in range(7): y += .8*nota(t, i*.3, 1900, .012, ((1, 1), (1.47, .8)))
+    else:
+        for da, M, L in ((0, (57, 64, 69), .22), (.3, (57, 64, 69), .22), (.6, (60, 67, 72), .22), (.9, (62, 69, 74, 78), 1.1)):
+            for m in M: y += .6*nota(t, da, H(m), L, OTTONI)
+        for i in range(int(lungo/.1)-2):
+            if i % 8 not in (3, 7): y += .7*nota(t, i*.1, 2300 if i % 2 else 2050, .008, ((1, 1), (1.7, .6)))*max(0, 1-i*.1/lungo)
+    return y
+def altoparlante(y):
+    X = np.fft.rfft(y); h = np.fft.rfftfreq(len(y), 1/SR); return np.fft.irfft(X/np.sqrt(1+(260/np.maximum(h, 1))**4)/np.sqrt(1+(h/4200)**4), len(y))
 def leggi(f):
     return np.frombuffer(subprocess.run(['ffmpeg', '-v', 'error', '-i', f, '-f', 'f32le', '-ac', '1', '-ar', str(SR), '-'], capture_output=True, check=True).stdout, '<f4').astype(float)
 def forza(x):
@@ -34,18 +55,22 @@ def forza(x):
 def taglia(D, q, buffo={}):
     f, da, lungo, _, vol, vel = q
     if f == '+ding': t = np.arange(int(lungo*SR))/SR; return vol*sum(a*np.sin(2*np.pi*h*t)*np.exp(-t*s) for h, a, s in ((1318, 1, 4), (2637, .4, 7), (3951, .2, 11)))
+    if f[0] == '+': y = melodia(f, lungo); y[-4410:] *= np.linspace(1, 0, 4410); return y/forza(y)*vol
     if f not in buffo: buffo[f] = leggi(f'{D}/{f}.ogg')
     x = buffo[f]
     if da is None: k = int(.05*SR); e = np.sqrt((x[:len(x)//k*k].reshape(-1, k)**2).mean(1)); da = max(0, e.argmax()*.05-.08)      # il pezzo piu' forte
     y = x[int(da*SR):int((da+lungo)*SR)]; X = np.fft.rfft(y); h = np.fft.rfftfreq(len(y), 1/SR); y = np.fft.irfft(X*np.clip((h-30)/30, 0, 1), len(y))
     y = np.interp(np.arange(0, len(y)-1, vel), np.arange(len(y)), y); a = min(90, len(y)//4); b = int(min(.3*len(y), .25*SR)); y[:a] *= np.linspace(0, 1, a); y[-b:] *= np.linspace(1, 0, b)**1.5; return y/forza(y)*vol
 def main(D, O):
-    os.makedirs(O, exist_ok=True); t = np.arange(int(1.1*SR))/SR; fr = 1900*np.exp(-t*1.25)+18*np.sin(t*40); fischio = np.sin(2*np.pi*np.cumsum(fr)/SR)*np.minimum(1, t*30)*np.minimum(1, (1.1-t)*5)      # il fischio della caduta e' l'unico inventato
+    solo = sys.argv[3:]; os.makedirs(O, exist_ok=True); t = np.arange(int(1.1*SR))/SR; fr = 1900*np.exp(-t*1.25)+18*np.sin(t*40); fischio = np.sin(2*np.pi*np.cumsum(fr)/SR)*np.minimum(1, t*30)*np.minimum(1, (1.1-t)*5)      # il fischio della caduta e' l'unico inventato
     for n, (f, L) in {**R, 'fischio': (.45, None)}.items():
+        if solo and n not in solo: continue
         if L is None: y = fischio
         else:
             P = [(int(q[3]*SR), taglia(D, q)) for q in L]; y = np.zeros(max(a+len(p) for a, p in P))
             for a, p in P: y[a:a+len(p)] += p
+        if n[:2] == 'tv' and n != 'tvspenta': y = altoparlante(y)      # dalla cassa piccola del televisore
+        if n == 'tvneve': k = 2*SR; y = y[:8*SR]; r = np.linspace(0, np.pi/2, k); y[:k] *= np.sin(r); y[-k:] *= np.cos(r)      # il gioco ricomincia ogni 6 secondi, sopra la coda
         if n in ('trenovia', 'vento', 'trascinalungo'): k = int({'trenovia': 1.2, 'vento': .6}.get(n, .15)*SR); y[:k] *= np.linspace(0, 1, k); y[-k:] *= np.linspace(1, 0, k)
         y = y/np.abs(y).max(); g = min(np.linspace(.3, 3, 55), key=lambda g: abs(forza(.92*np.tanh(g*y/.92))-.45*f)); y = .92*np.tanh(g*y/.92); p = np.abs(y).max()      # alla pari con gli altri effetti: i colpi secchi si schiacciano un poco
         subprocess.run(['ffmpeg', '-v', 'error', '-y', '-f', 'f32le', '-ac', '1', '-ar', str(SR), '-i', '-', '-c:a', 'libvorbis', '-q:a', '3', f'{O}/rm_{n}.ogg'], input=y.astype('<f4').tobytes(), check=True); print(n, '%.2fs picco %.2f attacco %.0fms' % (len(y)/SR, p, np.argmax(np.abs(y) > .3*np.abs(y).max())/SR*1000), end=' · ')

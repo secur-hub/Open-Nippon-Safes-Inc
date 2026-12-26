@@ -282,6 +282,7 @@ Oggetti, monete e vignette hanno il loro suono|Objects, coins and comic panels h
 Sì, inizia l'avventura|Yes, start the adventure|Oui, commencer l'aventure|Ja, Abenteuer beginnen
 No, continua a guardare|No, keep watching|Non, continuer à regarder|Nein, weiter ansehen
 La presentazione dopo il prologo si può interrompere con un tocco, per scegliere subito il personaggio|The introduction after the prologue can be stopped with a tap, to choose your character right away|La présentation après le prologue peut être interrompue d'une touche, pour choisir tout de suite son personnage|Die Einleitung nach dem Prolog lässt sich mit einem Tippen abbrechen, um gleich die Figur zu wählen
+Il televisore di Doug e i manganelli dei poliziotti ora si sentono|Doug's television and the policemen's truncheons can now be heard|On entend maintenant la télévision de Doug et les matraques des policiers|Dougs Fernseher und die Schlagstöcke der Polizisten sind jetzt zu hören
 I personaggi parlano, con voci italiane|The characters speak, with Italian voices|Les personnages parlent, avec des voix italiennes|Die Figuren sprechen, mit italienischen Stimmen
 Le labbra seguono le parole|Lips follow the words|Les lèvres suivent les paroles|Die Lippen folgen den Worten
 Sul telefono, scena a tutto schermo e borsa a scomparsa|On phones, full-screen scene and a bag that slides away|Sur téléphone, scène en plein écran et sac escamotable|Auf dem Handy Szene im Vollbild und ausblendbare Tasche

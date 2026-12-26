@@ -43,6 +43,7 @@
   const VARCHI = { portain: 'fx_porta', portaout: 'fx_porta', portares: 'fx_porta', portaintres: 'fx_porta', portasento: 'fx_porta', portamarket: 'rm_scorre', portasce: 'rm_scorre', portalab2: 'rm_scorre', portalab2in: 'rm_scorre', portone: 'rm_portone', portatower: 'rm_portone', museoporta: 'rm_portone' };
   /* prima di certe azioni si bussa, si suona, si compone il numero: [suono, volume, attesa in millisecondi] */
   const PRIMA = [[/^(bussa|portabussa)$/, 'rm_nocche', .7, 650], [/^(citofono|mitsu)$/, 'rm_citofono', .4, 650], [/^smanetta$/, 'rm_disco', .5, 800]];
+  const TELE = ['rm_scatto', 'rm_tvneve', 'rm_tvquiz', 'rm_tvsigla', 'rm_tvspenta'], PALMI = ['rm_palmo0', 'rm_palmo1', 'rm_palmo2'], AGENTI = /^(fogne|hotsushi|plaza3|night)$/;      // televisore di Doug e manganelli battuti sul palmo: li fa suonare schermo.js, che li disegna
   const VIGNETTE = { prologoa: ['rm_foto', .7], prologoc: ['rm_manette', .7], beauty: ['rm_forbici', .5], enddough: ['rm_vento', .4] };
   const vede = (m, n) => { const z = m.zone.find(q => q.n === n); return !!z && c(m, z); }, c = (m, z) => z.k === 'A' ? !!m.visibile(z) : !z.f.REMOVE, base = m => (m.nome || '').split('/')[1];
   let chi = null, stanza = '', prima = new Map(), borsa = [], coda = [], vignetta = null, varco = null, foglio = 0, binario = 0;
@@ -81,9 +82,9 @@
   function file(m) {
     const qui = base(m), S = new Set(['nuovo_carta', 'nuovo_tocco']), piu = s => { for (const q of s.split('|')) S.add(q); }; for (const q of REGOLE[qui] || []) piu(q[2]);
     for (const z of m.stanza.z) { if (z.t === 'DOOR') for (const T of [ANTE, VARCHI]) if (T[z.img]) S.add(T[z.img]); for (const q of PRIMA) if (q[0].test(z.n)) S.add(q[1]); }
-    for (const q of INVECE) if (q[0].test(qui)) { if (typeof q[2] === 'string') S.add(q[2]); if (q[2] === apreMetro) { S.add('rm_metroapre'); S.add('rm_metrochiude'); S.add('rm_trenovia'); S.add('fx_metro'); } } if (qui === 'casadough') S.add('rm_scatto'); if (qui === 'museo') S.add('rm_tonfopietra'); if (qui === 'titledesk') S.add('fx_disegno');
+    for (const q of INVECE) if (q[0].test(qui)) { if (typeof q[2] === 'string') S.add(q[2]); if (q[2] === apreMetro) { S.add('rm_metroapre'); S.add('rm_metrochiude'); S.add('rm_trenovia'); S.add('fx_metro'); } } if (qui === 'casadough') for (const s of TELE) S.add(s); if (AGENTI.test(qui)) for (const s of PALMI) S.add(s); if (qui === 'museo') S.add('rm_tonfopietra'); if (qui === 'titledesk') S.add('fx_disegno');
     const v = { fogne: 'prologoa', night: 'prologoc', salonbeaute: 'beauty', basemon: 'enddough', piazzale1: 'enddough' }[qui]; if (v) S.add(VIGNETTE[v][0]); return [...S];
   }
-  const O = { guarda, invece, attesa, file, tutti: () => { const S = new Set(['rm_trenovia', 'fx_metro', 'rm_tonfopietra', 'rm_metroapre', 'rm_metrochiude']); for (const k in REGOLE) for (const q of REGOLE[k]) for (const s of q[2].split('|')) S.add(s); for (const T of [ANTE, VARCHI]) for (const k in T) S.add(T[k]); for (const q of PRIMA) S.add(q[1]); for (const q of INVECE) if (typeof q[2] === 'string') S.add(q[2]); for (const k in VIGNETTE) S.add(VIGNETTE[k][0]); return [...S]; }, REGOLE };
+  const O = { guarda, invece, attesa, file, PALMI, tutti: () => { const S = new Set([...TELE, ...PALMI, 'rm_trenovia', 'fx_metro', 'rm_tonfopietra', 'rm_metroapre', 'rm_metrochiude']); for (const k in REGOLE) for (const q of REGOLE[k]) for (const s of q[2].split('|')) S.add(s); for (const T of [ANTE, VARCHI]) for (const k in T) S.add(T[k]); for (const q of PRIMA) S.add(q[1]); for (const q of INVECE) if (typeof q[2] === 'string') S.add(q[2]); for (const k in VIGNETTE) S.add(VIGNETTE[k][0]); return [...S]; }, REGOLE };
   if (typeof module !== 'undefined' && module.exports) module.exports = O; r.RUMORI = O;
 })(typeof window !== 'undefined' ? window : globalThis);
