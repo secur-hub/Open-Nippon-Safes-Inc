@@ -218,6 +218,10 @@ Sul telefono il cestino resta fuori vista a destra, e in mezzo alla strada c'era
 - Un salvataggio è del prologo se la prima stanza visitata sono le fogne (`Motore.delPrologo`): vale anche per quelli vecchi, che all'avvio vengono spostati o tolti.
 - Chi lascia il prologo a metà ritrova "Riprendi il prologo" e "Ricomincia da capo".
 
+## Porta dell'Hot Sushi nel prologo (versione 24)
+
+- Senza cravatta il dottor Ki veniva buttato fuori la prima volta, ma la porta restava segnata come aperta e al secondo tentativo si entrava. Difetto presente fin dalla prima pubblicazione. Ora `respinge` in `motore.js` tiene chiusa la porta finché non c'è il segno `CRAVATTA`, anche riprendendo un salvataggio vecchio (`ripara`). È l'unica porta del gioco con questo problema. Prova in `gioco/prove/salva.js`.
+
 ## Titoli dopo il prologo
 
 La scena originale (la mano che disegna i tre protagonisti, poi loro che passeggiano fra i nomi degli autori) c'è tutta: `titledesk`, `title1`-`title4`, `intro`.

@@ -42,3 +42,10 @@ for (const car in S) prova('partita di ' + car + ' salvata e ripresa a ogni moss
   for (const r of S[car].righe) for (const t of r.replace(/^[^:]*:/, '').split(';').map(x => x.trim()).filter(Boolean)) { G.gioca(m, [': ' + t]); const g = giro(m); if (g) { m = g[0]; salvate++; } }
   assert.equal(m.nome, a.nome); assert.deepEqual([...m.inv].sort(), [...a.inv].sort()); const senza = q => [...q.globali].sort(); assert.deepEqual(senza(m), senza(a)); console.log('     riprese', salvate);
 });
+prova('Hot Sushi nel prologo: senza cravatta non si entra mai, con la cravatta si\'', () => {
+  const entra = m => { const z = m.cerca('entrata'); for (const [x, y] of G.punti(z)) if (m.fai(z, x, y)) break; let cade = false; for (let k = 0; k < 400; k++) { m.passoGioco(); cade = cade || !!m.cerca('you') && !!m.cerca('you').f.ACTING; } G.avanti(m, () => 0); return cade; };
+  let m = new Motore(D); m.impostaPg('drki'); m.cambiaStanza('hotsushi'); G.avanti(m, () => 0);
+  for (let i = 0; i < 5; i++) { assert(entra(m), 'non viene buttato fuori, tentativo ' + (i + 1)); assert.equal(m.nome, 'drkiit/hotsushi', 'entrato al tentativo ' + (i + 1)); assert.equal(m.cerca('entrata').f.CLOSED, 1); }
+  m.cerca('entrata').f.CLOSED = 0; const s = m.salva(); assert(s); const v = new Motore(D); v.carica(JSON.parse(JSON.stringify(s))); entra(v); assert.equal(v.nome, 'drkiit/hotsushi', 'entrato da un salvataggio vecchio');
+  m.cerca('entrata').f.CLOSED = 1; m.esegui([{ c: 'SET', a: [[0, 'CRAVATTA']] }, { c: 'OPEN', a: ['entrata'] }], null); entra(m); assert.equal(m.nome, 'drkiit/night', 'con la cravatta non entra');
+});

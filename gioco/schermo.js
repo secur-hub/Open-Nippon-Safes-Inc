@@ -1162,7 +1162,8 @@
     [26, tr('Più di cento azioni mute ora si sentono: porte, tende, cassetti, metropolitana, cadute, tuffi, paracadute'), tr('Oggetti, monete e vignette hanno il loro suono')],
     [26, tr('La presentazione dopo il prologo si può interrompere con un tocco, per scegliere subito il personaggio')],
     [26, tr('Il televisore di Doug e i manganelli dei poliziotti ora si sentono')],
-    [26, tr('Il numero di Donna al night è rifatto: movimenti continui, passi veri e nessuna deformazione')]
+    [26, tr('Il numero di Donna al night è rifatto: movimenti continui, passi veri e nessuna deformazione')],
+    [26, tr('Nel prologo non si entra più all\'Hot Sushi senza cravatta')]
   ], giorno = g => new Date(2026, 11, g).toLocaleDateString(LINGUA.cod, { day: 'numeric', month: 'long', year: 'numeric' });
   function cronistoria() {
     const L = versioni(), E = apriFinestra(tr('Cronistoria delle versioni'), tr('Versione attuale: {0}', L.length) + ' (' + giorno(L[L.length - 1][0]) + ')', [[tr('Indietro'), perche], [tr('Chiudi'), null, 1]]); E.className = 'racconto versioni'; E.parentNode.querySelector('.chiudi').focus({ focusVisible: false, preventScroll: true });

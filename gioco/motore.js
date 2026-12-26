@@ -117,6 +117,7 @@
     carica(s) { this.riprendi(s); this.ripara(); this.riprendiMusica(s); }
     /* salvataggi rimasti bloccati prima delle correzioni: Dino uscito dal museo senza aver risolto i sarcofagi, fermo fuori dallo schermo */
     ripara() {
+      const h = this.cerca('entrata'); if (h && this.respinge(h)) h.f.CLOSED = 1;
       const q = this.locali['dinoit/museo'], fuori = this.pg.x >= 320 || this.pg.y >= 200; if (this.car !== 'dino' || !q || q.has('FINITO')) return;
       if (this.nome === 'dinoit/estmuseo' && fuori) { this.inizio = [180, 120]; this.cambiaStanza('museo.dino'); } if (this.nome === 'dinoit/museo') this.cerca('esterno').f.CLOSED = 1;
     }
@@ -359,7 +360,9 @@
     contenitore(z) { return z.t === 'DOOR' && z.k === 'Z' && !z.loc && !z.f.LOCKED && /^(dispensa2?|cassetto\d|cont\d|arma\d|armadietto|cassapanca|cassetta|posta)$/.test(z.n); }
     /* uscendo con l'anta aperta alcune stanze (armadi dell'imperatore, fogne) se ne ricordavano e la riapertura contava come una chiusura: niente oggetti. Prima di aprire si rimette il segno su "chiuso" (i comandi vanno dall'ultimo al primo: scatta il segno, poi appaiono le cose) */
     allinea(z) { const T = (z.c || []).find(c => c.c === 'TOGGLE'), L = this.flagLocali(); if (!T) return; for (const [g, f] of T.a) { const o = !g && z.c.find(c => c.c === 'ON' && c.i && !c.i.g && c.i.f.some(q => q[0] === f)); if (o) { if (o.i.f.find(q => q[0] === f)[1]) L.delete(f); else L.add(f); } } }
-    porta(z) { if (!z.f.LOCKED) z.f.CLOSED = z.f.CLOSED ? 0 : 1; }
+    /* Hot Sushi nel prologo: senza cravatta si viene buttati fuori, ma nel 1992 la porta restava segnata come aperta e al secondo tentativo si entrava */
+    respinge(z) { return z.n === 'entrata' && this.nome === 'drkiit/hotsushi' && !this.flagLocali().has('CRAVATTA'); }
+    porta(z) { if (this.respinge(z)) { z.f.CLOSED = 1; return; } if (!z.f.LOCKED) z.f.CLOSED = z.f.CLOSED ? 0 : 1; }
     unisci(a, b) {
       if (!this.pronto() || a === b && this.inv.filter(o => o === a).length < 2) return null;
       const z = this.elenco().find(q => !q.f.REMOVE && q.t === 'MERGE' && (q.o1 === a && q.o2 === b || q.o1 === b && q.o2 === a));
