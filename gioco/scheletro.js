@@ -153,61 +153,81 @@
       return { tela, sx: 0, sy: tela.height - H, w: W, h: H, piedi: H - 3 * e, centro: W / 2 };
     }
   }
-  /* ---------- il numero di Donna. Nessun dipinto viene piegato o stirato: testa, busto, gonna, omero, avambraccio e gambe sono pezzi rigidi che ruotano sulle articolazioni, come i pupazzi dell'animazione a ritagli.
-     Le gambe tengono il piede fermo a terra e scorrono sotto la gonna quando lei scende. Nella giravolta si passa dai dipinti di fronte, di tre quarti e di spalle.
-     La coreografia e' scritta a frasi di otto tempi (quattro tempi = una battuta della musica): ogni tempo dice dove va il corpo, e ci arriva una catena di molle: anche, petto, testa, omero, avambraccio.
-     Angoli delle braccia [omero, avambraccio]: 0 = in basso, positivi = verso l'esterno, 180 = in alto, oltre = verso il centro */
-  const FIGURE = { giu: [13, 5], fianco: [50, -36], alto: [150, 193], cielo: [140, 170], capelli: [124, 212], platea: [64, 94], onda: [102, 66], alza: [64, 118], arco: [116, 158], basso: [36, 58] };
-  /* un tempo: [anca (-1 sinistra, 1 destra), quanto scende, braccio sinistro, braccio destro, viso (-1..1), piede sinistro, piede destro, 'gira'] */
+  /* ---------- il numero di Donna. Nessun dipinto viene stirato: testa, busto, gonna, omero, avambraccio e gambe ruotano sulle articolazioni; cedono appena solo polso, ginocchio e capelli.
+     Il movimento non va a scatti da una posa all'altra: e' una curva continua. Il peso passa da un'anca all'altra in quattro tempi (una battuta), petto e testa seguono in ritardo;
+     le braccia hanno una posa ogni due tempi e ci passano attraverso senza fermarsi: prima l'omero, poi l'avambraccio, poi la mano.
+     Angoli delle braccia [omero, avambraccio, mano rispetto all'avambraccio]: 0 = in basso, positivi = verso l'esterno, 180 = in alto, oltre = verso il centro */
+  const FIGURE = { giu: [13, 6, 0], fianco: [49, -36, -8], alto: [148, 188, 8], cielo: [134, 160, 14], capelli: [126, 206, 10], platea: [66, 88, 16], onda: [96, 72, -14], alza: [66, 112, 18], arco: [112, 148, 14], basso: [34, 50, 18] };
+  /* una frase = quattro pose da due tempi: [braccio sinistro, braccio destro, quanto scende, 'gira'] */
   const FRASI = {
-    ancheggio: [[1, .1, 'fianco', 'platea', .7], [-.9, .1, 'fianco', 'platea', .5], [1, .1, 'fianco', 'cielo', .7], [1.1, .3, 'fianco', 'cielo', .9], [-1, .1, 'platea', 'fianco', -.7], [.9, .1, 'platea', 'fianco', -.5], [-1, .1, 'cielo', 'fianco', -.7], [-1.1, .3, 'cielo', 'fianco', -.9]],
-    onde: [[1, .1, 'basso', 'onda', .5], [.4, .35, 'alza', 'platea', .1], [-1, .1, 'onda', 'basso', -.5], [-.4, .35, 'platea', 'alza', -.1], [.9, .1, 'arco', 'platea', .5], [.3, .3, 'alto', 'onda', .1], [-.9, .1, 'platea', 'arco', -.5], [-.3, .3, 'onda', 'alto', -.1]],
-    passi: [[.6, .2, 'basso', 'cielo', .6, -2, 4.4], [1, 0, 'fianco', 'alto', .7, -.2, 5.2], [-.6, .2, 'cielo', 'basso', -.6, -4.4, 2], [-1, 0, 'alto', 'fianco', -.7, -5.2, .2], [.6, .2, 'platea', 'alza', .5, -2, 4.4], [1, 0, 'arco', 'fianco', .7, -.2, 5.2], [-.6, .2, 'alza', 'platea', -.5, -4.4, 2], [-1, 0, 'fianco', 'arco', -.7, -5.2, .2]],
-    discesa: [[.8, .25, 'basso', 'alza', .5], [-.8, .5, 'fianco', 'arco', .7], [1, .75, 'fianco', 'alto', .8], [-.9, .9, 'capelli', 'alto', .4], [.9, .6, 'capelli', 'capelli', -.5], [-1, .3, 'capelli', 'capelli', -.8], [.4, 0, 'arco', 'arco', .2], [1.1, .15, 'fianco', 'cielo', .9]],
-    giro: [[-.7, .3, 'platea', 'basso', -.6], [-.4, .5, 'basso', 'giu', -.8], [0, 0, 'giu', 'giu', 0, , , 'gira'], [0, 0, 'platea', 'platea', 0], [.4, .1, 'alto', 'alto', .2], [1.1, .3, 'fianco', 'cielo', .9], [1, .2, 'fianco', 'cielo', .9], [-.7, .2, 'fianco', 'platea', .4]],
-    saluto: [[.8, .1, 'fianco', 'alza', .3], [-.8, .15, 'fianco', 'arco', .1], [1, .2, 'fianco', 'cielo', .4], [-.6, .05, 'fianco', 'platea', .6], [.8, .1, 'platea', 'platea', .3], [-.9, .1, 'arco', 'arco', -.4], [.7, .15, 'alto', 'alto', .1], [1, .3, 'platea', 'fianco', -.6]]
+    ancheggio: [['fianco', 'platea', .1], ['fianco', 'arco', .2], ['basso', 'cielo', .1], ['platea', 'platea', .3]],
+    onde: [['onda', 'alza', .1], ['alza', 'onda', .3], ['arco', 'platea', .1], ['platea', 'arco', .3]],
+    sale: [['basso', 'basso', .5], ['platea', 'platea', .3], ['arco', 'arco', .1], ['alto', 'alto', 0]],
+    discesa: [['capelli', 'alto', .3], ['capelli', 'arco', .8], ['fianco', 'platea', .9], ['fianco', 'alza', .3]],
+    giro: [['platea', 'basso', .3], ['giu', 'giu', .1, 'gira'], ['basso', 'basso', .1], ['fianco', 'cielo', .1]],
+    saluto: [['fianco', 'cielo', .1], ['fianco', 'platea', .3], ['cielo', 'fianco', .1], ['platea', 'fianco', .3]]
   };
-  const NUMERI = { palco: ['ancheggio', 'onde', 'giro', 'passi', 'discesa', 'saluto'], finale: ['onde', 'ancheggio', 'discesa'] }, RIPOSO = [.45, 0, 'fianco', 'giu', .2];
-  const ANCA = 32.75, VITA = 7.6, SUOLA = 30.3;           // altezza dell'anca, dall'anca alla vita, dall'attaccatura della gamba alla suola
+  const NUMERI = { palco: ['ancheggio', 'onde', 'sale', 'discesa', 'giro', 'saluto'], finale: ['onde', 'sale', 'discesa'] };
+  const ANCA = 32.75, VITA = 7.6, SUOLA = 30.3, COSCIA = 11.4, POLSO = 6.3;           // altezza dell'anca, dall'anca alla vita, dall'attaccatura della gamba alla suola e al ginocchio, dal gomito al polso
   class Ballo {
     constructor() {
-      this.n = 'ballo'; this.a = new Attore('donna'); this.t = 0; this.battuta = 1.92; this.e = 0; this.phi = 0; this.giro = null; this.dietro = false; this.tempo = -1; this.molle = {}; this.parla = 0; this.colpo = 0;
+      this.n = 'ballo'; this.a = new Attore('donna'); this.t = 0; this.battuta = 1.92; this.e = 0; this.via = 0; this.phi = 0; this.giro = null; this.ultimo = -99; this.dietro = false; this.tempo = -1; this.molle = {}; this.parla = 0; this.colpo = 0; this.q = { x: 0, pl: -2.7, pr: 2.7, giu: 0, spalle: 0, capo: 0, h: 0, b: [[13, 6, 0], [13, 6, 0]] }; this.vede = 'F'; this.prima = ''; this.sfuma = 9;
     }
     /* molla: insegue la meta superandola appena. w = prontezza, z = smorzamento */
     m(n, meta, w, z, dt) { const q = this.molle[n] || (this.molle[n] = [meta, 0]), N = Math.max(1, Math.ceil(dt * 120)), h = dt / N; for (let i = 0; i < N; i++) { q[1] += ((meta - q[0]) * w * w - 2 * z * w * q[1]) * h; q[0] += q[1] * h; } return q[0]; }
-    v(n) { return this.molle[n] ? this.molle[n][0] : 0; }
-    volta(meta, dura) { this.giro = { da: this.phi, a: meta, t: 0, dura }; }
-    piroetta() { if (!this.giro && this.e > .5) this.volta(this.phi + 2 * PI, this.battuta * .42); }
+    volta(meta, dura) { this.giro = { da: this.phi, a: meta, t: this.via < .5 ? -.15 : 0, dura }; }      // prima scendono le braccia, poi gira il corpo
+    piroetta() { if (!this.giro && this.e > .5 && this.t - this.ultimo > 7) { this.ultimo = this.t; this.volta(this.phi + 2 * PI, this.battuta * .55); } }
     /* dove si vede il piede i (0, 1), girando insieme al corpo */
-    orma(i) { const a = this.v('pl'), b = this.v('pr'), c = (a + b) / 2; return c + ((i ? b : a) - c) * Math.cos(this.phi); }
+    orma(i) { const a = this.q.pl, b = this.q.pr, c = (a + b) / 2; return c + ((i ? b : a) - c) * Math.cos(this.phi); }
     /* arriva camminando di profilo: il corpo si apre verso la sala da quella parte */
-    apri(lato) { this.phi = this.dietro ? PI - lato * PI * .5 : lato * PI * .5; this.volta(this.dietro ? PI : 0, .3); }
+    apri(lato) { this.phi = this.dietro ? PI - lato * PI * .5 : lato * PI * .5; this.vede = this.quale(); this.sfuma = 9; this.volta(this.dietro ? PI : 0, .46); }
+    /* prima di camminare si gira di profilo; quando ha finito dice di si' */
+    esci(lato) { if (this.uscita !== lato) { this.uscita = lato; const q = lato * PI * .5; this.volta(q + Math.round((this.phi - q) / (2 * PI)) * 2 * PI, .34); this.giro.resta = true; } return !this.giro; }
+    /* un piede: sta a sinistra (-1) o a destra (1) per quattro tempi, e in mezzo si alza e si sposta */
+    piede(r) { const u = ((r % 8) + 8) % 8, k = clamp((u % 4) / .95, 0, 1); return [(u < 4 ? 1 : -1) * (2 * liscio(k) - 1), Math.sin(PI * k)]; }
+    /* la posa numero n della coreografia, e la curva che passa per tutte le pose (Catmull-Rom) */
+    posa(L, n) { const f = FRASI[L[((Math.floor(n / 4) % L.length) + L.length) % L.length]]; return f[((n % 4) + 4) % 4]; }
+    curva(L, u, f) { const n = Math.floor(u), k = u - n, [a, b, c, d] = [-1, 0, 1, 2].map(i => f(this.posa(L, n + i))), k2 = k * k, k3 = k2 * k, r = .42; return b + r * (c - a) * k + (3 * (c - b) - 2 * r * (c - a) - r * (d - b)) * k2 + (2 * (b - c) + r * (c - a) + r * (d - b)) * k3; }
     muovi(dt, avanzo, S) {
       S = S || {}; dt = Math.min(dt, .1); this.t += dt; if (S.musica > 0) { const B = this.battuta, fuori = (((S.musica - this.t) % B) + 1.5 * B) % B - B / 2; this.t = Math.max(0, this.t + fuori * (1 - Math.exp(-dt / .8))); }      // si rimette a tempo con la musica che si sente, piano piano
-      this.a.ozio = 0; this.a.muovi(dt, avanzo, S); this.e = verso(this.e, S.ferma ? .12 : S.lato ? .5 : 1, .3, dt); const T = this.battuta / 4, c = Math.floor((this.t + .15) / T), L = NUMERI[S.numero || 'palco'], P = S.ferma ? RIPOSO : FRASI[L[Math.floor(c / 8) % L.length]][c % 8], e = this.e;
-      if (c !== this.tempo) { this.tempo = c; this.colpo = 1; if (P[7] && !S.lato) this.piroetta(); } this.colpo *= Math.exp(-dt / .16);
-      if (!!S.dietro !== this.dietro) { this.dietro = !!S.dietro; this.volta(Math.round((this.phi + (this.dietro ? PI : -PI)) / PI) * PI, this.battuta * .25); }
-      if (this.giro) { const g = this.giro; g.t += dt; const u = clamp(g.t / g.dura, 0, 1); this.phi = misto(g.da, g.a, liscio(u) * .5 + u * .5); if (u >= 1) { this.phi = this.dietro ? PI : 0; this.giro = null; } }
-      const h = P[0], t = this.t * 2 * PI / T; this.m('pl', P[5] === undefined ? -2.7 : P[5], 15, .9, dt); this.m('pr', P[6] === undefined ? 2.7 : P[6], 15, .9, dt); const mezzo = (this.v('pl') + this.v('pr')) / 2;
-      this.m('x', mezzo + h * 2.5 * e, 11.5, .68, dt); this.m('giu', (P[1] * 3.2 + .3 + .3 * Math.cos(t)) * e, 12, .75, dt); this.m('spalle', h * .085 * e, 9, .62, dt); this.m('capo', (-h * .05 + (P[4] || 0) * -.05) * e, 7, .55, dt);
-      const via = S.lato || this.giro;      // di profilo e nella giravolta le braccia scendono: cosi' combaciano con quei dipinti
-      [P[2], P[3]].forEach((n, i) => FIGURE[via ? 'giu' : n].forEach((a, j) => this.m('b' + i + j, a + Math.sin(this.t * PI / T - j * .7 + i * 2) * [2, 4][j] * e, via ? 17 : [9.5, 8][j], via ? 1 : [.76, .66][j], dt)));
+      this.a.ozio = 0; this.a.muovi(dt, avanzo, S); const T = this.battuta / 4, L = NUMERI[S.numero || 'palco'], b = this.t / T, c = Math.floor(b + .3), q = this.q;
+      if (c !== this.tempo) { this.tempo = c; this.colpo = 1; if (!(c & 1) && this.posa(L, c / 2)[3] && !S.lato) this.piroetta(); } this.colpo *= Math.exp(-dt / .16);
+      if (!!S.dietro !== this.dietro) { this.dietro = !!S.dietro; this.volta(Math.round((this.phi + (this.dietro ? PI : -PI)) / PI) * PI, this.battuta * .33); }
+      if (this.giro) { const g = this.giro; g.t += dt; const u = clamp(g.t / g.dura, 0, 1); this.phi = misto(g.da, g.a, liscio(u) * .6 + u * .4); if (u >= 1) { if (!g.resta) this.phi = this.dietro ? PI : 0; this.giro = null; } }
+      if (!this.giro && !S.lato && this.uscita && !S.esce) { const g = Math.round(this.phi / PI / 2) * 2 * PI + (this.dietro ? PI : 0); if (Math.abs(this.phi - g) > .1) this.volta(g, .4); this.uscita = 0; } if (S.lato) this.uscita = 0;
+      this.e = this.m('e', S.ferma ? .12 : S.lato ? .4 : 1, 5, 1, dt); const lato = S.lato || S.esce; this.via = this.m('via', lato || this.giro ? 1 : 0, lato || this.giro ? 16 : 5.5, 1, dt); const e = this.e, v = clamp(this.via, 0, 1), onda = (r, f) => Math.sin((b - r) * PI / 2 * (f || 1));
+      // il peso: l'anca arriva sul tempo 1 e 3, si ferma un attimo e riparte; petto e testa la seguono dalla parte opposta
+      const peso = r => Math.sin(onda(r) * 1.25) / .949, h = peso(0) * (.86 + .14 * onda(0, .25)); q.h = h * e * (1 - v); const ps = this.piede(b - .55), pd = this.piede(b + 1.45), pp = e * (1 - v); q.pl = -2.7 + ps[0] * .95 * pp; q.pr = 2.7 + pd[0] * .95 * pp; q.al = ps[1] * pp; q.ar = pd[1] * pp; q.x = (q.pl + q.pr) / 2 + q.h * 3.2; q.giu = (Math.max(0, this.curva(L, b / 2, p => p[2])) * 2.6 + .45 * Math.abs(onda(0)) * -1 + .5 + .16 * Math.cos(b * 2 * PI)) * e * (1 - v * .6);
+      q.spalle = peso(.38) * .108 * e * (1 - v); q.capo = (-peso(.8) * .075 + .03 * onda(.3, .5)) * e * (1 - v * .7); q.resp = Math.sin(this.t * 2.1) * .1;
+      for (const i of [0, 1]) for (const j of [0, 1, 2]) { const vai = this.curva(L, b / 2 - .1 - j * .2 - i * .06, p => FIGURE[p[i]][j]) + onda(j * .35 + i, .5) * [2, 3, 5][j]; q.b[i][j] = misto(misto(FIGURE[i || S.lato ? 'giu' : 'fianco'][j], vai, clamp(e * 1.15 - .15, 0, 1)), FIGURE.giu[j], v); }
+      const x = this.x0 === undefined ? 0 : q.x - q.spalle * 20 - this.x0; this.x0 = q.x - q.spalle * 20; const kv = dt > 0 ? x / dt : 0, gira = this.giro ? (this.giro.a > this.giro.da ? 1 : -1) * .5 : 0; this.m('ciocche', clamp(-kv * .07 - gira, -1.5, 1.5), 6.5, .42, dt);
+      const p = this.quale(); this.sfuma += dt; if (p !== this.vede) { this.prima = this.vede; this.vede = p; this.sfuma = 0; }
     }
-    /* quale dipinto si vede: di fronte, di tre quarti verso destra (D) o verso sinistra (S), di spalle */
-    posa() { const a = ((this.phi / PI * 180) % 360 + 360) % 360; return a < 32 || a >= 328 ? 'F' : a < 118 ? 'D' : a < 242 ? 'B' : 'S'; }
+    /* quale dipinto si vede: di fronte, di tre quarti (D verso destra, S verso sinistra), di profilo (d, s), di spalle */
+    quale() { const a = ((this.phi / PI * 180) % 360 + 360) % 360; return a < 24 || a >= 336 ? 'F' : a < 66 ? 'D' : a < 128 ? 'd' : a < 232 ? 'B' : a < 294 ? 's' : 'S'; }
     disegna(s, luce, scala, vista) {
       const C = vista === 'fronte' || vista === 'spalle' ? corpo('ballo') : null; if (!C || !C.parti.sopraF) return this.a.disegna(s, luce, scala, vista);
-      const z = scala || 1, W = Math.ceil(88 * s * z), H = Math.ceil(90 * s * z); if (tela.width < W || tela.height < H) { tela.width = Math.max(W, tela.width); tela.height = Math.max(H, tela.height); }
-      const v = n => this.v(n), posa = this.posa(), hx = v('x'), mezzo = (v('pl') + v('pr')) / 2, hy = ANCA - Math.max(-.2, v('giu')), as = -Math.atan((hx - mezzo) / ANCA), au = v('spalle'); vertici.length = 0;
-      const su = (x, y, a, dx, dy) => [x + dx * Math.cos(a) - dy * Math.sin(a), y + dx * Math.sin(a) + dy * Math.cos(a)], rigido = (nome, x, y, a, largo) => pelle(C, nome, t => [x + t * Math.sin(a), y - t * Math.cos(a), a], largo, largo ? 22 : 1, 1);
-      if (posa === 'D' || posa === 'S') rigido(posa === 'D' ? 'trequartiD' : 'trequartiS', mezzo, 0, as * .5);
+      const z = scala || 1, W = Math.ceil(88 * s * z), H = Math.ceil(90 * s * z), piedi = H - 3 * s * z, T = this.foglio || (this.foglio = document.createElement('canvas')); if (T.width !== W || T.height !== H) { T.width = W; T.height = H; } const o = T.getContext('2d'); o.setTransform(1, 0, 0, 1, 0, 0); o.clearRect(0, 0, W, H);
+      const u = clamp(this.sfuma / .1, 0, 1), a = this.phi, metti = (p, alfa) => {     // mentre gira, ogni dipinto si stringe quanto basta per incontrare quello dopo
+        const lato = p === 'd' || p === 's', d = lato ? this.a.disegna(s, luce, scala, 'lato') : this.figura(C, p, s, luce, z, W, H); if (!d) return; const giusto = { F: 0, D: 45, d: 90, B: 180, s: 270, S: 315 }[p] * PI / 180, k = 1 - .2 * Math.pow(Math.sin(clamp(Math.abs(Math.atan2(Math.sin(a - giusto), Math.cos(a - giusto))), 0, PI / 2)), 2);
+        o.save(); o.globalAlpha = alfa; o.translate(W / 2 + (lato ? (this.q.pl + this.q.pr) / 2 * s * z : 0), 0); o.scale(p === 's' ? -k : k, 1); o.drawImage(d.tela, d.sx, d.sy, d.w, d.h, -d.centro, piedi - d.piedi, d.w, d.h); o.restore(); };
+      if (u < 1 && this.prima) metti(this.prima, Math.min(1, 2 - 2 * u)); metti(this.vede, u < 1 && this.prima ? Math.min(1, 2 * u) : 1);
+      return { tela: T, sx: 0, sy: 0, w: W, h: H, piedi, centro: W / 2 };
+    }
+    figura(C, posa, s, luce, z, W, H) {
+      if (tela.width < W || tela.height < H) { tela.width = Math.max(W, tela.width); tela.height = Math.max(H, tela.height); }
+      const q = this.q, hx = q.x, mezzo = (q.pl + q.pr) / 2, hy = ANCA - Math.max(-.2, q.giu), as = -Math.atan((hx - mezzo) / ANCA) * 1.15, au = q.spalle; vertici.length = 0;
+      const su = (x, y, a, dx, dy) => [x + dx * Math.cos(a) - dy * Math.sin(a), y + dx * Math.sin(a) + dy * Math.cos(a)], rigido = (nome, x, y, a, largo) => pelle(C, nome, t => [x + t * Math.sin(a), y - t * Math.cos(a), a], largo, largo ? 24 : 1, largo ? 14 : 1);
+      if (posa === 'D' || posa === 'S') rigido('trequarti' + posa, mezzo, 0, as * .5);
       else {
-        const K = posa === 'B' ? 'S' : 'F', d = K === 'S', [vx, vy] = su(hx, hy, as, 0, VITA), libero = clamp((hx - mezzo) / 2.5, -1, 1) * this.e;
-        [0, 1].forEach(i => { const lato = i ? 1 : -1, fx = v(i ? 'pr' : 'pl'), corre = Math.min(1, Math.abs(this.molle[i ? 'pr' : 'pl'] ? this.molle[i ? 'pr' : 'pl'][1] : 0) / 26), fy = Math.max(0, -libero * lato) * .7 + corre * 1.1, [ax, ay] = su(hx, hy, as, lato * 2.9, -2.4), a = Math.atan2(fx - ax, ay - fy);
-          rigido('gamba' + (d ? 2 - i : i + 1) + K, fx - SUOLA * Math.sin(a), fy + SUOLA * Math.cos(a), a, (o, t) => o * misto(.6, 1, liscio((t - 3) / 4))); });
+        const d = posa === 'B', K = d ? 'S' : 'F', [vx, vy] = su(hx, hy, as, 0, VITA + q.resp), M = C.misure;
+        // la gamba che porta il peso e' dritta; l'altra alza il tallone e il ginocchio cede verso l'interno
+        [0, 1].forEach(i => { const lato = i ? 1 : -1, libero = liscio(-q.h * lato * 1.1), fx = (i ? q.pr : q.pl) - lato * libero * .35, fy = libero * .6 + (i ? q.ar : q.al) * .8, [ax, ay] = su(hx, hy, as, lato * 2.9, -2.4), a = Math.atan2(fx - ax, ay - fy), k = -lato * (libero * 1.5 + q.giu * .14), a1 = a + k / COSCIA, a2 = a - k / (SUOLA - COSCIA);
+          const X = fx - (SUOLA - COSCIA) * Math.sin(a2) - COSCIA * Math.sin(a1), Y = fy + (SUOLA - COSCIA) * Math.cos(a2) + COSCIA * Math.cos(a1); pelle(C, 'gamba' + (d ? 2 - i : i + 1) + K, arto(X, Y, [a1, a2], [COSCIA, SUOLA - COSCIA], [2.2]), (o, t) => o * misto(.6, 1, liscio((t - 3) / 4)), 40, 3); });
         // le braccia stanno dietro le spalle dipinte sul busto: l'attaccatura non si vede mai
-        [0, 1].forEach(i => { const lato = i ? 1 : -1, q = d ? 2 - i : i + 1, M = C.misure, a = au + lato * v('b' + i + 0) * G, b = au + lato * v('b' + i + 1) * G, [sx, sy] = su(vx, vy, au, lato * 4.15, 15.35 - VITA), g = M.gomiti[q + K]; rigido('omero' + q + K, sx, sy, a); rigido('avam' + q + K, sx + M.omero * Math.sin(a) + g * Math.cos(a), sy - M.omero * Math.cos(a) + g * Math.sin(a), b); });
-        rigido('gonna' + K, vx, vy, as); rigido('sopra' + K, vx, vy, au); const [tx, ty] = su(vx, vy, au, 0, 16.6 - VITA); rigido('testa' + (d ? 'S' : 'F'), tx, ty, au * .5 + v('capo'));
+        [0, 1].forEach(i => { const lato = i ? 1 : -1, n = (d ? 2 - i : i + 1) + K, [A, B, Z] = q.b[i], a = au + lato * A * G, b = au + lato * B * G, [sx, sy] = su(vx, vy, au, lato * 4.15, 15.35 - VITA + clamp((A - 80) / 70, 0, 1) * .5), g = M.gomiti[n]; rigido('omero' + n, sx, sy, a);
+          pelle(C, 'avam' + n, arto(sx + M.omero * Math.sin(a) + g * Math.cos(a), sy - M.omero * Math.cos(a) + g * Math.sin(a), [b, b + lato * Z * G], [POLSO, 6], [.9]), null, 24, 3); });
+        rigido('gonna' + K, vx, vy, as); rigido('sopra' + K, vx, vy, au); const [tx, ty] = su(vx, vy, au, 0, 16.6 - VITA), c = this.molle.ciocche ? this.molle.ciocche[0] : 0; rigido('testa' + K, tx, ty, au * .4 + q.capo, (o, t) => o + c * liscio((t + 9) / 15) * (d ? 1 : liscio((Math.abs(o) - 2.6) / 2.4)));
       }
       const E = s * z; gl.viewport(0, 0, W, H); gl.disable(gl.SCISSOR_TEST); gl.clearColor(0, 0, 0, 0); gl.clear(gl.COLOR_BUFFER_BIT); gl.useProgram(prog); gl.bindTexture(gl.TEXTURE_2D, C.tex); gl.bindBuffer(gl.ARRAY_BUFFER, buf); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array(vertici), gl.DYNAMIC_DRAW);
       gl.uniform4f(dove.v, 2 * E / W, 2 * E / H, 0, -1 + 2 * 3 * E / H); gl.uniform3fv(dove.a, luce.a); gl.uniform3fv(dove.b, luce.b); gl.uniform4f(dove.l, 62, luce.piedi, luce.forza, 0); gl.drawArrays(gl.TRIANGLES, 0, vertici.length / 4);
