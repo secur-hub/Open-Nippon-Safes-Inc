@@ -156,7 +156,7 @@ Sul telefono si finiva per aprirla e chiuderla senza riuscire a prendere niente.
 
 ## Hall of Fame (versione 34)
 
-Preparata il 26 dicembre 2026 sul ramo `hall-of-fame`, su richiesta del proprietario; va su `main` (e quindi sul sito) col suo sì.
+Sul sito dal 26 dicembre 2026, su richiesta e col sì del proprietario.
 
 - Pulsante "★ Hall of Fame" nel menu (`gloria()` in `schermo.js`); si apre anche da sola al primo menu dopo aver finito la terza storia, se il tempo è migliore di quello già iscritto. Dal disco si vedono solo i propri tempi.
 - **Punteggio**: somma dei tempi migliori di Doug, Donna e Dino; prologo e finale non contano. Ritratto = storia più veloce. Bandiera = paese ricavato da Cloudflare (`cf.country`).
