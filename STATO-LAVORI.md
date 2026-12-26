@@ -156,9 +156,9 @@ Sul telefono si finiva per aprirla e chiuderla senza riuscire a prendere niente.
 
 ## Aiuti contati (versione 33)
 
-Preparata il 26 dicembre 2026 sul ramo `aiuti-contati`, su richiesta del proprietario; va su `main` (e quindi sul sito) col suo sì.
+Sul sito dal 26 dicembre 2026, su richiesta e col sì del proprietario.
 
-- Due aiuti per storia, il prologo conta a parte; finiti quelli ne arriva **uno ogni mezz'ora di gioco vero** (`AIUTI_SUBITO`, `AIUTI_ATTESA`, `scorta()`, `passaScorta()` in `schermo.js`). Non si accumulano: la mezz'ora parte quando sono finiti e si ferma dopo due minuti senza toccare niente.
+- **Prologo: aiuti liberi**, senza conto (è lì che i nuovi si fermano). Nelle tre storie e nel finale due aiuti ciascuno; finiti quelli ne arriva **uno ogni mezz'ora di gioco vero** (`AIUTI_SUBITO`, `AIUTI_ATTESA`, `scorta()`, `passaScorta()` in `schermo.js`). Non si accumulano: la mezz'ora parte quando sono finiti e si ferma dopo due minuti senza toccare niente.
 - Un aiuto = un indizio nuovo (aprire la finestra su un enigma mai aiutato, oppure "Dimmi di più"). Rileggere quelli già visti non costa niente.
 - Il conto sta sul dispositivo (`ns_scorta`), fuori dai salvataggi: ricaricare non lo azzera, ricominciare la storia sì (`scordaAiuti`).
 - A scorta finita il pulsante è spento ma si apre per rileggere, e l'invito "Bloccato? Premi Aiuto." non esce.
