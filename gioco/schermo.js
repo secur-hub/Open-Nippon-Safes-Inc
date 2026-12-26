@@ -1236,7 +1236,9 @@
   /* quanto si gioca: ogni pochi minuti e quando si esce il gioco manda minuti, personaggio, lingua, tipo di schermo e stanza (strumenti/numeri). Niente cookie, nomi o codici che restano sul dispositivo.
      Solo dal sito; si spegne dal menu, ed e' gia' spento per chi ha chiesto al browser di non essere seguito */
   const CONTA = ['nipponsafes.app', 'nippon-safes.faraone-fabrizio.workers.dev'].includes(location.hostname) && 'https://nippon-numeri.faraone-fabrizio.workers.dev/';
-  const contaSi = () => imp.numeri !== undefined ? imp.numeri : !(navigator.globalPrivacyControl || navigator.doNotTrack === '1'); let seduta = null, toccato = 0;
+  /* ?prove : il gioco intero, con i salvataggi di sempre, ma fuori dalle statistiche finche' la scheda resta aperta (anche cambiando lingua) */
+  const diProva = (() => { const c = /[?&]prove\b/.test(location.search); try { if (c) sessionStorage.setItem('ns_prove', '1'); return c || !!sessionStorage.getItem('ns_prove'); } catch (e) { return c; } })();
+  const contaSi = () => diProva ? false : imp.numeri !== undefined ? imp.numeri : !(navigator.globalPrivacyControl || navigator.doNotTrack === '1'); let seduta = null, toccato = 0;
   function contaInvia(fine) {
     const q = seduta; if (!q || !CONTA || !contaSi() || q.secondi < 5 || q.secondi === q.inviati && !fine) return; q.inviati = q.secondi;
     try { fetch(CONTA, { method: 'POST', mode: 'no-cors', credentials: 'omit', keepalive: true, headers: { 'Content-Type': 'text/plain' }, body: JSON.stringify({ id: q.id, chi: q.chi, prologo: q.prologo, lingua: LINGUA.cod, telefono: conDito, secondi: q.secondi, stanza: q.stanza, passo: q.passo, aiuti: q.aiuti, ripresa: q.ripresa, versione: q.versione, fine: !!fine || q.finito }) }).catch(() => {}); } catch (e) { /* il gioco va avanti lo stesso */ }
