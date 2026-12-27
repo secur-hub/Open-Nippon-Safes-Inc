@@ -26,8 +26,8 @@ rsync -a --exclude=/prove --exclude=/condividi --exclude=/scopri --exclude=/priv
 cp "$BASE/LICENZA-ORIGINALE.txt" "$APP/Contents/Resources/"
 # WebKit legge gli Ogg solo da macOS 15.4: nel programma i suoni sono AAC, e NipponSafes.swift li da' al gioco quando chiede i .ogg
 PRIMA=$(find "$G" -name '*.ogg' | wc -l | tr -d ' ')
-find "$G" -name '*.ogg' -print0 | xargs -0 -n 20 -P "$(sysctl -n hw.ncpu)" bash -c 'for f; do ffmpeg -nostdin -v error -i "$f" -vn -map_metadata -1 -c:a aac_at -aac_at_mode vbr -q:a 3 "${f%.ogg}.m4a" && rm "$f" || exit 255; done' _
-DOPO=$(find "$G" -name '*.m4a' | wc -l | tr -d ' '); echo "suoni convertiti: $DOPO su $PRIMA"; [ "$PRIMA" = "$DOPO" ]
+find "$G" -name '*.ogg' -print0 | xargs -0 -n 20 -P "$(sysctl -n hw.ncpu)" bash -c 'for f; do ffmpeg -nostdin -v error -i "$f" -vn -map_metadata -1 -c:a aac_at -aac_at_mode vbr -q:a "$(case "$f" in */voci/*) echo 8;; *) echo 5;; esac)" "${f%.ogg}.m4a" && rm "$f" || exit 255; done' _
+DOPO=$(find "$G" -name '*.m4a' | wc -l | tr -d ' '); echo "suoni convertiti: $DOPO su $PRIMA; musiche ed effetti $(du -sh "$G/audio" | cut -f1), voci $(du -sh "$G/voci" | cut -f1)"; [ "$PRIMA" = "$DOPO" ]
 
 echo "== firma e installer"
 # firma "di casa", senza certificato: basta ai Mac con chip Apple per avviarlo, ma macOS chiede conferma alla prima apertura dell'installer

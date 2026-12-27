@@ -18,8 +18,13 @@ C.mancante = (await fetch('audio/non_esiste.ogg')).status === 404;
 C.webgl = !!document.createElement('canvas').getContext('webgl');
 /* si gioca: il prologo comincia, disegna, parla e salva */
 const b = document.querySelector('#menu .grosso'); if (b) tocca(b); C.partita = await aspetta(() => !document.querySelector('#menu.aperto'), 10);
-await dormi(12000); let n = 0; const t0 = performance.now(); await new Promise(f => requestAnimationFrame(function g() { n++; performance.now() - t0 < 2000 ? requestAnimationFrame(g) : f(); })); R.fotogrammi = Math.round(n / 2); C.disegna = n > 20;
+/* ogni due secondi: quanto e' chiara ogni tela, che cosa c'e' sopra. Una scena nera non passa */
+const chiara = c => { try { const q = document.createElement('canvas'); q.width = q.height = 16; const g = q.getContext('2d'); g.drawImage(c, 0, 0, 16, 16); const d = g.getImageData(0, 0, 16, 16).data; let s = 0; for (let i = 0; i < d.length; i += 4) s += (d[i] + d[i + 1] + d[i + 2]) * d[i + 3] / 765; return Math.round(s / 256); } catch (e) { return String(e); } };
+const guarda = () => { const P = document.getElementById('palco'), v = P.querySelector('.slide canvas'), o = { s: Math.round((performance.now() - inizio) / 1000), palco: P.className, tela: chiara(document.getElementById('tela')), fondo: chiara(document.getElementById('fondo')), vivo: chiara(document.getElementById('vivo')) }; if (v) o.diapositiva = chiara(v); const x = P.querySelector('.scheda, .nuvola, .slide p'); if (x) o.testo = x.textContent.slice(0, 40); return o; };
+const inizio = performance.now(), visibile = o => (o.diapositiva === undefined ? Math.max(o.tela, o.fondo) : o.diapositiva) > 8; R.scena = [];
+for (let i = 0; i < 14; i++) { await dormi(2000); R.scena.push(guarda()); }
+let n = 0; const t0 = performance.now(); await new Promise(f => requestAnimationFrame(function g() { n++; performance.now() - t0 < 2000 ? requestAnimationFrame(g) : f(); })); R.fotogrammi = Math.round(n / 2); C.disegna = n > 20 && R.scena.slice(-4).every(visibile);
 /* schermo intero e ritorno alla finestra */
-const h = innerHeight; NIPPON_APP('schermo'); R.intero = [h, 0, screen.height]; await aspetta(() => innerHeight > h + 20, 8); R.intero[1] = innerHeight; await dormi(1500); C.intero = innerHeight > h;
+const h = innerHeight; NIPPON_APP('schermo'); R.intero = [h, 0, screen.height]; await aspetta(() => innerHeight > h + 20, 8); R.intero[1] = innerHeight; await dormi(1500); C.intero = innerHeight > h; R.scena.push(guarda()); C.ancora = visibile(R.scena[R.scena.length - 1]);
 R.controlli = C; const { ritrovato, ...altri } = C; R.ritrovato = ritrovato; R.bene = Object.values(altri).every(Boolean) && !R.errori.length; R.memoriaDopo = Object.keys(localStorage);
 return JSON.stringify(R);
