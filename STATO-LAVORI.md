@@ -168,7 +168,8 @@ Sul sito dal 26 dicembre 2026, su richiesta e col sì del proprietario. Come res
 - Pagina in quattro lingue: `privacy/`, `en/privacy/`, `fr/confidentialite/`, `de/datenschutz/`. **Il testo sta in `strumenti/privacy.js`** (con titolare, posta e data in cima); la pagina la scrive `node strumenti/pagine.js`.
 - Collegamenti: in fondo al menu, nella Hall of Fame (sotto il nome), in "Scrivici", in "Scopri il gioco". Si apre in un'altra scheda.
 - **Deve dire il vero**: se cambia un dato salvato, un servizio, una durata o la casella di posta, aggiornare testo (quattro lingue) e data. `gioco/prove/pagine.js` si ferma se nel gioco compare un indirizzo esterno non raccontato o un cookie.
-- Niente avviso di consenso: il gioco non mette cookie e usa solo memoria tecnica. Se un giorno si aggiunge altro (per esempio Web Analytics), va rivisto.
+- Niente avviso di consenso: il gioco non mette cookie e usa solo memoria tecnica. Se un giorno si aggiunge altro, va rivisto.
+- **Cloudflare Web Analytics** è acceso su nipponsafes.app dal pannello di Cloudflare (non dal codice), con l'opzione che esclude chi si collega dall'Unione Europea: è dichiarato nella pagina. Se si spegne o si cambia l'opzione, aggiornare il testo.
 
 ## Hall of Fame (versione 34)
 
