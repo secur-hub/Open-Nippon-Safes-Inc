@@ -1,0 +1,67 @@
+# Frasi dei menu della versione Amiga.  NOME|italiano  (la traduzione e' quella del gioco, gioco/lingue)   oppure   NOME|it|en|fr|de
+CONTINUA|Continua
+RIPRENDI|Riprendi
+PROLOGO|Prologo
+FINALE|Il gran finale
+CARICA|Carica
+SALVA|Salva
+MENU|Menu
+ESCI|Esci
+LINGUA|Lingua: italiano|Language: English|Langue : français|Sprache: Deutsch
+SCHERMO|Schermo|Screen|Écran|Bildschirm
+VOCI|Voci: %s|Voices: %s|Voix : %s|Stimmen: %s
+MUSICA|Musica: %s|Music: %s|Musique : %s|Musik: %s
+SI|sì|on|oui|an
+NO|no|off|non|aus
+USA|Usa |Use |Utilise |Benutze 
+CON| con | with | avec | mit 
+DAI|Dai |Give |Donne |Gib 
+A| a | to | à | an 
+SCEGLI|Scegli un personaggio per cominciare la sua storia.
+DOUG|Geniale, intraprendente, opportunista: un tipo smart.
+DONNA|Intrigante, vanitosa, senza scrupoli: un tipo sexy.
+DINO|Altruista, ingenuo, pasticcione: un tipo sucker.
+POSTO|Posto %s|Slot %s|Place %s|Platz %s
+AUTO|Automatico
+VUOTO|Vuoto
+DOVESALVA|Scegli dove salvare.
+DOVECARICA|Scegli da dove riprendere.
+SALVATA|Partita salvata.
+NONSALVA|Adesso non si può salvare: lascia finire la scena.
+DISCO|Non riesco a scrivere sul disco.|I cannot write to the disk.|Impossible d'écrire sur le disque.|Ich kann nicht auf die Platte schreiben.
+ANNULLA|Annulla
+SALTA|Vuoi interrompere la presentazione e iniziare l'avventura?
+SALTASI|Sì, inizia l'avventura
+SALTANO|No, continua a guardare
+RICOMINCIA|Ricominciare la storia da capo?|Start this story again?|Recommencer cette histoire ?|Diese Geschichte neu beginnen?
+DACAPO|Ricomincia da capo
+PIENA|La borsa è piena: usa qualcosa prima di prendere altro.
+MUTO|Non succede niente.
+CIECA|Di qua c'è solo asfalto: la strada è dall'altra parte.
+TORNELLO|Il tornello è chiuso: ci vuole il biglietto.
+AUTOSTOP|Il cartello è in vista: aspetta che passi un'auto.
+CHIUSO|Il ristorante è ancora chiuso.
+RADIO|Senza quel pezzo non si accende più.
+FINITA|Hai finito questa storia!|You have finished this story!|Tu as fini cette histoire !|Du hast diese Geschichte beendet!
+CLICCA|CLICCA PER COMINCIARE
+COMPLIMENTI|COMPLIMENTI!
+FATTA1|HAI FINITO QUESTA PARTE
+FATTA2|ORA COMPLETA IL RESTO
+FATTA3|DELL'AVVENTURA
+FATTE1|HAI FINITO LE TRE PARTI
+FATTE2|ED ORA IL GRAN FINALE
+MODIFICATA|Versione Amiga modificata, non ufficiale. (c) 1992 Dynabyte Software|Modified, unofficial Amiga version. (c) 1992 Dynabyte Software|Version Amiga modifiée, non officielle. (c) 1992 Dynabyte Software|Geänderte, inoffizielle Amiga-Fassung. (c) 1992 Dynabyte Software
+AIUTO1|Clic: cammina, usa, prendi, parla. Clic destro: esamina.|Click: walk, use, take, talk. Right click: examine.|Clic : marcher, utiliser, prendre, parler. Clic droit : examiner.|Klick: gehen, benutzen, nehmen, reden. Rechtsklick: untersuchen.
+AIUTO2|Un oggetto della borsa: clic per prenderlo in mano, poi clic dove usarlo.|An item in the bag: click to hold it, then click where to use it.|Un objet du sac : clic pour le prendre en main, puis clic où l'utiliser.|Gegenstand: anklicken, dann dorthin klicken, wo du ihn benutzen willst.
+TIT1A|Music and Sound Effects|Music and Sound Effects|Music and Sound Effects|Music and Sound Effects
+TIT1B|MARCO CAPRELLI|MARCO CAPRELLI|MARCO CAPRELLI|MARCO CAPRELLI
+TIT2A|PC Version|PC Version|PC Version|PC Version
+TIT2B|RICCARDO BALLARINO|RICCARDO BALLARINO|RICCARDO BALLARINO|RICCARDO BALLARINO
+TIT3A|Project Manager|Project Manager|Project Manager|Project Manager
+TIT3B|LOVRANO CANEPA|LOVRANO CANEPA|LOVRANO CANEPA|LOVRANO CANEPA
+TIT4A|Production|Production|Production|Production
+TIT4B|BRUNO BOZ|BRUNO BOZ|BRUNO BOZ|BRUNO BOZ
+TIT5A|Special Thanks to|Special Thanks to|Special Thanks to|Special Thanks to
+TIT5B|LUIGI BENEDICENTI - GILDA and DANILO|LUIGI BENEDICENTI - GILDA and DANILO|LUIGI BENEDICENTI - GILDA and DANILO|LUIGI BENEDICENTI - GILDA and DANILO
+TIT6A|Copyright 1992 EUCLIDEA s.r.l Genova - ITALY|Copyright 1992 EUCLIDEA s.r.l Genova - ITALY|Copyright 1992 EUCLIDEA s.r.l Genova - ITALY|Copyright 1992 EUCLIDEA s.r.l Genova - ITALY
+TIT6B|All rights reserved|All rights reserved|All rights reserved|All rights reserved

@@ -543,7 +543,8 @@ static void programmi(void)
   }
   M.tick++;
 }
-BOOL mSalta(void) { if (M.nome < 0 || M.finita || M.md.tipo || !TITOLO(M.nome)) return FALSE; ui_fermaSuoni(TRUE); ui_fermaMusica(); M.bloccato = 0; M.finita = 1; ui_fine(-2); return TRUE; }
+BOOL mSaltabile(void) { return M.nome >= 0 && !M.finita && !M.md.tipo && TITOLO(M.nome); }
+BOOL mSalta(void) { if (!mSaltabile()) return FALSE; ui_fermaSuoni(TRUE); ui_fermaMusica(); M.bloccato = 0; M.finita = 1; ui_fine(-2); return TRUE; }
 WORD mLivello(WORD z) { WORD i; if (!M.S || M.S->soglie[0] < 0) return 3; if (M.tagliata && z < 500) return 0; for (i = 0; i < 3; i++) if (M.S->soglie[i + 1] > z) return i; return 3; }
 
 void mPasso(void)

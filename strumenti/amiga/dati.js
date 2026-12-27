@@ -6,7 +6,7 @@ const Motore = require(G + 'motore.js');
 /* un mondo per ogni lingua: gli stessi dati, con le parole tradotte */
 function mondo(l) {
   const c = {}; c.window = c; vm.createContext(c); const L = f => vm.runInContext(fs.readFileSync(G + f, 'utf8'), c);
-  L('dati.js'); L('nomi.js'); if (l !== 'it') { L('lingue/' + l + '.js'); } L('lingua.js'); c.D = c.DATI; c.m = null;
+  L('dati.js'); L('nomi.js'); if (l !== 'it') { L('lingue/' + l + '.js'); } L('lingua.js'); L('vie.js'); c.D = c.DATI; c.m = null;
   const s = fs.readFileSync(G + 'schermo.js', 'utf8'), a = s.indexOf('const RESTA'), b = s.indexOf('const etichetteOgg'); vm.runInContext(s.slice(a, b) + ';this.bello=bello', c); return c;
 }
 const LINGUE = ['it', 'en', 'fr', 'de'], W = LINGUE.map(mondo), D = W[0].DATI, tutti = f => W.map((w, i) => f(w.D, w, i));
@@ -66,25 +66,35 @@ for (const k in D.stanze) {
   const riga = b => S[b] ? bello(w => racconto([].concat(w.stanze[k][b]).map(r => r.trim()).join(' '))) : -1; if (S.bg) id('G', S.bg + '.bkgnd');
   stanze.push([z0, S.z.length, n0, S.nodi.length, S.disk ? DISCHI.indexOf(S.disk) : -1, S.bg ? id('B', S.bg) : -1, S.start ? S.start[0] : NO, S.start ? S.start[1] : 0, S.start && S.start[2] !== undefined ? S.start[2] : -1, riga('com'), riga('fine'), S.musica ? id('M', S.musica) : -1, S.suono ? id('S', nomeSuono(S.suono)) : -1, f0, c[0], c[1], a[0], a[1], mp, ult === undefined ? -1 : zone[z0 + ult][34], ...(M ? M.soglie : [-1, -1, -1, -1]), M ? M.livelli.reduce((a, q, i) => a | (q ? 1 << i : 0), 0) : 0, voce(k, 'com'), voce(k, 'fine'), S.bg ? id('SF', S.disk + '/' + S.bg) : -1]);
 }
+/* che cosa dice il puntatore su ogni zona: "Vai in piazza", "Prendi chiave"... due per zona: normale (porta chiusa, cosa fissa) e aperta o libera */
+const frasiZona = [], MM = W.map(w => new Motore(w.D));
+for (const k in D.stanze) D.stanze[k].z.forEach((z, n) => { for (const come of [0, 1]) frasiZona.push(testo(W.map((w, i) => {
+  const m = MM[i], S = w.D.stanze[k]; if (m.nome !== k) { m.nome = k; m.stanza = S; m.locali = {}; m.zone = S.z.map(q => m.viva(q, k)); m.comuni = []; m.camminabile = null; m.pg.x = 100; m.pg.y = 100; try { m.camminabile = m.percorso(S); } catch (e) {} }
+  const q = m.zone[n], L = w.LINGUA, t = q.t === 'TRAP' ? 'SCALE' : q.t; if (q.t === 'DOOR') q.f.CLOSED = come ? 0 : q.f.CLOSED || q.f.LOCKED; if (q.t === 'GET' && come) q.f.FIXED = 0;
+  const it = L.italiano(k, q) || '', u = q.k === 'A' && !q.l ? null : w.VIE.uscita(k, q, it, n => m.cerca(n), L.cod); if (u) return (u.v + ' ' + (u.d || '')).trim(); const l = q.l && !q.f.NONAME ? L.bello(q.l) : ''; let d = false; try { d = q.t === 'DOOR' && !q.f.CLOSED && !q.f.LOCKED && q.k === 'Z' && q.r && !q.f.NOWALK && !!m.puntoDentro(q, 160, 150); } catch (e) {}
+  const g = w.VIE.gesto(q, t, it, d); if (!g) return l; const o = L.minimo(L.bello(L.nudo(l))); if (g !== 'Parla con') return (L.T(g) + ' ' + o).trim(); const p = w.VIE.persona(o, it, L.cod); return ((/^(au|aux|à) /.test(p) || /^à l'/.test(p) ? 'Parle' : L.T(g)) + ' ' + p).trim();
+}))); });
 /* nomi che il C usa senza che ci siano nei dati */
 for (const n of 'yourself sposta finito righthand labo1snd piazza cassaopen residenza buykinza2 piatta tuffo segretario sgocciola delay autob'.split(' ')) id('Z', n); id('V', 'deltay');
-for (const c of ['music', 'action', 'bosco']) id('M', c); for (const m in D.musiche) id('M', m); for (const s in D.suoni) id('S', s);
+id('G', 'donnatras.talk'); for (const c of ['music', 'action', 'bosco']) id('M', c); for (const m in D.musiche) id('M', m); for (const s in D.suoni) id('S', s);
 const nomeO = [...E.O.keys()].map(o => W[0].NOMI[o] ? bello((d, w) => w.NOMI[o]) : etichette[o] !== undefined ? etichette[o] : testo(LINGUE.map(() => o)));
 const nomi = LINGUE.map(() => 0);
 const trova = [...E.G.keys()].map(n => DISCHI.map(d => { for (const q of [d, ...DISCHI]) if (I[q + '/' + n]) return id('I', q + '/' + n); return -1; }));
 const nomePg = (c, mini, tras) => id('G', (mini ? 'mini' : '') + CAR[c] + (c === 1 && tras ? 'tras' : ''));
 const uomini = []; for (let c = 0; c < 4; c++) for (let q = 0; q < 2; q++) for (let t = 0; t < 2; t++) uomini.push([nomePg(c, q, t)]);
+/* come si chiama ogni posto, per l'elenco dei salvataggi */
+const luoghi = (() => { const q = fs.readFileSync(G + 'schermo.js', 'utf8'), a = q.indexOf('const LUOGHI ='), b = q.indexOf(', POSTI_S =', a), f = W.map(w => { vm.runInContext('{const tr = LINGUA.T;' + q.slice(a, b) + ';this.luogo = luogo}', w); return w.luogo; }); return Object.keys(D.stanze).map(k => [testo(f.map(l => l(k.split('/')[1])))]); })();
 /* sezioni: numero di pezzi e contenuto */
 for (const [n, l, q] of [['zone', zone, 36], ['stanze', stanze, 28], ['nodi', nodi, 5], ['risposte', risposte, 7], ['strade', strade, 2]]) l.forEach((r, i) => { if (r.length !== q) throw new Error(n + ' ' + i + ': ' + r.length + ' parole invece di ' + q + ': ' + r); });
 const w16 = l => { const b = Buffer.alloc(l.length * 2); l.forEach((v, i) => { if (v < -32768 || v > 65535 || v !== Math.trunc(v)) throw new Error('valore ' + v + ' in ' + i); b.writeUInt16BE(v & 65535, i * 2); }); return b; }, tab = l => [l.length, w16(l.flat())];
 const op = Buffer.alloc(ops.length * 20); ops.forEach(([c, mod, z, a, b], i) => { const p = i * 20; op[p] = c; op[p + 1] = mod; op.writeInt16BE(z, p + 2); [a, b].forEach((q, j) => { const r = p + 4 + j * 8; op[r] = q[0]; op[r + 1] = q[1]; op.writeInt16BE(q[2], r + 2); op.writeInt32BE(q[3], r + 4); }); });
 const mb = []; let mo = mappe.length * 4; const mi = Buffer.alloc(mo); mappe.forEach((b, i) => { mi.writeUInt32BE(mo, i * 4); mo += b.length; mb.push(b); });
-const SEZ = [tab(Object.values(I).map(q => [q[1], q[2], q[3]])), tab(trova), tab(zone), tab(stanze), tab(comandi), tab(parole), tab(nodi), tab(risposte), tab(prog), [ops.length, op], tab(vars), tab(mete.map(q => [q.slide, q.pg, ...q.r, q.poi, q.asfalto])), tab(pgs.map(q => [q[1], q[2], q[3], q[4]])), tab(strade), tab(nomeO), tab(uomini), [mappe.length, Buffer.concat([mi, ...mb])]];
+const SEZ = [tab(Object.values(I).map(q => [q[1], q[2], q[3]])), tab(trova), tab(zone), tab(stanze), tab(comandi), tab(parole), tab(nodi), tab(risposte), tab(prog), [ops.length, op], tab(vars), tab(mete.map(q => [q.slide, q.pg, ...q.r, q.poi, q.asfalto])), tab(pgs.map(q => [q[1], q[2], q[3], q[4]])), tab(strade), tab(nomeO), tab(uomini), tab(frasiZona.map((v, i) => i & 1 ? null : [v, frasiZona[i + 1]]).filter(Boolean)), [mappe.length, Buffer.concat([mi, ...mb])], tab(luoghi)];
 const testa = Buffer.alloc(8 + SEZ.length * 8); testa.write('NSA1'); testa.writeUInt32BE(SEZ.length, 4); let off = testa.length; const corpo = []; SEZ.forEach(([n, b], i) => { if (b.length & 3) b = Buffer.concat([b, Buffer.alloc(4 - (b.length & 3))]); testa.writeUInt32BE(n, 8 + i * 8); testa.writeUInt32BE(off, 12 + i * 8); off += b.length; corpo.push(b); });
 fs.writeFileSync(U + '/gioco.dat', Buffer.concat([testa, ...corpo]));
 /* testi: quanti, posizioni, frasi chiuse da uno zero. In fondo le frasi dei menu, scritte in strumenti/amiga/frasi.txt */
 const frasi = fs.existsSync(__dirname + '/frasi.txt') ? fs.readFileSync(__dirname + '/frasi.txt', 'utf8').split(/\r?\n/).filter(r => r && r[0] !== '#').map(r => r.split('|')) : [];
-const f0 = T[0].length; frasi.forEach(r => { if (r.length !== 5) throw new Error('frasi.txt: ' + r[0]); id('T', r[0]); LINGUE.forEach((l, i) => T[i].push(latino(r[i + 1].replace(/\\n/g, '\n')))); });
+const f0 = T[0].length; frasi.forEach(r => { if (r.length !== 5 && r.length !== 2) throw new Error('frasi.txt: ' + r[0]); id('T', r[0]); LINGUE.forEach((l, i) => { const t = r.length === 5 ? r[i + 1] : W[i].LINGUA.T(r[1]); if (r.length === 2 && i && t === r[1]) console.error('senza traduzione', l, r[1]); T[i].push(latino(t.replace(/\\n/g, '\n'))); }); });
 LINGUE.forEach((l, i) => { const b = T[i].map(s => Buffer.from(s + '\0', 'latin1')), q = Buffer.alloc(4 + b.length * 4); q.writeUInt32BE(b.length); let p = q.length; b.forEach((s, j) => { q.writeUInt32BE(p, 4 + j * 4); p += s.length; }); fs.writeFileSync(U + '/testi.' + l, Buffer.concat([q, ...b])); });
 const C = n => n.toUpperCase().replace(/[^A-Z0-9]/g, '_'), H = ['/* scritto da strumenti/amiga/dati.js: non modificare a mano */', '#ifndef NOMI_H', '#define NOMI_H'];
 for (const e of ['Z', 'F', 'O', 'R', 'B', 'C', 'M', 'S', 'V', 'G']) { const v = new Set(); for (const [n, i] of E[e]) { const q = e + '_' + C(n); if (!v.has(q)) H.push('#define ' + q + ' ' + i); v.add(q); } H.push('#define QUANTI_' + e + ' ' + E[e].size); }

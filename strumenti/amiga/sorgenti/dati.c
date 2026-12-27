@@ -35,7 +35,7 @@ BOOL datiCarica(const char *nome)
 {
   ULONG *p; if (!(datFile = leggiFile(nome, &datLungo))) return FALSE; p = (ULONG *)datFile; if (p[0] != 0x4e534131) return FALSE; p += 2;
 #define SEZ(n, campo) D.campo = (void *)(datFile + p[(n) * 2 + 1])
-  SEZ(0, immagini); SEZ(1, trova); SEZ(2, zone); SEZ(3, stanze); SEZ(4, comandi); SEZ(5, parole); SEZ(6, nodi); SEZ(7, risposte); SEZ(8, prog); SEZ(9, passi); SEZ(10, vars); SEZ(11, mete); SEZ(12, pg); SEZ(13, strade); SEZ(14, nomeO); SEZ(15, uomini); SEZ(16, mappe);
-  D.nImmagini = p[0]; D.nTrova = p[2]; D.nZone = p[4]; D.nStanze = p[6]; D.nMappe = p[32]; return D.nStanze == QUANTI_R;
+  SEZ(0, immagini); SEZ(1, trova); SEZ(2, zone); SEZ(3, stanze); SEZ(4, comandi); SEZ(5, parole); SEZ(6, nodi); SEZ(7, risposte); SEZ(8, prog); SEZ(9, passi); SEZ(10, vars); SEZ(11, mete); SEZ(12, pg); SEZ(13, strade); SEZ(14, nomeO); SEZ(15, uomini); SEZ(16, frasi); SEZ(17, mappe); SEZ(18, luoghi);
+  D.nImmagini = p[0]; D.nTrova = p[2]; D.nZone = p[4]; D.nStanze = p[6]; D.nNodi = p[12]; D.nMappe = p[34]; return D.nStanze == QUANTI_R;
 }
 void datiLibera(void) { if (datFile) FreeMem(datFile, datLungo); if (testFile) { FreeMem(testFile, testLungo); FreeMem(testPunta, testN * 4); } datFile = testFile = NULL; }

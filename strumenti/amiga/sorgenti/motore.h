@@ -32,9 +32,9 @@ typedef struct { WORD slide, pg, r[5], poi, asfalto; } Meta;
 typedef struct { WORD car, mini, tras, img; } Pg;
 
 typedef struct {
-  Immagine *immagini; WORD (*trova)[5]; ZonaD *zone; StanzaD *stanze; Comando *comandi; WORD *parole; Nodo *nodi; Risposta *risposte; Programma *prog; Passo *passi; Var *vars; Meta *mete; Pg *pg; WORD (*strade)[2]; WORD *nomeO; WORD *uomini;
+  Immagine *immagini; WORD (*trova)[5]; ZonaD *zone; StanzaD *stanze; Comando *comandi; WORD *parole; Nodo *nodi; Risposta *risposte; Programma *prog; Passo *passi; Var *vars; Meta *mete; Pg *pg; WORD (*strade)[2]; WORD *nomeO; WORD *uomini; WORD (*frasi)[2]; WORD *luoghi;
   ULONG nImmagini, nTrova, nZone, nStanze, nMappe; UBYTE *mappe;
-  char **testi; ULONG nTesti;
+  char **testi; ULONG nTesti, nNodi;
 } Dati;
 extern Dati D;
 
@@ -78,7 +78,7 @@ UBYTE *leggiFile(const char *nome, LONG *lungo);
 
 /* motore.c */
 BOOL mPrepara(void); void mLibera(void); void mAzzera(void); void mNuova(WORD meta); void mPasso(void); BOOL mPronto(void); BOOL mInScena(void);
-void mAvanti(void); void mScegli(WORD n); BOOL mFai(Zona *z, WORD x, WORD y); BOOL mUsa(WORD o, WORD x, WORD y); BOOL mUsaSuDiSe(WORD o); BOOL mEsaminaOggetto(WORD o); WORD mUnisci(WORD a, WORD b); void mVai(WORD x, WORD y); BOOL mSalta(void);
+void mAvanti(void); void mScegli(WORD n); BOOL mFai(Zona *z, WORD x, WORD y); BOOL mUsa(WORD o, WORD x, WORD y); BOOL mUsaSuDiSe(WORD o); BOOL mEsaminaOggetto(WORD o); WORD mUnisci(WORD a, WORD b); void mVai(WORD x, WORD y); BOOL mSalta(void); BOOL mSaltabile(void);
 Zona *mCerca(WORD n); Zona *mColpisci(WORD tipo, WORD o, WORD x, WORD y); WORD mAzioni(WORD x, WORD y, Azione *a); WORD mNaturale(WORD x, WORD y, Azione *prima, Azione *altre); BOOL mIndica(WORD x, WORD y, WORD *testo, Azione *a); BOOL mVisibile(const Zona *z); BOOL mHa(WORD o); BOOL mLibero(WORD x, WORD y);
 WORD mLivello(WORD z); WORD mTrova(WORD img, WORD disk); void mCambiaStanza(WORD meta); BOOL mSegno(BOOL globale, WORD f);
 LONG mSalva(UBYTE *a, LONG max); BOOL mCarica(const UBYTE *da, LONG quanti); BOOL mDelPrologo(void);

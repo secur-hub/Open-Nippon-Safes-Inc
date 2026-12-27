@@ -10,6 +10,7 @@ PROGRAMMI = {'prova_motore': ['prova_motore', 'motore', 'dati', 'tratto']}
 if os.path.exists(SRC + '/programmi.txt'):
     for r in open(SRC + '/programmi.txt'): n, *f = r.split(); PROGRAMMI[n] = f
 OPZ = ['-c99', '-cpu=68020', '-O2', '-Ivincludeos3:', '-INDK:']
+def opz(n): return [o if o != '-O2' else '-O1' for o in OPZ] if 'gioco' in n else OPZ      # il programma principale non ha cicli pesanti: cosi' si compila in fretta
 def ami(log, *a, tempo=110):
     tmp = B + '/t_' + log; os.makedirs(tmp, exist_ok=True); r = subprocess.run([sys.executable, ATT + '/run.py', B + '/' + log, str(tempo), B, *[k + '=' + tmp.replace('/', '\\') for k in ('TEMP', 'TMP', 'TMPDIR')], '--', '-A', 'vbcc=' + VC, '-A', 'vincludeos3=' + VT + '/include', '-A', 'vlibos3=' + VT + '/lib', '-A', 'NDK=' + ATT + '/ndk/Include_H', *a], capture_output=True, text=True)
     t = open(B + '/' + log, encoding='latin-1').read(); return ('exit 0' in r.stdout), r.stdout.strip(), t
@@ -19,10 +20,10 @@ def main():
         for f in l: b = open(d + '/' + f, 'rb').read(); intest.update(b); open(B + '/' + f, 'wb').write(b)
     male = False; prog = sys.argv[1:] or list(PROGRAMMI)
     def uno(n):
-        s = n + ('.s' if os.path.exists(SRC + '/' + n + '.s') else '.c'); b = open(SRC + '/' + s, 'rb').read(); h = hashlib.md5(b + intest.digest() + ' '.join(OPZ).encode()).hexdigest(); m = B + '/' + n + '.md5'
+        s = n + ('.s' if os.path.exists(SRC + '/' + n + '.s') else '.c'); b = open(SRC + '/' + s, 'rb').read(); open(B + '/gioco.c', 'wb').write(open(SRC + '/gioco.c', 'rb').read()) if n == 'prova_gioco' else None; h = hashlib.md5(b + (open(SRC + '/gioco.c', 'rb').read() if n == 'prova_gioco' else b'') + intest.digest() + ' '.join(opz(n)).encode()).hexdigest(); m = B + '/' + n + '.md5'
         if os.path.exists(B + '/' + n + '.o') and os.path.exists(m) and open(m).read() == h: return True, n, '', ''
         if os.path.exists(m): os.remove(m)
-        open(B + '/' + s, 'wb').write(b); ok, e, t = ami(n + '.log', VC + '/bin/vc', *OPZ, '-c', s, '-o', n + '.o')
+        open(B + '/' + s, 'wb').write(b); ok, e, t = ami(n + '.log', VC + '/bin/vc', *opz(n), '-c', s, '-o', n + '.o')
         if ok: open(m, 'w').write(h)
         return ok, n, e, t
     f = []; [f.append(x) for p in prog for x in PROGRAMMI[p] if x not in f]
