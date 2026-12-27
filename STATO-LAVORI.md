@@ -484,7 +484,7 @@ Da guardare a mano dopo ogni modifica allo schermo: 390 × 664 e 844 × 340 con 
 
 - I tasti si creano con `tasti(r)` in `schermo.js`: `B(testo, classe, azione, gruppo, icona)`. Gruppi: `primo` (il tasto rosso, da solo), `partite`, `scopri` (con le icone di `ICONE`), `regole` (dentro "Impostazioni"). Un tasto nuovo va messo nel suo gruppo.
 - Sul computer i gruppi sono `display:contents`, quindi una fila sola come prima; la griglia vale per telefoni e finestre strette (in fondo a `stile.css`, "menu sul telefono").
-- "Versione per Windows" sta accanto alle bandiere (`invitoWindows`), assente nel programma per Windows.
+- "Per Windows" e "Per Mac" stanno accanto alle bandiere (`invitoProgrammi`), assenti nei programmi.
 
 ## Programma per Windows (versione 38)
 
@@ -497,13 +497,15 @@ Da guardare a mano dopo ogni modifica allo schermo: 390 × 664 e 844 × 340 con 
 - Provando il setup su un PC dove il gioco e' gia' installato si tocca quella copia (stesso `AppId`).
 - **Da provare:** installazione dove WebView2 manca (il setup lo scarica da Microsoft), Windows 10, collegamenti che si aprono nel browser. Il setup non e' firmato: Windows puo' mostrare "PC protetto".
 
-## Programma per Mac (ramo `programma-mac`, non ancora pubblicato)
+## Programma per Mac (versione 40)
 
 - `strumenti/mac/`: `NipponSafes.swift` (finestra con WebKit, il motore di Safari gia' nel sistema), `costruisci.sh` (programma universale Apple Silicon e Intel, poi l'installer `NipponSafes.pkg` in quattro lingue), `prova.sh` e `prova.js` (installano e provano). Da macOS 13.
 - **Si costruisce su GitHub**, perche' serve un Mac: `.github/workflows/mac.yml`, a mano da Actions o con un push sul ramo `programma-mac`. Prova l'installer su macOS 15 (Apple Silicon e Intel) e 26; il file resta fra gli Artifacts 14 giorni. Se un Mac resta in coda e scade ("not acquired by Runner") mancano macchine libere: si rilancia.
 - I suoni del programma sono AAC: WebKit legge gli Ogg solo da macOS 15.4. Il gioco chiede sempre i `.ogg` e il programma gli da' gli `.m4a`.
 - Schermo intero alla prima apertura, poi ricorda la scelta; Ctrl+Cmd+F cambia. Salvataggi nei dati di WebKit del programma, separati da quelli del sito.
 - **Firma:** solo "di casa". Al primo avvio dell'installer macOS lo blocca: Impostazioni di Sistema, Privacy e sicurezza, "Apri comunque". Per evitarlo serve un account sviluppatore Apple a pagamento.
+- **Dove sta:** fra le Releases di GitHub, file `NipponSafes.pkg`, accanto al setup per Windows. Sito, pagina "Scopri il gioco" e README puntano a `releases/latest/download/...`: **i due nomi non cambiano e ogni release deve averli tutti e due**.
+- **Per una versione nuova:** push sul ramo `programma-mac`, si scarica `NipponSafes-mac` dagli Artifacts, si costruisce il setup per Windows, poi una sola `gh release create v<numero>` con i due file, e per ultimo il push su `main`.
 - `misura()` ora ridisegna subito la scena: cambiando misura le tele si svuotano e sul Mac Intel, passando a schermo intero durante il gioco, restava nero.
 - **Da provare:** un Mac vero, macOS 13 e 14, collegamenti che si aprono nel browser.
 

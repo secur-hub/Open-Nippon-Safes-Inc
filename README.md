@@ -10,6 +10,8 @@
 
 **Per Windows, anche senza internet:** [scarica il setup](https://github.com/secur-hub/Open-Nippon-Safes-Inc/releases/latest/download/NipponSafes-setup.exe) (215 MB, a schermo intero)
 
+**Per Mac, anche senza internet:** [scarica l'installer](https://github.com/secur-hub/Open-Nippon-Safes-Inc/releases/latest/download/NipponSafes.pkg) (255 MB, da macOS 13, chip Apple e Intel). Non è firmato: la prima volta si apre da Impostazioni di Sistema, Privacy e sicurezza, "Apri comunque"
+
 **Play now, free, in your browser:** [English](https://nipponsafes.app/en/) · [Français](https://nipponsafes.app/fr/) · [Deutsch](https://nipponsafes.app/de/)
 
 </div>

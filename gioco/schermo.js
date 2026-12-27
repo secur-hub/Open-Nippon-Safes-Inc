@@ -1197,7 +1197,7 @@
     gioca = false; chiudiAiuto(); lascia(); const M = $('menu'); M.className = 'aperto prima'; M.textContent = ''; const d = el('div', 'dentro', M), T = el('div', 'tre', el('div', 'logo', d)), P = el('div', 'pannello', d); el('h1', '', T).textContent = 'Nippon Safes Inc.';
     const r = el('div', 'riga', P), B = tasti(r), aperta = m && m.stanza && !m.finita, x = leggi('ns_auto_prologo'), da = () => { tieni('prologo'); avvia(q => q.nuova('prologo')); }; B(aperta || x ? tr('Riprendi il prologo') : tr('Comincia'), 'grosso', () => { if (aperta) riprendi(); else if (x) riparti(x); else da(); });
     if (aperta || x) B(tr('Ricomincia da capo'), 'piano', da); if (posti().length) B(tr('Carica una partita'), 'piano', () => apriCarica());
-    B(tr('Come si gioca'), 'piano', () => comeSiGioca(), 'scopri', 'guida'); B(tr('La trama'), 'piano', trama, 'scopri', 'trama'); tastiComuni(B); lingue(P); invitoWindows(P); el('p', 'dice', P).textContent = tr('Si parte dal prologo. Poi scegli con chi giocare: Dough, Donna o Dino.'); piede(P); if (!x) anticipa();
+    B(tr('Come si gioca'), 'piano', () => comeSiGioca(), 'scopri', 'guida'); B(tr('La trama'), 'piano', trama, 'scopri', 'trama'); tastiComuni(B); lingue(P); invitoProgrammi(P); el('p', 'dice', P).textContent = tr('Si parte dal prologo. Poi scegli con chi giocare: Dough, Donna o Dino.'); piede(P); if (!x) anticipa();
   }
   /* donazioni libere: il gioco resta gratis (la licenza vieta di farlo pagare). La pagina PayPal si apre nella lingua del gioco */
   const DONA = { conto: 'https://www.paypal.com/paypalme/faraonetrip', paese: { it: 'it_IT', en: 'en_GB', fr: 'fr_FR', de: 'de_DE' }, codice: 'https://github.com/secur-hub/Open-Nippon-Safes-Inc' };
@@ -1209,14 +1209,19 @@
     via(tr('Dona con PayPal'), DONA.conto + '?locale.x=' + DONA.paese[LINGUA.cod], 'si'); via(tr('Scarica da GitHub'), DONA.codice, '');
   }
   /* il setup sta fra le "Releases" di GitHub: ogni pubblicazione usa lo stesso nome, cosi' il collegamento porta sempre all'ultima (strumenti/windows) */
-  function perWindows() {
-    const E = apriFinestra(tr('Versione per Windows'), tr('Il gioco come programma: si apre a schermo intero e funziona anche senza internet. È gratis, come qui.'), [[tr('Chiudi')]]), r = E.nextSibling; E.className = 'dona'; for (const t of [tr('Per Windows 10 e 11, circa 215 MB. Durante l\'installazione scegli se tenere le voci in italiano, in inglese o tutte e due.'), tr('Le partite salvate nel browser non passano al programma: lì si ricomincia.')]) el('p', '', E).textContent = t; el('p', 'nota', E).textContent = tr('Il setup non è firmato. Se compare "PC protetto da Windows", premi "Ulteriori informazioni" e poi "Esegui comunque".');
-    const a = document.createElement('a'); a.className = 'si'; a.textContent = tr('Scarica il setup'); a.href = DONA.codice + '/releases/latest/download/NipponSafes-setup.exe'; a.rel = 'noopener noreferrer'; r.prepend(a);
+  /* i programmi: stesso gioco, scaricato da GitHub. I nomi dei file non cambiano mai */
+  const PROGRAMMI = {
+    windows: { tasto: 'Per Windows', titolo: 'Versione per Windows', file: 'NipponSafes-setup.exe', scarica: 'Scarica il setup', chi: 'Per Windows 10 e 11, circa 215 MB. Durante l\'installazione scegli se tenere le voci in italiano, in inglese o tutte e due.', nota: 'Il setup non è firmato. Se compare "PC protetto da Windows", premi "Ulteriori informazioni" e poi "Esegui comunque".', segno: '<path fill="currentColor" d="M0 0h7.5v7.5H0zM8.5 0H16v7.5H8.5zM0 8.5h7.5V16H0zM8.5 8.5H16V16H8.5z"/>' },
+    mac: { tasto: 'Per Mac', titolo: 'Versione per Mac', file: 'NipponSafes.pkg', scarica: 'Scarica l\'installer', chi: 'Per Mac con chip Apple o Intel, da macOS 13 in poi, circa 255 MB. Per toglierlo basta trascinarlo nel Cestino.', nota: 'L\'installer non è firmato e il Mac lo blocca la prima volta. Aprilo, chiudi l\'avviso, poi vai in Impostazioni di Sistema, Privacy e sicurezza, e premi "Apri comunque".', segno: '<path fill="currentColor" d="M2.500 2h11A1.500 1.500 0 0 1 15 3.500V11H1V3.500A1.500 1.500 0 0 1 2.500 2zM0 12.500h16v.5a1.500 1.500 0 0 1-1.500 1.500h-13A1.500 1.500 0 0 1 0 13z"/>' }
+  };
+  function programma(q) {
+    const E = apriFinestra(tr(q.titolo), tr('Il gioco come programma: si apre a schermo intero e funziona anche senza internet. È gratis, come qui.'), [[tr('Chiudi')]]), r = E.nextSibling; E.className = 'dona'; for (const t of [tr(q.chi), tr('Le partite salvate nel browser non passano al programma: lì si ricomincia.')]) el('p', '', E).textContent = t; el('p', 'nota', E).textContent = tr(q.nota);
+    const a = document.createElement('a'); a.className = 'si'; a.textContent = tr(q.scarica); a.href = DONA.codice + '/releases/latest/download/' + q.file; a.rel = 'noopener noreferrer'; r.prepend(a);
   }
-  /* accanto alle bandiere, in evidenza: fra i tasti del menu non lo vedeva nessuno */
-  function invitoWindows(P) {
-    if (app) return; const b = el('button', 'finestre', P.querySelector('.lingue').parentNode), R = el('div', 'fila'); b.innerHTML = '<svg viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M0 0h7.5v7.5H0zM8.5 0H16v7.5H8.5zM0 8.5h7.5V16H0zM8.5 8.5H16V16H8.5z"/></svg>'; b.append(tr('Versione per Windows')); b.onclick = perWindows;
-    const L = P.querySelector('.lingue'); L.replaceWith(R); R.append(L, b);
+  /* accanto alle bandiere, in evidenza: fra i tasti del menu non li vedeva nessuno */
+  function invitoProgrammi(P) {
+    if (app) return; const L = P.querySelector('.lingue'), R = el('div', 'fila', L.parentNode), D = el('div', 'programmi', R); L.replaceWith(R); R.prepend(L);
+    for (const n in PROGRAMMI) { const q = PROGRAMMI[n], b = el('button', 'finestre', D); b.innerHTML = '<svg viewBox="0 0 16 16" aria-hidden="true">' + q.segno + '</svg>'; b.append(tr(q.tasto)); b.title = tr(q.titolo); b.onclick = () => programma(q); }
   }
   /* la storia della riedizione, raccontata dal proprietario. Autori: manuale del 1992, Hall of Light, ScummVM. Numeri: voci/it.js e voci/en.js */
   const POSTA = 'faraone82@gmail.com';
@@ -1275,7 +1280,8 @@
     [27, tr('Chi finisce le tre storie trova sempre la Hall of Fame, anche se ha chiuso il gioco durante il finale'), tr('L\'elenco di chi ha finito il gioco, anche senza i tempi per la classifica')],
     [27, tr('Nelle voci italiane citofoni, radio, nastri e spioncino suonano come tali'), tr('Il Dr. Ki dice a voce anche la battuta che mancava')],
     [27, tr('La versione per Windows: si installa, si apre a schermo intero e funziona anche senza internet')],
-    [27, tr('Menu nuovo sul telefono: un tasto grande per giocare, gli altri in ordine e le impostazioni raccolte in uno solo')]
+    [27, tr('Menu nuovo sul telefono: un tasto grande per giocare, gli altri in ordine e le impostazioni raccolte in uno solo')],
+    [28, tr('Anche per Mac: un programma da installare, che funziona senza internet'), tr('Cambiando la misura della finestra la scena non resta più nera per un attimo')]
   ], giorno = g => new Date(2026, 11, g).toLocaleDateString(LINGUA.cod, { day: 'numeric', month: 'long', year: 'numeric' });
   function cronistoria() {
     const L = versioni(), E = apriFinestra(tr('Cronistoria delle versioni'), tr('Versione attuale: {0}', L.length) + ' (' + giorno(L[L.length - 1][0]) + ')', [[tr('Indietro'), perche], [tr('Chiudi'), null, 1]]); E.className = 'racconto versioni'; E.parentNode.querySelector('.chiudi').focus({ focusVisible: false, preventScroll: true });
@@ -1416,7 +1422,7 @@
     if (['dino', 'donna', 'dough'].every(p => F.includes(p))) B(tr('Il gran finale'), 'grosso', () => { tieni('drki'); avvia(q => q.nuova('drki')); });
     B(tr('Carica una partita'), 'piano', () => apriCarica()); B(tr('Prologo'), 'piano', () => { tieni('prologo'); avvia(q => q.nuova('prologo')); }).title = tr('Prologo e introduzione'); B(tr('Come si gioca'), 'piano', () => comeSiGioca(), 'scopri', 'guida'); B(tr('La trama'), 'piano', trama, 'scopri', 'trama');
     const bg = B('', 'piano', () => { cambiaGrafica(); tg(); }, 'regole'), tg = () => { bg.textContent = imp.hd ? tr('Grafica: nuova') : tr('Grafica: 1992'); }; tg();
-    tastiComuni(B); lingue(P); invitoWindows(P);
+    tastiComuni(B); lingue(P); invitoProgrammi(P);
     const dice = el('p', 'dice', P); dice.textContent = frase;
     for (const p of ['dough', 'donna', 'dino']) {                 // i tre ritratti del logo sono i pulsanti dei personaggi
       const b = el('button', 'chi ' + p, T); b.setAttribute('aria-label', CHI[p][0] + '. ' + CHI[p][1]); if (F.includes(p)) el('span', 'fatto', b).textContent = tr('✓ Finita');
