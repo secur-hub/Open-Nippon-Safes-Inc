@@ -499,7 +499,8 @@ Da guardare a mano dopo ogni modifica allo schermo: 390 × 664 e 844 × 340 con 
 
 ## Versione per AmigaOS (ramo `versione-amiga`)
 
-- **A che punto è:** si gioca tutto, dal prologo al gran finale, con suoni, voci (italiano e inglese), quattro lingue e salvataggi. Ci sono l'installer, l'archivio LHA e il disco HDF. **Provato solo su ami68x**, mai su un Amiga vero né su un altro emulatore. Niente è pubblicato.
+- **A che punto è:** si gioca tutto, dal prologo al gran finale, con suoni, voci (italiano e inglese), quattro lingue e salvataggi. Ci sono l'installer, l'archivio LHA e il disco HDF. **Provato solo su ami68x**, mai su un Amiga vero né su un altro emulatore.
+- **Dove sta:** il codice sul ramo `versione-amiga`; i due file nella release `amiga-1` di GitHub, che **non** va segnata come "latest": i collegamenti di Windows e Mac puntano a `releases/latest`. Il sito e il README puntano a `releases/download/amiga-1/...`: per una versione nuova si cambia quel numero (`gh release create amiga-2 --latest=false`).
 - **Macchina** (scelta del proprietario): un programma solo con due misure. 320 x 240, 256 colori: AGA, 68020, 4 MB di Fast, disco rigido. 640 x 480, 256 colori: scheda grafica o AGA veloce, circa 8 MB. Serve AmigaOS 3.0.
 - **Velocità (stima, non prova):** circa 80.000 istruzioni a fotogramma nella misura piccola e 240.000 in quella grande. Un A1200 base con Fast dovrebbe stare sui 20-25 fotogrammi al secondo; la misura grande chiede un 68030 a 50 MHz o meglio.
 - **Che cosa non c'è:** gli aiuti graduali, la Hall of Fame, il contatore, lo spettacolo in alta definizione e le figure rifatte solo per il web. Le voci francesi e tedesche non esistono in nessuna versione.
