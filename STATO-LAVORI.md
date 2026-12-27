@@ -480,6 +480,12 @@ Da guardare a mano dopo ogni modifica allo schermo: 390 × 664 e 844 × 340 con 
 - **Dominio definitivo:** da comprare e collegare allo stesso progetto.
 - Limiti da ricordare: massimo 25 MB per file e 20.000 file per versione sul piano gratuito. Oggi circa 3.000 file, 198 MB.
 
+## Menu sul telefono (versione 39)
+
+- I tasti si creano con `tasti(r)` in `schermo.js`: `B(testo, classe, azione, gruppo, icona)`. Gruppi: `primo` (il tasto rosso, da solo), `partite`, `scopri` (con le icone di `ICONE`), `regole` (dentro "Impostazioni"). Un tasto nuovo va messo nel suo gruppo.
+- Sul computer i gruppi sono `display:contents`, quindi una fila sola come prima; la griglia vale per telefoni e finestre strette (in fondo a `stile.css`, "menu sul telefono").
+- "Versione per Windows" sta accanto alle bandiere (`invitoWindows`), assente nel programma per Windows.
+
 ## Programma per Windows (versione 38)
 
 - `strumenti/windows/`: `NipponSafes.cs` (finestra senza bordi con WebView2, il motore di Edge gia' in Windows), `setup.iss` (setup in quattro lingue, per il solo utente, voci a scelta), `costruisci.ps1` (li costruisce; in cima c'e' scritto che cosa serve). Il risultato va in `windows-prova/`, fuori dal deposito: setup di 214 MB, programma 169 KB.

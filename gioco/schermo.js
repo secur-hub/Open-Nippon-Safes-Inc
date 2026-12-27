@@ -1182,11 +1182,22 @@
   /* la prima volta si comincia dal prologo, come nell'originale: niente scelta del personaggio e niente salti finche' non e' finito */
   const posti = () => POSTI_S.map(n => leggi('ns_posto_' + n)).filter(x => x && x.s);
   const prologoVisto = () => !!leggi('ns_prologo') || finiti().length > 0 || automatici().some(x => !Motore.delPrologo(x.s)) || posti().some(x => !Motore.delPrologo(x.s));
+  /* i tasti del menu stanno in quattro gruppi. Sul computer i gruppi non si vedono (display:contents: una fila sola); sul telefono diventano tasto grande, partite, griglia con le icone e "Impostazioni" da aprire (stile.css, "menu sul telefono") */
+  const ICONE = {
+    gioca: '<path fill="currentColor" stroke="none" d="M7 4.500v15l13-7.500z"/>', guida: '<circle cx="12" cy="12" r="9"/><path d="M9.300 9.300a2.800 2.800 0 1 1 3.900 2.700c-.8.400-1.200.9-1.200 1.900M12 17v.1"/>', trama: '<path d="M12 6.500C10 5 7 4.500 3.500 4.800v13.400c3.500-.3 6.500.2 8.500 1.800 2-1.600 5-2.100 8.500-1.800V4.800C17 4.500 14 5 12 6.500zM12 6.500V20"/>',
+    albo: '<path d="M7.500 4h9v5a4.500 4.500 0 0 1-9 0zM7.500 5.500H4c0 3 1.200 4.500 3.700 5M16.500 5.500H20c0 3-1.200 4.500-3.700 5M12 13.500V17M8 20h8M9.500 17h5v3h-5z"/>', perche: '<path d="M4 20l1-4.500L16.500 4 20 7.500 8.500 19zM14 6.500 17.500 10"/>', condividi: '<circle cx="18" cy="5.500" r="2.500"/><circle cx="6" cy="12" r="2.500"/><circle cx="18" cy="18.500" r="2.500"/><path d="M8.200 10.800l7.600-4.100M8.200 13.200l7.600 4.100"/>',
+    cuore: '<path d="M12 20S3.500 14.800 3.500 9A4.500 4.500 0 0 1 12 7a4.500 4.500 0 0 1 8.500 2c0 5.800-8.500 11-8.500 11z"/>', regola: '<path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle cx="15" cy="7" r="2"/><circle cx="9" cy="17" r="2"/>'
+  };
+  function tasti(r) {
+    const G = {}; for (const g of ['primo', 'partite', 'scopri', 'regole']) { if (g === 'regole') { const a = G.apre = el('button', 'piano apre', r); a.innerHTML = segno('regola'); el('span', '', a).textContent = tr('Impostazioni'); a.setAttribute('aria-expanded', 'false'); a.onclick = () => a.setAttribute('aria-expanded', String(G.regole.classList.toggle('aperte'))); } G[g] = el('div', 'gruppo ' + g, r); }
+    return (t, c, f, g, i) => { const b = el('button', c, G[c === 'grosso' ? 'primo' : g || 'partite']); if (c === 'grosso') i = 'gioca'; if (i) { b.innerHTML = segno(i); el('span', '', b).textContent = t; } else b.textContent = t; b.onclick = f; return b; };
+  }
+  const segno = i => '<svg class="segno" viewBox="0 0 24 24" aria-hidden="true">' + ICONE[i] + '</svg>';
   function primaVolta() {
     gioca = false; chiudiAiuto(); lascia(); const M = $('menu'); M.className = 'aperto prima'; M.textContent = ''; const d = el('div', 'dentro', M), T = el('div', 'tre', el('div', 'logo', d)), P = el('div', 'pannello', d); el('h1', '', T).textContent = 'Nippon Safes Inc.';
-    const r = el('div', 'riga', P), B = (t, c, f) => { const b = el('button', c, r); b.textContent = t; b.onclick = f; return b; }, aperta = m && m.stanza && !m.finita, x = leggi('ns_auto_prologo'), da = () => { tieni('prologo'); avvia(q => q.nuova('prologo')); }; B(aperta || x ? tr('Riprendi il prologo') : tr('Comincia'), 'grosso', () => { if (aperta) riprendi(); else if (x) riparti(x); else da(); });
+    const r = el('div', 'riga', P), B = tasti(r), aperta = m && m.stanza && !m.finita, x = leggi('ns_auto_prologo'), da = () => { tieni('prologo'); avvia(q => q.nuova('prologo')); }; B(aperta || x ? tr('Riprendi il prologo') : tr('Comincia'), 'grosso', () => { if (aperta) riprendi(); else if (x) riparti(x); else da(); });
     if (aperta || x) B(tr('Ricomincia da capo'), 'piano', da); if (posti().length) B(tr('Carica una partita'), 'piano', () => apriCarica());
-    B(tr('Come si gioca'), 'piano', () => comeSiGioca()); B(tr('La trama'), 'piano', trama); tastiComuni(B); lingue(P); invitoWindows(P); el('p', 'dice', P).textContent = tr('Si parte dal prologo. Poi scegli con chi giocare: Dough, Donna o Dino.'); piede(P); if (!x) anticipa();
+    B(tr('Come si gioca'), 'piano', () => comeSiGioca(), 'scopri', 'guida'); B(tr('La trama'), 'piano', trama, 'scopri', 'trama'); tastiComuni(B); lingue(P); invitoWindows(P); el('p', 'dice', P).textContent = tr('Si parte dal prologo. Poi scegli con chi giocare: Dough, Donna o Dino.'); piede(P); if (!x) anticipa();
   }
   /* donazioni libere: il gioco resta gratis (la licenza vieta di farlo pagare). La pagina PayPal si apre nella lingua del gioco */
   const DONA = { conto: 'https://www.paypal.com/paypalme/faraonetrip', paese: { it: 'it_IT', en: 'en_GB', fr: 'fr_FR', de: 'de_DE' }, codice: 'https://github.com/secur-hub/Open-Nippon-Safes-Inc' };
@@ -1263,7 +1274,8 @@
     [26, tr('Una pagina chiara su privacy e cookie: che cosa si salva, dove e come cancellarlo')],
     [27, tr('Chi finisce le tre storie trova sempre la Hall of Fame, anche se ha chiuso il gioco durante il finale'), tr('L\'elenco di chi ha finito il gioco, anche senza i tempi per la classifica')],
     [27, tr('Nelle voci italiane citofoni, radio, nastri e spioncino suonano come tali'), tr('Il Dr. Ki dice a voce anche la battuta che mancava')],
-    [27, tr('La versione per Windows: si installa, si apre a schermo intero e funziona anche senza internet')]
+    [27, tr('La versione per Windows: si installa, si apre a schermo intero e funziona anche senza internet')],
+    [27, tr('Menu nuovo sul telefono: un tasto grande per giocare, gli altri in ordine e le impostazioni raccolte in uno solo')]
   ], giorno = g => new Date(2026, 11, g).toLocaleDateString(LINGUA.cod, { day: 'numeric', month: 'long', year: 'numeric' });
   function cronistoria() {
     const L = versioni(), E = apriFinestra(tr('Cronistoria delle versioni'), tr('Versione attuale: {0}', L.length) + ' (' + giorno(L[L.length - 1][0]) + ')', [[tr('Indietro'), perche], [tr('Chiudi'), null, 1]]); E.className = 'racconto versioni'; E.parentNode.querySelector('.chiudi').focus({ focusVisible: false, preventScroll: true });
@@ -1345,19 +1357,19 @@
     foglio.scrollTop = 0; requestAnimationFrame(() => { foglio.scrollTop = 0; });
   }
   function tastiComuni(B) {
-    B('★ Hall of Fame', 'piano', gloria);
-    B(tr('Perché questa riedizione'), 'piano', perche);
-    B(tr('Condividi'), 'piano', condividi); B('♥ ' + tr('Sostieni il progetto'), 'piano cuore', sostieni);
-    const bv = B('', 'piano', () => { imp.volume = imp.volume > .6 ? .35 : imp.volume > 0 ? 0 : .7; scrivi('ns_impostazioni', imp); volumi(); tv(); }), tv = () => { bv.textContent = imp.volume > .6 ? tr('Volume: alto') : imp.volume > 0 ? tr('Volume: basso') : tr('Volume: muto'); }; tv();
+    B('Hall of Fame', 'piano coppa', gloria, 'scopri', 'albo');
+    B(tr('Perché questa riedizione'), 'piano', perche, 'scopri', 'perche');
+    B(tr('Condividi'), 'piano', condividi, 'scopri', 'condividi'); B(tr('Sostieni il progetto'), 'piano cuore', sostieni, 'scopri', 'cuore');
+    const bv = B('', 'piano', () => { imp.volume = imp.volume > .6 ? .35 : imp.volume > 0 ? 0 : .7; scrivi('ns_impostazioni', imp); volumi(); tv(); }, 'regole'), tv = () => { bv.textContent = imp.volume > .6 ? tr('Volume: alto') : imp.volume > 0 ? tr('Volume: basso') : tr('Volume: muto'); }; tv();
     tastiVoce(B);
-    if (app) { B(tr('Schermo intero'), 'piano', () => app('schermo')).title = 'F11'; B(tr('Esci'), 'piano', () => app('esci')); }
-    else if (document.fullscreenEnabled) B(tr('Schermo intero'), 'piano', () => { document.fullscreenElement ? document.exitFullscreen() : aSchermoIntero(); });
+    if (app) { B(tr('Schermo intero'), 'piano', () => app('schermo'), 'regole').title = 'F11'; B(tr('Esci'), 'piano', () => app('esci'), 'regole'); }
+    else if (document.fullscreenEnabled) B(tr('Schermo intero'), 'piano', () => { document.fullscreenElement ? document.exitFullscreen() : aSchermoIntero(); }, 'regole');
   }
   /* voci e testo dei dialoghi: solo nelle lingue registrate; nelle altre il testo c'e' sempre */
   function tastiVoce(B) {
     if (!Voce.lingua) return; const nota = () => { scrivi('ns_impostazioni', imp); Voce.volume(volumeVoce()); modaleVista = undefined; tv(); tt(); };
-    const bv = B('', 'piano', () => { const v = imp.voci === undefined ? 1 : imp.voci; imp.voci = v > .6 ? .5 : v > 0 ? 0 : 1; nota(); }), tv = () => { bv.textContent = imp.voci === 0 ? tr('Voci: spente') : imp.voci < .6 ? tr('Voci: basse') : tr('Voci: alte'); };
-    const bt = B('', 'piano', () => { imp.testi = !imp.testi; nota(); }), tt = () => { bt.textContent = imp.testi ? tr('Testo dei dialoghi: sì') : tr('Testo dei dialoghi: no'); }; tv(); tt();
+    const bv = B('', 'piano', () => { const v = imp.voci === undefined ? 1 : imp.voci; imp.voci = v > .6 ? .5 : v > 0 ? 0 : 1; nota(); }, 'regole'), tv = () => { bv.textContent = imp.voci === 0 ? tr('Voci: spente') : imp.voci < .6 ? tr('Voci: basse') : tr('Voci: alte'); };
+    const bt = B('', 'piano', () => { imp.testi = !imp.testi; nota(); }, 'regole'), tt = () => { bt.textContent = imp.testi ? tr('Testo dei dialoghi: sì') : tr('Testo dei dialoghi: no'); }; tv(); tt();
   }
   /* la lingua cambia ricaricando la pagina: prima si mette al sicuro la partita aperta */
   const BANDIERE = { it: '<path fill="#fff" d="M0 0h36v24H0z"/><path fill="#009246" d="M0 0h12v24H0z"/><path fill="#ce2b37" d="M24 0h12v24H24z"/>', fr: '<path fill="#fff" d="M0 0h36v24H0z"/><path fill="#0b3d91" d="M0 0h12v24H0z"/><path fill="#e1202c" d="M24 0h12v24H24z"/>', de: '<path fill="#1a1a1a" d="M0 0h36v8H0z"/><path fill="#d8141c" d="M0 8h36v8H0z"/><path fill="#ffce00" d="M0 16h36v8H0z"/>',
@@ -1399,11 +1411,11 @@
     if (!prologoVisto()) { primaVolta(); return; }
     gioca = false; volumi(); chiudiAiuto(); lascia(); const M = $('menu'); M.className = 'aperto'; M.textContent = ''; const d = el('div', 'dentro', M), T = el('div', 'tre', el('div', 'logo', d)), P = el('div', 'pannello', d);
     el('h1', '', T).textContent = 'Nippon Safes Inc.'; const F = finiti(), frase = titolo || tr('Scegli un personaggio per cominciare la sua storia.');
-    const r = el('div', 'riga', P), ultime = automatici(), s = ultime[0], B = (t, c, f) => { const b = el('button', c, r); b.textContent = t; b.onclick = f; return b; };
+    const r = el('div', 'riga', P), ultime = automatici(), s = ultime[0], B = tasti(r);
     const aperta = m && m.stanza && !m.finita && !m.strada; if (aperta) B(tr('Riprendi'), 'grosso', riprendi); else if (s) B(tr('Continua: {0}, {1}', diChi(s.s), luogo(s.s.stanza)), 'grosso', () => riparti(s));
     if (['dino', 'donna', 'dough'].every(p => F.includes(p))) B(tr('Il gran finale'), 'grosso', () => { tieni('drki'); avvia(q => q.nuova('drki')); });
-    B(tr('Carica una partita'), 'piano', () => apriCarica()); B(tr('Prologo'), 'piano', () => { tieni('prologo'); avvia(q => q.nuova('prologo')); }).title = tr('Prologo e introduzione'); B(tr('Come si gioca'), 'piano', () => comeSiGioca()); B(tr('La trama'), 'piano', trama);
-    const bg = B('', 'piano', () => { cambiaGrafica(); tg(); }), tg = () => { bg.textContent = imp.hd ? tr('Grafica: nuova') : tr('Grafica: 1992'); }; tg();
+    B(tr('Carica una partita'), 'piano', () => apriCarica()); B(tr('Prologo'), 'piano', () => { tieni('prologo'); avvia(q => q.nuova('prologo')); }).title = tr('Prologo e introduzione'); B(tr('Come si gioca'), 'piano', () => comeSiGioca(), 'scopri', 'guida'); B(tr('La trama'), 'piano', trama, 'scopri', 'trama');
+    const bg = B('', 'piano', () => { cambiaGrafica(); tg(); }, 'regole'), tg = () => { bg.textContent = imp.hd ? tr('Grafica: nuova') : tr('Grafica: 1992'); }; tg();
     tastiComuni(B); lingue(P); invitoWindows(P);
     const dice = el('p', 'dice', P); dice.textContent = frase;
     for (const p of ['dough', 'donna', 'dino']) {                 // i tre ritratti del logo sono i pulsanti dei personaggi
