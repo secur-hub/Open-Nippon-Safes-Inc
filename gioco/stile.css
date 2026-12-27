@@ -66,7 +66,8 @@ button{font:inherit;color:inherit;cursor:pointer}
 #menu button:focus-visible{outline:3px solid var(--oro);outline-offset:2px}
 #menu .dice{margin:0;font-size:1.15em;font-weight:700;line-height:1.35;min-height:2.7em;text-wrap:pretty}
 #menu .lingue{display:flex;flex-wrap:wrap;gap:.7em}#menu .lingue button{position:relative;border:0;background:none;padding:0;line-height:0;border-radius:.35em;opacity:.72;transition:opacity .15s,transform .15s,box-shadow .15s}#menu .lingue svg{display:block;width:2.9em;height:auto;border-radius:.3em;box-shadow:0 0 0 2px #17121c}#menu .lingue button:hover{opacity:1;transform:translateY(-2px)}#menu .lingue .scelta{opacity:1;box-shadow:0 0 0 2px #17121c,0 0 0 4.5px var(--oro)}
-@media (pointer:coarse){#menu .lingue button{display:grid;place-items:center;min-width:48px}#menu .lingue svg{width:44px}}
+#menu .fila{display:flex;flex-wrap:wrap;align-items:center;gap:.7em 1.2em}.finestre{display:flex;align-items:center;gap:.55em;border:3px solid var(--ink);border-radius:.7em;background:var(--oro);color:var(--ink);padding:.4em .8em;font-size:1em;font-weight:800}.finestre svg{width:1em;height:1em;flex:none}.finestre:hover,.finestre:focus-visible{background:#fff6e0}
+@media (pointer:coarse){.finestre{min-height:44px}#menu .lingue button{display:grid;place-items:center;min-width:48px}#menu .lingue svg{width:44px}}
 #menu footer{margin-top:auto;font-size:max(11px,.82em);color:#e2d8bd;line-height:1.4}
 .chi{position:absolute;top:33.5%;height:48.5%;padding:0;border:0;border-radius:.6em;background:none;cursor:pointer;transition:background .15s,box-shadow .15s}.chi.dough{left:41.5%;width:17.4%}.chi.donna{left:59.2%;width:17.8%}.chi.dino{left:77.4%;width:18.1%}
 .chi:hover,#menu .chi:focus-visible{background:#ffffff1c;box-shadow:0 0 0 4px var(--oro),0 0 26px #eeb13a99;outline:none}

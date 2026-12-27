@@ -486,7 +486,7 @@ Da guardare a mano dopo ogni modifica allo schermo: 390 × 664 e 844 × 340 con 
 - Il gioco e' la stessa cartella `gioco/` del sito. Dentro il programma esiste `NIPPON_APP` (`app` in `schermo.js`): il menu mostra "Esci" e "Schermo intero" parla con la finestra. La Hall of Fame mostra solo i propri tempi, "Scrivici" usa la posta, il contatore delle partite e' spento.
 - Parte a schermo intero e ricorda la scelta; F11 cambia. Salvataggi in `%LOCALAPPDATA%\NipponSafesInc`, separati da quelli del sito: disinstallando si chiede se cancellarli.
 - Il numero del setup e' quello della versione del gioco (righe della cronistoria).
-- **Dove sta:** fra le Releases di GitHub, file `NipponSafes-setup.exe`. Il sito (menu, "Versione per Windows", solo da computer; pagina "Scopri il gioco") e il README puntano a `releases/latest/download/NipponSafes-setup.exe`: **il nome del file non deve cambiare** e ogni release deve averlo.
+- **Dove sta:** fra le Releases di GitHub, file `NipponSafes-setup.exe`. Il sito (menu, pulsante dorato "Versione per Windows" accanto alle bandiere; pagina "Scopri il gioco") e il README puntano a `releases/latest/download/NipponSafes-setup.exe`: **il nome del file non deve cambiare** e ogni release deve averlo.
 - **Per una versione nuova:** `costruisci.ps1`, poi `gh release create v<numero> windows-prova/NipponSafes-setup.exe`. Non parte da solo col push: il programma resta alla versione dell'ultima release.
 - Provando il setup su un PC dove il gioco e' gia' installato si tocca quella copia (stesso `AppId`).
 - **Da provare:** installazione dove WebView2 manca (il setup lo scarica da Microsoft), Windows 10, collegamenti che si aprono nel browser. Il setup non e' firmato: Windows puo' mostrare "PC protetto".

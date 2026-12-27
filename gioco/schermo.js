@@ -1186,7 +1186,7 @@
     gioca = false; chiudiAiuto(); lascia(); const M = $('menu'); M.className = 'aperto prima'; M.textContent = ''; const d = el('div', 'dentro', M), T = el('div', 'tre', el('div', 'logo', d)), P = el('div', 'pannello', d); el('h1', '', T).textContent = 'Nippon Safes Inc.';
     const r = el('div', 'riga', P), B = (t, c, f) => { const b = el('button', c, r); b.textContent = t; b.onclick = f; return b; }, aperta = m && m.stanza && !m.finita, x = leggi('ns_auto_prologo'), da = () => { tieni('prologo'); avvia(q => q.nuova('prologo')); }; B(aperta || x ? tr('Riprendi il prologo') : tr('Comincia'), 'grosso', () => { if (aperta) riprendi(); else if (x) riparti(x); else da(); });
     if (aperta || x) B(tr('Ricomincia da capo'), 'piano', da); if (posti().length) B(tr('Carica una partita'), 'piano', () => apriCarica());
-    B(tr('Come si gioca'), 'piano', () => comeSiGioca()); B(tr('La trama'), 'piano', trama); tastiComuni(B); lingue(P); el('p', 'dice', P).textContent = tr('Si parte dal prologo. Poi scegli con chi giocare: Dough, Donna o Dino.'); piede(P); if (!x) anticipa();
+    B(tr('Come si gioca'), 'piano', () => comeSiGioca()); B(tr('La trama'), 'piano', trama); tastiComuni(B); lingue(P); invitoWindows(P); el('p', 'dice', P).textContent = tr('Si parte dal prologo. Poi scegli con chi giocare: Dough, Donna o Dino.'); piede(P); if (!x) anticipa();
   }
   /* donazioni libere: il gioco resta gratis (la licenza vieta di farlo pagare). La pagina PayPal si apre nella lingua del gioco */
   const DONA = { conto: 'https://www.paypal.com/paypalme/faraonetrip', paese: { it: 'it_IT', en: 'en_GB', fr: 'fr_FR', de: 'de_DE' }, codice: 'https://github.com/secur-hub/Open-Nippon-Safes-Inc' };
@@ -1201,6 +1201,11 @@
   function perWindows() {
     const E = apriFinestra(tr('Versione per Windows'), tr('Il gioco come programma: si apre a schermo intero e funziona anche senza internet. È gratis, come qui.'), [[tr('Chiudi')]]), r = E.nextSibling; E.className = 'dona'; for (const t of [tr('Per Windows 10 e 11, circa 215 MB. Durante l\'installazione scegli se tenere le voci in italiano, in inglese o tutte e due.'), tr('Le partite salvate nel browser non passano al programma: lì si ricomincia.')]) el('p', '', E).textContent = t; el('p', 'nota', E).textContent = tr('Il setup non è firmato. Se compare "PC protetto da Windows", premi "Ulteriori informazioni" e poi "Esegui comunque".');
     const a = document.createElement('a'); a.className = 'si'; a.textContent = tr('Scarica il setup'); a.href = DONA.codice + '/releases/latest/download/NipponSafes-setup.exe'; a.rel = 'noopener noreferrer'; r.prepend(a);
+  }
+  /* accanto alle bandiere, in evidenza: fra i tasti del menu non lo vedeva nessuno */
+  function invitoWindows(P) {
+    if (app) return; const b = el('button', 'finestre', P.querySelector('.lingue').parentNode), R = el('div', 'fila'); b.innerHTML = '<svg viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M0 0h7.5v7.5H0zM8.5 0H16v7.5H8.5zM0 8.5h7.5V16H0zM8.5 8.5H16V16H8.5z"/></svg>'; b.append(tr('Versione per Windows')); b.onclick = perWindows;
+    const L = P.querySelector('.lingue'); L.replaceWith(R); R.append(L, b);
   }
   /* la storia della riedizione, raccontata dal proprietario. Autori: manuale del 1992, Hall of Light, ScummVM. Numeri: voci/it.js e voci/en.js */
   const POSTA = 'faraone82@gmail.com';
@@ -1344,7 +1349,7 @@
     B(tr('Perché questa riedizione'), 'piano', perche);
     B(tr('Condividi'), 'piano', condividi); B('♥ ' + tr('Sostieni il progetto'), 'piano cuore', sostieni);
     const bv = B('', 'piano', () => { imp.volume = imp.volume > .6 ? .35 : imp.volume > 0 ? 0 : .7; scrivi('ns_impostazioni', imp); volumi(); tv(); }), tv = () => { bv.textContent = imp.volume > .6 ? tr('Volume: alto') : imp.volume > 0 ? tr('Volume: basso') : tr('Volume: muto'); }; tv();
-    tastiVoce(B); if (!app && !tocco()) B(tr('Versione per Windows'), 'piano', perWindows);
+    tastiVoce(B);
     if (app) { B(tr('Schermo intero'), 'piano', () => app('schermo')).title = 'F11'; B(tr('Esci'), 'piano', () => app('esci')); }
     else if (document.fullscreenEnabled) B(tr('Schermo intero'), 'piano', () => { document.fullscreenElement ? document.exitFullscreen() : aSchermoIntero(); });
   }
@@ -1399,7 +1404,7 @@
     if (['dino', 'donna', 'dough'].every(p => F.includes(p))) B(tr('Il gran finale'), 'grosso', () => { tieni('drki'); avvia(q => q.nuova('drki')); });
     B(tr('Carica una partita'), 'piano', () => apriCarica()); B(tr('Prologo'), 'piano', () => { tieni('prologo'); avvia(q => q.nuova('prologo')); }).title = tr('Prologo e introduzione'); B(tr('Come si gioca'), 'piano', () => comeSiGioca()); B(tr('La trama'), 'piano', trama);
     const bg = B('', 'piano', () => { cambiaGrafica(); tg(); }), tg = () => { bg.textContent = imp.hd ? tr('Grafica: nuova') : tr('Grafica: 1992'); }; tg();
-    tastiComuni(B); lingue(P);
+    tastiComuni(B); lingue(P); invitoWindows(P);
     const dice = el('p', 'dice', P); dice.textContent = frase;
     for (const p of ['dough', 'donna', 'dino']) {                 // i tre ritratti del logo sono i pulsanti dei personaggi
       const b = el('button', 'chi ' + p, T); b.setAttribute('aria-label', CHI[p][0] + '. ' + CHI[p][1]); if (F.includes(p)) el('span', 'fatto', b).textContent = tr('✓ Finita');
