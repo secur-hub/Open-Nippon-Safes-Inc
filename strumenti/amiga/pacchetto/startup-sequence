@@ -1,0 +1,4 @@
+; Nippon Safes Inc.: questo disco parte da solo, senza Workbench
+Stack 40000
+SYS:NipponSafes
+Echo "Nippon Safes: arrivederci! Goodbye! Au revoir! Auf Wiedersehen!"

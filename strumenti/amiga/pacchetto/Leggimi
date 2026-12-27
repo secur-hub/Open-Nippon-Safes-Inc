@@ -1,0 +1,72 @@
+NIPPON SAFES INC. per Amiga
+Versione modificata e non ufficiale - Modified, unofficial version
+Gioco originale (c) 1992 Dynabyte Software. Licenza nel file "Licenza".
+Gratis: nessuno può chiederti di pagare questo gioco.
+
+---------------------------------------------------------------- ITALIANO
+
+CHE COSA SERVE
+  AmigaOS 3.0 o successivo, processore 68020 o migliore, disco rigido.
+  Disegni piccoli (320x240): chip AGA e 4 MB di memoria Fast.
+  Disegni grandi (640x480): scheda grafica con CyberGraphX o Picasso96,
+  oppure un Amiga AGA veloce; circa 8 MB di memoria.
+  Provato finora solo con l'emulatore ami68x.
+
+INSTALLARE
+  Doppio clic su "Installa" (serve il programma Installer del Workbench).
+  Oppure copia il cassetto dove vuoi: il gioco parte anche da lì.
+
+GIOCARE
+  Scegli Doug, Donna o Dino nella prima schermata: nessuna password.
+  Clic sinistro: cammina, usa, prendi, apri, parla.
+  Clic destro: esamina. Vale anche per gli oggetti della borsa.
+  Oggetto della borsa: clic per prenderlo in mano, poi clic sulla cosa,
+  sulla persona o sull'altro oggetto con cui usarlo.
+  Doppio clic: il personaggio va più svelto. Spazio: avanti. Esc: menu.
+  La partita si salva da sola a ogni stanza; dal menu hai quattro posti.
+  Finite le tre storie si apre il gran finale.
+
+NELL'ICONA (Icone/Informazioni)
+  LINGUA=it|en|fr|de   SCHERMO=BASSA|ALTA   MODO=0x... (modo video)
+  Valgono la prima volta; poi conta quello che scegli nel menu.
+
+---------------------------------------------------------------- ENGLISH
+
+YOU NEED
+  AmigaOS 3.0 or newer, a 68020 or better, a hard disk.
+  Small pictures (320x240): AGA chips and 4 MB of Fast memory.
+  Large pictures (640x480): a graphics card with CyberGraphX or Picasso96,
+  or a fast AGA Amiga; about 8 MB of memory.
+  Tested so far only with the ami68x emulator.
+
+TO INSTALL
+  Double click "Installa" (it needs the Installer program of Workbench),
+  or copy the drawer where you like: the game runs from there too.
+
+TO PLAY
+  Pick Doug, Donna or Dino on the first screen: no password.
+  Left click: walk, use, take, open, talk.  Right click: examine.
+  Items in the bag: click one to hold it, then click where to use it.
+  Double click: walk faster. Space: go on. Esc: menu.
+  The game saves by itself in every room; the menu has four slots.
+  Finish the three stories to open the grand finale.
+
+---------------------------------------------------------------- FRANÇAIS
+
+  AmigaOS 3.0, 68020, disque dur. Petites images : AGA et 4 Mo de mémoire
+  Fast. Grandes images : carte graphique (ou AGA rapide) et 8 Mo environ.
+  Installation : double-clic sur "Installa".
+  Clic gauche : marcher, utiliser, prendre, parler. Clic droit : examiner.
+  Objets du sac : un clic pour prendre en main, un clic pour utiliser.
+  Double-clic : plus vite. Espace : continuer. Échap : menu.
+  Textes en français, voix en italien ou en anglais seulement.
+
+---------------------------------------------------------------- DEUTSCH
+
+  AmigaOS 3.0, 68020, Festplatte. Kleine Bilder: AGA und 4 MB Fast-RAM.
+  Große Bilder: Grafikkarte (oder schneller AGA-Amiga) und etwa 8 MB.
+  Installieren: Doppelklick auf "Installa".
+  Linksklick: gehen, benutzen, nehmen, reden. Rechtsklick: untersuchen.
+  Gegenstände: anklicken, dann dorthin klicken, wo man sie benutzt.
+  Doppelklick: schneller gehen. Leertaste: weiter. Esc: Menü.
+  Texte auf Deutsch, Stimmen nur auf Italienisch und Englisch.

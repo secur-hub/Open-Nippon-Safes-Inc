@@ -91,7 +91,12 @@ static void leggeProc(void)
   }
   if (v) Close(v); if (f) Close(f); Forbid(); legge = NULL; Signal(padre, SIGF_SINGLE);
 }
-static struct Process *avvia(void (*che)(void), const char *nome, LONG pri) { struct Process *p; SetSignal(0, SIGF_SINGLE); pronto = FALSE; p = CreateNewProcTags(NP_Entry, (ULONG)che, NP_Name, (ULONG)nome, NP_Priority, pri, NP_StackSize, 8000, TAG_DONE); if (p) while (!pronto) Wait(SIGF_SINGLE); return p; }
+static struct Process *avvia(void (*che)(void), const char *nome, LONG pri)      /* NULL se non parte: allora il gioco va avanti senza suoni */
+{
+  struct Process *p; BPTR casa = GetProgramDir() ? DupLock(GetProgramDir()) : 0; SetSignal(0, SIGF_SINGLE); pronto = FALSE;
+  p = casa ? CreateNewProcTags(NP_Entry, (ULONG)che, NP_Name, (ULONG)nome, NP_Priority, pri, NP_StackSize, 8000, NP_HomeDir, casa, TAG_DONE) : CreateNewProcTags(NP_Entry, (ULONG)che, NP_Name, (ULONG)nome, NP_Priority, pri, NP_StackSize, 8000, TAG_DONE);
+  if (!p) { if (casa) UnLock(casa); return NULL; } while (!pronto) Wait(SIGF_SINGLE); if (male) { Delay(5); return NULL; } return p;      /* chi non riesce ad aprire esce da solo */
+}
 BOOL aApri(const char *cartella, WORD lingua)
 {
   char n[80]; BPTR f; ULONG t[5]; WORD i; UBYTE *r; ULONG lungo; padre = FindTask(NULL); strcpy(dove, cartella); sprintf(n, "%s/suoni.dat", cartella); memset(ca, 0, sizeof ca); for (i = 0; i < CANALI; i++) ca[i].poi = -1; ca[CA_VOCE].voce = 1; if (!(f = Open(n, MODE_OLDFILE))) return FALSE;
@@ -117,4 +122,3 @@ void aPrepara(WORD s) { if (ce && s >= 0 && !memo[s]) daPrendere[s] = 1; }
 BOOL aVoce(WORD v) { Suono *q; if (!ce || !conVoci || !voci || v < 0 || v >= nVoci) return FALSE; q = voci + v; if (q->segni & 4) { WORD k = M.punti / 5; v = q->off + (k < 0 ? 0 : k > 21 ? 21 : k); } else if (q->segni & 8) v = q->off + (M.car == DINO ? 0 : M.car == DONNA ? 1 : 2); if (!voci[v].n) return FALSE; aLungo(CA_VOCE, v, 256); return TRUE; }
 void aZitto(void) { aFerma(CA_VOCE, 128); }
 BOOL aParla(void) { return ce && (ca[CA_VOCE].stato || ca[CA_VOCE].poi >= 0); }
-void aStato(void) { WORD i; for (i = 0; i < CANALI; i++) if (ca[i].stato || ca[i].poi >= 0) printf("canale %d stato %d suono %d vol %d/%d pos %ld/%ld scritti %ld usati %ld p %ld k %d poi %d\n", i, ca[i].stato, ca[i].suono, ca[i].vol, ca[i].meta, (long)ca[i].pos, (long)ca[i].lungo, (long)ca[i].scritti, (long)ca[i].usati, (long)ca[i].p, ca[i].k, ca[i].poi); { LONG k, m = 0; for (k = 0; k < PEZZO; k++) { LONG v = somma[k] < 0 ? -somma[k] : somma[k]; if (v > m) m = v; } printf("somma max %ld, ce %d, mescola %lx\n", (long)m, ce, (long)mescola); } fflush(stdout); }

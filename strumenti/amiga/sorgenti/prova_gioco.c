@@ -2,9 +2,7 @@
    RIVEDI=partita.tra   rigioca una partita registrata disegnando la scena, e salva due viste di ogni stanza in PROGDIR:viste
    TESTI                misura tutti i fumetti e controlla che stiano nello schermo */
 #define PROVE
-void aStato(void);
 #include "gioco.c"
-void aStato(void);
 static BPTR rapporto; static ULONG disegnati, tempoScena, tempoMostra;
 static void scriviVista(const char *n, WORD k) { char p[60]; BPTR f; sprintf(p, "PROGDIR:viste/%s.%d.%ld", n, k, (long)M.nome); if ((f = Open(p, MODE_NEWFILE))) { Write(f, colori, 768); Write(f, tela, (LONG)SW * SH); Close(f); } }
 static ULONG eora(void) { struct EClockVal v; ReadEClock(&v); return v.ev_lo; }

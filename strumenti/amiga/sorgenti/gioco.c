@@ -3,6 +3,7 @@
 #include <devices/timer.h>
 #include <dos/dos.h>
 #include <graphics/modeid.h>
+#include <graphics/gfxbase.h>
 #include <intuition/intuition.h>
 #include <libraries/locale.h>
 #include <workbench/startup.h>
@@ -11,6 +12,8 @@
 #include <proto/graphics.h>
 #include <proto/intuition.h>
 #include <proto/locale.h>
+#include <proto/icon.h>
+#include <workbench/workbench.h>
 #include <proto/timer.h>
 #include <stdio.h>
 #include <stdlib.h>
@@ -22,7 +25,7 @@ long __stack = 40000; static const char versione[] = "$VER: NipponSafes 40.1 (28
 #define T(n) TESTO(T_##n)
 #define BATTITO 33
 typedef struct { ULONG magia, modo; WORD alta, lingua, musica, voci, finiti, prologo; WORD spazio[8]; } Scelte;
-static Scelte S = { 0x4e535033, 0, -1, -1, 1, 1, 0, 0 }; static BOOL esci, cambiaSchermo; static struct timerequest tr; struct Device *TimerBase; struct GfxBase *GfxBase; struct IntuitionBase *IntuitionBase; struct Library *AslBase; struct LocaleBase *LocaleBase; static ULONG eclock;
+static Scelte S = { 0x4e535033, 0, -1, -1, 1, 1, 0, 0 }; static BOOL esci, cambiaSchermo; static struct timerequest tr; struct Device *TimerBase; struct GfxBase *GfxBase; struct IntuitionBase *IntuitionBase; struct Library *AslBase; struct LocaleBase *LocaleBase; struct Library *IconBase; static ULONG eclock;
 static WORD mx, my, tasto; static BOOL sin, des, dentro = TRUE; static WORD mano = -1, primoOgg; static BOOL barraDaRifare = TRUE, stanzaNuova, mostrata; static WORD fineChi, finito; static char avvisoT[120]; static ULONG avvisoFino; static char etichetta[160], etichettaVista[160];
 static ULONG ms(void) { struct EClockVal v; ReadEClock(&v); return (ULONG)((((v.ev_hi & 0x3ff) << 22) | (v.ev_lo >> 10)) * 1024 / (eclock / 1000)) + (v.ev_lo & 1023) / (eclock / 1000); }
 
@@ -37,9 +40,6 @@ static void eventi(void)
     ULONG c = m->Class; UWORD k = m->Code; WORD x = m->MouseX, y = m->MouseY; ReplyMsg((struct Message *)m);
     if (c == IDCMP_MOUSEBUTTONS) { mx = x; my = y; if (k == SELECTDOWN) sin = TRUE; if (k == MENUDOWN) des = TRUE; } else if (c == IDCMP_RAWKEY && !(k & 0x80)) tasto = k + 1; else if (c == IDCMP_CLOSEWINDOW) esci = TRUE; else if (c == IDCMP_INACTIVEWINDOW) dentro = FALSE; else if (c == IDCMP_ACTIVEWINDOW) dentro = TRUE;
   }
-#ifdef PROVE
-  if (tasto == 0x19) aStato();
-#endif
   if (!sin && !des) { mx = finestra->MouseX; my = finestra->MouseY; }
 }
 extern WORD origineX, origineY;
@@ -284,10 +284,15 @@ rifai: gRett(0, 0, SW, SH, CO_NERO); sLuce(0); gVignetta(-1); sLuce(0); sTocca(0
 void rivedi(const char *file, const char *nome); void provaTesti(void);
 #endif
 static void errore(const char *s) { static struct EasyStruct e = { sizeof(struct EasyStruct), 0, "Nippon Safes", NULL, "OK" }; e.es_TextFormat = (STRPTR)s; if (IntuitionBase) EasyRequestArgs(NULL, &e, NULL, NULL); }
+static void daIcona(void)                   /* prima volta: LINGUA=it|en|fr|de, SCHERMO=ALTA|BASSA, MODO=0x... scritti nell'icona (li mette l'installer) */
+{
+  struct DiskObject *d; char *t; WORD l; if (!(IconBase = OpenLibrary("icon.library", 37))) return;
+  if ((d = GetDiskObject("PROGDIR:NipponSafes"))) { char **tt = (char **)d->do_ToolTypes; if (S.lingua < 0 && (t = FindToolType((STRPTR *)tt, "LINGUA"))) for (l = 0; l < 4; l++) if (!strcmp(t, LINGUE[l])) S.lingua = l; if (S.alta < 0 && (t = FindToolType((STRPTR *)tt, "SCHERMO"))) S.alta = *t == 'A'; if (!S.modo && (t = FindToolType((STRPTR *)tt, "MODO"))) S.modo = strtoul(t, NULL, 0); FreeDiskObject(d); } CloseLibrary(IconBase);
+}
 static BOOL apri(void)                      /* schermo e disegni nella misura scelta; se la grande non si puo', la piccola */
 {
   WORD alta = S.alta; ULONG libera = AvailMem(MEMF_ANY); if (alta < 0) { ULONG id = BestModeID(BIDTAG_NominalWidth, 640, BIDTAG_NominalHeight, 480, BIDTAG_Depth, 8, TAG_DONE); struct DimensionInfo di; alta = FindName(&SysBase->LibList, "cybergraphics.library") && id != INVALID_ID && libera > 7000000; } S.alta = alta;
-  for (;; alta = 0) { gMemoria = alta ? 5000000 : 1500000; if ((LONG)libera / 2 < gMemoria) gMemoria = libera / 2; if (sMemoria(alta ? 2 : 1) && gApri(alta ? "PROGDIR:dati/alta.dat" : "PROGDIR:dati/bassa.dat") && sApri(S.modo)) return TRUE; sChiudi(); gChiudi(); sLibera(); S.modo = 0; if (!alta) return FALSE; }
+  { WORD giro; for (giro = 0; giro < 2; giro++, alta = !alta) { gMemoria = alta ? 5000000 : 1500000; if ((LONG)libera / 2 < gMemoria) gMemoria = libera / 2; if (sMemoria(alta ? 2 : 1) && gApri(alta ? "PROGDIR:dati/alta.dat" : "PROGDIR:dati/bassa.dat") && sApri(S.modo)) { S.alta = alta; return TRUE; } sChiudi(); gChiudi(); sLibera(); S.modo = 0; } } return FALSE;      /* l'altra misura, se di questa mancano i disegni, la memoria o lo schermo */
 }
 #ifdef PROVE
 static ULONG memoriaPrima;
@@ -299,7 +304,8 @@ int main(int argc, char **argv)
 #ifdef PROVE
   memoriaPrima = AvailMem(MEMF_ANY);
 #endif
-  scelteLeggi(); for (i = 1; i < argc; i++) { if (!strcmp(argv[i], "ALTA")) S.alta = 1; if (!strcmp(argv[i], "BASSA")) S.alta = 0; if (!strncmp(argv[i], "LINGUA=", 7)) { WORD l; for (l = 0; l < 4; l++) if (!strcmp(argv[i] + 7, LINGUE[l])) S.lingua = l; } }
+  scelteLeggi(); daIcona(); if (!(GfxBase->ChipRevBits0 & GFXF_AA_LISA) && !FindName(&SysBase->LibList, "cybergraphics.library")) SetChipRev(SETCHIPREV_BEST);      /* partendo dal disco senza SetPatch i chip AGA sono ancora spenti */
+  for (i = 1; i < argc; i++) { if (!strcmp(argv[i], "ALTA")) S.alta = 1; if (!strcmp(argv[i], "BASSA")) S.alta = 0; if (!strncmp(argv[i], "LINGUA=", 7)) { WORD l; for (l = 0; l < 4; l++) if (!strcmp(argv[i] + 7, LINGUE[l])) S.lingua = l; } }
   if (!datiCarica("PROGDIR:dati/gioco.dat") || !mPrepara()) { errore("dati/gioco.dat?"); male = 20; } else { mAzzera(); M.finiti = S.finiti; aApri("PROGDIR:dati", 0); lingua(S.lingua); aVolumi(S.musica, S.voci);
     do { cambiaSchermo = FALSE; if (!apri()) { errore("AGA / RTG 256: 320x240, 2 MB"); male = 20; break; } sColori(colori, 0);
       for (i = 1; i < argc; i++) if (!strncmp(argv[i], "PROVA=", 6)) { WORD n = atoi(argv[i] + 6); mNuova(n); gioca(); } else if (!strncmp(argv[i], "RIPRENDI=", 9) && carica(argv[i] + 9)) gioca();      /* per le prove */
