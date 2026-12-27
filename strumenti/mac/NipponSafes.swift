@@ -148,7 +148,7 @@ final class Programma: NSObject, NSApplicationDelegate, NSWindowDelegate, WKNavi
     func webView(_ v: WKWebView, didFinish n: WKNavigation!) {
         guard let d = PROVA, !provato else { return }
         provato = true
-        DispatchQueue.main.asyncAfter(deadline: .now() + 100) { NSLog("prova: tempo scaduto"); exit(3) }
+        DispatchQueue.main.asyncAfter(deadline: .now() + 150) { NSLog("prova: tempo scaduto"); exit(3) }
         guard let js = try? String(contentsOf: d.appendingPathComponent("prova.js"), encoding: .utf8) else { NSLog("prova: manca prova.js"); exit(2) }
         v.callAsyncJavaScript(js, arguments: [:], in: nil, in: .page) { r in
             var testo = "", bene = false

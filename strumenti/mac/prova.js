@@ -25,6 +25,9 @@ const inizio = performance.now(), visibile = o => (o.diapositiva === undefined ?
 for (let i = 0; i < 14; i++) { await dormi(2000); R.scena.push(guarda()); }
 let n = 0; const t0 = performance.now(); await new Promise(f => requestAnimationFrame(function g() { n++; performance.now() - t0 < 2000 ? requestAnimationFrame(g) : f(); })); R.fotogrammi = Math.round(n / 2); C.disegna = n > 20 && R.scena.slice(-4).every(visibile);
 /* schermo intero e ritorno alla finestra */
-const h = innerHeight; NIPPON_APP('schermo'); R.intero = [h, 0, screen.height]; await aspetta(() => innerHeight > h + 20, 8); R.intero[1] = innerHeight; await dormi(1500); C.intero = innerHeight > h; R.scena.push(guarda()); C.ancora = visibile(R.scena[R.scena.length - 1]);
+const h = innerHeight; NIPPON_APP('schermo'); R.intero = [h, 0, screen.height]; await aspetta(() => innerHeight > h + 20, 8); R.intero[1] = innerHeight; C.intero = innerHeight > h;
+/* subito dopo la scena deve esserci, e i fotogrammi devono riprendere */
+R.dopo = []; for (let i = 0; i < 8; i++) { let q = 0, via = true; requestAnimationFrame(function g() { q++; if (via) requestAnimationFrame(g); }); await dormi(1500); via = false; const o = guarda(); R.dopo.push([o.s, o.tela, o.fondo, q, document.visibilityState]); }
+C.ancora = R.dopo.every(x => x[2] > 8); C.riprende = R.dopo[7][3] > 15;
 R.controlli = C; const { ritrovato, ...altri } = C; R.ritrovato = ritrovato; R.bene = Object.values(altri).every(Boolean) && !R.errori.length; R.memoriaDopo = Object.keys(localStorage);
 return JSON.stringify(R);

@@ -497,6 +497,16 @@ Da guardare a mano dopo ogni modifica allo schermo: 390 × 664 e 844 × 340 con 
 - Provando il setup su un PC dove il gioco e' gia' installato si tocca quella copia (stesso `AppId`).
 - **Da provare:** installazione dove WebView2 manca (il setup lo scarica da Microsoft), Windows 10, collegamenti che si aprono nel browser. Il setup non e' firmato: Windows puo' mostrare "PC protetto".
 
+## Programma per Mac (ramo `programma-mac`, non ancora pubblicato)
+
+- `strumenti/mac/`: `NipponSafes.swift` (finestra con WebKit, il motore di Safari gia' nel sistema), `costruisci.sh` (programma universale Apple Silicon e Intel, poi l'installer `NipponSafes.pkg` in quattro lingue), `prova.sh` e `prova.js` (installano e provano). Da macOS 13.
+- **Si costruisce su GitHub**, perche' serve un Mac: `.github/workflows/mac.yml`, a mano da Actions o con un push sul ramo `programma-mac`. Prova l'installer su macOS 15 (Apple Silicon e Intel) e 26; il file resta fra gli Artifacts 14 giorni. Se un Mac resta in coda e scade ("not acquired by Runner") mancano macchine libere: si rilancia.
+- I suoni del programma sono AAC: WebKit legge gli Ogg solo da macOS 15.4. Il gioco chiede sempre i `.ogg` e il programma gli da' gli `.m4a`.
+- Schermo intero alla prima apertura, poi ricorda la scelta; Ctrl+Cmd+F cambia. Salvataggi nei dati di WebKit del programma, separati da quelli del sito.
+- **Firma:** solo "di casa". Al primo avvio dell'installer macOS lo blocca: Impostazioni di Sistema, Privacy e sicurezza, "Apri comunque". Per evitarlo serve un account sviluppatore Apple a pagamento.
+- `misura()` ora ridisegna subito la scena: cambiando misura le tele si svuotano e sul Mac Intel, passando a schermo intero durante il gioco, restava nero.
+- **Da provare:** un Mac vero, macOS 13 e 14, collegamenti che si aprono nel browser.
+
 ## Che cosa manca
 
 1. Riascoltare i dubbi sulle voci; effetti di citofoni, radio e nastri anche nelle voci inglesi.

@@ -1512,6 +1512,7 @@
     palco.style.width = vista.W + 'px'; palco.style.height = vista.H + 'px'; palco.style.setProperty('--alto', vista.H + 'px'); mondo.style.width = w + 'px'; mondo.style.height = h + 'px'; palco.style.setProperty('--k', ritto ? Math.min(vista.H / 200, W / 170) : largo ? Math.min(W / 320, H / 200) : k);
     B.style.width = largo ? '' : (lato ? P : ritto ? W : w) + 'px'; B.style.height = largo ? '' : (lato ? h : ritto ? H - vista.H : Q) + 'px';
     const r = conDito ? Math.min(devicePixelRatio || 1, 2, 1600 / w) : Math.min(devicePixelRatio || 1, 2560 / w); tela.width = appoggio.width = Math.round(w * r); tela.height = appoggio.height = Math.round(h * r); fondo.width = tela.width; fondo.height = tela.height; fondoFatto = null; scaldate = ''; ridotte.clear(); k = tela.width / 320; vista.t = ''; applica();
+    if (m && gioca && m.stanza && mostrata === m.nome + '|' + imp.hd + '|' + m.pg.img) disegna(1);      // cambiare misura svuota le tele: si ridisegna subito, perche' il fotogramma dopo puo' tardare (schermo intero su Mac)
   }
   addEventListener('resize', misura); addEventListener('orientationchange', () => setTimeout(misura, 250)); misura();
 
