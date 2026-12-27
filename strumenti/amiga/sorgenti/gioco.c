@@ -30,7 +30,11 @@ static WORD mx, my, tasto; static BOOL sin, des, dentro = TRUE; static WORD mano
 static ULONG ms(void) { struct EClockVal v; ReadEClock(&v); return (ULONG)((((v.ev_hi & 0x3ff) << 22) | (v.ev_lo >> 10)) * 1024 / (eclock / 1000)) + (v.ev_lo & 1023) / (eclock / 1000); }
 
 /* aspetta il prossimo quadro col timer invece che con WaitTOF(): cosi' gli altri processi (i suoni) lavorano intanto */
-static struct MsgPort *portaTimer; static void pausa(void) { if (!portaTimer) { WaitTOF(); return; } tr.tr_node.io_Command = TR_ADDREQUEST; tr.tr_time.tv_secs = 0; tr.tr_time.tv_micro = 2000; DoIO((struct IORequest *)&tr); }
+static struct MsgPort *portaTimer; static ULONG fotogrammi;
+static void pausa(void)                     /* al massimo 60 fotogrammi al secondo; se il computer e' lento cede solo un attimo agli altri programmi */
+{
+  static ULONG ultima; ULONG passati = ms() - ultima, resto = passati < 15 ? 16 - passati : 2; fotogrammi++; if (!portaTimer) { WaitTOF(); return; } tr.tr_node.io_Command = TR_ADDREQUEST; tr.tr_time.tv_secs = 0; tr.tr_time.tv_micro = resto * 1000; DoIO((struct IORequest *)&tr); ultima = ms();
+}
 
 /* ---------- eventi */
 static void eventi(void)
@@ -94,7 +98,8 @@ static void entra(void)                     /* stanza nuova: colori, sfondo e fi
   WORD i; static WORD prima = -1; if (!M.S || M.S->sfondo < 0) return; if (prima != -2) sfuma(FALSE); prima = 0; gStanza(M.nome); if (disegno) { FreeMem(disegno, (LONG)SW * SCH); disegno = NULL; } fogliVisti = -1; timbriFirma = 0; tagliata = FALSE; nSegni = 0; memset(scie, 0, sizeof scie);
   gPrepara(foglioPg()); for (i = 0; i < M.nz; i++) if (M.zone[i].stanza == M.nome) { WORD t = M.zone[i].d->t; if (M.zone[i].d->anim || t == T_DOOR || t == T_GET) gPrepara(foglioDi(&M.zone[i])); } mostrata = FALSE; barraDaRifare = TRUE;
 }
-static BOOL nascosta(Zona *z) { WORD i, j; for (i = 0; i < nNascondi; i++) if (nascondi[i * 2] == z->d->n) for (j = 0; j < M.nz; j++) if (M.zone[j].d->anim && M.zone[j].d->n == nascondi[i * 2 + 1] && mVisibile(&M.zone[j])) return TRUE; return FALSE; }
+/* chi passa per strada nasce fermo nell'angolo in alto a sinistra, e solo dopo qualche istante il suo copione lo mette sulla via: fino ad allora non si disegna */
+static BOOL nascosta(Zona *z) { WORD i, j; if (!z->x && !z->y && z->d->n != Z_BALZO) return TRUE; for (i = 0; i < nNascondi; i++) if (nascondi[i * 2] == z->d->n) for (j = 0; j < M.nz; j++) if (M.zone[j].d->anim && M.zone[j].d->n == nascondi[i * 2 + 1] && mVisibile(&M.zone[j])) return TRUE; return FALSE; }
 static BOOL coperto(WORD i)                 /* un oggetto dietro una tenda o una porta chiusa disegnata dopo */
 {
   WORD j; const WORD *a = M.zone[i].r; for (j = i + 1; j < M.nz; j++) { Zona *p = &M.zone[j]; if (p->d->t == T_DOOR && (p->f & (FR_CLOSED | FR_REMOVE)) == FR_CLOSED && !p->d->anim && p->stanza == M.nome && p->r[0] != NO && p->chiave >= 0) { const WORD *b = p->r; LONG w = (a[2] < b[2] ? a[2] : b[2]) - (a[0] > b[0] ? a[0] : b[0]), h = (a[3] < b[3] ? a[3] : b[3]) - (a[1] > b[1] ? a[1] : b[1]); if (w > 0 && h > 0 && w * h * 10 > 7L * (a[2] - a[0]) * (a[3] - a[1])) return TRUE; } } return FALSE;
@@ -310,12 +315,12 @@ int main(int argc, char **argv)
     do { cambiaSchermo = FALSE; if (!apri()) { errore("AGA / RTG 256: 320x240, 2 MB"); male = 20; break; } sColori(colori, 0);
       for (i = 1; i < argc; i++) if (!strncmp(argv[i], "PROVA=", 6)) { WORD n = atoi(argv[i] + 6); mNuova(n); gioca(); } else if (!strncmp(argv[i], "RIPRENDI=", 9) && carica(argv[i] + 9)) gioca();      /* per le prove */
 #ifdef PROVE
-      for (i = 1; i < argc; i++) { if (!strncmp(argv[i], "RIVEDI=", 7)) rivedi(argv[i] + 7, argv[i] + 7); if (!strcmp(argv[i], "TESTI")) provaTesti(); }
+      for (i = 1; i < argc; i++) { if (!strncmp(argv[i], "FINO=", 5)) rivediFino = atol(argv[i] + 5); if (!strncmp(argv[i], "RIVEDI=", 7)) rivedi(argv[i] + 7, argv[i] + 7); if (!strcmp(argv[i], "TESTI")) provaTesti(); }
 #endif
       while (!esci && menu()) { M.finiti |= S.finiti; gioca(); } if (disegno) { FreeMem(disegno, (LONG)SW * SCH); disegno = NULL; } sChiudi(); gChiudi(); sLibera(); } while (cambiaSchermo && !esci); aChiudi(); }
   mLibera(); datiLibera();
 #ifdef PROVE
-  Delay(10); printf("memoria persa: %ld byte\n", (long)(memoriaPrima - AvailMem(MEMF_ANY)));
+  Delay(10); printf("fotogrammi %ld, memoria persa: %ld byte\n", (long)fotogrammi, (long)(memoriaPrima - AvailMem(MEMF_ANY)));
 #endif
   CloseDevice((struct IORequest *)&tr); if (portaTimer) DeleteMsgPort(portaTimer); CloseLibrary((struct Library *)IntuitionBase); CloseLibrary((struct Library *)GfxBase); return versione[0] ? male : 1;
 }

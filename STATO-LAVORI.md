@@ -1,6 +1,6 @@
 # Stato dei lavori
 
-Quaderno di lavoro del rifacimento: che cosa è stato fatto, come funziona ogni parte, con quali strumenti, come si prova e che cosa manca. Serve a chi riprende il lavoro. Aggiornato al **27 dicembre 2026**.
+Quaderno di lavoro del rifacimento: che cosa è stato fatto, come funziona ogni parte, con quali strumenti, come si prova e che cosa manca. Serve a chi riprende il lavoro. Aggiornato al **28 dicembre 2026**.
 
 Per giocare basta il [README](README.md). **Attenzione: qui e nelle prove ci sono anticipazioni sugli enigmi.**
 
@@ -497,14 +497,38 @@ Da guardare a mano dopo ogni modifica allo schermo: 390 × 664 e 844 × 340 con 
 - Provando il setup su un PC dove il gioco e' gia' installato si tocca quella copia (stesso `AppId`).
 - **Da provare:** installazione dove WebView2 manca (il setup lo scarica da Microsoft), Windows 10, collegamenti che si aprono nel browser. Il setup non e' firmato: Windows puo' mostrare "PC protetto".
 
-## Versione per AmigaOS (in studio, ramo `versione-amiga`)
+## Versione per AmigaOS (ramo `versione-amiga`)
 
-- **A che punto è:** solo studio e prova dei disegni. Il motore va riscritto in C; macchina e misure dello schermo aspettano la scelta del proprietario.
-- **Prova dei disegni:** `node strumenti/amiga/scena.js doughit/fogne doughit/casadough drkiit/hotsushi > scene.json`, poi `python strumenti/amiga/prova_stanze.py scene.json <uscita>` (circa 9 secondi a stanza). Scrive ogni stanza com'era nel 1992, a 320 x 200 e 640 x 400 con 256 colori, a 640 x 400 con milioni di colori.
-- **Misure:** 71 sfondi. A 320 x 200 uno sfondo pesa 62 KB (38-52 compresso), a 640 x 400 250 KB (146-199 compresso). Tutte le figure, senza compressione: 3,1 MB e 12,3 MB.
-- **Voci** (stima): 92 minuti a 11 kHz e 4 bit fanno circa 30 MB per lingua, il doppio a 22 kHz.
-- **Compilatore:** sul PC non c'era. ami68x fa girare vbcc per Amiga; `tools/mkadf.py` e `tools/gen_lha.py` di ami68x creano HDF e LHA.
-- **Limite di ami68x da ricordare:** fuori dai giochi WHDLoad non ha copper, sprite e accesso diretto a Paula. Il programma deve usare le librerie di sistema (schermi di Intuition, `audio.device`): va bene anche per un Amiga vero.
+- **A che punto è:** si gioca tutto, dal prologo al gran finale, con suoni, voci (italiano e inglese), quattro lingue e salvataggi. Ci sono l'installer, l'archivio LHA e il disco HDF. **Provato solo su ami68x**, mai su un Amiga vero né su un altro emulatore. Niente è pubblicato.
+- **Macchina** (scelta del proprietario): un programma solo con due misure. 320 x 240, 256 colori: AGA, 68020, 4 MB di Fast, disco rigido. 640 x 480, 256 colori: scheda grafica o AGA veloce, circa 8 MB. Serve AmigaOS 3.0.
+- **Velocità (stima, non prova):** circa 80.000 istruzioni a fotogramma nella misura piccola e 240.000 in quella grande. Un A1200 base con Fast dovrebbe stare sui 20-25 fotogrammi al secondo; la misura grande chiede un 68030 a 50 MHz o meglio.
+- **Che cosa non c'è:** gli aiuti graduali, la Hall of Fame, il contatore, lo spettacolo in alta definizione e le figure rifatte solo per il web. Le voci francesi e tedesche non esistono in nessuna versione.
+- **Attrezzi:** vbcc 0.9h, il suo target m68k-amigaos e l'NDK 3.2, scaricati da Aminet in una cartella fuori dal progetto, scritta in `amiga-prova/attrezzi.txt`. vbcc gira dentro ami68x. `amiga-prova/` non va su GitHub.
+
+**Come si rifà** (dalla radice del progetto):
+
+1. `node strumenti/amiga/dati.js` e `python strumenti/amiga/grafica.py`: testi, regole e disegni (i passaggi sono scritti in testa ai file).
+2. `node strumenti/amiga/suoni.js regole`, poi `converti suoni|it|en I/N` (a pezzi, anche tre insieme), poi `impacca`. Serve ffmpeg.
+3. `python strumenti/amiga/compila.py nippon`
+4. `node strumenti/amiga/pacchetto.js`: scrive in `amiga-prova/uscita/` `NipponSafes-Amiga.lha` (117 MB) e `NipponSafes-Amiga.hdf` (123 MB). Dentro non c'è niente di Commodore: né ROM, né Workbench, né il programma Installer.
+
+**Com'è fatto** (`strumenti/amiga/sorgenti/`): `motore.c` è la logica, uguale mossa per mossa a `gioco/motore.js`; `gioco.c` stanze, dialoghi, borsa e menu; `schermo.c`, `grafica.c`, `c2p.s` il disegno; `audio.c`, `rumori.c` i suoni (due processi: uno mescola, uno legge dal disco). L'installer è `strumenti/amiga/pacchetto/Installa`, le icone le fa `icone.py`, il disco `disco.js`.
+
+**Prove:**
+
+- `python strumenti/amiga/prova_motore.py`: otto partite registrate dal gioco web e rifatte dal motore in C. Dopo ogni modifica al motore deve dire TUTTO UGUALE.
+- `python strumenti/amiga/prova_gioco.py NOME "EVENTI"`: clic e schermate. Con `PROGRAMMA=nippon_prova`: `RIVEDI=dino.tra` ridisegna una partita intera, `FINO=n` la lascia al passo n a chi prova (così si arriva ai finali), `TESTI` misura tutti i fumetti.
+- `python strumenti/amiga/ascolta.py registrato.wav originale.ogg`: quanto il suono assomiglia all'originale.
+- `python strumenti/amiga/prova_installer.py NOME "EVENTI"`: installa con un Installer vero (4.33) dentro una copia di un disco di Workbench del proprietario, poi rilegge il disco e confronta i file.
+
+**Da sapere:**
+
+- Chi passa nel parco e per strada nasce per qualche istante nell'angolo in alto a sinistra. Su Amiga non si disegna (`nascosta()` in `gioco.c`); nella versione web il lampo può vedersi ancora.
+- Quasi tutti gli Installer dicono "english" anche su un sistema italiano: lo script legge la lingua da `ENV:Language`.
+- Fuori dai giochi WHDLoad ami68x non ha copper, sprite e accesso diretto a Paula: il programma usa solo le librerie di sistema, e va bene anche per un Amiga vero.
+- **Difetto di ami68x** (non corretto, è di un altro progetto): con più processi, le risposte di `audio.device` arrivano solo quando un programma si ferma davvero. Chi gira con `WaitTOF()` e `GetMsg()` resta senza suoni. Il gioco lo evita aspettando con `timer.device`.
+
+**Da provare:** un Amiga vero o WinUAE (velocità, suono, avvio dal disco HDF, scheda grafica), un Installer diverso dal 4.33.
 
 ## Che cosa manca
 
