@@ -16,7 +16,7 @@
 
   // ---------- immagini
   const cache = {};
-  const dalSito = /^https?:$/.test(location.protocol), app = window.NIPPON_APP;      // app: il programma per Windows (strumenti/windows), gli si parla con app('schermo') e app('esci')
+  const app = window.NIPPON_APP, dalSito = !!app || /^https?:$/.test(location.protocol);      // app: il programma per Windows o per Mac (strumenti/windows, strumenti/mac), gli si parla con app('schermo') e app('esci')
   /* il telefono ha poca memoria: le immagini non piu' usate da otto stanze si lasciano andare. Quelle perse per la rete si richiedono da capo */
   let stanzeViste = 0; function sfoltisci(tutte) { for (const p in cache) if (cache[p]._rotta || tutte && conDito && cache[p]._uso < stanzeViste - 8) { delete cache[p]; decodificate.delete(p); } }
   addEventListener('online', () => { sfoltisci(); mostrata = ''; });
@@ -1362,7 +1362,7 @@
     B(tr('Condividi'), 'piano', condividi, 'scopri', 'condividi'); B(tr('Sostieni il progetto'), 'piano cuore', sostieni, 'scopri', 'cuore');
     const bv = B('', 'piano', () => { imp.volume = imp.volume > .6 ? .35 : imp.volume > 0 ? 0 : .7; scrivi('ns_impostazioni', imp); volumi(); tv(); }, 'regole'), tv = () => { bv.textContent = imp.volume > .6 ? tr('Volume: alto') : imp.volume > 0 ? tr('Volume: basso') : tr('Volume: muto'); }; tv();
     tastiVoce(B);
-    if (app) { B(tr('Schermo intero'), 'piano', () => app('schermo'), 'regole').title = 'F11'; B(tr('Esci'), 'piano', () => app('esci'), 'regole'); }
+    if (app) { B(tr('Schermo intero'), 'piano', () => app('schermo'), 'regole').title = app.tasti || 'F11'; B(tr('Esci'), 'piano', () => app('esci'), 'regole'); }
     else if (document.fullscreenEnabled) B(tr('Schermo intero'), 'piano', () => { document.fullscreenElement ? document.exitFullscreen() : aSchermoIntero(); }, 'regole');
   }
   /* voci e testo dei dialoghi: solo nelle lingue registrate; nelle altre il testo c'e' sempre */

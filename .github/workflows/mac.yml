@@ -1,0 +1,39 @@
+# Costruisce il programma per Mac e lo prova su tre Mac di GitHub. Parte a mano (Actions, "Programma per Mac", Run workflow) o con un push sul ramo programma-mac.
+# Non pubblica niente: l'installer resta fra gli "Artifacts" dell'esecuzione.
+name: Programma per Mac
+on:
+  workflow_dispatch:
+  push:
+    branches: [programma-mac]
+permissions:
+  contents: read
+concurrency:
+  group: mac-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  costruisci:
+    runs-on: macos-15
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v7
+      - run: brew install --quiet ffmpeg
+        env: { HOMEBREW_NO_AUTO_UPDATE: 1, HOMEBREW_NO_INSTALL_CLEANUP: 1 }
+      - run: bash strumenti/mac/costruisci.sh
+      - uses: actions/upload-artifact@v7
+        with: { name: NipponSafes-mac, path: mac-prova/NipponSafes.pkg, if-no-files-found: error, compression-level: 0, retention-days: 14 }
+  prova:
+    needs: costruisci
+    strategy:
+      fail-fast: false
+      matrix: { mac: [macos-15, macos-15-intel, macos-26] }
+    runs-on: ${{ matrix.mac }}
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v7
+        with: { sparse-checkout: strumenti/mac }
+      - uses: actions/download-artifact@v8
+        with: { name: NipponSafes-mac }
+      - run: bash strumenti/mac/prova.sh NipponSafes.pkg esiti
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with: { name: "esiti-${{ matrix.mac }}", path: esiti, retention-days: 14 }

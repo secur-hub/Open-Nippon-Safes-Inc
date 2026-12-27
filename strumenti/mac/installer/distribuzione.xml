@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<installer-gui-script minSpecVersion="2">
+    <title>Nippon Safes Inc.</title>
+    <welcome file="benvenuto.html" mime-type="text/html"/>
+    <license file="LICENZA-ORIGINALE.txt" mime-type="text/plain"/>
+    <conclusion file="fine.html" mime-type="text/html"/>
+    <options customize="never" require-scripts="false" hostArchitectures="arm64,x86_64"/>
+    <!-- per tutti gli utenti (Applicazioni) oppure solo per se', senza password di amministratore -->
+    <domains enable_anywhere="false" enable_currentUserHome="true" enable_localSystem="true"/>
+    <volume-check><allowed-os-versions><os-version min="@MINIMO@"/></allowed-os-versions></volume-check>
+    <choices-outline><line choice="gioco"/></choices-outline>
+    <choice id="gioco" title="Nippon Safes Inc."><pkg-ref id="app.nipponsafes.gioco"/></choice>
+    <pkg-ref id="app.nipponsafes.gioco" version="@VERSIONE@" onConclusion="none">gioco.pkg</pkg-ref>
+</installer-gui-script>

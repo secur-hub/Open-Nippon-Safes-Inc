@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>CFBundleIdentifier</key><string>app.nipponsafes.gioco</string>
+	<key>CFBundleName</key><string>Nippon Safes Inc.</string>
+	<key>CFBundleDisplayName</key><string>Nippon Safes Inc.</string>
+	<key>CFBundleExecutable</key><string>NipponSafes</string>
+	<key>CFBundleIconFile</key><string>icona</string>
+	<key>CFBundlePackageType</key><string>APPL</string>
+	<key>CFBundleInfoDictionaryVersion</key><string>6.0</string>
+	<key>CFBundleShortVersionString</key><string>@VERSIONE@</string>
+	<key>CFBundleVersion</key><string>@VERSIONE@</string>
+	<key>CFBundleDevelopmentRegion</key><string>en</string>
+	<key>CFBundleLocalizations</key><array><string>it</string><string>en</string><string>fr</string><string>de</string></array>
+	<key>LSMinimumSystemVersion</key><string>@MINIMO@</string>
+	<key>LSApplicationCategoryType</key><string>public.app-category.adventure-games</string>
+	<key>NSHighResolutionCapable</key><true/>
+	<key>NSPrincipalClass</key><string>NSApplication</string>
+	<key>NSHumanReadableCopyright</key><string>Versione modificata / modified version. Original game © 1992 Dynabyte Software</string>
+</dict>
+</plist>
