@@ -480,12 +480,23 @@ Da guardare a mano dopo ogni modifica allo schermo: 390 × 664 e 844 × 340 con 
 - **Dominio definitivo:** da comprare e collegare allo stesso progetto.
 - Limiti da ricordare: massimo 25 MB per file e 20.000 file per versione sul piano gratuito. Oggi circa 3.000 file, 198 MB.
 
+## Programma per Windows (versione 38)
+
+- `strumenti/windows/`: `NipponSafes.cs` (finestra senza bordi con WebView2, il motore di Edge gia' in Windows), `setup.iss` (setup in quattro lingue, per il solo utente, voci a scelta), `costruisci.ps1` (li costruisce; in cima c'e' scritto che cosa serve). Il risultato va in `windows-prova/`, fuori dal deposito: setup di 214 MB, programma 169 KB.
+- Il gioco e' la stessa cartella `gioco/` del sito. Dentro il programma esiste `NIPPON_APP` (`app` in `schermo.js`): il menu mostra "Esci" e "Schermo intero" parla con la finestra. La Hall of Fame mostra solo i propri tempi, "Scrivici" usa la posta, il contatore delle partite e' spento.
+- Parte a schermo intero e ricorda la scelta; F11 cambia. Salvataggi in `%LOCALAPPDATA%\NipponSafesInc`, separati da quelli del sito: disinstallando si chiede se cancellarli.
+- Il numero del setup e' quello della versione del gioco (righe della cronistoria).
+- **Dove sta:** fra le Releases di GitHub, file `NipponSafes-setup.exe`. Il sito (menu, "Versione per Windows", solo da computer; pagina "Scopri il gioco") e il README puntano a `releases/latest/download/NipponSafes-setup.exe`: **il nome del file non deve cambiare** e ogni release deve averlo.
+- **Per una versione nuova:** `costruisci.ps1`, poi `gh release create v<numero> windows-prova/NipponSafes-setup.exe`. Non parte da solo col push: il programma resta alla versione dell'ultima release.
+- Provando il setup su un PC dove il gioco e' gia' installato si tocca quella copia (stesso `AppId`).
+- **Da provare:** installazione dove WebView2 manca (il setup lo scarica da Microsoft), Windows 10, collegamenti che si aprono nel browser. Il setup non e' firmato: Windows puo' mostrare "PC protetto".
+
 ## Che cosa manca
 
 1. Riascoltare i dubbi sulle voci; effetti di citofoni, radio e nastri anche nelle voci inglesi.
 2. Voci in francese e tedesco (facoltativo: circa 1.100 battute per lingua).
 3. Prova su telefoni veri, soprattutto iPhone: musica ed effetti, ritorno da un'altra app, sincronia, fluidità (anche durante lo spettacolo di Donna), cassetto della borsa, cassetta degli attrezzi, radio di Doug.
-4. Idee non decise: controller, versione a schermo intero installabile.
+4. Idee non decise: controller.
 
 ## Materiale che non è qui
 

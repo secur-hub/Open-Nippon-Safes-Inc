@@ -16,7 +16,7 @@
 
   // ---------- immagini
   const cache = {};
-  const dalSito = /^https?:$/.test(location.protocol);
+  const dalSito = /^https?:$/.test(location.protocol), app = window.NIPPON_APP;      // app: il programma per Windows (strumenti/windows), gli si parla con app('schermo') e app('esci')
   /* il telefono ha poca memoria: le immagini non piu' usate da otto stanze si lasciano andare. Quelle perse per la rete si richiedono da capo */
   let stanzeViste = 0; function sfoltisci(tutte) { for (const p in cache) if (cache[p]._rotta || tutte && conDito && cache[p]._uso < stanzeViste - 8) { delete cache[p]; decodificate.delete(p); } }
   addEventListener('online', () => { sfoltisci(); mostrata = ''; });
@@ -1197,6 +1197,11 @@
     const via = (t, u, c) => { const a = document.createElement('a'); a.className = c; a.textContent = t; a.href = u; a.target = '_blank'; a.rel = 'noopener noreferrer'; r.insertBefore(a, r.lastChild); };
     via(tr('Dona con PayPal'), DONA.conto + '?locale.x=' + DONA.paese[LINGUA.cod], 'si'); via(tr('Scarica da GitHub'), DONA.codice, '');
   }
+  /* il setup sta fra le "Releases" di GitHub: ogni pubblicazione usa lo stesso nome, cosi' il collegamento porta sempre all'ultima (strumenti/windows) */
+  function perWindows() {
+    const E = apriFinestra(tr('Versione per Windows'), tr('Il gioco come programma: si apre a schermo intero e funziona anche senza internet. È gratis, come qui.'), [[tr('Chiudi')]]), r = E.nextSibling; E.className = 'dona'; for (const t of [tr('Per Windows 10 e 11, circa 215 MB. Durante l\'installazione scegli se tenere le voci in italiano, in inglese o tutte e due.'), tr('Le partite salvate nel browser non passano al programma: lì si ricomincia.')]) el('p', '', E).textContent = t; el('p', 'nota', E).textContent = tr('Il setup non è firmato. Se compare "PC protetto da Windows", premi "Ulteriori informazioni" e poi "Esegui comunque".');
+    const a = document.createElement('a'); a.className = 'si'; a.textContent = tr('Scarica il setup'); a.href = DONA.codice + '/releases/latest/download/NipponSafes-setup.exe'; a.rel = 'noopener noreferrer'; r.prepend(a);
+  }
   /* la storia della riedizione, raccontata dal proprietario. Autori: manuale del 1992, Hall of Light, ScummVM. Numeri: voci/it.js e voci/en.js */
   const POSTA = 'faraone82@gmail.com';
   /* il modulo spedisce al servizio strumenti/contatto. L'antibot vale solo per l'indirizzo del sito: altrove (gioco scaricato) resta il collegamento alla posta */
@@ -1252,7 +1257,8 @@
     [26, tr('La Hall of Fame: chi finisce le tre storie nel minor tempo entra in classifica, con nome, bandiera e personaggio')],
     [26, tr('Una pagina chiara su privacy e cookie: che cosa si salva, dove e come cancellarlo')],
     [27, tr('Chi finisce le tre storie trova sempre la Hall of Fame, anche se ha chiuso il gioco durante il finale'), tr('L\'elenco di chi ha finito il gioco, anche senza i tempi per la classifica')],
-    [27, tr('Nelle voci italiane citofoni, radio, nastri e spioncino suonano come tali'), tr('Il Dr. Ki dice a voce anche la battuta che mancava')]
+    [27, tr('Nelle voci italiane citofoni, radio, nastri e spioncino suonano come tali'), tr('Il Dr. Ki dice a voce anche la battuta che mancava')],
+    [27, tr('La versione per Windows: si installa, si apre a schermo intero e funziona anche senza internet')]
   ], giorno = g => new Date(2026, 11, g).toLocaleDateString(LINGUA.cod, { day: 'numeric', month: 'long', year: 'numeric' });
   function cronistoria() {
     const L = versioni(), E = apriFinestra(tr('Cronistoria delle versioni'), tr('Versione attuale: {0}', L.length) + ' (' + giorno(L[L.length - 1][0]) + ')', [[tr('Indietro'), perche], [tr('Chiudi'), null, 1]]); E.className = 'racconto versioni'; E.parentNode.querySelector('.chiudi').focus({ focusVisible: false, preventScroll: true });
@@ -1299,7 +1305,7 @@
   }, 1000);
   async function chiediAlbo(dove, d) { const r = await fetch(ALBO + '/' + dove, { method: 'POST', headers: { 'Content-Type': 'text/plain' }, credentials: 'omit', body: JSON.stringify({ ...d, prova: diProva }) }); if (r.status === 422) return { errore: (await r.json()).errore }; if (!r.ok) throw new Error(r.status); return r.json(); }
   function gloria() {
-    const E = apriFinestra('Hall of Fame', '', [[tr('Chiudi'), null, 1]]), foglio = E.parentNode, dalWeb = /^https?:$/.test(location.protocol), ritratti = img('hd/menu.webp'), mio = mioAlbo, tieniMio = x => tieniAlbo({ invitato: mio().invitato, ...x }); E.className = 'racconto gloria'; foglio.querySelector('.chiudi').focus({ focusVisible: false, preventScroll: true });
+    const E = apriFinestra('Hall of Fame', '', [[tr('Chiudi'), null, 1]]), foglio = E.parentNode, dalWeb = dalSito && !app, ritratti = img('hd/menu.webp'), mio = mioAlbo, tieniMio = x => tieniAlbo({ invitato: mio().invitato, ...x }); E.className = 'racconto gloria'; foglio.querySelector('.chiudi').focus({ focusVisible: false, preventScroll: true });
     const volto = (p, c, muto) => { const t = el('canvas', 'volto_' + c, p), [x, w] = { dough: [.511, .137], donna: [.660, .143], dino: [.814, .143] }[c]; t.width = 150; t.height = 170; t.setAttribute('role', 'img'); t.setAttribute('aria-label', muto ? CHI_NOME[c] : tr('La storia più veloce: {0}', CHI_NOME[c])); const f = () => { const q = t.getContext('2d'); q.imageSmoothingQuality = 'high'; q.drawImage(ritratti, x * ritratti.naturalWidth, .397 * ritratti.naturalHeight, w * ritratti.naturalWidth, .278 * ritratti.naturalHeight, 0, 0, 150, 170); }; pronta(ritratti) ? f() : ritratti.addEventListener('load', f, { once: true }); };
     let nazioni = null; try { nazioni = new Intl.DisplayNames([LINGUA.cod], { type: 'region' }); } catch (e) { /* resta la sigla */ }
     el('p', '', E).textContent = tr('Chi finisce le tre storie nel minor tempo. Si contano solo i minuti di gioco vero, senza il prologo e il finale.'); if (diProva) el('p', 'nota', E).textContent = tr('Qui sei nella prova: questa classifica è separata da quella vera.');
@@ -1338,8 +1344,9 @@
     B(tr('Perché questa riedizione'), 'piano', perche);
     B(tr('Condividi'), 'piano', condividi); B('♥ ' + tr('Sostieni il progetto'), 'piano cuore', sostieni);
     const bv = B('', 'piano', () => { imp.volume = imp.volume > .6 ? .35 : imp.volume > 0 ? 0 : .7; scrivi('ns_impostazioni', imp); volumi(); tv(); }), tv = () => { bv.textContent = imp.volume > .6 ? tr('Volume: alto') : imp.volume > 0 ? tr('Volume: basso') : tr('Volume: muto'); }; tv();
-    tastiVoce(B);
-    if (document.fullscreenEnabled) B(tr('Schermo intero'), 'piano', () => { document.fullscreenElement ? document.exitFullscreen() : aSchermoIntero(); });
+    tastiVoce(B); if (!app && !tocco()) B(tr('Versione per Windows'), 'piano', perWindows);
+    if (app) { B(tr('Schermo intero'), 'piano', () => app('schermo')).title = 'F11'; B(tr('Esci'), 'piano', () => app('esci')); }
+    else if (document.fullscreenEnabled) B(tr('Schermo intero'), 'piano', () => { document.fullscreenElement ? document.exitFullscreen() : aSchermoIntero(); });
   }
   /* voci e testo dei dialoghi: solo nelle lingue registrate; nelle altre il testo c'e' sempre */
   function tastiVoce(B) {

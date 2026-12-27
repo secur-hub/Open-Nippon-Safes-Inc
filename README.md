@@ -8,6 +8,8 @@
 
 **Sempre l'ultima versione, gratis, su telefono e computer. Niente da scaricare.**
 
+**Per Windows, anche senza internet:** [scarica il setup](https://github.com/secur-hub/Open-Nippon-Safes-Inc/releases/latest/download/NipponSafes-setup.exe) (215 MB, a schermo intero)
+
 **Play now, free, in your browser:** [English](https://nipponsafes.app/en/) · [Français](https://nipponsafes.app/fr/) · [Deutsch](https://nipponsafes.app/de/)
 
 </div>
