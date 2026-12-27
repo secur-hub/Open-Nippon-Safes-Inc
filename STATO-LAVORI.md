@@ -154,6 +154,13 @@ Sul telefono si finiva per aprirla e chiuderla senza riuscire a prendere niente.
 - Finché dentro resta qualcosa, toccare la cassetta aperta la fa guardare invece di chiuderla. Si esce con la X, toccando fuori o con Esc. Vuota, si apre e si chiude come prima.
 - Il disegno è `gioco/hd/cassetta_dentro.webp`, fatto da `strumenti/disegni/cassetta.html` (`node strumenti/disegni/cassetta.js` lo rifà). Gli oggetti sono figure a parte.
 
+## Hanno finito il gioco (versione 36)
+
+Sul sito dal 27 dicembre 2026, col sì del proprietario. Un suo amico aveva finito il gioco senza che comparisse niente: aveva cominciato prima della classifica.
+
+- Chi ha finito le tre storie ma non ha tutti e tre i tempi può iscriversi all'elenco "Hanno finito il gioco" (nome, bandiera, ritratto a scelta, senza tempo). Tabella `finiti` in `nippon-gloria`; quando arrivano i tre tempi la riga passa da sola in classifica. Dalla pagina di gestione si toglie come le altre.
+- La finestra si apre da sola una volta per ogni risultato nuovo (`invitaGloria()`), guardando la memoria a ogni menu: funziona anche se il gioco si chiude durante il finale, e per chi aveva finito prima.
+
 ## Privacy e cookie (versione 35)
 
 Sul sito dal 26 dicembre 2026, su richiesta e col sì del proprietario. Come responsabile dei dati compare "Secur Hub", per sua scelta: niente nome e cognome.
