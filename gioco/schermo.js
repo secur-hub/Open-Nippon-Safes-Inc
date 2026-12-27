@@ -1251,7 +1251,8 @@
     [26, tr('Gli aiuti sono liberi nel prologo e contati nelle storie: due, poi uno nuovo ogni mezz\'ora di gioco')],
     [26, tr('La Hall of Fame: chi finisce le tre storie nel minor tempo entra in classifica, con nome, bandiera e personaggio')],
     [26, tr('Una pagina chiara su privacy e cookie: che cosa si salva, dove e come cancellarlo')],
-    [27, tr('Chi finisce le tre storie trova sempre la Hall of Fame, anche se ha chiuso il gioco durante il finale'), tr('L\'elenco di chi ha finito il gioco, anche senza i tempi per la classifica')]
+    [27, tr('Chi finisce le tre storie trova sempre la Hall of Fame, anche se ha chiuso il gioco durante il finale'), tr('L\'elenco di chi ha finito il gioco, anche senza i tempi per la classifica')],
+    [27, tr('Nelle voci italiane citofoni, radio, nastri e spioncino suonano come tali'), tr('Il Dr. Ki dice a voce anche la battuta che mancava')]
   ], giorno = g => new Date(2026, 11, g).toLocaleDateString(LINGUA.cod, { day: 'numeric', month: 'long', year: 'numeric' });
   function cronistoria() {
     const L = versioni(), E = apriFinestra(tr('Cronistoria delle versioni'), tr('Versione attuale: {0}', L.length) + ' (' + giorno(L[L.length - 1][0]) + ')', [[tr('Indietro'), perche], [tr('Chiudi'), null, 1]]); E.className = 'racconto versioni'; E.parentNode.querySelector('.chiudi').focus({ focusVisible: false, preventScroll: true });

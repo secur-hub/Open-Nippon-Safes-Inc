@@ -1,7 +1,7 @@
 """Voci del gioco: dalle battute registrate ricava l'audio leggero e la sequenza a tempo delle posizioni della bocca. Tutto sul computer: numpy e ffmpeg.
 python -I strumenti/voci.py [passi] [chi ...] [secondi=N]      passi: ascolta audio modelli bocche indici    (nessun passo = tutti, nell'ordine; chi = doug dino donna ...)
   ascolta   voci/registrazioni/*.mp3 -> taglio dei silenzi, volume misurato, impronta del suono ogni 5 ms (in prova-hd/labiale/tempi)
-  audio     -> gioco/voci/it/<codice>.ogg (Opus mono; -18 LUFS, sussurri un po' piu' piano e urla un po' piu' forti)
+  audio     -> gioco/voci/it/<codice>.ogg (Opus mono; -18 LUFS, sussurri un po' piu' piano e urla un po' piu' forti); se c'e' voci/effetti/<codice>.flac usa quello
   modelli   addestra i suoni dell'italiano: prima su doug, dino e donna insieme, poi adattati a ogni voce. Solo se mancano; "rifai" (senza secondi=N) li rifa'
   bocche    testo -> fonemi -> allineamento col suono -> posizioni della bocca; scrive anche dubbi.txt
   indici    -> gioco/voci/it.js e gioco/voci/posti.js
@@ -35,10 +35,14 @@ def tempo_finito(): return FINE and time.time() > FINE
 
 # ---------- suono ----------
 def ffmpeg(*a): subprocess.run(['ffmpeg', '-v', 'error', '-nostdin', '-y', '-threads', '1', *a], check=True)
-def decodifica(codici):
-    """piu' battute con un ffmpeg solo: avviarlo costa piu' che decodificare"""
+def effetto(c): return f'{VOCI}/effetti/{c}.flac'
+def segno(c, stato):
+    """da che cosa nasce il file del gioco: la registrazione e, se c'e', la sua versione con l'effetto (citofono, porta, nastro...). Se una delle due cambia, il file si rifa'"""
+    return stato[c]['mp3']+('+'+impronta(open(effetto(c), 'rb').read()) if os.path.exists(effetto(c)) else '')
+def decodifica(codici, con_effetto=False):
+    """piu' battute con un ffmpeg solo: avviarlo costa piu' che decodificare. con_effetto = al posto della registrazione pulita la sua versione con l'effetto, dove c'e' (stessa durata, stessi tempi)"""
     os.makedirs(LAV+'/tmp', exist_ok=True); D = [f'{LAV}/tmp/{i}.s16' for i in range(len(codici))]
-    ffmpeg(*sum((['-i', f'{VOCI}/registrazioni/{c}.mp3'] for c in codici), []), *sum((['-map', f'{i}:a', '-f', 's16le', '-ac', '1', '-ar', str(SR), d] for i, d in enumerate(D)), []))
+    ffmpeg(*sum((['-i', effetto(c) if con_effetto and os.path.exists(effetto(c)) else f'{VOCI}/registrazioni/{c}.mp3'] for c in codici), []), *sum((['-map', f'{i}:a', '-f', 's16le', '-ac', '1', '-ar', str(SR), d] for i, d in enumerate(D)), []))
     for c, d in zip(codici, D):
         x = np.fromfile(d, '<i2').astype('f4')/32768; yield c, x
 def filtra(x, risposta):
@@ -336,23 +340,23 @@ def audio(codici, regia, stato):
     for c in codici:
         if c in stato: V.setdefault(regia[c]['chi'], []).append(stato[c]['lufs'])
     for v in V: rif.setdefault(v, round(float(np.median(V[v])), 2))
-    L = [c for c in codici if c in stato and (stato[c].get('ogg') != stato[c]['mp3'] or not os.path.exists(f'{USCITA}/{COD}/{c}.ogg'))]; fatti = 0
+    L = [c for c in codici if c in stato and (stato[c].get('ogg') != segno(c, stato) or not os.path.exists(f'{USCITA}/{COD}/{c}.ogg'))]; fatti = 0
     for i in range(0, len(L), 16):
         if tempo_finito(): break
         G = L[i:i+16]; A = []; B = []
-        for j, (c, x) in enumerate(decodifica(G)):
+        for j, (c, x) in enumerate(decodifica(G, True)):
             s = stato[c]; x = filtra(x, passa_alto)[int(s['da']*SR):int(s['a']*SR)]; meta = -18+np.clip(.5*(s['lufs']-rif[regia[c]['chi']]), -4, 3)
-            y = x*10**((meta-s['lufs'])/20); y = limita(y, .79)*10**(min(1.5, max(0, meta-volume(limita(y, .79))))/20); y = limita(y, .79); k = SR//200; y[:k] *= np.linspace(0, 1, k); k = SR//25; y[-k:] *= np.linspace(1, 0, k)
+            y = x*10**((meta-volume(x))/20); y = limita(y, .79)*10**(min(1.5, max(0, meta-volume(limita(y, .79))))/20); y = limita(y, .79); k = SR//200; y[:k] *= np.linspace(0, 1, k); k = SR//25; y[-k:] *= np.linspace(1, 0, k)
             y.astype('<f4').tofile(f'{LAV}/tmp/{j}.f32'); A += ['-f', 'f32le', '-ar', str(SR), '-ac', '1', '-i', f'{LAV}/tmp/{j}.f32']; B += ['-map', f'{j}:a', '-map_metadata', '-1', '-fflags', '+bitexact', '-c:a', 'libopus', '-b:a', '40k', '-application', 'audio', '-f', 'ogg', f'{LAV}/tmp/{j}.ogg']
         ffmpeg(*A, *B)
-        for j, c in enumerate(G): sposta(f'{LAV}/tmp/{j}.ogg', f'{USCITA}/{COD}/{c}.ogg'); stato[c]['ogg'] = stato[c]['mp3']; fatti += 1
+        for j, c in enumerate(G): sposta(f'{LAV}/tmp/{j}.ogg', f'{USCITA}/{COD}/{c}.ogg'); stato[c]['ogg'] = segno(c, stato); fatti += 1
     return fatti, len(L)-fatti
 
 # ---------- indici ----------
 def indici(codici, regia, stato, fatte):
     J = lambda d: json.dumps(d, ensure_ascii=False, separators=(',', ':')); testa = '// generato da strumenti/voci.py: non modificare a mano\n'; p = {} if ALTRA else leggi_json(VOCI+'/posti.json')
     if not ALTRA: p['posti'] = {k.replace('donnait/casadough|dough|-#2|', 'donnait/casadough|dough|donna13|'): c for k, c in p['posti'].items()}      # il nodo senza nome del 1992 ora si chiama donna13 (prepara_dati.py)
-    K = [c for c in codici if c in fatte and stato.get(c, {}).get('ogg') == stato[c]['mp3'] and os.path.exists(f'{USCITA}/{COD}/{c}.ogg')]
+    K = [c for c in codici if c in fatte and stato.get(c, {}).get('ogg') == segno(c, stato) and os.path.exists(f'{USCITA}/{COD}/{c}.ogg')]
     # l'inglese ha una traduzione sola per battuta (lingue/parlato.en.txt): niente varianti
     if not ALTRA: scrivi(USCITA+'/posti.js', testa+'(window.VOCI=window.VOCI||{}).posti='+J(p['posti']).replace('","', '",\n"')+';\nVOCI.varianti='+J({l: v for l, v in p['varianti'].items() if l != 'en'})+';\n')
     scrivi(USCITA+f'/{COD}.js', testa+f'(window.VOCI=window.VOCI||{{}}).{COD}='+'{\n'+',\n'.join(f'{J(c)}:[{stato[c]["a"]-stato[c]["da"]:.2f},"{fatte[c]["bocca"]}"]' for c in K)+'};\n')

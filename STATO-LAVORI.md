@@ -1,6 +1,6 @@
 # Stato dei lavori
 
-Quaderno di lavoro del rifacimento: che cosa è stato fatto, come funziona ogni parte, con quali strumenti, come si prova e che cosa manca. Serve a chi riprende il lavoro. Aggiornato al **26 dicembre 2026**.
+Quaderno di lavoro del rifacimento: che cosa è stato fatto, come funziona ogni parte, con quali strumenti, come si prova e che cosa manca. Serve a chi riprende il lavoro. Aggiornato al **27 dicembre 2026**.
 
 Per giocare basta il [README](README.md). **Attenzione: qui e nelle prove ci sono anticipazioni sugli enigmi.**
 
@@ -24,7 +24,7 @@ Prima di pubblicare si controlla con `git log -5 --format='%an | %cn'`.
 | Fondali, personaggi, oggetti, ritratti | ridisegnati; restano del 1992 pochi dettagli |
 | Musiche ed effetti | rifatti |
 | Lingue | italiano, inglese, francese, tedesco |
-| Voci | italiano completo tranne una battuta da rifare (1.148 file, circa 92 minuti, 30 MB); nelle altre lingue c'è il testo |
+| Voci | italiano completo (1.149 file, circa 92 minuti, 30 MB) e inglese completo (1.149 file, 29 MB); in francese e tedesco c'è il testo |
 | Labbra che seguono la voce | finite per tutti i personaggi che parlano |
 | Telefono | scena a tutto schermo in verticale, borsa a scomparsa in orizzontale |
 | Pubblicazione | questo deposito (ramo `main`) e un sito di prova che si aggiorna a ogni invio |
@@ -140,7 +140,7 @@ Revisione generale del gioco, poi corretto quasi tutto quello che è emerso.
 
 **Lingue:** le sviste del 1992 stanno in `strumenti/lingue/correzioni.txt` e si applicano con `python -I strumenti/correggi.py` (domande sbagliate, l'indizio di Subu all'arena del sumo, refusi). Il verbo non si ripete più ("Examine examine..."), i nomi propri restano maiuscoli, gli articoli ci sono anche in francese e tedesco.
 
-**Da rifare:** la registrazione `drki_5aeda9` (Dr. Ki, `dinoit/plaza4`) era tagliata dopo un secondo: tolta, al suo posto compare il testo. Va rigenerata dalle registrazioni di partenza.
+**Fatto (versione 37):** la registrazione `drki_5aeda9` (Dr. Ki, `dinoit/plaza4`) era tagliata dopo un secondo ed era stata tolta. L'originale era intero: rimontata, 6,24 secondi, con le sue bocche.
 
 **Non toccati:** il nome Doug/Dough nei testi italiani, che oscilla già nell'originale; i vecchi suoni non usati in `gioco/audio` (`rifatta_action`, `rifatta_donnasing`, `rifatta_karasing`, `nuovo_strada`, `nuovo_passo*`), che i giocatori non scaricano.
 
@@ -380,10 +380,18 @@ Deciso il 25 dicembre 2026: prima i testi e il copione, poi una prova piccola (u
 - **Registrare sempre con `/v1/text-to-speech/<voce>/with-timestamps`** (stesso prezzo): dà anche il tempo di ogni lettera, da salvare in `voci/en/tempi/<codice>.json` come `{"lettere": [[carattere, inizio, fine], ...]}`. Con quella guida `inglese.py` riconosce una frasetta alla volta e non si perde su risate, sussurri e urla. Senza guida il riconoscitore pronto riesce su 112 frasi di prova su 160.
 - **Crediti:** spesi per l'inglese 39.777 in tutto; ne restano 34.335 fino al 24 gennaio 2027 (circa 0,4 per carattere, indicazioni comprese).
 - **Indicazioni di recitazione:** quelle italiane, fra quadre, si rileggono dalla cronologia del conto ElevenLabs (`/v1/history`, campo `dialogue`): corrispondono esattamente per 948 battute su 1.149. Vanno riportate sul testo inglese in `voci/en/regia/regia.json`.
-- **Citofoni, radio e robot non hanno effetti:** confrontando le registrazioni italiane pulite con quelle nel gioco sono uguali, quindi in inglese non manca niente e il computer del proprietario non serve. Voci di poliziotto grosso e secondo monaco: "Direttore del museo" e "Figaro", come in italiano. `giornalaio_429b3a` è la stessa registrazione di `giornalaio_15631b`.
+- **Effetti delle voci: in inglese mancano ancora.** Qui era scritto che non esistono: non è così. In italiano erano pronti (75 battute) ma non erano mai entrati nel gioco, vedi "Effetti delle voci".
+- Voci di poliziotto grosso e secondo monaco: "Direttore del museo" e "Figaro", come in italiano. `giornalaio_429b3a` è la stessa registrazione di `giornalaio_15631b`.
 - **Corretto insieme:** in inglese, francese e tedesco i commenti del narratore all'ingresso di 14 stanze (e uno alla fine) erano testo semplice e non un elenco di righe: lo schermo dava errore e non comparivano. Sistemato in `lingua.js`, con una prova in `prove/lingua.js`.
 - **Traduzioni del menu:** `lingue.py` vuole gli archivi del 1992; per cambiare solo il menu si aggiorna `menu.txt` e si riscrive la voce `menu` di `gioco/lingue/*.js` con le stesse regole.
 - **Mancano:** l'ascolto del proprietario e i rifacimenti. Per rifare una battuta: registrarla, `voci.py en`, copiare `.ogg` e `en.js`.
+
+### Effetti delle voci (versione 37)
+
+- 75 battute italiane si sentono attraverso qualcosa o hanno un timbro diverso da chi divide la stessa voce: citofoni, radio e televisore, imperatore dietro lo spioncino, nastro del vecchio socio, uccello, robot, karaoke; ritocchi leggeri a monaci, cassiera, Mister Y e pochi altri.
+- **Perché mancavano:** erano stati preparati pochi minuti dopo il montaggio delle voci, e `voci.py` non li leggeva. Ora in `audio` usa `voci/effetti/<codice>.flac` al posto della registrazione, se c'è, e rifà il file quando l'effetto cambia. Durata e tempi sono quelli della registrazione, quindi le bocche non cambiano.
+- Le registrazioni e gli effetti stanno solo sul computer del proprietario (`voci/effetti.py` li crea): **non rimontare le voci italiane senza quella cartella**, o si perdono di nuovo.
+- **Inglese:** gli effetti non ci sono. Per averli servono le registrazioni inglesi e la stessa tabella di `voci/effetti.py`.
 
 ### Dubbi da riascoltare
 - "Doug" suona "Dag" quasi sempre: per ora lasciato così.
@@ -474,11 +482,10 @@ Da guardare a mano dopo ogni modifica allo schermo: 390 × 664 e 844 × 340 con 
 
 ## Che cosa manca
 
-1. Riascoltare i dubbi sulle voci e rifare `drki_5aeda9`.
-2. Voci in inglese, francese e tedesco (facoltativo: circa 1.100 battute per lingua).
+1. Riascoltare i dubbi sulle voci; effetti di citofoni, radio e nastri anche nelle voci inglesi.
+2. Voci in francese e tedesco (facoltativo: circa 1.100 battute per lingua).
 3. Prova su telefoni veri, soprattutto iPhone: musica ed effetti, ritorno da un'altra app, sincronia, fluidità (anche durante lo spettacolo di Donna), cassetto della borsa, cassetta degli attrezzi, radio di Doug.
-4. Dominio definitivo.
-5. Idee non decise: controller, versione a schermo intero installabile.
+4. Idee non decise: controller, versione a schermo intero installabile.
 
 ## Materiale che non è qui
 
