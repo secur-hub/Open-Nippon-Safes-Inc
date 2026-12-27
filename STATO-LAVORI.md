@@ -497,6 +497,15 @@ Da guardare a mano dopo ogni modifica allo schermo: 390 × 664 e 844 × 340 con 
 - Provando il setup su un PC dove il gioco e' gia' installato si tocca quella copia (stesso `AppId`).
 - **Da provare:** installazione dove WebView2 manca (il setup lo scarica da Microsoft), Windows 10, collegamenti che si aprono nel browser. Il setup non e' firmato: Windows puo' mostrare "PC protetto".
 
+## Versione per AmigaOS (in studio, ramo `versione-amiga`)
+
+- **A che punto è:** solo studio e prova dei disegni. Il motore va riscritto in C; macchina e misure dello schermo aspettano la scelta del proprietario.
+- **Prova dei disegni:** `node strumenti/amiga/scena.js doughit/fogne doughit/casadough drkiit/hotsushi > scene.json`, poi `python strumenti/amiga/prova_stanze.py scene.json <uscita>` (circa 9 secondi a stanza). Scrive ogni stanza com'era nel 1992, a 320 x 200 e 640 x 400 con 256 colori, a 640 x 400 con milioni di colori.
+- **Misure:** 71 sfondi. A 320 x 200 uno sfondo pesa 62 KB (38-52 compresso), a 640 x 400 250 KB (146-199 compresso). Tutte le figure, senza compressione: 3,1 MB e 12,3 MB.
+- **Voci** (stima): 92 minuti a 11 kHz e 4 bit fanno circa 30 MB per lingua, il doppio a 22 kHz.
+- **Compilatore:** sul PC non c'era. ami68x fa girare vbcc per Amiga; `tools/mkadf.py` e `tools/gen_lha.py` di ami68x creano HDF e LHA.
+- **Limite di ami68x da ricordare:** fuori dai giochi WHDLoad non ha copper, sprite e accesso diretto a Paula. Il programma deve usare le librerie di sistema (schermi di Intuition, `audio.device`): va bene anche per un Amiga vero.
+
 ## Che cosa manca
 
 1. Riascoltare i dubbi sulle voci; effetti di citofoni, radio e nastri anche nelle voci inglesi.
