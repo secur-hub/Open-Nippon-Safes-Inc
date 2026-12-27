@@ -20,7 +20,7 @@ typedef struct { WORD w, h, n; } Immagine;
 typedef struct {
   WORD n; UBYTE anim, t; UWORD f, at; WORD r[4], l, o, ic, o1, o2, o3, mx, my, spx, spy, spf, loc, img, tf, so, soch, fr, c, cn, dg, dgn, prog, d, p[3], st, voce;
 } ZonaD;
-typedef struct { WORD z, zn, nodi, nodin, disk, bg, sx, sy, sf, com, fine, musica, suono, f0, c, cn, ac, acn, mappa, slide, soglie[4], livelli, vcom, vfine, sfondo; } StanzaD;
+typedef struct { WORD z, zn, nodi, nodin, disk, bg, sx, sy, sf, com, fine, musica, suono, f0, c, cn, ac, acn, mappa, slide, soglie[4], livelli, vcom, vfine, sfondo, vslide; } StanzaD;
 typedef struct { WORD c, cond, a, b; } Comando;
 typedef struct { WORD t, m, r, rn, voce; } Nodo;
 typedef struct { WORD t, m, nx, cond, c, cn, voce; } Risposta;

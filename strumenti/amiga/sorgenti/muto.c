@@ -1,4 +1,5 @@
 /* Al posto di audio.c nelle prove senza suoni */
 #include "audio.h"
-BOOL aApri(const char *c, WORD l) { return FALSE; } void aChiudi(void) {} BOOL aCiSono(void) { return FALSE; } void aMusica(WORD m) {} void aFermaMusica(void) {} void aSuono(WORD s, WORD c, BOOL i) {} void aFermaSuoni(BOOL t) {} void aAmbiente(WORD s) {} void aEffetto(WORD q) {}
-BOOL aVoce(WORD v) { return FALSE; } void aZitto(void) {} BOOL aParla(void) { return FALSE; } void aGira(void) {} void aVolumi(BOOL m, BOOL v) {} void aLingua(WORD l) {}
+WORD *aRegole[14]; LONG aRegoleN[14];
+BOOL aApri(const char *c, WORD l) { return FALSE; } void aChiudi(void) {} void aVolumi(BOOL m, BOOL v) {} void aLingua(WORD l) {} void aLungo(WORD c, WORD s, WORD v) {} void aBreve(WORD c, WORD s, WORD v, BOOL g) {} void aFerma(WORD c, WORD p) {} BOOL aSuona(WORD p, WORD q) { return FALSE; } void aPrepara(WORD s) {}
+BOOL aVoce(WORD v) { return FALSE; } void aZitto(void) {} BOOL aParla(void) { return FALSE; } WORD aCaso(WORD n) { return 0; }

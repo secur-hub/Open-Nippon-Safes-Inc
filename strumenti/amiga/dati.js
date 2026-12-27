@@ -47,7 +47,7 @@ function programma(disk, s) {
   }
   ops.push(...O); prog.push([o0, O.length, v0, V.length, z.prog.some(o => (o[0] === 'ON' || o[0] === 'OFF') && o[1] === 'yourself') ? 1 : 0]); giaP.set(k, prog.length - 1); return prog.length - 1;
 }
-const voci = (() => { const c = {}; c.window = c; vm.createContext(c); vm.runInContext(fs.readFileSync(G + 'voci/posti.js', 'utf8'), c); return c.VOCI.posti; })(), voce = (...k) => { const c = voci[k.join('|')]; return c ? id('VOCE', c) : -1; };
+const voci = (() => { const c = {}; c.window = c; vm.createContext(c); vm.runInContext(fs.readFileSync(G + 'voci/posti.js', 'utf8'), c); return c.VOCI.posti; })(), voce = (...k) => { const q = k.join('|'), e = ['dino', 'donna', 'doug'].map(c => voci[q + '|' + c]), c = voci[q] || (e[0] && '@' + e.join('@')); return c ? id('VOCE', c) : -1; };      // '@a@b@c' = una voce diversa per ogni protagonista
 const CONT = /^(dispensa2?|cassetto\d|cont\d|arma\d|armadietto|cassapanca|cassetta|posta)$/, LUOGHI = /^(residenza|portares|museo|top|radio)$/;
 const racconto = s => s.replace(/ {2,}/g, ' ').replace(/\b(tioko|tyoko|dough|nuts|einstein)\b/g, p => p[0].toUpperCase() + p.slice(1));
 const zone = [], stanze = [], nodi = [], risposte = [], strade = [], mappe = [], giaM = new Map(), sfondi = [], etichette = {};
@@ -64,7 +64,7 @@ for (const k in D.stanze) {
   let mp = -1; const b = S.bg && (D.percorsi[S.disk + '/' + (S.mask || S.bg)] || D.percorsi[S.disk + '/' + S.bg]); if (b) { if (!giaM.has(b)) { giaM.set(b, mappe.length); mappe.push(lz4.comprimi(Buffer.from(b, 'base64').subarray(0, 8000))); } mp = giaM.get(b); }
   const n0 = strade.length; for (const n of S.nodi) strade.push([n[0], n[1]]); const c = lista(S.c), a = lista(S.ac), M = S.bg && (D.maschere[S.disk + '/' + (S.mask || S.bg)] || D.maschere[S.disk + '/' + S.bg]), ult = S.z.map((z, i) => z.st ? i : -1).filter(i => i >= 0).pop(), f0 = P((S.f0 || []).length); for (const f of S.f0 || []) P(id('F', f));
   const riga = b => S[b] ? bello(w => racconto([].concat(w.stanze[k][b]).map(r => r.trim()).join(' '))) : -1; if (S.bg) id('G', S.bg + '.bkgnd');
-  stanze.push([z0, S.z.length, n0, S.nodi.length, S.disk ? DISCHI.indexOf(S.disk) : -1, S.bg ? id('B', S.bg) : -1, S.start ? S.start[0] : NO, S.start ? S.start[1] : 0, S.start && S.start[2] !== undefined ? S.start[2] : -1, riga('com'), riga('fine'), S.musica ? id('M', S.musica) : -1, S.suono ? id('S', nomeSuono(S.suono)) : -1, f0, c[0], c[1], a[0], a[1], mp, ult === undefined ? -1 : zone[z0 + ult][34], ...(M ? M.soglie : [-1, -1, -1, -1]), M ? M.livelli.reduce((a, q, i) => a | (q ? 1 << i : 0), 0) : 0, voce(k, 'com'), voce(k, 'fine'), S.bg ? id('SF', S.disk + '/' + S.bg) : -1]);
+  stanze.push([z0, S.z.length, n0, S.nodi.length, S.disk ? DISCHI.indexOf(S.disk) : -1, S.bg ? id('B', S.bg) : -1, S.start ? S.start[0] : NO, S.start ? S.start[1] : 0, S.start && S.start[2] !== undefined ? S.start[2] : -1, riga('com'), riga('fine'), S.musica ? id('M', S.musica) : -1, S.suono ? id('S', nomeSuono(S.suono)) : -1, f0, c[0], c[1], a[0], a[1], mp, ult === undefined ? -1 : zone[z0 + ult][34], ...(M ? M.soglie : [-1, -1, -1, -1]), M ? M.livelli.reduce((a, q, i) => a | (q ? 1 << i : 0), 0) : 0, voce(k, '', 'com'), voce(k, '', 'fine'), S.bg ? id('SF', S.disk + '/' + S.bg) : -1, voce(k, 'slide', 'vignetta')]);
 }
 /* che cosa dice il puntatore su ogni zona: "Vai in piazza", "Prendi chiave"... due per zona: normale (porta chiusa, cosa fissa) e aperta o libera */
 const frasiZona = [], MM = W.map(w => new Motore(w.D));
@@ -85,7 +85,7 @@ const uomini = []; for (let c = 0; c < 4; c++) for (let q = 0; q < 2; q++) for (
 /* come si chiama ogni posto, per l'elenco dei salvataggi */
 const luoghi = (() => { const q = fs.readFileSync(G + 'schermo.js', 'utf8'), a = q.indexOf('const LUOGHI ='), b = q.indexOf(', POSTI_S =', a), f = W.map(w => { vm.runInContext('{const tr = LINGUA.T;' + q.slice(a, b) + ';this.luogo = luogo}', w); return w.luogo; }); return Object.keys(D.stanze).map(k => [testo(f.map(l => l(k.split('/')[1])))]); })();
 /* sezioni: numero di pezzi e contenuto */
-for (const [n, l, q] of [['zone', zone, 36], ['stanze', stanze, 28], ['nodi', nodi, 5], ['risposte', risposte, 7], ['strade', strade, 2]]) l.forEach((r, i) => { if (r.length !== q) throw new Error(n + ' ' + i + ': ' + r.length + ' parole invece di ' + q + ': ' + r); });
+for (const [n, l, q] of [['zone', zone, 36], ['stanze', stanze, 29], ['nodi', nodi, 5], ['risposte', risposte, 7], ['strade', strade, 2]]) l.forEach((r, i) => { if (r.length !== q) throw new Error(n + ' ' + i + ': ' + r.length + ' parole invece di ' + q + ': ' + r); });
 const w16 = l => { const b = Buffer.alloc(l.length * 2); l.forEach((v, i) => { if (v < -32768 || v > 65535 || v !== Math.trunc(v)) throw new Error('valore ' + v + ' in ' + i); b.writeUInt16BE(v & 65535, i * 2); }); return b; }, tab = l => [l.length, w16(l.flat())];
 const op = Buffer.alloc(ops.length * 20); ops.forEach(([c, mod, z, a, b], i) => { const p = i * 20; op[p] = c; op[p + 1] = mod; op.writeInt16BE(z, p + 2); [a, b].forEach((q, j) => { const r = p + 4 + j * 8; op[r] = q[0]; op[r + 1] = q[1]; op.writeInt16BE(q[2], r + 2); op.writeInt32BE(q[3], r + 4); }); });
 const mb = []; let mo = mappe.length * 4; const mi = Buffer.alloc(mo); mappe.forEach((b, i) => { mi.writeUInt32BE(mo, i * 4); mo += b.length; mb.push(b); });

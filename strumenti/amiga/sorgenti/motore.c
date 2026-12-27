@@ -90,7 +90,7 @@ void mCambiaStanza(WORD meta)
   const Meta *m = D.mete + meta; M.cambio = -1;
   if (m->slide >= 0) {
     if (m->asfalto) METTI(M.gl, F_ASFALTO);
-    memset(&M.md, 0, sizeof M.md); M.md.tipo = MD_SLIDE; M.md.img = mTrova(m->slide, 0); M.md.testo = M.S ? M.S->slide : -1; M.md.voce = -1; M.md.poi = POI_META; M.md.meta = m->poi; return;
+    memset(&M.md, 0, sizeof M.md); M.md.tipo = MD_SLIDE; M.md.img = mTrova(m->slide, 0); M.md.testo = M.S ? M.S->slide : -1; M.md.voce = M.S ? M.S->vslide : -1; M.md.poi = POI_META; M.md.meta = m->poi; return;
   }
   if (m->pg >= 0) impostaPg(m->pg); vaiStanza(m->r[M.car < 0 ? 4 : M.car], -1);
 }

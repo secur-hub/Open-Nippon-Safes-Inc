@@ -26,23 +26,29 @@ static Scelte S = { 0x4e535033, 0, -1, -1, 1, 1, 0, 0 }; static BOOL esci, cambi
 static WORD mx, my, tasto; static BOOL sin, des, dentro = TRUE; static WORD mano = -1, primoOgg; static BOOL barraDaRifare = TRUE, stanzaNuova, mostrata; static WORD fineChi, finito; static char avvisoT[120]; static ULONG avvisoFino; static char etichetta[160], etichettaVista[160];
 static ULONG ms(void) { struct EClockVal v; ReadEClock(&v); return (ULONG)((((v.ev_hi & 0x3ff) << 22) | (v.ev_lo >> 10)) * 1024 / (eclock / 1000)) + (v.ev_lo & 1023) / (eclock / 1000); }
 
+/* aspetta il prossimo quadro col timer invece che con WaitTOF(): cosi' gli altri processi (i suoni) lavorano intanto */
+static struct MsgPort *portaTimer; static void pausa(void) { if (!portaTimer) { WaitTOF(); return; } tr.tr_node.io_Command = TR_ADDREQUEST; tr.tr_time.tv_secs = 0; tr.tr_time.tv_micro = 2000; DoIO((struct IORequest *)&tr); }
+
 /* ---------- eventi */
 static void eventi(void)
 {
-  struct IntuiMessage *m; sin = des = FALSE; tasto = 0; aGira();
+  struct IntuiMessage *m; sin = des = FALSE; tasto = 0;
   while ((m = (struct IntuiMessage *)GetMsg(finestra->UserPort))) {
     ULONG c = m->Class; UWORD k = m->Code; WORD x = m->MouseX, y = m->MouseY; ReplyMsg((struct Message *)m);
     if (c == IDCMP_MOUSEBUTTONS) { mx = x; my = y; if (k == SELECTDOWN) sin = TRUE; if (k == MENUDOWN) des = TRUE; } else if (c == IDCMP_RAWKEY && !(k & 0x80)) tasto = k + 1; else if (c == IDCMP_CLOSEWINDOW) esci = TRUE; else if (c == IDCMP_INACTIVEWINDOW) dentro = FALSE; else if (c == IDCMP_ACTIVEWINDOW) dentro = TRUE;
   }
+#ifdef PROVE
+  if (tasto == 0x19) aStato();
+#endif
   if (!sin && !des) { mx = finestra->MouseX; my = finestra->MouseY; }
 }
 extern WORD origineX, origineY;
 #define MX (mx - origineX)
 #define MY (my - origineY)
 static BOOL tocco(void) { return sin || des || tasto == 0x41 || tasto == 0x45 || tasto == 0x44; }       /* clic, spazio, invio */
-static void quadro(void) { sMostra(); WaitTOF(); }
+static void quadro(void) { sMostra(); pausa(); }
 static void avviso(const char *s) { strncpy(avvisoT, s, 119); avvisoFino = ms() + 2600; barraDaRifare = TRUE; }
-static void sfuma(BOOL accendi) { WORD i; for (i = 1; i <= 6; i++) { WaitTOF(); sLuce(accendi ? i * 256 / 6 : 256 - i * 256 / 6); aGira(); } }
+static void sfuma(BOOL accendi) { WORD i; for (i = 1; i <= 6; i++) { pausa(); sLuce(accendi ? i * 256 / 6 : 256 - i * 256 / 6); } }
 
 /* ---------- figure in movimento: medie delle ultime posizioni, cosi' il passo e' continuo anche fra una battuta e l'altra del motore */
 typedef struct { Fix x[4], y[4]; LONG strada; WORD mosso; BOOL c; } Scia; static Scia scie[ZONEMAX + 1];
@@ -86,7 +92,7 @@ static void sfondo(void)                    /* cio' che cambia di rado: oggetti 
 static void entra(void)                     /* stanza nuova: colori, sfondo e figure */
 {
   WORD i; static WORD prima = -1; if (!M.S || M.S->sfondo < 0) return; if (prima != -2) sfuma(FALSE); prima = 0; gStanza(M.nome); if (disegno) { FreeMem(disegno, (LONG)SW * SCH); disegno = NULL; } fogliVisti = -1; timbriFirma = 0; tagliata = FALSE; nSegni = 0; memset(scie, 0, sizeof scie);
-  gPrepara(foglioPg()); for (i = 0; i < M.nz; i++) if (M.zone[i].stanza == M.nome) { WORD t = M.zone[i].d->t; if (M.zone[i].d->anim || t == T_DOOR || t == T_GET) gPrepara(foglioDi(&M.zone[i])); if (!(i & 7)) aGira(); } mostrata = FALSE; barraDaRifare = TRUE;
+  gPrepara(foglioPg()); for (i = 0; i < M.nz; i++) if (M.zone[i].stanza == M.nome) { WORD t = M.zone[i].d->t; if (M.zone[i].d->anim || t == T_DOOR || t == T_GET) gPrepara(foglioDi(&M.zone[i])); } mostrata = FALSE; barraDaRifare = TRUE;
 }
 static BOOL nascosta(Zona *z) { WORD i, j; for (i = 0; i < nNascondi; i++) if (nascondi[i * 2] == z->d->n) for (j = 0; j < M.nz; j++) if (M.zone[j].d->anim && M.zone[j].d->n == nascondi[i * 2 + 1] && mVisibile(&M.zone[j])) return TRUE; return FALSE; }
 static BOOL coperto(WORD i)                 /* un oggetto dietro una tenda o una porta chiusa disegnata dopo */
@@ -169,7 +175,7 @@ static void dialogo(void)
       if (qui != prima) { prima = qui; sRimetti(TRUE); scena(256); gRett(0, SCH, SW, SH, CO_BARRA); if (detta) { BOOL c = volto(lui, q->m, FALSE, 97 * K); riquadro(TESTO(q->t), c ? 108 * K : 20 * K, 6 * K, c ? 206 * K : 280 * K, c ? 1 : 0, 40 * K); }
         volto(mio, m->risposte[qui < 0 ? 0 : qui]->m, TRUE, SH - 2 * K);
         gCarta(x, y, x + w, y + h, 2, 0, y + h / 2 - 4 * K); for (i = 0; i < m->quante; i++) { char c[4]; if (m->quante > 1) { sprintf(c, "%d", i + 1); tScrivi(c, 2, x + 7 * K, y + a[i], i == qui ? TX_ROSSO : TX_GRIGIO); } tRiquadro(TESTO(m->risposte[i]->t), x + (m->quante > 1 ? 17 : 8) * K, y + a[i], w - 24 * K, i == qui && m->quante > 1 ? TX_ROSSO : TX_CARTA, FALSE, TRUE); } }
-      if (!premuto) { quadro(); eventi(); premuto = sin; if (sin) continue; } i = -1; if (premuto || (m->quante == 1 && tocco())) i = qui; premuto = FALSE; if (tasto >= 2 && tasto <= m->quante + 1) i = tasto - 2; if (i >= 0) { WORD v = m->risposte[i]->voce; aZitto(); aEffetto(EF_TOCCO); if (v >= 0 && aVoce(v)) { ULONG t = ms(); while (aParla() && !esci) { quadro(); eventi(); if (tocco() && ms() - t > 200) break; } aZitto(); } mScegli(i); q = NULL; }
+      if (!premuto) { quadro(); eventi(); premuto = sin; if (sin) continue; } i = -1; if (premuto || (m->quante == 1 && tocco())) i = qui; premuto = FALSE; if (tasto >= 2 && tasto <= m->quante + 1) i = tasto - 2; if (i >= 0) { WORD v = m->risposte[i]->voce; aZitto(); rEffetto(EF_TOCCO, 128); if (v >= 0 && aVoce(v)) { ULONG t = ms(); while (aParla() && !esci) { quadro(); eventi(); if (tocco() && ms() - t > 200) break; } aZitto(); } mScegli(i); q = NULL; }
     } else {
       if (prima == -3) { BOOL c; prima = 0; sRimetti(TRUE); scena(256); gRett(0, SCH, SW, SH, CO_BARRA); c = volto(lui, q->m, FALSE, 97 * K); riquadro(TESTO(q->t), c ? 108 * K : 20 * K, 6 * K, c ? 206 * K : 280 * K, c ? 1 : 0, 40 * K); }
       quadro(); eventi(); if (tocco()) { aZitto(); mAvanti(); if (m->fase == FASE_RISPOSTE && m->q == q) { detta = TRUE; prima = -3; } else q = NULL; } }
@@ -191,7 +197,7 @@ static void modale(void)
       if (f >= 0 && gMisura(f, 0, r)) { WORD h = *s ? tRiquadro(s, 0, 0, 246 * K, TX_CARTA, FALSE, FALSE) + 10 * K : 0, y = (SH - r[3] - 12 * K - h) / 2; if (y < 2 * K) y = 2 * K; gCarta((SW - r[2]) / 2 - 6 * K, y, (SW + r[2]) / 2 + 6 * K, y + r[3] + 12 * K, 0, 0, 0); gFigura(f, 0, (SW - r[2]) / 2 - r[0], y + 6 * K - r[1], 0, tela, FALSE); if (h) riquadro(s, 30 * K, y + r[3] + 13 * K, 260 * K, 0, -1); }
       else { WORD h = tRiquadro(s, 0, 0, 192 * K, TX_CARTA, FALSE, FALSE) + 10 * K, y = SH - 60 * K - h / 2; if (y + h > SH - 4 * K) y = SH - 4 * K - h; volto(mioVolto(), 0, FALSE, SH - 2 * K); riquadro(s, 108 * K, y, 206 * K, 1, -1); } voce(M.md.voce); aspetta(); aZitto(); mAvanti(); break; }
     case MD_DIALOGO: dialogo(); break;
-    case MD_SLIDE: { WORD v = M.md.img >= 0 ? perVignetta[M.md.img] : -1, h; const char *s = TESTO(M.md.testo); sfuma(FALSE); gRett(0, 0, SW, SH, CO_NERO); if (v >= 0) gVignetta(v); sTocca(0, 0, SW, SH); h = tRiquadro(s, 0, 0, SW - 16 * K, TX_CHIARO, TRUE, FALSE); if (*s) { WORD y = h > SH - SCH - 4 * K ? SH - h - 2 * K : SCH + (SH - SCH - h) / 2; if (y < SCH) gRett(0, y - 3 * K, SW, SH, CO_NERO); tRiquadro(s, 8 * K, y, SW - 16 * K, TX_CHIARO, TRUE, TRUE); } sLuce(0); sMostra(); sfuma(TRUE); voce(M.md.voce); aspetta(); aZitto(); sfuma(FALSE); mAvanti(); sColori(colori, 0); if (!stanzaNuova) { sRimetti(TRUE); mostrata = FALSE; } break; }
+    case MD_SLIDE: { WORD v = M.md.img >= 0 ? perVignetta[M.md.img] : -1, h; const char *s = TESTO(M.md.testo); sfuma(FALSE); gRett(0, 0, SW, SH, CO_NERO); if (v >= 0) gVignetta(v); sTocca(0, 0, SW, SH); h = tRiquadro(s, 0, 0, SW - 16 * K, TX_CHIARO, TRUE, FALSE); if (*s) { WORD y = h > SH - SCH - 4 * K ? SH - h - 2 * K : SCH + (SH - SCH - h) / 2; if (y < SCH) gRett(0, y - 3 * K, SW, SH, CO_NERO); tRiquadro(s, 8 * K, y, SW - 16 * K, TX_CHIARO, TRUE, TRUE); } sLuce(0); sMostra(); sfuma(TRUE); rVignetta(); voce(M.md.voce); aspetta(); aZitto(); sfuma(FALSE); mAvanti(); sColori(colori, 0); if (!stanzaNuova) { sRimetti(TRUE); mostrata = FALSE; } break; }
     case MD_TITOLI: titoli(); mAvanti(); break;
   }
   sRimetti(TRUE); barraDaRifare = TRUE;
@@ -213,9 +219,9 @@ static void scelteLeggi(void) { LONG n; UBYTE *b = leggiFile("PROGDIR:nippon.pre
 static void scelteScrivi(void) { BPTR f = Open("PROGDIR:nippon.prefs", MODE_NEWFILE); if (f) { Write(f, &S, sizeof S); Close(f); } }
 
 /* ---------- avvisi del motore */
-static ULONG salvaFra; void ui_suono(WORD so, WORD ch, BOOL ciclo, WORD fr) { aSuono(so, ch, ciclo); } void ui_fermaSuoni(BOOL tutti) { aFermaSuoni(tutti); } void ui_ambiente(WORD so) { aAmbiente(so); } void ui_musica(WORD m) { aMusica(m); } void ui_fermaMusica(void) { aFermaMusica(); }
-void ui_cambioStanza(void) { stanzaNuova = TRUE; salvaFra = ms() + 1500; } void ui_oggetto(WORD o, BOOL preso) { WORD i; if (preso) aEffetto(EF_PRENDI); if (!preso && mano == o) mano = -1; if (preso) for (i = 0; i < M.ninv; i++) if (M.inv[i] == o && i >= primoOgg + CASELLE) primoOgg = i - CASELLE + 1; barraDaRifare = TRUE; }
-void ui_piena(void) { avviso(T(PIENA)); } void ui_punti(WORD p) {} void ui_fine(WORD chi) { finito = TRUE; fineChi = chi; } void ui_finita(WORD car) { S.finiti |= 1 << car; scelteScrivi(); } void ui_muto(Zona *z) { aEffetto(EF_NIENTE); avviso(T(MUTO)); } void ui_cieca(void) { avviso(T(CIECA)); } void ui_tornello(void) { avviso(T(TORNELLO)); } void ui_autostop(void) { avviso(T(AUTOSTOP)); } void ui_radio(BOOL m) { if (m) avviso(T(RADIO)); } void ui_chiuso(void) { avviso(T(CHIUSO)); }
+static ULONG salvaFra; void ui_suono(WORD so, WORD ch, BOOL ciclo, WORD fr) { rSuono(so, ch, ciclo); } void ui_fermaSuoni(BOOL tutti) { rFermaSuoni(tutti); } void ui_ambiente(WORD so) {} void ui_musica(WORD m) { rMusica(m); } void ui_fermaMusica(void) { rMusica(-1); }
+void ui_cambioStanza(void) { stanzaNuova = TRUE; salvaFra = ms() + 1500; } void ui_oggetto(WORD o, BOOL preso) { WORD i; rOggetto(o, preso); if (!preso && mano == o) mano = -1; if (preso) for (i = 0; i < M.ninv; i++) if (M.inv[i] == o && i >= primoOgg + CASELLE) primoOgg = i - CASELLE + 1; barraDaRifare = TRUE; }
+void ui_piena(void) { rEffetto(EF_NIENTE, 150); avviso(T(PIENA)); } void ui_punti(WORD p) {} void ui_fine(WORD chi) { finito = TRUE; fineChi = chi; } void ui_finita(WORD car) { S.finiti |= 1 << car; scelteScrivi(); } void ui_muto(Zona *z) { rEffetto(EF_NIENTE, 150); avviso(T(MUTO)); } void ui_cieca(void) { avviso(T(CIECA)); } void ui_tornello(void) { rEffetto(EF_NIENTE, 150); avviso(T(TORNELLO)); } void ui_autostop(void) { avviso(T(AUTOSTOP)); } void ui_radio(BOOL m) { if (m) { rEffetto(EF_NIENTE, 150); avviso(T(RADIO)); } else rRadio(); } void ui_chiuso(void) { rEffetto(EF_NIENTE, 150); avviso(T(CHIUSO)); }
 
 /* ---------- partita */
 static BOOL menuGioco(void)                 /* restituisce TRUE se si torna al menu iniziale */
@@ -230,27 +236,32 @@ static void clic(BOOL destro)
   if (MX < 0 || MX >= SW || MY < 0) return;
   if (MY >= SCH) {
     if (MX >= SW - 34 * K) return; if (MX < CX0 && primoOgg > 0) { primoOgg -= 5; barraDaRifare = TRUE; return; } if (MX >= CX0 + CASELLE * CW && primoOgg + CASELLE < M.ninv) { primoOgg += 5; barraDaRifare = TRUE; return; }
-    i = casella(); if (i < 0 || !mPronto()) { mano = -1; barraDaRifare = TRUE; return; } if (destro) { mano = -1; if (!mEsaminaOggetto(M.inv[i])) avviso(TESTO(D.nomeO[M.inv[i]])); } else if (mano >= 0 && mano != M.inv[i]) { WORD o = mano; mano = -1; if (mUnisci(o, M.inv[i]) < 0) ui_muto(NULL); } else if (mano == M.inv[i]) mano = -1; else { mano = M.inv[i]; aEffetto(EF_TOCCO); } barraDaRifare = TRUE; return; }
+    i = casella(); if (i < 0 || !mPronto()) { mano = -1; barraDaRifare = TRUE; return; } if (destro) { mano = -1; if (!mEsaminaOggetto(M.inv[i])) avviso(TESTO(D.nomeO[M.inv[i]])); } else if (mano >= 0 && mano != M.inv[i]) { WORD o = mano; mano = -1; if (mUnisci(o, M.inv[i]) < 0) ui_muto(NULL); } else if (mano == M.inv[i]) mano = -1; else { mano = M.inv[i]; rEffetto(EF_TOCCO, 128); } barraDaRifare = TRUE; return; }
   if (!mPronto()) return; if (mano >= 0) { WORD o = mano; mano = -1; barraDaRifare = TRUE; if (!destro && !mUsa(o, x, y)) ui_muto(NULL); return; }
   if (destro) { n = mAzioni(x, y, A); for (i = 0; i < n; i++) if (A[i].t == T_EXAMINE) { mFai(A[i].z, x, y); return; } return; }
   n = mNaturale(x, y, &p, altre); if (n && p.z) { const char *v[6]; static char s[6][100]; WORD q; for (i = 0; i <= n && i < 6; i++) { Azione *a = i ? altre + i - 1 : &p; WORD *f = D.frasi[a->z->d - D.zone]; strcpy(s[i], TESTO(f[a->t == T_DOOR ? !(a->z->f & (FR_CLOSED | FR_LOCKED)) : a->t == T_GET ? !(a->z->f & FR_FIXED) : 0])); if (!s[i][0]) strcpy(s[i], a->z->d->l >= 0 ? TESTO(a->z->d->l) : T(USA)); v[i] = s[i]; } q = scegli(NULL, v, n + 1, MX, MY); sRimetti(TRUE); barraDaRifare = TRUE; if (q < 0) return; if (q) p = altre[q - 1]; }
-  if (!p.z) mVai(x, y); else if (p.t == T_SCALE_) mVai(p.mx, p.my); else { if (mFai(p.z, x, y)) aEffetto(EF_TOCCO); } ultimo = ms();
+  if (!p.z) mVai(x, y); else if (p.t == T_SCALE_) mVai(p.mx, p.my); else { WORD w = p.z == &M.pg ? 0 : rPrima(p.z); ULONG da = ms(); if (w) while (ms() - da < (ULONG)w) pausa(); mFai(p.z, x, y); } ultimo = ms();
+}
+static void passi(void)                     /* un suono a ogni appoggio del piede, dalla strada fatta */
+{
+  static LONG fatti = -1; Scia *s = scie + ZONEMAX; WORD f = foglioPg(), i; const WORD *p; LONG n; static UBYTE conta; if (!M.cammina || f < 0 || !mVisibile(&M.pg)) { fatti = -1; } else for (i = 0, p = camminate + 1; i < camminate[0]; i++, p += 42) if (p[0] == f) { n = (s->strada * 4 / p[41] + 1) / 2; if (fatti < 0) fatti = n; else if (n != fatti) { fatti = n; rPasso(M.car == DONNA && !M.tras); } break; }
+  if (!(++conta & 3)) return;
 }
 static void gioca(void)                     /* la partita gia' cominciata in M, fino alla fine o al ritorno al menu */
 {
   ULONG prima = ms(), resto = 0, giu = 0; BOOL svelto = FALSE; finito = FALSE; mano = -1; primoOgg = 0; barraDaRifare = TRUE; etichetta[0] = 0; avvisoFino = 0; aVolumi(S.musica, S.voci);
   while (!esci && !finito) {
-    ULONG ora = ms(), dt = ora - prima; prima = ora; if (dt > 150) dt = 150; if (stanzaNuova) { stanzaNuova = FALSE; entra(); prima = ms(); resto = 0; ricordaTutte(); }
+    ULONG ora = ms(), dt = ora - prima; prima = ora; if (dt > 150) dt = 150; if (stanzaNuova) { stanzaNuova = FALSE; rStanza(); entra(); prima = ms(); resto = 0; ricordaTutte(); }
     if (M.md.tipo) { if (mostrata || M.S->sfondo < 0 || M.md.tipo == MD_SLIDE) ; else { scena(256); barra(); sMostra(); sColori(colori, 0); sfuma(TRUE); mostrata = TRUE; } if (mostrata && M.S->sfondo >= 0 && M.md.tipo != MD_SLIDE) { sRimetti(TRUE); scena(256); } modale(); prima = ms(); resto = BATTITO; continue; }
     eventi(); if (tasto == 0x46 || (sin && MY >= SCH + 13 * K && MX >= SW - 34 * K)) { if (M.nome >= 0 && NEI_TITOLI) { if (domanda(T(SALTA), T(SALTASI), T(SALTANO)) == 0) mSalta(); sRimetti(TRUE); } else if (menuGioco()) break; prima = ms(); continue; }
     if (sin || des) { if (mSaltabile()) { if (domanda(T(SALTA), T(SALTASI), T(SALTANO)) == 0) mSalta(); sRimetti(TRUE); prima = ms(); } else if (M.cammina) { if (ora - giu < 600) svelto = TRUE; } else { svelto = FALSE; clic(des); } giu = ora; }
     if (!M.cammina && !M.evento) svelto = FALSE; resto += svelto ? dt * 5 / 2 : dt;
-    while (resto >= BATTITO && !stanzaNuova && !M.md.tipo && !finito) { resto -= BATTITO; mPasso(); if (!stanzaNuova) ricordaTutte(); }
-    if (stanzaNuova || M.S->sfondo < 0) { if (M.S->sfondo < 0) WaitTOF(); continue; }
+    while (resto >= BATTITO && !stanzaNuova && !M.md.tipo && !finito) { resto -= BATTITO; mPasso(); if (!stanzaNuova) { ricordaTutte(); rGuarda(); passi(); } }
+    if (stanzaNuova || M.S->sfondo < 0) { if (M.S->sfondo < 0) pausa(); continue; }
     if (salvaFra && ora > salvaFra && mPronto() && M.car >= 0) { salvaFra = 0; scrivi(AUTOM[mDelPrologo() ? 4 : M.car]); }
-    nomina(); scena((WORD)(resto * 256 / BATTITO)); if (barraDaRifare) barra(); sMostra(); if (!mostrata) { mostrata = TRUE; sColori(colori, 0); sfuma(TRUE); prima = ms(); } WaitTOF();
+    nomina(); scena((WORD)(resto * 256 / BATTITO)); if (barraDaRifare) barra(); sMostra(); if (!mostrata) { mostrata = TRUE; sColori(colori, 0); sfuma(TRUE); prima = ms(); } pausa();
   }
-  aZitto(); aFermaSuoni(TRUE); aFermaMusica(); mano = -1; sfuma(FALSE);
+  aZitto(); rFermaSuoni(TRUE); rMusica(-1); mano = -1; sfuma(FALSE);
 }
 
 /* ---------- menu iniziale */
@@ -258,13 +269,13 @@ static const char *LINGUE[4] = { "it", "en", "fr", "de" };
 static void lingua(WORD l) { char p[40]; if (l < 0) { struct Library *LocaleBase0 = OpenLibrary("locale.library", 38); l = 1; if (LocaleBase0) { struct Locale *c; WORD i; LocaleBase = (void *)LocaleBase0; if ((c = OpenLocale(NULL))) { for (i = 0; i < 10 && c->loc_PrefLanguages[i]; i++) { const char *n = c->loc_PrefLanguages[i]; if (!strncmp(n, "italiano", 8)) { l = 0; break; } if (!strncmp(n, "english", 7)) { l = 1; break; } if (!strncmp(n, "fran", 4)) { l = 2; break; } if (!strncmp(n, "deutsch", 7)) { l = 3; break; } } CloseLocale(c); } CloseLibrary(LocaleBase0); } } S.lingua = l; sprintf(p, "PROGDIR:dati/testi.%s", LINGUE[l]); if (!testiCarica(p)) { sprintf(p, "PROGDIR:dati/testi.it"); testiCarica(p); } aLingua(l); }
 static BOOL menu(void)
 {
-  static const WORD VX[4] = { 163, 211, 259, 307 }; static const WORD PG[3] = { DOUGH, DONNA, DINO }; static const WORD METE[3] = { META_ESTCARCERE_DOUGH, META_ESTCARCERE_DONNA, META_UFFICIO_DINO }; static const WORD FR[3] = { T_DOUG, T_DONNA, T_DINO }; WORD i, qui, prima = -9; BOOL premuto = FALSE; aMusica(M_MUSIC); fineChi = 0;
+  static const WORD VX[4] = { 163, 211, 259, 307 }; static const WORD PG[3] = { DOUGH, DONNA, DINO }; static const WORD METE[3] = { META_ESTCARCERE_DOUGH, META_ESTCARCERE_DONNA, META_UFFICIO_DINO }; static const WORD FR[3] = { T_DOUG, T_DONNA, T_DINO }; WORD i, qui, prima = -9; BOOL premuto = FALSE; rMusica(M_MUSIC); fineChi = 0;
 rifai: gRett(0, 0, SW, SH, CO_NERO); sLuce(0); gVignetta(-1); sLuce(0); sTocca(0, 0, SW, SH); prima = -9;
   for (;;) {
     const char *v[7]; WORD q[7], n = 0; WORD t[4]; static char s[80]; WORD ult = -1; for (i = 0; i < 5; i++) if (testa(AUTOM[i], t)) ult = i; if (S.finiti == 7) { v[n] = T(FINALE); q[n++] = 1; } v[n] = T(CARICA); q[n++] = 2; v[n] = T(PROLOGO); q[n++] = 3; v[n] = T(LINGUA); q[n++] = 4; v[n] = T(SCHERMO); q[n++] = 5; v[n] = T(ESCI); q[n++] = 6;
     qui = -1; for (i = 0; i < 3; i++) if (MX > VX[i] * K && MX < VX[i + 1] * K - K && MY > 55 * K && MY < 150 * K) qui = 10 + i; for (i = 0; i < n; i++) if (MX > 8 * K && MX < 120 * K && MY >= (60 + i * 15) * K && MY < (60 + i * 15 + 14) * K) qui = i;
     if (qui != prima) { const char *p = qui >= 10 ? TESTO(FR[qui - 10]) : S.prologo ? T(SCEGLI) : T(AIUTO1); for (i = 0; i < n; i++) { WORD y = (60 + i * 15) * K; gRett(8 * K, y, 120 * K, y + 13 * K, i == qui ? CO_GIALLO : CO_BARRA2); tScrivi(v[i], 100, 14 * K, y + 3 * K, i == qui ? TX_CARTA : TX_CHIARO); } gRett(0, 180 * K, SW, SH, CO_NERO); tRiquadro(p, 6 * K, 186 * K, SW - 12 * K, qui >= 10 ? TX_GIALLO : TX_CHIARO, TRUE, TRUE); if (qui < 10) tRiquadro(T(AIUTO2), 6 * K, 197 * K, SW - 12 * K, TX_GRIGIO, TRUE, TRUE); tRiquadro(T(MODIFICATA), 4 * K, SH - (tLarga(T(MODIFICATA), 200) > SW - 8 * K ? 2 : 1) * (tAlta + K) - 2 * K, SW - 8 * K, TX_CHIARO, TRUE, TRUE); sMostra(); if (prima == -9) sfuma(TRUE); prima = qui; }
-    if (!premuto) { quadro(); eventi(); premuto = sin; if (esci || tasto == 0x46) return FALSE; continue; } premuto = FALSE; if (qui < 0) continue; aEffetto(EF_TOCCO);
+    if (!premuto) { quadro(); eventi(); premuto = sin; if (esci || tasto == 0x46) return FALSE; continue; } premuto = FALSE; if (qui < 0) continue; rEffetto(EF_TOCCO, 128);
     if (qui >= 10) { i = qui - 10; if (testa(AUTOM[PG[i]], t)) { const char *r[3]; WORD k; r[0] = T(CONTINUA); r[1] = T(DACAPO); r[2] = T(ANNULLA); sprintf(s, "%s: %s", CHI[PG[i]], TESTO(D.luoghi[t[2]])); k = scegli(s, r, 3, SW / 2, SH / 2); if (k == 0 && carica(AUTOM[PG[i]])) return TRUE; if (k != 1) goto rifai; } sfuma(FALSE); mNuova(METE[i]); return TRUE; }
     switch (q[qui]) { case 1: sfuma(FALSE); mNuova(META_ESTGROTTA_DRKI); return TRUE; case 2: if (finestraPosti(FALSE)) return TRUE; goto rifai; case 3: S.prologo = 1; scelteScrivi(); sfuma(FALSE); mNuova(META_FOGNE_DOUGH); return TRUE; case 4: lingua((S.lingua + 1) & 3); scelteScrivi(); prima = -8; break; case 5: { const char *r[4]; WORD k; r[0] = "320x240"; r[1] = "640x480"; r[2] = "ASL..."; r[3] = T(ANNULLA); k = scegli(T(SCHERMO), r, 4, SW / 2, SH / 2); if (k == 0 || k == 1) { S.alta = k; S.modo = 0; cambiaSchermo = TRUE; } else if (k == 2) { ULONG m = sScegli(S.modo ? S.modo : GetVPModeID(&schermo->ViewPort)); if (m) { S.modo = m; cambiaSchermo = TRUE; } } if (cambiaSchermo) { scelteScrivi(); return FALSE; } goto rifai; } case 6: return FALSE; }
   }
@@ -278,10 +289,16 @@ static BOOL apri(void)                      /* schermo e disegni nella misura sc
   WORD alta = S.alta; ULONG libera = AvailMem(MEMF_ANY); if (alta < 0) { ULONG id = BestModeID(BIDTAG_NominalWidth, 640, BIDTAG_NominalHeight, 480, BIDTAG_Depth, 8, TAG_DONE); struct DimensionInfo di; alta = FindName(&SysBase->LibList, "cybergraphics.library") && id != INVALID_ID && libera > 7000000; } S.alta = alta;
   for (;; alta = 0) { gMemoria = alta ? 5000000 : 1500000; if ((LONG)libera / 2 < gMemoria) gMemoria = libera / 2; if (sMemoria(alta ? 2 : 1) && gApri(alta ? "PROGDIR:dati/alta.dat" : "PROGDIR:dati/bassa.dat") && sApri(S.modo)) return TRUE; sChiudi(); gChiudi(); sLibera(); S.modo = 0; if (!alta) return FALSE; }
 }
+#ifdef PROVE
+static ULONG memoriaPrima;
+#endif
 int main(int argc, char **argv)
 {
   int male = 0, i; if (!(GfxBase = (struct GfxBase *)OpenLibrary("graphics.library", 39))) return 20; if (!(IntuitionBase = (struct IntuitionBase *)OpenLibrary("intuition.library", 39))) { CloseLibrary((struct Library *)GfxBase); return 20; }
-  if (OpenDevice("timer.device", UNIT_VBLANK, (struct IORequest *)&tr, 0)) return 20; TimerBase = tr.tr_node.io_Device; { struct EClockVal v; eclock = ReadEClock(&v); }
+  if (OpenDevice("timer.device", UNIT_VBLANK, (struct IORequest *)&tr, 0)) return 20; TimerBase = tr.tr_node.io_Device; if ((portaTimer = CreateMsgPort())) tr.tr_node.io_Message.mn_ReplyPort = portaTimer; { struct EClockVal v; eclock = ReadEClock(&v); }
+#ifdef PROVE
+  memoriaPrima = AvailMem(MEMF_ANY);
+#endif
   scelteLeggi(); for (i = 1; i < argc; i++) { if (!strcmp(argv[i], "ALTA")) S.alta = 1; if (!strcmp(argv[i], "BASSA")) S.alta = 0; if (!strncmp(argv[i], "LINGUA=", 7)) { WORD l; for (l = 0; l < 4; l++) if (!strcmp(argv[i] + 7, LINGUE[l])) S.lingua = l; } }
   if (!datiCarica("PROGDIR:dati/gioco.dat") || !mPrepara()) { errore("dati/gioco.dat?"); male = 20; } else { mAzzera(); M.finiti = S.finiti; aApri("PROGDIR:dati", 0); lingua(S.lingua); aVolumi(S.musica, S.voci);
     do { cambiaSchermo = FALSE; if (!apri()) { errore("AGA / RTG 256: 320x240, 2 MB"); male = 20; break; } sColori(colori, 0);
@@ -289,6 +306,10 @@ int main(int argc, char **argv)
 #ifdef PROVE
       for (i = 1; i < argc; i++) { if (!strncmp(argv[i], "RIVEDI=", 7)) rivedi(argv[i] + 7, argv[i] + 7); if (!strcmp(argv[i], "TESTI")) provaTesti(); }
 #endif
-      while (!esci && menu()) { M.finiti |= S.finiti; gioca(); } sChiudi(); gChiudi(); sLibera(); } while (cambiaSchermo && !esci); aChiudi(); }
-  mLibera(); datiLibera(); CloseDevice((struct IORequest *)&tr); CloseLibrary((struct Library *)IntuitionBase); CloseLibrary((struct Library *)GfxBase); return versione[0] ? male : 1;
+      while (!esci && menu()) { M.finiti |= S.finiti; gioca(); } if (disegno) { FreeMem(disegno, (LONG)SW * SCH); disegno = NULL; } sChiudi(); gChiudi(); sLibera(); } while (cambiaSchermo && !esci); aChiudi(); }
+  mLibera(); datiLibera();
+#ifdef PROVE
+  Delay(10); printf("memoria persa: %ld byte\n", (long)(memoriaPrima - AvailMem(MEMF_ANY)));
+#endif
+  CloseDevice((struct IORequest *)&tr); if (portaTimer) DeleteMsgPort(portaTimer); CloseLibrary((struct Library *)IntuitionBase); CloseLibrary((struct Library *)GfxBase); return versione[0] ? male : 1;
 }
