@@ -73,7 +73,7 @@ ${['resest', 'via1', 'casadough'].map(n => `<div class="due"><figure>${figura('o
 <h2>${x(t.domande)}</h2>
 ${t.faq.map(([q, a]) => `<h3>${x(q)}</h3><p>${x(a)}</p>`).join('\n')}
 <p><a class="gioca" href="${su + CASA[c]}">${x(t.gioca)}</a></p>
-<p><a href="${CODICE}/releases/latest/download/NipponSafes-setup.exe">${f('Versione per Windows')} (setup, 215 MB)</a> · <a href="${CODICE}/releases/latest/download/NipponSafes.pkg">${f('Versione per Mac')} (pkg, 255 MB)</a></p>
+<p><a href="${CODICE}/releases/latest/download/NipponSafes-setup.exe">${f('Versione per Windows')} (setup, 215 MB)</a> · <a href="${CODICE}/releases/latest/download/NipponSafes.pkg">${f('Versione per Mac')} (pkg, 255 MB)</a> · <a href="${CODICE}/releases/download/amiga-1/NipponSafes-Amiga.lha">${f('Versione per Amiga')} (lha, 117 MB)</a> · <a href="${CODICE}/releases/download/amiga-1/NipponSafes-Amiga.hdf">${f('Versione per Amiga')} (hdf, 123 MB)</a></p>
 </main><footer><p>${x(t.altre)}: ${altra.map(q => `<a href="${su + SCOPRI[q]}" hreflang="${q}" lang="${q}">${{ it: 'Italiano', en: 'English', fr: 'Français', de: 'Deutsch' }[q]}</a>`).join(' · ')}</p>
 <p>${f('VERSIONE MODIFICATA, non ufficiale. Gioco originale e contenuti © 1992 Dynabyte Software, distribuito gratuitamente: ')}<a href="${su}LICENZA-ORIGINALE.txt">${x(t.licenza)}</a> · <a href="${CODICE}">${x(t.codice)}</a> · <a href="${su + PRIVACY[c]}">${x(DATI.T[c].h1)}</a></p></footer></body></html>
 `;

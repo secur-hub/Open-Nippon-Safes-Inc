@@ -12,6 +12,8 @@
 
 **Per Mac, anche senza internet:** [scarica l'installer](https://github.com/secur-hub/Open-Nippon-Safes-Inc/releases/latest/download/NipponSafes.pkg) (255 MB, da macOS 13, chip Apple e Intel). Non è firmato: la prima volta si apre da Impostazioni di Sistema, Privacy e sicurezza, "Apri comunque"
 
+**Per Amiga (AmigaOS 3.0, 68020):** [archivio con installer](https://github.com/secur-hub/Open-Nippon-Safes-Inc/releases/download/amiga-1/NipponSafes-Amiga.lha) (117 MB) · [disco HDF pronto](https://github.com/secur-hub/Open-Nippon-Safes-Inc/releases/download/amiga-1/NipponSafes-Amiga.hdf) (123 MB, per emulatori). Provata finora solo con un emulatore. Sorgenti sul ramo [`versione-amiga`](https://github.com/secur-hub/Open-Nippon-Safes-Inc/tree/versione-amiga)
+
 **Play now, free, in your browser:** [English](https://nipponsafes.app/en/) · [Français](https://nipponsafes.app/fr/) · [Deutsch](https://nipponsafes.app/de/)
 
 </div>
